@@ -1,0 +1,48 @@
+{
+  "weights": {
+    "pain_intensity": 3,
+    "frequency": 2,
+    "alternative_dissatisfaction": 2,
+    "paying_signal": 2,
+    "feasibility": 2,
+    "niche_focus": 1,
+    "evidence_quality": 2
+  },
+  "keywords": {
+    "pain_intensity": [
+      "hate",
+      "frustrated",
+      "annoying",
+      "pain",
+      "struggle",
+      "nightmare",
+      "waste of time"
+    ],
+    "alternative_dissatisfaction": [
+      "too expensive",
+      "bloated",
+      "overkill",
+      "bad ux",
+      "doesn't work",
+      "alternative"
+    ],
+    "paying_signal": [
+      "pay for",
+      "paid",
+      "subscription",
+      "worth it",
+      "budget",
+      "invoice"
+    ],
+    "workflow_signal": [
+      "spreadsheet",
+      "manual",
+      "copy paste",
+      "tracking",
+      "reminder",
+      "client",
+      "report"
+    ]
+  }
+}
+

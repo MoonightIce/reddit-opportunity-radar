@@ -1,0 +1,38 @@
+{
+  "subreddits": [
+    {
+      "name": "smallbusiness",
+      "priority": "high",
+      "why": "Small business owners often describe manual workflows, tool dissatisfaction, and willingness to pay for time savings."
+    },
+    {
+      "name": "freelance",
+      "priority": "high",
+      "why": "Freelancers frequently discuss client communication, invoicing, onboarding, and revision pain."
+    },
+    {
+      "name": "SaaS",
+      "priority": "medium",
+      "why": "Useful for meta-signals from builders, but needs filtering to avoid solution-first posts."
+    },
+    {
+      "name": "Entrepreneur",
+      "priority": "medium",
+      "why": "Broad business pain discovery, with a high noise floor."
+    },
+    {
+      "name": "shopify",
+      "priority": "medium",
+      "why": "Commerce operators often reveal workflow, reporting, and integration gaps."
+    }
+  ],
+  "queries": [
+    "site:reddit.com/r/smallbusiness spreadsheet manual software",
+    "site:reddit.com/r/freelance client portal invoice pain",
+    "site:reddit.com/r/Entrepreneur \"wish there was\" app",
+    "site:reddit.com/r/SaaS \"too expensive\" \"alternative\"",
+    "site:reddit.com/r/shopify \"manual\" \"tracking\""
+  ],
+  "manual_links": []
+}
+
