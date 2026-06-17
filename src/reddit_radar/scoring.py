@@ -25,9 +25,13 @@ def score_candidate(candidate: CandidatePost, rules: dict) -> ScoredSignal:
         total += weights.get("evidence_quality", 1)
         matches.setdefault("evidence_quality", []).append("50+ score")
 
-    if total >= 10:
+    thresholds = rules.get("thresholds", {})
+    review_now = thresholds.get("review_now", 10)
+    watch = thresholds.get("watch", 6)
+
+    if total >= review_now:
         recommendation = "review-now"
-    elif total >= 6:
+    elif total >= watch:
         recommendation = "watch"
     else:
         recommendation = "ignore"
