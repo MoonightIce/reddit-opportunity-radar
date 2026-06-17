@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OpportunityCard",
+  "type": "object",
+  "required": [
+    "title",
+    "target_user",
+    "evidence",
+    "core_pain",
+    "current_workaround",
+    "unmet_need",
+    "mvp_hypothesis",
+    "score",
+    "next_action"
+  ],
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "target_user": {
+      "type": "string"
+    },
+    "problem_category": {
+      "type": "string"
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["review-now", "watch", "ignore"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "subreddit", "signal", "notes"],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "subreddit": {
+            "type": "string"
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "pain",
+              "alternative_dissatisfaction",
+              "paying_signal",
+              "workflow",
+              "urgency",
+              "counterexample"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "user_voice": {
+      "type": "string"
+    },
+    "core_pain": {
+      "type": "string"
+    },
+    "current_workaround": {
+      "type": "string"
+    },
+    "unmet_need": {
+      "type": "string"
+    },
+    "mvp_hypothesis": {
+      "type": "string"
+    },
+    "solution_angles": {
+      "type": "object",
+      "properties": {
+        "ai": {
+          "type": "string"
+        },
+        "agent": {
+          "type": "string"
+        },
+        "website_tool": {
+          "type": "string"
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": ["total", "dimensions"],
+      "properties": {
+        "total": {
+          "type": "integer"
+        },
+        "dimensions": {
+          "type": "object",
+          "properties": {
+            "pain_intensity": { "type": "integer" },
+            "frequency": { "type": "integer" },
+            "alternative_dissatisfaction": { "type": "integer" },
+            "paying_signal": { "type": "integer" },
+            "feasibility": { "type": "integer" },
+            "niche_focus": { "type": "integer" },
+            "evidence_quality": { "type": "integer" },
+            "workflow_signal": { "type": "integer" },
+            "urgency": { "type": "integer" }
+          }
+        }
+      }
+    },
+    "next_action": {
+      "type": "string",
+      "enum": [
+        "discard",
+        "collect-more-evidence",
+        "interview",
+        "landing-page-test",
+        "prototype",
+        "create-linear-project"
+      ]
+    }
+  }
+}
+
