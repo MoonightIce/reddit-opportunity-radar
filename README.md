@@ -39,11 +39,28 @@ tests/                  Focused tests for scoring and parsing
 
 ```bash
 python3 -m src.reddit_radar.cli init-data
-python3 -m src.reddit_radar.cli score-sample
-python3 -m src.reddit_radar.cli report
+python3 -m src.reddit_radar.cli run-mvp --input data/raw/sample_candidates.json --limit 10
 ```
 
 The generated report will be written to `reports/`.
+
+To add a manual Reddit candidate:
+
+```bash
+python3 -m src.reddit_radar.cli add-candidate \
+  --title "Example pain point" \
+  --url "https://reddit.com/r/example/comments/..." \
+  --subreddit "smallbusiness" \
+  --text "Short summary of the pain and current workaround" \
+  --score 42 \
+  --comments 18
+```
+
+Then run:
+
+```bash
+python3 -m src.reddit_radar.cli run-mvp --input data/raw/candidates.json --limit 10
+```
 
 ## Linear Project
 
@@ -57,4 +74,3 @@ The initial Linear backlog tracks:
 - opportunity card format
 - first collection and analysis MVP
 - review process for turning insights into product directions
-
