@@ -1,14 +1,42 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
+from .acceptance import AcceptanceConfig, AcceptanceRecordError, accept_mvp, write_acceptance_record
+from .collection_plan import build_collection_plan, write_collection_plan
+from .importing import CandidateImportError, import_candidates
+from .knowledge_base import (
+    KnowledgeBaseError,
+    format_status,
+    inspect_knowledge_base,
+    link_knowledge_base,
+)
 from .models import CandidatePost
 from .opportunity import build_opportunity_card
+from .pipeline import PipelineError, RunConfig, run as run_batch_pipeline
+from .review import write_review_notes
+from .review_decisions import (
+    ReviewDecisionError,
+    load_selected_cards,
+    validate_review,
+    write_decision_template,
+    write_review_outputs,
+)
+from .reddit_api import RedditApiConfigError, collect_search_candidates, require_bearer_token, write_candidates
 from .scoring import score_candidate
 from .storage import load_json, write_json
+from .validation import CandidateValidationError, validate_candidate_file
+from .validation_pack import (
+    ValidationPackError,
+    build_validation_packs,
+    validate_pack_set,
+    write_validation_pack,
+    write_validation_outputs,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,6 +45,7 @@ RAW_CANDIDATES = ROOT / "data" / "raw" / "candidates.json"
 SCORED_CANDIDATES = ROOT / "data" / "processed" / "scored_candidates.json"
 OPPORTUNITY_CARDS = ROOT / "data" / "processed" / "opportunity_cards.json"
 SIGNALS = ROOT / "config" / "signals.json"
+SOURCES = ROOT / "config" / "sources.json"
 
 
 def init_data() -> None:
@@ -93,6 +122,153 @@ def add_candidate(args: argparse.Namespace) -> None:
     existing.append(asdict(candidate))
     write_json(RAW_CANDIDATES, existing)
     print(f"Added candidate to {RAW_CANDIDATES}")
+
+
+def import_candidate_file(args: argparse.Namespace) -> None:
+    result = import_candidates(Path(args.input), Path(args.output), args.source)
+    print(
+        f"Imported {result.imported} candidates into {result.destination} "
+        f"({result.skipped_duplicates} duplicate URLs skipped)"
+    )
+
+
+def validate_candidate_input(args: argparse.Namespace) -> None:
+    result = validate_candidate_file(Path(args.input), args.minimum_count)
+    print(
+        f"Validated {result.candidate_count} candidates "
+        f"across {result.subreddit_count} subreddits"
+    )
+
+
+def validation_pack(args: argparse.Namespace) -> None:
+    if args.decisions:
+        cards = load_selected_cards(Path(args.input), Path(args.decisions))
+    else:
+        cards = load_json(Path(args.input))
+    output_path = Path(args.output) if args.output else ROOT / "reports" / f"{date.today().isoformat()}-validation-pack.md"
+    write_validation_pack(cards, output_path, args.limit)
+    print(f"Wrote {output_path}")
+
+
+def prepare_validation(args: argparse.Namespace) -> int:
+    try:
+        cards = load_json(Path(args.cards))
+        decisions = load_json(Path(args.decisions))
+        review_summary = load_json(Path(args.review_summary))
+        if not isinstance(cards, list):
+            raise ValidationPackError("cards input must be a JSON array")
+        if not isinstance(decisions, (list, dict)):
+            raise ValidationPackError("decisions input must be a JSON array or decisions object")
+        if not isinstance(review_summary, dict):
+            raise ValidationPackError("review summary must be a JSON object")
+        pack_set = build_validation_packs(cards, decisions, review_summary)
+        gate = validate_pack_set(pack_set, cards, decisions, review_summary)
+        if not gate.passed:
+            print("validation-pack Gate failed:", file=sys.stderr)
+            for error in gate.errors:
+                print(f"- {error}", file=sys.stderr)
+            return 2
+        output_dir = write_validation_outputs(pack_set, gate, Path(args.output_dir))
+    except (OSError, ValueError, ValidationPackError) as exc:
+        print(f"prepare-validation failed: {exc}", file=sys.stderr)
+        return 2
+    print(f"Published validation packs to {output_dir}")
+    return 0
+
+
+def mvp_accept(args: argparse.Namespace) -> int:
+    config = AcceptanceConfig(
+        collection_dir=Path(args.collection_dir),
+        run_dir=Path(args.run_dir),
+        review_dir=Path(args.review_dir),
+        validation_dir=Path(args.validation_dir),
+        repo_root=Path(args.repo_root),
+        output=Path(args.output) if args.output else None,
+    )
+    try:
+        result = accept_mvp(config)
+        if config.output:
+            write_acceptance_record(result, config.output)
+    except (OSError, ValueError, AcceptanceRecordError) as exc:
+        print(f"mvp-accept failed: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"MVP acceptance passed={str(result.passed).lower()} "
+        f"commit={result.commit} branch={result.branch}"
+    )
+    for name, gate in result.gates.items():
+        print(f"- {name}: {str(gate.get('passed', False)).lower()}")
+    return 0 if result.passed else 2
+
+
+def collection_plan(args: argparse.Namespace) -> None:
+    sources = load_json(Path(args.sources))
+    plan = build_collection_plan(sources, args.target_count)
+    output_path = Path(args.output) if args.output else ROOT / "reports" / f"{date.today().isoformat()}-collection-plan.md"
+    write_collection_plan(plan, output_path)
+    print(f"Wrote {output_path}")
+
+
+def reddit_api_search(args: argparse.Namespace) -> None:
+    token = require_bearer_token()
+    posts = collect_search_candidates(
+        args.subreddit,
+        args.query,
+        token,
+        limit=args.limit,
+        sort=args.sort,
+        timeframe=args.timeframe,
+    )
+    write_candidates(posts, Path(args.output))
+    print(f"Wrote {len(posts)} Reddit API candidates to {args.output}")
+
+
+def knowledge_base_link(args: argparse.Namespace) -> int:
+    try:
+        status = link_knowledge_base(Path(args.path), project_root=ROOT)
+    except KnowledgeBaseError as exc:
+        print(f"knowledge-base link failed: {exc}", file=sys.stderr)
+        return 2
+    print(format_status(status))
+    return 0
+
+
+def knowledge_base_status() -> int:
+    status = inspect_knowledge_base(project_root=ROOT)
+    print(format_status(status))
+    return status.exit_code
+
+
+def review_decisions_template(args: argparse.Namespace) -> None:
+    cards = load_json(Path(args.input))
+    output_path = Path(args.output)
+    write_decision_template(cards, output_path)
+    print(f"Wrote {output_path}")
+
+
+def review_decisions_validate(args: argparse.Namespace) -> int:
+    try:
+        cards = load_json(Path(args.cards))
+        decisions = load_json(Path(args.decisions))
+        observations = load_json(Path(args.observations))
+        if not isinstance(cards, list):
+            raise ReviewDecisionError("cards input must be a JSON array")
+        if not isinstance(decisions, list):
+            raise ReviewDecisionError("decisions input must be a JSON array")
+        if not isinstance(observations, list):
+            raise ReviewDecisionError("observations input must be a JSON array")
+        result = validate_review(cards, decisions, observations)
+        if not result.passed:
+            print("review Gate failed:", file=sys.stderr)
+            for error in result.errors:
+                print(f"- {error}", file=sys.stderr)
+            return 2
+        output_dir = write_review_outputs(cards, result, Path(args.output_dir))
+    except (OSError, ValueError, ReviewDecisionError) as exc:
+        print(f"review-decisions-validate failed: {exc}", file=sys.stderr)
+        return 2
+    print(f"Published structured review to {output_dir}")
+    return 0
 
 
 def score_file(input_path: Path, output_path: Path) -> None:
@@ -189,17 +365,50 @@ def report() -> None:
 
 
 def run_mvp(args: argparse.Namespace) -> None:
+    """Legacy direct workflow retained for callers that do not provide run config."""
     input_path = Path(args.input)
+    if getattr(args, "require_real_data", False):
+        validate_candidate_file(input_path)
     score_file(input_path, SCORED_CANDIDATES)
     build_cards(SCORED_CANDIDATES, OPPORTUNITY_CARDS, args.limit)
+    scored_rows = load_json(SCORED_CANDIDATES)
+    cards = load_json(OPPORTUNITY_CARDS)
     report_from_files(
         SCORED_CANDIDATES,
         OPPORTUNITY_CARDS,
         ROOT / "reports" / f"{date.today().isoformat()}-opportunity-report.md",
     )
+    review_path = ROOT / "reports" / f"{date.today().isoformat()}-review-notes.md"
+    write_review_notes(scored_rows, cards, review_path)
+    print(f"Wrote {review_path}")
 
 
-def main() -> None:
+def run_batch_command(args: argparse.Namespace) -> int:
+    manifest = run_batch_pipeline(
+        RunConfig(
+            input=Path(args.input),
+            output_dir=Path(args.output_dir),
+            batch_id=args.batch_id,
+            limit=args.limit,
+            require_real_data=args.require_real_data,
+            minimum_count=args.minimum_count,
+            maximum_count=args.maximum_count,
+            rules_path=Path(args.rules),
+            cluster_rules_path=Path(args.cluster_rules),
+            sources_path=Path(args.sources),
+            adapter=args.adapter,
+            subreddit=args.subreddit,
+            query=args.query,
+        )
+    )
+    print(
+        f"Published batch {manifest.batch_id} to {args.output_dir} "
+        f"({manifest.counts['card_count']} opportunity cards)"
+    )
+    return 0
+
+
+def main() -> int:
     parser = argparse.ArgumentParser(description="Run the Reddit Opportunity Radar workflow.")
     subparsers = parser.add_subparsers(dest="command", required=True)
     subparsers.add_parser("init-data")
@@ -214,6 +423,69 @@ def main() -> None:
     add_parser.add_argument("--score", type=int, default=0)
     add_parser.add_argument("--comments", type=int, default=0)
 
+    import_parser = subparsers.add_parser("import-candidates")
+    import_parser.add_argument("--input", required=True)
+    import_parser.add_argument("--output", default=str(RAW_CANDIDATES))
+    import_parser.add_argument("--source", default="manual-import")
+
+    validate_parser = subparsers.add_parser("validate-candidates")
+    validate_parser.add_argument("--input", default=str(RAW_CANDIDATES))
+    validate_parser.add_argument("--minimum-count", type=int, default=30)
+
+    validation_pack_parser = subparsers.add_parser("validation-pack")
+    validation_pack_parser.add_argument("--input", default=str(OPPORTUNITY_CARDS))
+    validation_pack_parser.add_argument("--decisions", default="")
+    validation_pack_parser.add_argument("--output", default="")
+    validation_pack_parser.add_argument("--limit", type=int, default=3)
+
+    prepare_validation_parser = subparsers.add_parser("prepare-validation")
+    prepare_validation_parser.add_argument("--cards", required=True)
+    prepare_validation_parser.add_argument("--decisions", required=True)
+    prepare_validation_parser.add_argument("--review-summary", required=True)
+    prepare_validation_parser.add_argument("--output-dir", required=True)
+
+    acceptance_parser = subparsers.add_parser("mvp-accept")
+    acceptance_parser.add_argument("--collection-dir", required=True)
+    acceptance_parser.add_argument("--run-dir", required=True)
+    acceptance_parser.add_argument("--review-dir", required=True)
+    acceptance_parser.add_argument("--validation-dir", required=True)
+    acceptance_parser.add_argument("--repo-root", default=".")
+    acceptance_parser.add_argument("--output", default="")
+
+    review_decisions_parser = subparsers.add_parser("review-decisions-template")
+    review_decisions_parser.add_argument("--input", default=str(OPPORTUNITY_CARDS))
+    review_decisions_parser.add_argument("--output", default=str(ROOT / "reports" / f"{date.today().isoformat()}-review-decisions.json"))
+
+    review_validate_parser = subparsers.add_parser("review-decisions-validate")
+    review_validate_parser.add_argument("--cards", required=True)
+    review_validate_parser.add_argument("--decisions", required=True)
+    review_validate_parser.add_argument("--observations", required=True)
+    review_validate_parser.add_argument("--output-dir", required=True)
+
+    collection_plan_parser = subparsers.add_parser("collection-plan")
+    collection_plan_parser.add_argument("--sources", default=str(SOURCES))
+    collection_plan_parser.add_argument("--output", default="")
+    collection_plan_parser.add_argument("--target-count", type=int, default=30)
+
+    reddit_parser = subparsers.add_parser("reddit-api-search")
+    reddit_parser.add_argument("--subreddit", required=True)
+    reddit_parser.add_argument("--query", required=True)
+    reddit_parser.add_argument("--output", required=True)
+    reddit_parser.add_argument("--limit", type=int, default=10)
+    reddit_parser.add_argument("--sort", default="relevance")
+    reddit_parser.add_argument("--timeframe", default="year")
+
+    knowledge_base_parser = subparsers.add_parser(
+        "knowledge-base",
+        help="Connect this project to a local, read-only knowledge base.",
+    )
+    knowledge_base_subparsers = knowledge_base_parser.add_subparsers(
+        dest="knowledge_base_command", required=True
+    )
+    knowledge_base_link_parser = knowledge_base_subparsers.add_parser("link")
+    knowledge_base_link_parser.add_argument("--path", required=True)
+    knowledge_base_subparsers.add_parser("status")
+
     score_parser = subparsers.add_parser("score")
     score_parser.add_argument("--input", default=str(RAW_CANDIDATES))
     score_parser.add_argument("--output", default=str(SCORED_CANDIDATES))
@@ -224,8 +496,19 @@ def main() -> None:
     cards_parser.add_argument("--limit", type=int, default=10)
 
     mvp_parser = subparsers.add_parser("run-mvp")
-    mvp_parser.add_argument("--input", default=str(RAW_SAMPLE))
+    mvp_parser.add_argument("--input", required=True)
+    mvp_parser.add_argument("--batch-id", required=True)
+    mvp_parser.add_argument("--output-dir", required=True)
     mvp_parser.add_argument("--limit", type=int, default=10)
+    mvp_parser.add_argument("--require-real-data", action="store_true")
+    mvp_parser.add_argument("--minimum-count", type=int, default=80)
+    mvp_parser.add_argument("--maximum-count", type=int, default=120)
+    mvp_parser.add_argument("--rules", default=str(SIGNALS))
+    mvp_parser.add_argument("--cluster-rules", default=str(ROOT / "config" / "cluster_rules.json"))
+    mvp_parser.add_argument("--sources", default=str(SOURCES))
+    mvp_parser.add_argument("--adapter", choices=["manual", "reddit-oauth-search"], default="manual")
+    mvp_parser.add_argument("--subreddit", default=None)
+    mvp_parser.add_argument("--query", default=None)
     args = parser.parse_args()
 
     if args.command == "init-data":
@@ -236,13 +519,52 @@ def main() -> None:
         report()
     elif args.command == "add-candidate":
         add_candidate(args)
+    elif args.command == "import-candidates":
+        try:
+            import_candidate_file(args)
+        except CandidateImportError as exc:
+            parser.error(str(exc))
+    elif args.command == "validate-candidates":
+        try:
+            validate_candidate_input(args)
+        except CandidateValidationError as exc:
+            parser.error(str(exc))
+    elif args.command == "validation-pack":
+        try:
+            validation_pack(args)
+        except ReviewDecisionError as exc:
+            parser.error(str(exc))
+    elif args.command == "prepare-validation":
+        return prepare_validation(args)
+    elif args.command == "mvp-accept":
+        return mvp_accept(args)
+    elif args.command == "review-decisions-template":
+        review_decisions_template(args)
+    elif args.command == "review-decisions-validate":
+        return review_decisions_validate(args)
+    elif args.command == "collection-plan":
+        collection_plan(args)
+    elif args.command == "reddit-api-search":
+        try:
+            reddit_api_search(args)
+        except RedditApiConfigError as exc:
+            parser.error(str(exc))
+    elif args.command == "knowledge-base":
+        if args.knowledge_base_command == "link":
+            return knowledge_base_link(args)
+        if args.knowledge_base_command == "status":
+            return knowledge_base_status()
     elif args.command == "score":
         score_file(Path(args.input), Path(args.output))
     elif args.command == "cards":
         build_cards(Path(args.input), Path(args.output), args.limit)
     elif args.command == "run-mvp":
-        run_mvp(args)
+        try:
+            return run_batch_command(args)
+        except PipelineError as exc:
+            parser.error(str(exc))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

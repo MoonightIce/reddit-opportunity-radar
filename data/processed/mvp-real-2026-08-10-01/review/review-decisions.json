@@ -1,0 +1,408 @@
+[
+  {
+    "card_id": "card-0edd4fc7acea",
+    "cluster_id": "cluster-4b0b14c08fc4",
+    "action": "collect-more-evidence",
+    "rationale": "Etsy sellers repeatedly maintain material and product stock spreadsheets, but the three-member cluster is small and overlaps tax or order records; owner preference unknown and payment evidence is absent.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "The primary direction is physical inventory tracking; annual records and order tracking are secondary context rather than merge keys.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 3,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "The evidence may reflect record-keeping needs rather than a frequent operational stock problem."
+      ],
+      "risks": [
+        "Etsy inventory capabilities and material-specific workflows may make the addressable segment narrow."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 1,
+      "evidence_quality": 2,
+      "compliance_risk": 0,
+      "total": 11
+    },
+    "overrides": {},
+    "next_validation_reason": "Test whether Etsy inventory pain is daily stock control or annual record keeping before selecting a narrow MVP; owner preference unknown."
+  },
+  {
+    "card_id": "card-11fb670979f0",
+    "cluster_id": "cluster-2e8674e31b9c",
+    "action": "discard",
+    "rationale": "The three Etsy threads describe real delivery-status follow-up but are low-signal and tightly tied to carrier or marketplace exceptions rather than a distinct client-follow-up product; owner preference unknown.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "needs_split",
+      "rationale": "The members are more precisely order tracking and delivery claims than the client-follow-up label, so this card should not be treated as one product direction.",
+      "false_merge_urls": [
+        "https://www.reddit.com/r/EtsySellers/comments/1bod4my/how_often_does_mail_get_lost",
+        "https://www.reddit.com/r/EtsySellers/comments/1je2y9h/tracking_number_lesdon",
+        "https://www.reddit.com/r/EtsySellers/comments/1rol9g6/buyer_said_item_hasnt_arrived_even_thought_it"
+      ],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 3,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "All members are low-scoring and focus on delivery exceptions or claims."
+      ],
+      "risks": [
+        "Carrier and Etsy policy changes can dominate the problem and are outside product control."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 1,
+      "distribution": 1,
+      "monetization": 0,
+      "personal_interest": 1,
+      "technical_fit": 1,
+      "evidence_quality": 1,
+      "compliance_risk": 1,
+      "total": 8
+    },
+    "overrides": {},
+    "next_validation_reason": "Do not pursue this card; only revisit if independent evidence shows a seller-controlled workflow beyond carrier claims; owner preference unknown."
+  },
+  {
+    "card_id": "card-6448d6721d25",
+    "cluster_id": "cluster-5887580aab25",
+    "action": "collect-more-evidence",
+    "rationale": "The Etsy order-tracking members show repeated shipping, SKU, label, and buyer-status work, but several issues are platform or carrier dependent; owner preference unknown and purchase intent is unproven.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "The primary workflow is order tracking and fulfillment coordination; inventory and reporting matches remain secondary explanations.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 13,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "Several threads center on Etsy or carrier behavior that a third-party tool may not control."
+      ],
+      "risks": [
+        "Platform API and shipping-provider dependency could make a reliable MVP difficult."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 2,
+      "evidence_quality": 2,
+      "compliance_risk": 1,
+      "total": 13
+    },
+    "overrides": {},
+    "next_validation_reason": "Separate seller-controlled tracking work from Etsy or carrier failures through targeted interviews and integration feasibility checks; owner preference unknown."
+  },
+  {
+    "card_id": "card-78c84f10c6d0",
+    "cluster_id": "cluster-4e38fd50d3c2",
+    "action": "collect-more-evidence",
+    "rationale": "Freelance follow-up evidence shows repeated waiting on client inputs and payment, but the direction overlaps project management and invoicing tools; owner preference unknown and no buyer signal is visible.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "The primary workflow is tracking client-owned next steps and reminders, while invoicing appears as a secondary consequence.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 5,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "Some evidence is advice about communication cadence rather than a software gap."
+      ],
+      "risks": [
+        "The opportunity may collapse into existing project trackers or CRM products."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 2,
+      "evidence_quality": 2,
+      "compliance_risk": 1,
+      "total": 13
+    },
+    "overrides": {},
+    "next_validation_reason": "Compare client-input follow-up against existing project tools and test a narrow agency or freelancer segment; owner preference unknown."
+  },
+  {
+    "card_id": "card-84bdaeffe3db",
+    "cluster_id": "cluster-67ef063b7971",
+    "action": "validate",
+    "rationale": "Four freelance threads connect late invoices, cash-flow tracking, project deadlines, and manual payment reminders into a concrete recurring workflow; owner preference unknown, with enough specificity for validation.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "All members concern invoice status and payment follow-up within freelance project administration.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 4,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "The threads ask for process advice and do not establish willingness to pay for automation."
+      ],
+      "risks": [
+        "Payment reminders require careful tone, privacy, and integration boundaries."
+      ]
+    },
+    "scorecard": {
+      "pain": 3,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 2,
+      "evidence_quality": 3,
+      "compliance_risk": 1,
+      "total": 15
+    },
+    "overrides": {},
+    "next_validation_reason": "Interview freelancers about overdue-invoice frequency, reminder behavior, payment risk, and a paid lightweight workflow; owner preference unknown."
+  },
+  {
+    "card_id": "card-d0545ec84db9",
+    "cluster_id": "cluster-cf045727e98e",
+    "action": "collect-more-evidence",
+    "rationale": "Three bookkeeping threads describe recurring month-end preparation and client reporting in spreadsheets, but the evidence set is minimal and buyer intent is absent; owner preference unknown.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "Each member covers recurring bookkeeping report preparation or month-end close rather than a one-off report request.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 3,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "Only three independent URLs meet the card threshold, so workflow breadth is not yet established."
+      ],
+      "risks": [
+        "Client-specific reporting formats and accounting-system integration may fragment the MVP."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 1,
+      "evidence_quality": 2,
+      "compliance_risk": 1,
+      "total": 12
+    },
+    "overrides": {},
+    "next_validation_reason": "Collect more month-end reporting examples and test a common output format with bookkeeping practices; owner preference unknown."
+  },
+  {
+    "card_id": "card-dfa072685388",
+    "cluster_id": "cluster-a53436979fb3",
+    "action": "collect-more-evidence",
+    "rationale": "Etsy reporting evidence includes recurring sales-tax exports and spreadsheet reconciliation, but one member is order-status work and tax accuracy raises compliance risk; owner preference unknown.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "needs_split",
+      "rationale": "The reporting core is coherent, but the missing-orders thread is a possible order-status workflow and should not be treated as tax reporting evidence.",
+      "false_merge_urls": [
+        "https://www.reddit.com/r/EtsySellers/comments/1gog97h/insane_amount_of_missing_orders_despite_tracking"
+      ],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 4,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "Only three of four members directly concern reporting or reconciliation."
+      ],
+      "risks": [
+        "Tax and reporting outputs can create legal or financial harm if calculations are wrong."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 1,
+      "distribution": 1,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 1,
+      "evidence_quality": 2,
+      "compliance_risk": 1,
+      "total": 10
+    },
+    "overrides": {},
+    "next_validation_reason": "Split tax reporting from order-status support, then validate jurisdiction scope and accountant review requirements; owner preference unknown."
+  },
+  {
+    "card_id": "card-f4e6f1ed0402",
+    "cluster_id": "cluster-2fecf611f5f9",
+    "action": "validate",
+    "rationale": "Eight bookkeeping threads independently describe recurring missing receipts, statements, reminders, and manual matching before reconciliation; owner preference unknown, but the workflow is concrete enough for validation.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "The members consistently describe bookkeepers chasing client documents as one repeated readiness workflow.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 8,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "The evidence shows operational pain, not a stated willingness to pay for a new product."
+      ],
+      "risks": [
+        "Client adoption and email or portal integration may be the primary delivery risk."
+      ]
+    },
+    "scorecard": {
+      "pain": 3,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 2,
+      "evidence_quality": 3,
+      "compliance_risk": 1,
+      "total": 15
+    },
+    "overrides": {},
+    "next_validation_reason": "Run interviews with bookkeeping practices to test document status, reminder cadence, client behavior, and paid pilot interest; owner preference unknown."
+  },
+  {
+    "card_id": "card-f7ff9189e602",
+    "cluster_id": "cluster-c956965f0456",
+    "action": "collect-more-evidence",
+    "rationale": "Small-business owners repeatedly use spreadsheets, reminders, inbox labels, and calendars for client follow-up, but generic CRM competition is high; owner preference unknown and buyer evidence is weak.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "The cluster is consistently about keeping client follow-up loops from being forgotten, with invoicing and scheduling as secondary context.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 7,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "The problem is common and many respondents already use lightweight CRM or task tools."
+      ],
+      "risks": [
+        "A narrow differentiator is not yet visible beyond reminders and shared tracking."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 1,
+      "evidence_quality": 2,
+      "compliance_risk": 0,
+      "total": 11
+    },
+    "overrides": {},
+    "next_validation_reason": "Identify one service-business segment with a distinctive follow-up trigger and test whether current CRM tools fail it; owner preference unknown."
+  },
+  {
+    "card_id": "card-f80aec9ec852",
+    "cluster_id": "cluster-082deabe3b15",
+    "action": "collect-more-evidence",
+    "rationale": "The 13 Shopify inventory members show repeated spreadsheet, stockout, and synchronization work, but the direction is broad and crowded by existing inventory tools; owner preference unknown and buyer proof is absent.",
+    "reviewed_at": "2026-08-10T16:30:00+08:00",
+    "reviewer": "owner",
+    "cluster_assessment": {
+      "assessment": "coherent",
+      "rationale": "The members share the precise Shopify inventory workflow even when reporting and order terms appear as secondary signals.",
+      "false_merge_urls": [],
+      "missed_merge_cluster_ids": []
+    },
+    "evidence_assessment": {
+      "independent_url_count": 13,
+      "specific_workflow": true,
+      "workaround_present": true,
+      "buyer_signal": false,
+      "payment_signal": false,
+      "counterevidence": [
+        "Many summaries describe spreadsheets or app comparisons rather than a committed buying process."
+      ],
+      "risks": [
+        "Inventory software competition and Shopify platform dependency may limit differentiation."
+      ]
+    },
+    "scorecard": {
+      "pain": 2,
+      "feasibility": 2,
+      "distribution": 2,
+      "monetization": 1,
+      "personal_interest": 1,
+      "technical_fit": 2,
+      "evidence_quality": 2,
+      "compliance_risk": 1,
+      "total": 13
+    },
+    "overrides": {},
+    "next_validation_reason": "Interview Shopify operators about inventory frequency, current tools, switching cost, and budget; owner preference unknown."
+  }
+]

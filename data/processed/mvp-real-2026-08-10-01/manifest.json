@@ -1,0 +1,176 @@
+{
+  "batch_id": "mvp-real-2026-08-10-01",
+  "run_at": "2026-08-10T08:03:00.753065+00:00",
+  "config": {
+    "adapter": "manual",
+    "input_name": "candidates.csv",
+    "limit": 10,
+    "require_real_data": true,
+    "real_data_acceptance": true,
+    "minimum_count": 80,
+    "maximum_count": 120,
+    "rules_file": "signals.json",
+    "cluster_rules_file": "cluster_rules.json",
+    "sources_file": "sources.json"
+  },
+  "counts": {
+    "input_count": 80,
+    "accepted_count": 80,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "invalid_count": 0,
+    "scored_count": 80,
+    "cluster_count": 18,
+    "unclassified_count": 3,
+    "card_count": 10,
+    "card_rejected_count": 8
+  },
+  "breakdowns": {
+    "subreddit": {
+      "EtsySellers": 24,
+      "bookkeeping": 13,
+      "freelance": 10,
+      "shopify": 21,
+      "smallbusiness": 12
+    },
+    "channel": {
+      "public-web-search": 80
+    },
+    "query": {
+      "site:reddit.com/r/EtsySellers \"sales tax\" spreadsheet monthly orders": 5,
+      "site:reddit.com/r/EtsySellers inventory spreadsheet SKU": 6,
+      "site:reddit.com/r/EtsySellers shipping tracking orders": 9,
+      "site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller": 4,
+      "site:reddit.com/r/bookkeeping chase clients documents": 1,
+      "site:reddit.com/r/bookkeeping chase clients documents receipts": 1,
+      "site:reddit.com/r/bookkeeping client documents portal reminder": 1,
+      "site:reddit.com/r/bookkeeping client reporting reports": 1,
+      "site:reddit.com/r/bookkeeping month end reporting spreadsheet": 1,
+      "site:reddit.com/r/bookkeeping monthly reporting spreadsheet manual": 1,
+      "site:reddit.com/r/bookkeeping overdue invoice reminder": 1,
+      "site:reddit.com/r/bookkeeping receipt collection client": 1,
+      "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)": 3,
+      "site:reddit.com/r/bookkeeping/comments (receipts OR \"client documents\") (chasing OR follow-up OR spreadsheet)": 1,
+      "site:reddit.com/r/bookkeeping/comments client follow up documents receipts email": 1,
+      "site:reddit.com/r/freelance \"client\" \"follow-up\" \"project\" \"spreadsheet\"": 1,
+      "site:reddit.com/r/freelance \"late invoice\" payment reminder": 1,
+      "site:reddit.com/r/freelance \"projects\" \"deadlines\" \"spreadsheet\"": 1,
+      "site:reddit.com/r/freelance \"scope creep\" revisions client tracking": 1,
+      "site:reddit.com/r/freelance \"track\" clients projects spreadsheet": 1,
+      "site:reddit.com/r/freelance late invoice chasing client payment": 1,
+      "site:reddit.com/r/freelance late invoice payment reminder": 1,
+      "site:reddit.com/r/freelance track clients spreadsheet project tracking": 1,
+      "site:reddit.com/r/freelance/comments \"follow up\" client": 1,
+      "site:reddit.com/r/freelance/comments (invoice OR invoicing OR \"late payment\") (reminder OR spreadsheet OR manual)": 1,
+      "site:reddit.com/r/shopify \"refunds\" \"spreadsheet\" returns workflow": 1,
+      "site:reddit.com/r/shopify (\"order tracking\" OR fulfillment OR returns OR refunds OR analytics) spreadsheet manual -app -built -launch -survey -research": 1,
+      "site:reddit.com/r/shopify inventory stockout spreadsheet manual": 3,
+      "site:reddit.com/r/shopify inventory sync manual": 2,
+      "site:reddit.com/r/shopify manual inventory order syncing": 1,
+      "site:reddit.com/r/shopify order tracking fulfillment manual": 6,
+      "site:reddit.com/r/shopify order tracking spreadsheet manual": 1,
+      "site:reddit.com/r/shopify/comments (inventory OR \"stock count\") (spreadsheet OR manual)": 2,
+      "site:reddit.com/r/shopify/comments inventory spreadsheet manual stock": 4,
+      "site:reddit.com/r/smallbusiness (\"client follow up\" OR \"client follow-up\") manual": 2,
+      "site:reddit.com/r/smallbusiness client follow-up unpaid invoices manual": 3,
+      "site:reddit.com/r/smallbusiness intake forms client information spreadsheet manual": 1,
+      "site:reddit.com/r/smallbusiness/comments \"monthly report\" spreadsheet": 1,
+      "site:reddit.com/r/smallbusiness/comments \"report automation\" manual": 1,
+      "site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet": 3,
+      "site:reddit.com/r/smallbusiness/comments reporting spreadsheet manual monthly reports": 1
+    },
+    "access_status": {
+      "accessible": 80
+    }
+  },
+  "rejection_summary": [
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-baed0f3bfb2a"
+    },
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-0fcfa16f6ad8"
+    },
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-ebfe42353599"
+    },
+    {
+      "reason": "card_limit_review_queue",
+      "count": 1,
+      "cluster_id": "cluster-715a57c7551e"
+    },
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-adff745f9ae0"
+    },
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-592111b88a6e"
+    },
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-abda7416e589"
+    },
+    {
+      "reason": "insufficient_distinct_evidence",
+      "count": 1,
+      "cluster_id": "cluster-9b430dca1538"
+    }
+  ],
+  "unclassified": [
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1g12lc0/ready_to_fire_my_client",
+      "subreddit": "bookkeeping",
+      "reason": "no explicit workflow tag",
+      "matched_tags": [
+        "time_waste"
+      ],
+      "workflow_tags": []
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/1ozc3zq/lost_2300_to_scope_creep_on_one_project_how_do",
+      "subreddit": "freelance",
+      "reason": "no explicit workflow tag",
+      "matched_tags": [],
+      "workflow_tags": []
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/1qhiwev/chargeback_on_returned_item",
+      "subreddit": "shopify",
+      "reason": "no explicit workflow tag",
+      "matched_tags": [
+        "time_waste"
+      ],
+      "workflow_tags": []
+    }
+  ],
+  "output_gate": {
+    "passed": true,
+    "card_count": 10,
+    "minimum_cards": 5,
+    "maximum_cards": 10,
+    "all_cards_have_minimum_evidence": true,
+    "reasons": []
+  },
+  "files": [
+    "normalized_candidates.json",
+    "scored_candidates.json",
+    "clusters.json",
+    "opportunity_cards.json",
+    "opportunity-report.md",
+    "review-notes.md",
+    "manifest.json"
+  ],
+  "limitations": [
+    "3 candidates remain in the unclassified review queue",
+    "8 clusters remain in the review queue"
+  ]
+}

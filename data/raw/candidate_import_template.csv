@@ -1,0 +1,2 @@
+title,url,subreddit,text,source,channel,original_query,discovery_method,batch_id,collected_at,review_status,access_status,score,comments,created_at
+"SYNTHETIC FIXTURE PLACEHOLDER - do not use for real-data acceptance","https://www.reddit.com/r/example/comments/post_id/placeholder","example","SYNTHETIC FIXTURE PLACEHOLDER: replace with a short human-reviewed summary.","synthetic-fixture","manual-import","fixture example","synthetic-fixture","example-batch","2026-08-10T00:00:00+00:00","pending","unknown",0,0,

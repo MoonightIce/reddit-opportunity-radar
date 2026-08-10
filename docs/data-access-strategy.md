@@ -1,6 +1,6 @@
 # Reddit Data Access Strategy
 
-Last verified: 2026-06-17
+Last verified: 2026-06-26
 
 This document compares data access options for Reddit Opportunity Radar and defines the recommended first-version approach.
 
@@ -11,7 +11,7 @@ Use a hybrid discovery strategy:
 1. Manual URL import as the default reliable path.
 2. Search-query discovery for finding candidate Reddit URLs.
 3. RSS or public page discovery only as lightweight candidate discovery, not bulk export.
-4. Official Reddit Data API only after approved access and only for limited enrichment.
+4. Official Reddit Data API only after approved access and only for limited discovery/enrichment.
 5. No browser automation for logged-in scraping unless explicitly reviewed as a separate compliance decision.
 
 This keeps the project useful while avoiding early dependence on approved API access, commercial data contracts, or fragile scraping.
@@ -74,6 +74,32 @@ Avoid storing large bodies of comments until the access model is approved and re
 3. optional RSS source adapter
 4. official OAuth API source adapter after access approval
 
+## Controlled Official API Path
+
+Use this path only with an approved Reddit API bearer token.
+
+Guardrails:
+
+- Pass the token through `REDDIT_BEARER_TOKEN`; do not commit credentials.
+- Keep each API search batch small and reviewable.
+- Store only triage fields: title, Reddit URL, subreddit, score, comment count, created time, source, and a short reviewer-summary placeholder.
+- Do not store full post bodies or comment threads in `data/raw/candidates.json`.
+- Run `validate-candidates` before treating a batch as real data.
+- Do not use Reddit data for model training.
+- Stop API use if access is revoked or terms require deletion of cached API-derived user content.
+
+Example:
+
+```bash
+export REDDIT_BEARER_TOKEN="<approved-token>"
+
+python3 -m src.reddit_radar.cli reddit-api-search \
+  --subreddit bookkeeping \
+  --query "client documents reminder" \
+  --limit 10 \
+  --output /tmp/bookkeeping-candidates.json
+```
+
 ## When to Stop and Ask
 
 Stop for user confirmation before:
@@ -84,4 +110,3 @@ Stop for user confirmation before:
 - adding browser automation against logged-in Reddit pages
 - using any third-party Reddit data provider
 - sending messages or outreach to Reddit users
-

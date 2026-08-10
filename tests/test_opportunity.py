@@ -37,6 +37,7 @@ class OpportunityCardTest(unittest.TestCase):
         self.assertEqual(card["target_user"], "freelance")
         self.assertEqual(card["next_action"], "interview")
         self.assertEqual(card["evidence"][0]["url"], "https://reddit.com/example")
+        self.assertEqual(card["evidence"][0]["access_status"], "unknown")
 
 
 if __name__ == "__main__":

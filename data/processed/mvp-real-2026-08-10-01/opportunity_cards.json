@@ -1,0 +1,2312 @@
+[
+  {
+    "card_id": "card-f80aec9ec852",
+    "cluster_id": "cluster-082deabe3b15",
+    "title": "r/shopify: inventory",
+    "target_user": "r/shopify",
+    "problem_category": "inventory",
+    "recommendation": "review-now",
+    "repeated_workflow": "inventory",
+    "user_voice": "A seller manages Shopify and eBay inventory in Excel and needs stock changes synchronized automatically rather than repeatedly entered by hand.",
+    "core_pain": "R/Shopify repeatedly report friction in inventory.",
+    "current_workaround": "form and manual and report and spreadsheet",
+    "unmet_need": "A focused way to reduce inventory and time waste.",
+    "mvp_hypothesis": "A narrow inventory workflow for r/shopify can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.604,
+    "score": {
+      "total": 42,
+      "dimensions": {
+        "niche_focus": 6,
+        "feasibility": 7,
+        "workflow_signal": 17,
+        "urgency": 1,
+        "pain_intensity": 1
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 42,
+      "candidate_count": 13,
+      "evidence_count": 13,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/13uy0w8/can_i_use_excel_for_automatic_inventory",
+        "subreddit": "shopify",
+        "candidate_summary": "A seller manages Shopify and eBay inventory in Excel and needs stock changes synchronized automatically rather than repeatedly entered by hand.",
+        "signal_contribution": {
+          "total": 1,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/shopify/comments inventory spreadsheet manual stock",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus; score 1."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1dss1x6/how_do_you_track_inventory_adjustments",
+        "subreddit": "shopify",
+        "candidate_summary": "A Shopify seller records inventory adjustments in a spreadsheet and asks how others handle the repetitive manual correction process.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/shopify/comments inventory spreadsheet manual stock",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1g3k4h1/variants_sold_per_location_report",
+        "subreddit": "shopify",
+        "candidate_summary": "A Shopify seller needs recurring SKU counts fulfilled at a specific location; the workaround is exporting orders, filtering by location, and combining the result with inventory data in a spreadsheet.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify (\"order tracking\" OR fulfillment OR returns OR refunds OR analytics) spreadsheet manual -app -built -launch -survey -research",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1hvtic6/inventory_checking",
+        "subreddit": "shopify",
+        "candidate_summary": "The seller exports Shopify inventory to Google Sheets and manually updates the sheet, exposing a repetitive stock-checking and reconciliation workflow.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/shopify/comments inventory spreadsheet manual stock",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1ohjpsu/how_do_you_track_lowstock_or_outofstock_items_in",
+        "subreddit": "shopify",
+        "candidate_summary": "A small store with many variants is losing track of low inventory and wants a daily summary or alert instead of manual checking.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "workflow_signal": [
+              "manual"
+            ],
+            "urgency": [
+              "daily"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify inventory stockout spreadsheet manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "urgency",
+        "notes": "Matched urgency, workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1oibkwz/how_are_you_guys_predicting_shopify_inventory",
+        "subreddit": "shopify",
+        "candidate_summary": "Inventory forecasting and reorder decisions rely on spreadsheets or separate apps, leaving a recurring manual stock planning workflow.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify inventory stockout spreadsheet manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1ol6qnf/struggling_with_returns_exchanges_and_inventory",
+        "subreddit": "shopify",
+        "candidate_summary": "A busy store manually restocks returned items and cannot rely on its stock view, creating repeated inventory reconciliation work.",
+        "signal_contribution": {
+          "total": 1,
+          "matches": {
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify inventory sync manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 1."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1per7hp/how_to_get_rid_of_manual_work_on_shopify",
+        "subreddit": "shopify",
+        "candidate_summary": "The seller repeatedly syncs listings, inventory, and orders across channels; the workaround is manual cross-channel reconciliation.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify manual inventory order syncing",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1qmngxq/inventory_in_shopify",
+        "subreddit": "shopify",
+        "candidate_summary": "The operator wants clearer low- or zero-stock alerts and backorder visibility instead of repeatedly filtering and checking inventory manually.",
+        "signal_contribution": {
+          "total": 1,
+          "matches": {
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify inventory stockout spreadsheet manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 1."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1quf0fe/might_need_inventory_app",
+        "subreddit": "shopify",
+        "candidate_summary": "A store struggles to allocate shared inventory across locations or channels and finds available solutions expensive or difficult to fit.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "pain_intensity": [
+              "struggle"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/shopify/comments inventory spreadsheet manual stock",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "pain",
+        "notes": "Matched pain_intensity; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1to8ah4/shopify_inventory_tracking",
+        "subreddit": "shopify",
+        "candidate_summary": "Shopify owners compare built-in inventory with spreadsheets and find the workflow limiting as warehouses, channels, and reordering become more complex.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/shopify/comments (inventory OR \"stock count\") (spreadsheet OR manual)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1uqgi2s/what_are_you_actually_doing_for_inventory",
+        "subreddit": "shopify",
+        "candidate_summary": "Inventory across sales channels and reservations needs repeated manual reconciliation and syncing; the workaround is a spreadsheet or periodic checks.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/shopify inventory sync manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/shopify/comments/1veu85a/how_to_consolidate_inventory_across_multiple",
+        "subreddit": "shopify",
+        "candidate_summary": "A multichannel seller manually removes sold items from Shopify, Amazon and eBay each morning and wants one inventory source that stays synchronized.",
+        "signal_contribution": {
+          "total": 7,
+          "matches": {
+            "feasibility": [
+              "spreadsheet",
+              "form"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/shopify/comments (inventory OR \"stock count\") (spreadsheet OR manual)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 7."
+      }
+    ]
+  },
+  {
+    "card_id": "card-f4e6f1ed0402",
+    "cluster_id": "cluster-2fecf611f5f9",
+    "title": "r/bookkeeping: document chasing",
+    "target_user": "r/bookkeeping",
+    "problem_category": "document_chasing",
+    "recommendation": "review-now",
+    "repeated_workflow": "document_chasing",
+    "user_voice": "A bookkeeper maintains nested folders for statements, receipts, invoices and tax documents, and questions whether the organization effort can be made more efficient.",
+    "core_pain": "R/Bookkeeping repeatedly report friction in document chasing.",
+    "current_workaround": "client and dashboard and form and manual",
+    "unmet_need": "A focused way to reduce document chasing and coordination gap+time waste.",
+    "mvp_hypothesis": "A narrow document chasing workflow for r/bookkeeping can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.685,
+    "score": {
+      "total": 42,
+      "dimensions": {
+        "paying_signal": 1,
+        "niche_focus": 11,
+        "workflow_signal": 17,
+        "feasibility": 6
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 42,
+      "candidate_count": 8,
+      "evidence_count": 8,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/10rdfv9/storing_clients_documents",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "A bookkeeper maintains nested folders for statements, receipts, invoices and tax documents, and questions whether the organization effort can be made more efficient.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "niche_focus": [
+              "client",
+              "bookkeeper"
+            ],
+            "workflow_signal": [
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched niche_focus, paying_signal, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1chop8d/tracking_reconciliation",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "A bookkeeper tracks many clients in Excel while waiting for statements and reports, then sends manual reminders before reconciliation can finish.",
+        "signal_contribution": {
+          "total": 9,
+          "matches": {
+            "feasibility": [
+              "reminder"
+            ],
+            "niche_focus": [
+              "client",
+              "bookkeeper"
+            ],
+            "workflow_signal": [
+              "manual",
+              "tracking",
+              "reminder",
+              "client",
+              "report"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/bookkeeping client documents portal reminder",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 9."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1cn779q/clients_with_missing_receipts",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "Missing client receipts create a recurring email and follow-up loop; the current workaround is manually asking for and matching documents.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "manual",
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/bookkeeping chase clients documents receipts",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1hcsvqs/how_much_do_you_scrutinize_your_clients",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "A bookkeeper sends long transaction spreadsheets for receipt and expense clarification, but clients ignore them; a weekly form and targeted requests are used as a workaround.",
+        "signal_contribution": {
+          "total": 8,
+          "matches": {
+            "feasibility": [
+              "spreadsheet",
+              "form"
+            ],
+            "niche_focus": [
+              "client",
+              "bookkeeper"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "client"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/bookkeeping/comments (receipts OR \"client documents\") (chasing OR follow-up OR spreadsheet)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 8."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1ka0d1u/following_up_with_clients_who_dont_like_tech",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "A bookkeeping workflow must chase missing receipts and clarifications from clients who prefer email; outstanding items are tracked and re-sent until the books can proceed.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/bookkeeping/comments client follow up documents receipts email",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1lxx737/how_are_you_handling_receipt_chaos_from_clients",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "Bookkeepers describe clients sending receipts in inconsistent batches and formats; missing documents lead to reminders, manual patching, and reconciliation work.",
+        "signal_contribution": {
+          "total": 9,
+          "matches": {
+            "feasibility": [
+              "reminder",
+              "form"
+            ],
+            "niche_focus": [
+              "client",
+              "bookkeeper"
+            ],
+            "workflow_signal": [
+              "manual",
+              "reminder",
+              "client"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 9."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1nu1j94/how_can_i_do_bookkeeping_faster",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "Finding, requesting, and uploading receipts repeatedly consumes bookkeeping time; the current workaround is manual document collection.",
+        "signal_contribution": {
+          "total": 1,
+          "matches": {
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/bookkeeping receipt collection client",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 1."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1vi9jzd/solutions_for_monthly_client_document_and_task",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "An accounting firm loses time when monthly statements arrive late or disappear in email; it needs a dashboard for missing documents, task status, and readiness for reconciliation.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "dashboard"
+            ],
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "tracking",
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      }
+    ]
+  },
+  {
+    "card_id": "card-6448d6721d25",
+    "cluster_id": "cluster-5887580aab25",
+    "title": "r/etsysellers: order tracking",
+    "target_user": "r/etsysellers",
+    "problem_category": "order_tracking",
+    "recommendation": "review-now",
+    "repeated_workflow": "order_tracking",
+    "user_voice": "Combining multiple orders requires manually deciding the shipment and applying one tracking code, creating repeated order coordination work.",
+    "core_pain": "R/Etsysellers repeatedly report friction in order tracking.",
+    "current_workaround": "manual and report and spreadsheet and tracking",
+    "unmet_need": "A focused way to reduce order tracking and coordination gap+time waste.",
+    "mvp_hypothesis": "A narrow order tracking workflow for r/etsysellers can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.601,
+    "score": {
+      "total": 41,
+      "dimensions": {
+        "workflow_signal": 22,
+        "feasibility": 5,
+        "niche_focus": 9
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 41,
+      "candidate_count": 13,
+      "evidence_count": 13,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/14x6206/need_help_with_multiple_orders_combined_shipping",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "Combining multiple orders requires manually deciding the shipment and applying one tracking code, creating repeated order coordination work.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "workflow_signal": [
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/16gxrmo/how_do_you_keep_track_of_your_orders",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller manages multiple custom orders with separate spreadsheets or files, then needs manual sorting and labeling to fulfill them.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/175s45q/order_tracking_help",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller uses a spreadsheet to track blanks ordered and available stock, creating repeated manual inventory reconciliation.",
+        "signal_contribution": {
+          "total": 6,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 6."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1kaaajz/i_need_a_spreadsheet_of_my_shipping_labels",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller with many labels wants a structured export to track shipments, replacing repetitive manual label handling.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1mw81fa/etsy_suspends_us_bound_shipping_labels_for",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "International sellers describe shipping-label and tracking constraints that force route changes, extra manual checks, or temporarily stopping a destination.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1ouc601/etsy_says_everyone_of_my_5_orders_is_late_im_a",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A new seller shipped and had same-day carrier scans, yet Etsy marked all five orders late; the workaround question concerns shipping-status and tracking reliability.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1rrxldp/etsy_support_message_about_shipping_delays",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "Sellers report labels staying pre-transit or receiving delayed scans, creating uncertainty about whether Etsy considers an order shipped on time.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1sqtry9/ugh_when_will_my_item_ship",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "Repeated buyer shipping-status questions require checking processing timelines and replying manually; an auto-response is the current workaround.",
+        "signal_contribution": {
+          "total": 1,
+          "matches": {
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 1."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1t082ha/international_shipping_label_error_when",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "An Etsy seller cannot reliably purchase an international label, worries about late delivery, and decides to use a separately purchased label with tracking.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/dgws8c/is_there_way_to_download_the_sku_of_your_orders",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller has a VA copy and paste order SKUs into a shipping upload, and the manual process causes time and errors.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/i1586h/does_order_details_come_with_sku_numbers",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "Order preparation requires finding SKU details and matching them to orders, creating a repeated manual order-tracking step.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "workflow_signal": [
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/mtuo3q/managing_etsys_billings_etc",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller downloads monthly Etsy CSVs, totals fees, shipping, and sales in spreadsheet tabs, then reconciles the year-end totals.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers \"sales tax\" spreadsheet monthly orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/z1twlw/bulk_upload_tracking_numbers",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "Bulk tracking-number upload is described as laborious and spreadsheet-heavy, creating a repeated manual order-shipping workflow.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 5."
+      }
+    ]
+  },
+  {
+    "card_id": "card-f7ff9189e602",
+    "cluster_id": "cluster-c956965f0456",
+    "title": "r/smallbusiness: client follow up",
+    "target_user": "r/smallbusiness",
+    "problem_category": "client_follow_up",
+    "recommendation": "review-now",
+    "repeated_workflow": "client_follow_up",
+    "user_voice": "Client emails were starred or pinned and then forgotten; the current workaround is tagging follow-ups so a Notion task is created, while manual inbox checks remain a concern.",
+    "core_pain": "R/Smallbusiness repeatedly report friction in client follow up.",
+    "current_workaround": "client and follow up and manual and reminder",
+    "unmet_need": "A focused way to reduce client follow up and time waste.",
+    "mvp_hypothesis": "A narrow client follow up workflow for r/smallbusiness can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.675,
+    "score": {
+      "total": 35,
+      "dimensions": {
+        "niche_focus": 4,
+        "workflow_signal": 13,
+        "feasibility": 7,
+        "paying_signal": 2
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 35,
+      "candidate_count": 7,
+      "evidence_count": 7,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1nznkf3/how_do_you_track_customer_followups",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "Client emails were starred or pinned and then forgotten; the current workaround is tagging follow-ups so a Notion task is created, while manual inbox checks remain a concern.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "niche_focus": [
+              "client",
+              "customer"
+            ],
+            "workflow_signal": [
+              "manual",
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1q73y0k/struggling_with_client_followups_in_my_small",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "The owner forgets client follow-ups and is unsure about timing; the described workaround is a spreadsheet plus calendar reminders and reusable message templates.",
+        "signal_contribution": {
+          "total": 10,
+          "matches": {
+            "feasibility": [
+              "spreadsheet",
+              "template",
+              "reminder"
+            ],
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "reminder",
+              "client"
+            ]
+          },
+          "recommendation": "review-now"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/smallbusiness (\"client follow up\" OR \"client follow-up\") manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 10."
+      },
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1qdg9f9/i_realised_i_was_losing_leads_because_my_followup",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "A solo operator had scattered notes and reminders causing leads to slip; a single Google Sheet with current lead state and today’s follow-ups became the workaround.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "feasibility": [
+              "reminder"
+            ],
+            "workflow_signal": [
+              "reminder"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1reuvvi/inquiries_and_then_follow_up_how_to_manage_them",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "A small operator logs calls and emails in a spreadsheet but misses callbacks while on jobs; the unmet need is a visible reminder loop for new inquiries and quotes.",
+        "signal_contribution": {
+          "total": 7,
+          "matches": {
+            "feasibility": [
+              "spreadsheet",
+              "reminder"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "reminder",
+              "follow up"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 7."
+      },
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1sc3vmh/how_do_you_manage_accounts_receivable_without_a",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "A small agency reports overdue receivables and relies on accounting reminders plus personal follow-ups that do not scale as volume grows.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "reminder"
+            ],
+            "workflow_signal": [
+              "reminder",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/smallbusiness client follow-up unpaid invoices manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1swjwhr/the_followup_system_that_helped_me_stop_dropping",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "A service business loses track of open client loops; scheduled checks and one shared tracker reduce detective work about who is waiting on whom.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/smallbusiness (\"client follow up\" OR \"client follow-up\") manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/smallbusiness/comments/1tuyjyn/what_is_your_process_for_following_up_on_unpaid",
+        "subreddit": "smallbusiness",
+        "candidate_summary": "A service business owner describes spending hours each week manually emailing and calling about unpaid invoices; the repeated workaround is a personal follow-up routine.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "paying_signal": [
+              "paid",
+              "invoice"
+            ],
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/smallbusiness client follow-up unpaid invoices manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched paying_signal, workflow_signal; score 5."
+      }
+    ]
+  },
+  {
+    "card_id": "card-84bdaeffe3db",
+    "cluster_id": "cluster-67ef063b7971",
+    "title": "r/freelance: invoicing",
+    "target_user": "r/freelance",
+    "problem_category": "invoicing",
+    "recommendation": "review-now",
+    "repeated_workflow": "invoicing",
+    "user_voice": "Project deadlines move and change expected cash flow; the freelancer maintains a spreadsheet that combines project tracking, invoices, and outstanding payments.",
+    "core_pain": "R/Freelance repeatedly report friction in invoicing.",
+    "current_workaround": "client and form and manual and spreadsheet",
+    "unmet_need": "A focused way to reduce invoicing and time waste.",
+    "mvp_hypothesis": "A narrow invoicing workflow for r/freelance can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.695,
+    "score": {
+      "total": 29,
+      "dimensions": {
+        "paying_signal": 4,
+        "feasibility": 4,
+        "workflow_signal": 7,
+        "urgency": 2,
+        "niche_focus": 2
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 29,
+      "candidate_count": 4,
+      "evidence_count": 4,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/1c07p9a/any_monthtomonth_freelancers_use_a_spreadsheet",
+        "subreddit": "freelance",
+        "candidate_summary": "Project deadlines move and change expected cash flow; the freelancer maintains a spreadsheet that combines project tracking, invoices, and outstanding payments.",
+        "signal_contribution": {
+          "total": 8,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "tracking"
+            ],
+            "urgency": [
+              "deadline"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance \"track\" clients projects spreadsheet",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched feasibility, paying_signal, urgency, workflow_signal; score 8."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/1osnpex/how_do_you_keep_your_freelance_finances_in_order",
+        "subreddit": "freelance",
+        "candidate_summary": "A freelancer uses a spreadsheet and finance tools with regular checks to manage recurring invoices, cash flow, and late payments; the workaround remains partly manual.",
+        "signal_contribution": {
+          "total": 6,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance track clients spreadsheet project tracking",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched feasibility, paying_signal, workflow_signal; score 6."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/dzy17r/how_do_you_keep_track_of_all_your_projects",
+        "subreddit": "freelance",
+        "candidate_summary": "A freelancer tracks stages, client information, deadlines, tasks, and invoices across active projects, using a spreadsheet and separate task tools.",
+        "signal_contribution": {
+          "total": 11,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "feasibility": [
+              "spreadsheet",
+              "form"
+            ],
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "client"
+            ],
+            "urgency": [
+              "deadline"
+            ]
+          },
+          "recommendation": "review-now"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance \"projects\" \"deadlines\" \"spreadsheet\"",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched feasibility, niche_focus, paying_signal, urgency, workflow_signal; score 11."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/qm5omp/steps_when_a_client_is_late_on_payment",
+        "subreddit": "freelance",
+        "candidate_summary": "A copywriter is at the end of Net 30 without payment and asks when to remind, whether to pause work, and how to handle the late-invoice process.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/freelance/comments (invoice OR invoicing OR \"late payment\") (reminder OR spreadsheet OR manual)",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched niche_focus, paying_signal, workflow_signal; score 4."
+      }
+    ]
+  },
+  {
+    "card_id": "card-78c84f10c6d0",
+    "cluster_id": "cluster-4e38fd50d3c2",
+    "title": "r/freelance: client follow up",
+    "target_user": "r/freelance",
+    "problem_category": "client_follow_up",
+    "recommendation": "review-now",
+    "repeated_workflow": "client_follow_up",
+    "user_voice": "A small agency waits on client inputs across dependent deliverables and manually tracks who owes what, deadlines, and payment follow-up.",
+    "core_pain": "R/Freelance repeatedly report friction in client follow up.",
+    "current_workaround": "client and manual and reminder",
+    "unmet_need": "A focused way to reduce client follow up and coordination gap+time waste.",
+    "mvp_hypothesis": "A narrow client follow up workflow for r/freelance can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.635,
+    "score": {
+      "total": 20,
+      "dimensions": {
+        "niche_focus": 4,
+        "workflow_signal": 8,
+        "urgency": 1,
+        "paying_signal": 2,
+        "feasibility": 1
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 20,
+      "candidate_count": 5,
+      "evidence_count": 5,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/1sci8yg/our_biggest_bottleneck_isnt_the_work_its_waiting",
+        "subreddit": "freelance",
+        "candidate_summary": "A small agency waits on client inputs across dependent deliverables and manually tracks who owes what, deadlines, and payment follow-up.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "manual",
+              "client"
+            ],
+            "urgency": [
+              "deadline"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance \"client\" \"follow-up\" \"project\" \"spreadsheet\"",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "urgency",
+        "notes": "Matched niche_focus, urgency, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/nlhe6e/is_it_fair_this_client_expects_me_to_continue",
+        "subreddit": "freelance",
+        "candidate_summary": "A freelancer describes a recurring retainer payment arriving late and asks how to manage the repeated invoicing and client follow-up workflow.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance late invoice payment reminder",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/o7k3tm/getting_a_client_to_pay_invoices_help_please",
+        "subreddit": "freelance",
+        "candidate_summary": "A freelancer is repeatedly chasing payment from multiple clients using PayPal invoices, messages, and reminders; the workaround is manual follow-up.",
+        "signal_contribution": {
+          "total": 8,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "feasibility": [
+              "reminder"
+            ],
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "manual",
+              "reminder",
+              "client"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance late invoice chasing client payment",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched feasibility, niche_focus, paying_signal, workflow_signal; score 8."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/qdlxco/following_up_with_clients",
+        "subreddit": "freelance",
+        "candidate_summary": "A freelancer describes a concrete recap-then-follow-up cadence after client contact, ending with a closing message when there is still no response.",
+        "signal_contribution": {
+          "total": 2,
+          "matches": {
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "client"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-web-review",
+        "original_query": "site:reddit.com/r/freelance/comments \"follow up\" client",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 2."
+      },
+      {
+        "url": "https://www.reddit.com/r/freelance/comments/yl9ma9/i_just_realized_i_never_sent_my_invoice_for_a_job",
+        "subreddit": "freelance",
+        "candidate_summary": "A freelancer describes losing track of an invoice and needing repeated manual follow-up to recover payment, exposing a recurring invoice-status workflow.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "paying_signal": [
+              "invoice"
+            ],
+            "workflow_signal": [
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/freelance \"late invoice\" payment reminder",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "paying_signal",
+        "notes": "Matched paying_signal, workflow_signal; score 3."
+      }
+    ]
+  },
+  {
+    "card_id": "card-dfa072685388",
+    "cluster_id": "cluster-a53436979fb3",
+    "title": "r/etsysellers: reporting",
+    "target_user": "r/etsysellers",
+    "problem_category": "reporting",
+    "recommendation": "review-now",
+    "repeated_workflow": "reporting",
+    "user_voice": "An Etsy seller needs to join order, location, and sales-tax fields from multiple CSV exports into one spreadsheet for recurring state reporting.",
+    "core_pain": "R/Etsysellers repeatedly report friction in reporting.",
+    "current_workaround": "report and spreadsheet and tracking",
+    "unmet_need": "A focused way to reduce reporting.",
+    "mvp_hypothesis": "A narrow reporting workflow for r/etsysellers can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.575,
+    "score": {
+      "total": 17,
+      "dimensions": {
+        "feasibility": 3,
+        "niche_focus": 3,
+        "workflow_signal": 8
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 17,
+      "candidate_count": 4,
+      "evidence_count": 4,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1dzidv5/how_to_get_data_needed_for_state_sales_tax_reports",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "An Etsy seller needs to join order, location, and sales-tax fields from multiple CSV exports into one spreadsheet for recurring state reporting.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers \"sales tax\" spreadsheet monthly orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1gog97h/insane_amount_of_missing_orders_despite_tracking",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller reports many missing-order contacts despite tracking, requiring repeated status checks and replacement or claim handling.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "tracking",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1jw18ut/inventory_and_accounting",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A shop with hundreds of listings uses a spreadsheet to reconcile inventory, sales, and reporting across products.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/o02uby/how_to_figure_out_sales_tax_collected_for_my_state",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller repeatedly downloads Etsy sales data and filters orders by state in a spreadsheet to reconcile sales-tax reporting.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers \"sales tax\" spreadsheet monthly orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 5."
+      }
+    ]
+  },
+  {
+    "card_id": "card-d0545ec84db9",
+    "cluster_id": "cluster-cf045727e98e",
+    "title": "r/bookkeeping: reporting",
+    "target_user": "r/bookkeeping",
+    "problem_category": "reporting",
+    "recommendation": "review-now",
+    "repeated_workflow": "reporting",
+    "user_voice": "Bookkeepers compare recurring client report packages and describe preparing and sending those reports as a regular workflow.",
+    "core_pain": "R/Bookkeeping repeatedly report friction in reporting.",
+    "current_workaround": "client and manual and report and spreadsheet",
+    "unmet_need": "A focused way to reduce reporting and time waste.",
+    "mvp_hypothesis": "A narrow reporting workflow for r/bookkeeping can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.548,
+    "score": {
+      "total": 16,
+      "dimensions": {
+        "niche_focus": 5,
+        "workflow_signal": 9,
+        "feasibility": 1
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 16,
+      "candidate_count": 3,
+      "evidence_count": 3,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1klmgwu/what_reports_do_you_send_to_clients",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "Bookkeepers compare recurring client report packages and describe preparing and sending those reports as a regular workflow.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "niche_focus": [
+              "client",
+              "bookkeeper"
+            ],
+            "workflow_signal": [
+              "client",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/bookkeeping client reporting reports",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1kovm66/im_curious_to_learn_what_types_of_excel_tasks_are",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "Recurring Excel work for bookkeeping includes month-end preparation and reporting, with manual spreadsheet steps that repeat across clients.",
+        "signal_contribution": {
+          "total": 7,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "client"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual",
+              "client",
+              "report"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/bookkeeping monthly reporting spreadsheet manual",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 7."
+      },
+      {
+        "url": "https://www.reddit.com/r/Bookkeeping/comments/1ti6ntr/month_end_close",
+        "subreddit": "bookkeeping",
+        "candidate_summary": "A bookkeeping practice describes a recurring month-end close requiring reconciliation and client-facing reports, with multiple manual steps before delivery.",
+        "signal_contribution": {
+          "total": 5,
+          "matches": {
+            "niche_focus": [
+              "client",
+              "practice"
+            ],
+            "workflow_signal": [
+              "manual",
+              "client",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/bookkeeping month end reporting spreadsheet",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 5."
+      }
+    ]
+  },
+  {
+    "card_id": "card-0edd4fc7acea",
+    "cluster_id": "cluster-4b0b14c08fc4",
+    "title": "r/etsysellers: inventory",
+    "target_user": "r/etsysellers",
+    "problem_category": "inventory",
+    "recommendation": "review-now",
+    "repeated_workflow": "inventory",
+    "user_voice": "A seller downloads Etsy CSVs monthly, sorts and totals inventory, fees, shipping, and sales in a master spreadsheet for annual tax records.",
+    "core_pain": "R/Etsysellers repeatedly report friction in inventory.",
+    "current_workaround": "manual and spreadsheet and tracking",
+    "unmet_need": "A focused way to reduce inventory and time waste.",
+    "mvp_hypothesis": "A narrow inventory workflow for r/etsysellers can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "medium",
+    "confidence_score": 0.522,
+    "score": {
+      "total": 14,
+      "dimensions": {
+        "feasibility": 3,
+        "niche_focus": 2,
+        "workflow_signal": 6
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 14,
+      "candidate_count": 3,
+      "evidence_count": 3,
+      "source_count": 1
+    },
+    "next_action": "interview",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/18ugzij/what_records_external_of_etsy_do_you_keep",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller downloads Etsy CSVs monthly, sorts and totals inventory, fees, shipping, and sales in a master spreadsheet for annual tax records.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers \"sales tax\" spreadsheet monthly orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1oaryma/how_do_you_track_inventory_for_physical_products",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A small shop is overwhelmed by spreadsheets used to track material and product stock, showing a repeated manual inventory workflow.",
+        "signal_contribution": {
+          "total": 4,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, workflow_signal; score 4."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/tf4q87/inventory_tracking",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller uses a spreadsheet to count and plan physical inventory, with repeated manual stock updates across products.",
+        "signal_contribution": {
+          "total": 6,
+          "matches": {
+            "feasibility": [
+              "spreadsheet"
+            ],
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "spreadsheet",
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "watch"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched feasibility, niche_focus, workflow_signal; score 6."
+      }
+    ]
+  },
+  {
+    "card_id": "card-11fb670979f0",
+    "cluster_id": "cluster-2e8674e31b9c",
+    "title": "r/etsysellers: client follow up",
+    "target_user": "r/etsysellers",
+    "problem_category": "client_follow_up",
+    "recommendation": "review-now",
+    "repeated_workflow": "client_follow_up",
+    "user_voice": "A sticker shop reports recurring non-delivery messages and uses tracking and manual buyer follow-up to handle missing orders.",
+    "core_pain": "R/Etsysellers repeatedly report friction in client follow up.",
+    "current_workaround": "manual and report and tracking",
+    "unmet_need": "A focused way to reduce client follow up and time waste.",
+    "mvp_hypothesis": "A narrow client follow up workflow for r/etsysellers can be validated before building a broader platform.",
+    "risks": [
+      "Evidence is repeated user pain, not proof of willingness to pay.",
+      "Source access, retention, and Reddit terms remain bounded by the approved data path.",
+      "The workflow may be better served by an existing tool or service."
+    ],
+    "solution_angles": {
+      "ai": "Summarize reviewed evidence and prepare validation questions.",
+      "agent": "Monitor approved sources and keep the review queue traceable.",
+      "website_tool": "Provide a narrow workflow surface around the repeated pain."
+    },
+    "alternatives": [
+      "Current manual process",
+      "Existing workflow tool"
+    ],
+    "validation_questions": [
+      "Who experiences this workflow most often?",
+      "How frequently does it happen?",
+      "What is the current workaround?",
+      "What would make the user switch?",
+      "Would the user pay, and how much?"
+    ],
+    "confidence": "low",
+    "confidence_score": 0.455,
+    "score": {
+      "total": 9,
+      "dimensions": {
+        "workflow_signal": 7,
+        "niche_focus": 2
+      }
+    },
+    "score_breakdown": {
+      "aggregate_score": 9,
+      "candidate_count": 3,
+      "evidence_count": 3,
+      "source_count": 1
+    },
+    "next_action": "collect-more-evidence",
+    "evidence": [
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1bod4my/how_often_does_mail_get_lost",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A sticker shop reports recurring non-delivery messages and uses tracking and manual buyer follow-up to handle missing orders.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "workflow_signal": [
+              "manual",
+              "tracking",
+              "report"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1je2y9h/tracking_number_lesdon",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "The seller describes a recurring tracking and delivery-status problem that requires manual checking and buyer follow-up.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 3."
+      },
+      {
+        "url": "https://www.reddit.com/r/EtsySellers/comments/1rol9g6/buyer_said_item_hasnt_arrived_even_thought_it",
+        "subreddit": "EtsySellers",
+        "candidate_summary": "A seller repeatedly handles missing-order claims and replacements even when tracking shows delivery, creating manual order follow-up.",
+        "signal_contribution": {
+          "total": 3,
+          "matches": {
+            "niche_focus": [
+              "seller"
+            ],
+            "workflow_signal": [
+              "manual",
+              "tracking"
+            ]
+          },
+          "recommendation": "ignore"
+        },
+        "channel": "public-web-search",
+        "source": "manual-public-page-review",
+        "original_query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+        "discovery_method": "public-web-search+manual-page-review",
+        "batch_id": "mvp-real-2026-08-10-01",
+        "review_status": "reviewed",
+        "access_status": "accessible",
+        "signal": "workflow",
+        "notes": "Matched niche_focus, workflow_signal; score 3."
+      }
+    ]
+  }
+]

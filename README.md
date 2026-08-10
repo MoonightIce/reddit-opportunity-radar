@@ -38,11 +38,17 @@ tests/                  Focused tests for scoring and parsing
 ## Quick Start
 
 ```bash
-python3 -m src.reddit_radar.cli init-data
-python3 -m src.reddit_radar.cli run-mvp --input data/raw/sample_candidates.json --limit 10
+python3.11 -m src.reddit_radar.cli init-data
+python3.11 -m src.reddit_radar.cli run-mvp \
+  --input data/raw/sample_candidates.json \
+  --batch-id sample-batch \
+  --output-dir /tmp/reddit-radar-sample-batch \
+  --limit 10
 ```
 
-The generated report will be written to `reports/`.
+The new MVP writes one self-contained batch directory with normalized and
+scored candidates, clusters, opportunity cards, a manifest, report, and review
+notes. The output directory must not already exist.
 
 To add a manual Reddit candidate:
 
@@ -59,7 +65,154 @@ python3 -m src.reddit_radar.cli add-candidate \
 Then run:
 
 ```bash
-python3 -m src.reddit_radar.cli run-mvp --input data/raw/candidates.json --limit 10
+python3.11 -m src.reddit_radar.cli run-mvp \
+  --input data/raw/candidates.json \
+  --batch-id reviewed-batch-01 \
+  --output-dir /tmp/reddit-radar-reviewed-batch-01 \
+  --limit 10 \
+  --require-real-data
+```
+
+`--require-real-data` applies the default 80-120 candidate gate. Use
+`--minimum-count` and `--maximum-count` only for explicit isolated fixtures or
+controlled tests; they do not turn a fixture into real-data acceptance.
+
+The older `score`, `cards`, and report helpers remain available for compatibility,
+but the batch `run-mvp` command is the primary MVP path.
+
+The normalized candidate contract is documented in
+`templates/candidate.schema.json`; the runtime accepts legacy rows in
+non-real-data mode but marks missing provenance so the real-data gate rejects
+them.
+
+## Local Knowledge Base Link
+
+Connect this project to a local, read-only Obsidian knowledge base without
+committing a machine-specific path:
+
+```bash
+python3 -m src.reddit_radar.cli knowledge-base link \
+  --path /path/to/LLM-Wiki
+python3 -m src.reddit_radar.cli knowledge-base status
+```
+
+The link command requires the target directory to contain `CLAUDE.md`,
+`index.md`, and `wiki/`. It creates the ignored local entry
+`.local/knowledge-base`; it does not modify the knowledge base. Repeating the
+command for the same target is idempotent. A valid existing symlink to another
+validated target is updated, while a non-symlink entry is rejected. `status`
+reports `configured`, `unconfigured`, or `invalid`; invalid configuration exits
+with a non-zero status.
+
+To import a batch of reviewed candidates from CSV or JSON:
+
+```bash
+python3 -m src.reddit_radar.cli collection-plan \
+  --target-count 30 \
+  --output reports/collection-plan.md
+
+python3 -m src.reddit_radar.cli import-candidates \
+  --input data/raw/candidate_import_template.csv \
+  --output data/raw/candidates.json
+```
+
+The batch candidate contract uses `title`, `url`, `subreddit`, `text`, `source`,
+`channel`, `original_query` or `discovery_method`, `batch_id`, `collected_at`,
+`review_status`, nullable `score`, nullable `comments`, and optional nullable
+`created_at`, and `access_status` (`accessible`, `unavailable`, `restricted`, or
+`unknown`). `review_status` records human review; `access_status` independently
+records whether the evidence page was accessible in this run. `provenance_complete` is not an import field: normalization
+computes it from the explicit provenance fields and ignores any input boolean.
+Each row's `batch_id` must match the `run-mvp --batch-id` value. The checked-in
+CSV template is an explicitly marked synthetic placeholder and must be replaced
+before any real-data run.
+
+Clustering uses the exact subreddit as the default persona key. Only explicit
+entries in `config/cluster_rules.json` under `persona_aliases` may merge persona
+keys; the default configuration has no cross-workflow aliases.
+
+To collect a small approved batch through Reddit's Data API, provide a bearer
+token through the environment. The token is never written to disk by the CLI:
+
+```bash
+export REDDIT_BEARER_TOKEN="<approved-token>"
+
+python3 -m src.reddit_radar.cli reddit-api-search \
+  --subreddit bookkeeping \
+  --query "client documents reminder" \
+  --limit 10 \
+  --output /tmp/bookkeeping-candidates.json
+
+python3 -m src.reddit_radar.cli import-candidates \
+  --input /tmp/bookkeeping-candidates.json \
+  --output data/raw/candidates.json
+```
+
+API candidates intentionally store only triage fields. Review and rewrite the
+`text` field into a short human summary before treating the batch as ready. OAuth
+candidates remain `review_status=pending` and `access_status=unknown`; only a
+human-confirmed `accessible` plus `reviewed` record can pass the real-data Gate.
+
+The legacy `validate-candidates` command remains a lightweight compatibility
+precheck. It is not the NAN-61 real-data acceptance gate; use the new
+`run-mvp --require-real-data` path above for the 80-120/provenance/subreddit
+checks.
+
+```bash
+python3 -m src.reddit_radar.cli validate-candidates --input data/raw/candidates.json
+```
+
+The legacy precheck expects at least 30 reviewed Reddit URLs, non-placeholder
+links, and a short reviewer summary for each candidate.
+
+After the formal structured review Gate selects 1-3 directions, prepare the
+MVP validation packs:
+
+```bash
+python3.11 -m src.reddit_radar.cli prepare-validation \
+  --cards data/processed/<batch-id>/opportunity_cards.json \
+  --decisions data/processed/<batch-id>/review/review-decisions.json \
+  --review-summary data/processed/<batch-id>/review/review-summary.json \
+  --output-dir data/processed/<batch-id>/validation
+```
+
+`prepare-validation` is the formal NAN-65 path. It requires the selected card
+IDs to match the passed NAN-64 review summary, keeps every pack `planned`, and
+writes an atomic manifest, index, and per-card JSON/Markdown files. Experiments
+are plans only: no interviews, landing page, concierge rehearsal, payment
+test, or Reddit outreach is performed by this command. Reddit score, comments,
+and heat never count as willingness-to-pay evidence.
+
+The final MVP acceptance is read-only over the collection, run, review, and
+validation artifacts and reruns the complete unittest suite:
+
+```bash
+python3.11 -m src.reddit_radar.cli mvp-accept \
+  --collection-dir data/raw/<batch-id> \
+  --run-dir data/processed/<batch-id> \
+  --review-dir data/processed/<batch-id>/review \
+  --validation-dir data/processed/<batch-id>/validation \
+  --repo-root . \
+  --output docs/acceptance/<batch-id>.json
+```
+
+It cross-checks the collection hash and real-data constraints, run output
+traceability, the structured review Gate, validation packs, full test result,
+and tracked clean paths. A failed acceptance exits non-zero; the optional
+record is the only requested write.
+
+The older helper remains available for compatibility:
+
+```bash
+python3 -m src.reddit_radar.cli review-decisions-template \
+  --input data/processed/opportunity_cards.json \
+  --output reports/review-decisions.json
+
+# The legacy helper can still render a Markdown checklist:
+
+python3 -m src.reddit_radar.cli validation-pack \
+  --input data/processed/opportunity_cards.json \
+  --limit 3
 ```
 
 ## Linear Project

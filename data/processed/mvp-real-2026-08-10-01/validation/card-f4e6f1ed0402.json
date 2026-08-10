@@ -1,0 +1,302 @@
+{
+  "pack_id": "pack-card-f4e6f1ed0402",
+  "card_id": "card-f4e6f1ed0402",
+  "cluster_id": "cluster-2fecf611f5f9",
+  "review_action": "validate",
+  "reviewed_at": "2026-08-10T16:30:00+08:00",
+  "batch_id": "mvp-real-2026-08-10-01",
+  "direction_title": "r/bookkeeping: document chasing",
+  "target_user": "r/bookkeeping",
+  "suspected_buyer": "Small bookkeeping practice owner or operations lead responsible for monthly client document collection.",
+  "repeated_workflow": "document_chasing",
+  "core_pain": "R/Bookkeeping repeatedly report friction in document chasing.",
+  "current_workaround": "client and dashboard and form and manual",
+  "alternatives": [
+    "Current manual process",
+    "Existing workflow tool"
+  ],
+  "unmet_need": "A focused way to reduce document chasing and coordination gap+time waste.",
+  "mvp_hypothesis": "A narrow document chasing workflow for r/bookkeeping can be validated before building a broader platform.",
+  "evidence": [
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1chop8d/tracking_reconciliation",
+      "subreddit": "bookkeeping",
+      "short_summary": "A bookkeeper tracks many clients in Excel while waiting for statements and reports, then sends manual reminders before reconciliation can finish.",
+      "signal_contribution": {
+        "total": 9,
+        "matches": {
+          "feasibility": [
+            "reminder"
+          ],
+          "niche_focus": [
+            "client",
+            "bookkeeper"
+          ],
+          "workflow_signal": [
+            "manual",
+            "tracking",
+            "reminder",
+            "client",
+            "report"
+          ]
+        },
+        "recommendation": "watch"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/bookkeeping client documents portal reminder",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the document chasing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1lxx737/how_are_you_handling_receipt_chaos_from_clients",
+      "subreddit": "bookkeeping",
+      "short_summary": "Bookkeepers describe clients sending receipts in inconsistent batches and formats; missing documents lead to reminders, manual patching, and reconciliation work.",
+      "signal_contribution": {
+        "total": 9,
+        "matches": {
+          "feasibility": [
+            "reminder",
+            "form"
+          ],
+          "niche_focus": [
+            "client",
+            "bookkeeper"
+          ],
+          "workflow_signal": [
+            "manual",
+            "reminder",
+            "client"
+          ]
+        },
+        "recommendation": "watch"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the document chasing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1hcsvqs/how_much_do_you_scrutinize_your_clients",
+      "subreddit": "bookkeeping",
+      "short_summary": "A bookkeeper sends long transaction spreadsheets for receipt and expense clarification, but clients ignore them; a weekly form and targeted requests are used as a workaround.",
+      "signal_contribution": {
+        "total": 8,
+        "matches": {
+          "feasibility": [
+            "spreadsheet",
+            "form"
+          ],
+          "niche_focus": [
+            "client",
+            "bookkeeper"
+          ],
+          "workflow_signal": [
+            "spreadsheet",
+            "client"
+          ]
+        },
+        "recommendation": "watch"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/bookkeeping/comments (receipts OR \"client documents\") (chasing OR follow-up OR spreadsheet)",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the document chasing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/10rdfv9/storing_clients_documents",
+      "subreddit": "bookkeeping",
+      "short_summary": "A bookkeeper maintains nested folders for statements, receipts, invoices and tax documents, and questions whether the organization effort can be made more efficient.",
+      "signal_contribution": {
+        "total": 5,
+        "matches": {
+          "paying_signal": [
+            "invoice"
+          ],
+          "niche_focus": [
+            "client",
+            "bookkeeper"
+          ],
+          "workflow_signal": [
+            "client"
+          ]
+        },
+        "recommendation": "ignore"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the document chasing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1vi9jzd/solutions_for_monthly_client_document_and_task",
+      "subreddit": "bookkeeping",
+      "short_summary": "An accounting firm loses time when monthly statements arrive late or disappear in email; it needs a dashboard for missing documents, task status, and readiness for reconciliation.",
+      "signal_contribution": {
+        "total": 5,
+        "matches": {
+          "feasibility": [
+            "dashboard"
+          ],
+          "niche_focus": [
+            "client"
+          ],
+          "workflow_signal": [
+            "tracking",
+            "client"
+          ]
+        },
+        "recommendation": "ignore"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the document chasing workflow."
+    }
+  ],
+  "counterevidence_and_risks": [
+    {
+      "risk": "Client financial and identity data must not be copied into the MVP; only request status should be tracked.",
+      "source_ref": "cluster-2fecf611f5f9"
+    },
+    {
+      "risk": "Existing portals and accounting SaaS may already cover reminders for some practices.",
+      "source_ref": "cluster-2fecf611f5f9"
+    },
+    {
+      "risk": "The MVP must not provide accounting advice or infer document contents.",
+      "source_ref": "cluster-2fecf611f5f9"
+    }
+  ],
+  "validation_questions": [
+    "How many client document requests recur in a typical month, and which statuses are hardest to track?",
+    "Which reminder and matching steps are currently done by email, spreadsheet, or portal?",
+    "Would the practice provide an anonymized request-status workflow for an opt-in two-week trial?",
+    "What current portal or accounting tool is paid for, and what remains manual?"
+  ],
+  "experiment": {
+    "type": "problem interviews plus opt-in concierge document-request tracker rehearsal",
+    "hypothesis": "Small bookkeeping practices will confirm recurring monthly chasing and test a status-only reminder flow without sharing original documents.",
+    "audience": "Small bookkeeping practice owners or operations leads who manage monthly client requests.",
+    "recruitment_channel": [
+      "Opt-in professional bookkeeping communities",
+      "referrals from bookkeeping operators"
+    ],
+    "steps": [
+      "Run five consented problem interviews using a script focused on frequency, status, and current tools.",
+      "Ask up to three practices to provide anonymized request-status examples only.",
+      "Rehearse a two-week concierge tracker for request status and reminders; do not ingest documents.",
+      "Record metric evidence and stop if any participant asks to share source files."
+    ],
+    "timebox_days": 14,
+    "sample_size": {
+      "problem_interviews": 5,
+      "concierge_practices": 3
+    },
+    "success_metrics": [
+      "At least 3 of 5 interviews confirm monthly recurring chasing.",
+      "At least 2 of 3 practices opt into the status-only rehearsal."
+    ],
+    "cost_time_boundary": "Two weeks and no more than 12 person-hours; use manual spreadsheets or a local status log, with no document storage or paid acquisition.",
+    "status": "planned"
+  },
+  "pass_criteria": [
+    {
+      "metric": "interviewees confirming monthly recurring document chasing",
+      "operator": ">=",
+      "threshold": "3/5",
+      "evidence_required": "timestamped consented interview notes"
+    },
+    {
+      "metric": "practices willing to provide an anonymized request-status workflow",
+      "operator": ">=",
+      "threshold": "2/5",
+      "evidence_required": "explicit opt-in recorded without source documents"
+    },
+    {
+      "metric": "practices accepting a two-week status-only rehearsal",
+      "operator": ">=",
+      "threshold": "2/3",
+      "evidence_required": "written opt-in and rehearsal log"
+    },
+    {
+      "metric": "participants naming a paid alternative or explicit budget",
+      "operator": ">=",
+      "threshold": "1/5",
+      "evidence_required": "direct interview statement with tool or budget reference"
+    }
+  ],
+  "fail_criteria": [
+    {
+      "metric": "interviews confirming monthly recurrence",
+      "operator": "<",
+      "threshold": "3/5",
+      "evidence_required": "complete interview tally"
+    },
+    {
+      "metric": "practices accepting a status-only rehearsal",
+      "operator": "<",
+      "threshold": "2/3",
+      "evidence_required": "opt-in or refusal log"
+    }
+  ],
+  "stop_conditions": [
+    {
+      "condition": "a participant requires original financial or identity documents to be stored",
+      "operator": "==",
+      "threshold": "true",
+      "action": "stop the rehearsal and delete any transient copy"
+    },
+    {
+      "condition": "the workflow requires accounting advice or regulated interpretation",
+      "operator": "==",
+      "threshold": "true",
+      "action": "stop and do not extend the product scope"
+    }
+  ],
+  "distribution_channels": [
+    {
+      "channel": "professional bookkeeping communities",
+      "mode": "public opt-in call for participants",
+      "authorization": "moderator and participant permission required",
+      "reddit_outreach": "no unsolicited Reddit messages"
+    },
+    {
+      "channel": "bookkeeping operator referrals",
+      "mode": "consented referral",
+      "authorization": "participant opt-in required",
+      "reddit_outreach": "not used"
+    }
+  ],
+  "compliance_and_platform_dependencies": [
+    "Do not store client documents, financial account numbers, identity data, or document contents.",
+    "Do not provide accounting, tax, or other regulated professional advice.",
+    "Use only public or consented opt-in recruitment; do not scrape or privately message Reddit users without permission."
+  ],
+  "willingness_to_pay_boundary": "Only a direct interview statement, explicit commitment to a trial, existing paid substitute, budget, or payment behavior counts as willingness-to-pay evidence; Reddit score, comments, and heat do not.",
+  "next_step": "Prepare the consented interview script and recruit only opt-in bookkeeping operators; do not contact Reddit users without permission.",
+  "status": "planned",
+  "traceability": {
+    "review_decision_id": "card-f4e6f1ed0402",
+    "card_id": "card-f4e6f1ed0402",
+    "cluster_id": "cluster-2fecf611f5f9",
+    "source_batch_id": "mvp-real-2026-08-10-01",
+    "card_source": "opportunity_cards.json",
+    "review_source": "review/review-decisions.json",
+    "review_summary_source": "review/review-summary.json"
+  }
+}

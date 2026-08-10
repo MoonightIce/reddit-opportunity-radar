@@ -1,0 +1,41 @@
+{
+  "batch_id": "mvp-real-2026-08-10-01",
+  "gate_passed": true,
+  "coverage": {
+    "cards": 10,
+    "decisions": 10,
+    "missing": [],
+    "extra": [],
+    "duplicate": []
+  },
+  "selected_card_ids": [
+    "card-84bdaeffe3db",
+    "card-f4e6f1ed0402"
+  ],
+  "score_totals": {
+    "card-0edd4fc7acea": 11,
+    "card-11fb670979f0": 8,
+    "card-6448d6721d25": 13,
+    "card-78c84f10c6d0": 13,
+    "card-84bdaeffe3db": 15,
+    "card-d0545ec84db9": 12,
+    "card-dfa072685388": 10,
+    "card-f4e6f1ed0402": 15,
+    "card-f7ff9189e602": 11,
+    "card-f80aec9ec852": 13
+  },
+  "observations_count": 6,
+  "calibration": {
+    "score_bands": {
+      "discard": "0-8",
+      "collect-more-evidence": "9-13",
+      "validate": "14-18",
+      "prototype": "19-24"
+    },
+    "downward_override_count": 0,
+    "upward_override_policy": "rejected",
+    "personal_interest_default": "1 when owner preference is unknown",
+    "post_hoc_rule_changes": "none"
+  },
+  "errors": []
+}

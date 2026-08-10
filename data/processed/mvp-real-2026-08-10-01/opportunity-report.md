@@ -1,0 +1,738 @@
+# Reddit Opportunity Radar - mvp-real-2026-08-10-01
+
+Run at: 2026-08-10T08:03:00.753065+00:00
+Candidates accepted: 80
+Clusters: 18
+Opportunity cards: 10
+
+## Opportunity Cards
+
+### r/shopify: inventory
+
+- Card: `card-f80aec9ec852`
+- Target user: r/shopify
+- Workflow: inventory
+- Confidence: medium
+- Evidence count: 13
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/shopify/comments/13uy0w8/can_i_use_excel_for_automatic_inventory
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify/comments inventory spreadsheet manual stock
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller manages Shopify and eBay inventory in Excel and needs stock changes synchronized automatically rather than repeatedly entered by hand.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"]}, "recommendation": "ignore", "total": 1}
+    - Notes: Matched niche_focus; score 1.
+  - URL: https://www.reddit.com/r/shopify/comments/1dss1x6/how_do_you_track_inventory_adjustments
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify/comments inventory spreadsheet manual stock
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A Shopify seller records inventory adjustments in a spreadsheet and asks how others handle the repetitive manual correction process.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/shopify/comments/1g3k4h1/variants_sold_per_location_report
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify ("order tracking" OR fulfillment OR returns OR refunds OR analytics) spreadsheet manual -app -built -launch -survey -research
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A Shopify seller needs recurring SKU counts fulfilled at a specific location; the workaround is exporting orders, filtering by location, and combining the result with inventory data in a spreadsheet.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "report"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/shopify/comments/1hvtic6/inventory_checking
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify/comments inventory spreadsheet manual stock
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: The seller exports Shopify inventory to Google Sheets and manually updates the sheet, exposing a repetitive stock-checking and reconciliation workflow.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/shopify/comments/1ohjpsu/how_do_you_track_lowstock_or_outofstock_items_in
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify inventory stockout spreadsheet manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A small store with many variants is losing track of low inventory and wants a daily summary or alert instead of manual checking.
+    - Signal contribution: {"matches": {"urgency": ["daily"], "workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched urgency, workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/shopify/comments/1oibkwz/how_are_you_guys_predicting_shopify_inventory
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify inventory stockout spreadsheet manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Inventory forecasting and reorder decisions rely on spreadsheets or separate apps, leaving a recurring manual stock planning workflow.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/shopify/comments/1ol6qnf/struggling_with_returns_exchanges_and_inventory
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify inventory sync manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A busy store manually restocks returned items and cannot rely on its stock view, creating repeated inventory reconciliation work.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 1}
+    - Notes: Matched workflow_signal; score 1.
+  - URL: https://www.reddit.com/r/shopify/comments/1per7hp/how_to_get_rid_of_manual_work_on_shopify
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify manual inventory order syncing
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: The seller repeatedly syncs listings, inventory, and orders across channels; the workaround is manual cross-channel reconciliation.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/shopify/comments/1qmngxq/inventory_in_shopify
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify inventory stockout spreadsheet manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: The operator wants clearer low- or zero-stock alerts and backorder visibility instead of repeatedly filtering and checking inventory manually.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 1}
+    - Notes: Matched workflow_signal; score 1.
+  - URL: https://www.reddit.com/r/shopify/comments/1quf0fe/might_need_inventory_app
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify/comments inventory spreadsheet manual stock
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A store struggles to allocate shared inventory across locations or channels and finds available solutions expensive or difficult to fit.
+    - Signal contribution: {"matches": {"pain_intensity": ["struggle"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched pain_intensity; score 3.
+  - URL: https://www.reddit.com/r/shopify/comments/1to8ah4/shopify_inventory_tracking
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify/comments (inventory OR "stock count") (spreadsheet OR manual)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Shopify owners compare built-in inventory with spreadsheets and find the workflow limiting as warehouses, channels, and reordering become more complex.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "workflow_signal": ["spreadsheet", "tracking"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/shopify/comments/1uqgi2s/what_are_you_actually_doing_for_inventory
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify inventory sync manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Inventory across sales channels and reservations needs repeated manual reconciliation and syncing; the workaround is a spreadsheet or periodic checks.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/shopify/comments/1veu85a/how_to_consolidate_inventory_across_multiple
+    - Subreddit: r/shopify
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/shopify/comments (inventory OR "stock count") (spreadsheet OR manual)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A multichannel seller manually removes sold items from Shopify, Amazon and eBay each morning and wants one inventory source that stays synchronized.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet", "form"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "watch", "total": 7}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 7.
+
+### r/bookkeeping: document chasing
+
+- Card: `card-f4e6f1ed0402`
+- Target user: r/bookkeeping
+- Workflow: document_chasing
+- Confidence: medium
+- Evidence count: 8
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/10rdfv9/storing_clients_documents
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping/comments ("missing documents" OR receipts OR "client documents") (chasing OR reminders OR manual)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A bookkeeper maintains nested folders for statements, receipts, invoices and tax documents, and questions whether the organization effort can be made more efficient.
+    - Signal contribution: {"matches": {"niche_focus": ["client", "bookkeeper"], "paying_signal": ["invoice"], "workflow_signal": ["client"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched niche_focus, paying_signal, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1chop8d/tracking_reconciliation
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping client documents portal reminder
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A bookkeeper tracks many clients in Excel while waiting for statements and reports, then sends manual reminders before reconciliation can finish.
+    - Signal contribution: {"matches": {"feasibility": ["reminder"], "niche_focus": ["client", "bookkeeper"], "workflow_signal": ["manual", "tracking", "reminder", "client", "report"]}, "recommendation": "watch", "total": 9}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 9.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1cn779q/clients_with_missing_receipts
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping chase clients documents receipts
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Missing client receipts create a recurring email and follow-up loop; the current workaround is manually asking for and matching documents.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "workflow_signal": ["manual", "client"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched niche_focus, workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1hcsvqs/how_much_do_you_scrutinize_your_clients
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping/comments (receipts OR "client documents") (chasing OR follow-up OR spreadsheet)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A bookkeeper sends long transaction spreadsheets for receipt and expense clarification, but clients ignore them; a weekly form and targeted requests are used as a workaround.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet", "form"], "niche_focus": ["client", "bookkeeper"], "workflow_signal": ["spreadsheet", "client"]}, "recommendation": "watch", "total": 8}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 8.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1ka0d1u/following_up_with_clients_who_dont_like_tech
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping/comments client follow up documents receipts email
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A bookkeeping workflow must chase missing receipts and clarifications from clients who prefer email; outstanding items are tracked and re-sent until the books can proceed.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "workflow_signal": ["client"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1lxx737/how_are_you_handling_receipt_chaos_from_clients
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping/comments ("missing documents" OR receipts OR "client documents") (chasing OR reminders OR manual)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Bookkeepers describe clients sending receipts in inconsistent batches and formats; missing documents lead to reminders, manual patching, and reconciliation work.
+    - Signal contribution: {"matches": {"feasibility": ["reminder", "form"], "niche_focus": ["client", "bookkeeper"], "workflow_signal": ["manual", "reminder", "client"]}, "recommendation": "watch", "total": 9}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 9.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1nu1j94/how_can_i_do_bookkeeping_faster
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping receipt collection client
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Finding, requesting, and uploading receipts repeatedly consumes bookkeeping time; the current workaround is manual document collection.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 1}
+    - Notes: Matched workflow_signal; score 1.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1vi9jzd/solutions_for_monthly_client_document_and_task
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping/comments ("missing documents" OR receipts OR "client documents") (chasing OR reminders OR manual)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: An accounting firm loses time when monthly statements arrive late or disappear in email; it needs a dashboard for missing documents, task status, and readiness for reconciliation.
+    - Signal contribution: {"matches": {"feasibility": ["dashboard"], "niche_focus": ["client"], "workflow_signal": ["tracking", "client"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+
+### r/etsysellers: order tracking
+
+- Card: `card-6448d6721d25`
+- Target user: r/etsysellers
+- Workflow: order_tracking
+- Confidence: medium
+- Evidence count: 13
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/EtsySellers/comments/14x6206/need_help_with_multiple_orders_combined_shipping
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Combining multiple orders requires manually deciding the shipment and applying one tracking code, creating repeated order coordination work.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual", "tracking"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/16gxrmo/how_do_you_keep_track_of_your_orders
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller manages multiple custom orders with separate spreadsheets or files, then needs manual sorting and labeling to fulfill them.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/175s45q/order_tracking_help
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers inventory spreadsheet SKU
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller uses a spreadsheet to track blanks ordered and available stock, creating repeated manual inventory reconciliation.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "manual", "tracking"]}, "recommendation": "watch", "total": 6}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 6.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1kaaajz/i_need_a_spreadsheet_of_my_shipping_labels
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller with many labels wants a structured export to track shipments, replacing repetitive manual label handling.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1mw81fa/etsy_suspends_us_bound_shipping_labels_for
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: International sellers describe shipping-label and tracking constraints that force route changes, extra manual checks, or temporarily stopping a destination.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["manual", "tracking"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched niche_focus, workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1ouc601/etsy_says_everyone_of_my_5_orders_is_late_im_a
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A new seller shipped and had same-day carrier scans, yet Etsy marked all five orders late; the workaround question concerns shipping-status and tracking reliability.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["tracking"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1rrxldp/etsy_support_message_about_shipping_delays
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Sellers report labels staying pre-transit or receiving delayed scans, creating uncertainty about whether Etsy considers an order shipped on time.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["report"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1sqtry9/ugh_when_will_my_item_ship
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Repeated buyer shipping-status questions require checking processing timelines and replying manually; an auto-response is the current workaround.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 1}
+    - Notes: Matched workflow_signal; score 1.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1t082ha/international_shipping_label_error_when
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: An Etsy seller cannot reliably purchase an international label, worries about late delivery, and decides to use a separately purchased label with tracking.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["tracking"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/dgws8c/is_there_way_to_download_the_sku_of_your_orders
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers inventory spreadsheet SKU
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller has a VA copy and paste order SKUs into a shipping upload, and the manual process causes time and errors.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/i1586h/does_order_details_come_with_sku_numbers
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers inventory spreadsheet SKU
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Order preparation requires finding SKU details and matching them to orders, creating a repeated manual order-tracking step.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual", "tracking"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/mtuo3q/managing_etsys_billings_etc
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers "sales tax" spreadsheet monthly orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller downloads monthly Etsy CSVs, totals fees, shipping, and sales in spreadsheet tabs, then reconciles the year-end totals.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/z1twlw/bulk_upload_tracking_numbers
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Bulk tracking-number upload is described as laborious and spreadsheet-heavy, creating a repeated manual order-shipping workflow.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "workflow_signal": ["spreadsheet", "manual", "tracking"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, workflow_signal; score 5.
+
+### r/smallbusiness: client follow up
+
+- Card: `card-f7ff9189e602`
+- Target user: r/smallbusiness
+- Workflow: client_follow_up
+- Confidence: medium
+- Evidence count: 7
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1nznkf3/how_do_you_track_customer_followups
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Client emails were starred or pinned and then forgotten; the current workaround is tagging follow-ups so a Notion task is created, while manual inbox checks remain a concern.
+    - Signal contribution: {"matches": {"niche_focus": ["client", "customer"], "workflow_signal": ["manual", "client"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched niche_focus, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1q73y0k/struggling_with_client_followups_in_my_small
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness ("client follow up" OR "client follow-up") manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: The owner forgets client follow-ups and is unsure about timing; the described workaround is a spreadsheet plus calendar reminders and reusable message templates.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet", "template", "reminder"], "niche_focus": ["client"], "workflow_signal": ["spreadsheet", "reminder", "client"]}, "recommendation": "review-now", "total": 10}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 10.
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1qdg9f9/i_realised_i_was_losing_leads_because_my_followup
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A solo operator had scattered notes and reminders causing leads to slip; a single Google Sheet with current lead state and today’s follow-ups became the workaround.
+    - Signal contribution: {"matches": {"feasibility": ["reminder"], "workflow_signal": ["reminder"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched feasibility, workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1reuvvi/inquiries_and_then_follow_up_how_to_manage_them
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A small operator logs calls and emails in a spreadsheet but misses callbacks while on jobs; the unmet need is a visible reminder loop for new inquiries and quotes.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet", "reminder"], "workflow_signal": ["spreadsheet", "reminder", "follow up"]}, "recommendation": "watch", "total": 7}
+    - Notes: Matched feasibility, workflow_signal; score 7.
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1sc3vmh/how_do_you_manage_accounts_receivable_without_a
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness client follow-up unpaid invoices manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A small agency reports overdue receivables and relies on accounting reminders plus personal follow-ups that do not scale as volume grows.
+    - Signal contribution: {"matches": {"feasibility": ["reminder"], "workflow_signal": ["reminder", "report"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1swjwhr/the_followup_system_that_helped_me_stop_dropping
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness ("client follow up" OR "client follow-up") manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A service business loses track of open client loops; scheduled checks and one shared tracker reduce detective work about who is waiting on whom.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "workflow_signal": ["client"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/smallbusiness/comments/1tuyjyn/what_is_your_process_for_following_up_on_unpaid
+    - Subreddit: r/smallbusiness
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/smallbusiness client follow-up unpaid invoices manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A service business owner describes spending hours each week manually emailing and calling about unpaid invoices; the repeated workaround is a personal follow-up routine.
+    - Signal contribution: {"matches": {"paying_signal": ["paid", "invoice"], "workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched paying_signal, workflow_signal; score 5.
+
+### r/freelance: invoicing
+
+- Card: `card-84bdaeffe3db`
+- Target user: r/freelance
+- Workflow: invoicing
+- Confidence: medium
+- Evidence count: 4
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/freelance/comments/1c07p9a/any_monthtomonth_freelancers_use_a_spreadsheet
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance "track" clients projects spreadsheet
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Project deadlines move and change expected cash flow; the freelancer maintains a spreadsheet that combines project tracking, invoices, and outstanding payments.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "paying_signal": ["invoice"], "urgency": ["deadline"], "workflow_signal": ["spreadsheet", "tracking"]}, "recommendation": "watch", "total": 8}
+    - Notes: Matched feasibility, paying_signal, urgency, workflow_signal; score 8.
+  - URL: https://www.reddit.com/r/freelance/comments/1osnpex/how_do_you_keep_your_freelance_finances_in_order
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance track clients spreadsheet project tracking
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A freelancer uses a spreadsheet and finance tools with regular checks to manage recurring invoices, cash flow, and late payments; the workaround remains partly manual.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "paying_signal": ["invoice"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "watch", "total": 6}
+    - Notes: Matched feasibility, paying_signal, workflow_signal; score 6.
+  - URL: https://www.reddit.com/r/freelance/comments/dzy17r/how_do_you_keep_track_of_all_your_projects
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance "projects" "deadlines" "spreadsheet"
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A freelancer tracks stages, client information, deadlines, tasks, and invoices across active projects, using a spreadsheet and separate task tools.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet", "form"], "niche_focus": ["client"], "paying_signal": ["invoice"], "urgency": ["deadline"], "workflow_signal": ["spreadsheet", "client"]}, "recommendation": "review-now", "total": 11}
+    - Notes: Matched feasibility, niche_focus, paying_signal, urgency, workflow_signal; score 11.
+  - URL: https://www.reddit.com/r/freelance/comments/qm5omp/steps_when_a_client_is_late_on_payment
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance/comments (invoice OR invoicing OR "late payment") (reminder OR spreadsheet OR manual)
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A copywriter is at the end of Net 30 without payment and asks when to remind, whether to pause work, and how to handle the late-invoice process.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "paying_signal": ["invoice"], "workflow_signal": ["client"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched niche_focus, paying_signal, workflow_signal; score 4.
+
+### r/freelance: client follow up
+
+- Card: `card-78c84f10c6d0`
+- Target user: r/freelance
+- Workflow: client_follow_up
+- Confidence: medium
+- Evidence count: 5
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/freelance/comments/1sci8yg/our_biggest_bottleneck_isnt_the_work_its_waiting
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance "client" "follow-up" "project" "spreadsheet"
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A small agency waits on client inputs across dependent deliverables and manually tracks who owes what, deadlines, and payment follow-up.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "urgency": ["deadline"], "workflow_signal": ["manual", "client"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched niche_focus, urgency, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/freelance/comments/nlhe6e/is_it_fair_this_client_expects_me_to_continue
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance late invoice payment reminder
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A freelancer describes a recurring retainer payment arriving late and asks how to manage the repeated invoicing and client follow-up workflow.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "workflow_signal": ["client"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/freelance/comments/o7k3tm/getting_a_client_to_pay_invoices_help_please
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance late invoice chasing client payment
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A freelancer is repeatedly chasing payment from multiple clients using PayPal invoices, messages, and reminders; the workaround is manual follow-up.
+    - Signal contribution: {"matches": {"feasibility": ["reminder"], "niche_focus": ["client"], "paying_signal": ["invoice"], "workflow_signal": ["manual", "reminder", "client"]}, "recommendation": "watch", "total": 8}
+    - Notes: Matched feasibility, niche_focus, paying_signal, workflow_signal; score 8.
+  - URL: https://www.reddit.com/r/freelance/comments/qdlxco/following_up_with_clients
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance/comments "follow up" client
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A freelancer describes a concrete recap-then-follow-up cadence after client contact, ending with a closing message when there is still no response.
+    - Signal contribution: {"matches": {"niche_focus": ["client"], "workflow_signal": ["client"]}, "recommendation": "ignore", "total": 2}
+    - Notes: Matched niche_focus, workflow_signal; score 2.
+  - URL: https://www.reddit.com/r/freelance/comments/yl9ma9/i_just_realized_i_never_sent_my_invoice_for_a_job
+    - Subreddit: r/freelance
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/freelance "late invoice" payment reminder
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A freelancer describes losing track of an invoice and needing repeated manual follow-up to recover payment, exposing a recurring invoice-status workflow.
+    - Signal contribution: {"matches": {"paying_signal": ["invoice"], "workflow_signal": ["manual"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched paying_signal, workflow_signal; score 3.
+
+### r/etsysellers: reporting
+
+- Card: `card-dfa072685388`
+- Target user: r/etsysellers
+- Workflow: reporting
+- Confidence: medium
+- Evidence count: 4
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1dzidv5/how_to_get_data_needed_for_state_sales_tax_reports
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers "sales tax" spreadsheet monthly orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: An Etsy seller needs to join order, location, and sales-tax fields from multiple CSV exports into one spreadsheet for recurring state reporting.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "report"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1gog97h/insane_amount_of_missing_orders_despite_tracking
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller reports many missing-order contacts despite tracking, requiring repeated status checks and replacement or claim handling.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["tracking", "report"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched niche_focus, workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1jw18ut/inventory_and_accounting
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers inventory spreadsheet SKU
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A shop with hundreds of listings uses a spreadsheet to reconcile inventory, sales, and reporting across products.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "workflow_signal": ["spreadsheet", "report"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/o02uby/how_to_figure_out_sales_tax_collected_for_my_state
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers "sales tax" spreadsheet monthly orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller repeatedly downloads Etsy sales data and filters orders by state in a spreadsheet to reconcile sales-tax reporting.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "report"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 5.
+
+### r/bookkeeping: reporting
+
+- Card: `card-d0545ec84db9`
+- Target user: r/bookkeeping
+- Workflow: reporting
+- Confidence: medium
+- Evidence count: 3
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1klmgwu/what_reports_do_you_send_to_clients
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping client reporting reports
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Bookkeepers compare recurring client report packages and describe preparing and sending those reports as a regular workflow.
+    - Signal contribution: {"matches": {"niche_focus": ["client", "bookkeeper"], "workflow_signal": ["client", "report"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched niche_focus, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1kovm66/im_curious_to_learn_what_types_of_excel_tasks_are
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping monthly reporting spreadsheet manual
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: Recurring Excel work for bookkeeping includes month-end preparation and reporting, with manual spreadsheet steps that repeat across clients.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["client"], "workflow_signal": ["spreadsheet", "manual", "client", "report"]}, "recommendation": "watch", "total": 7}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 7.
+  - URL: https://www.reddit.com/r/Bookkeeping/comments/1ti6ntr/month_end_close
+    - Subreddit: r/bookkeeping
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/bookkeeping month end reporting spreadsheet
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A bookkeeping practice describes a recurring month-end close requiring reconciliation and client-facing reports, with multiple manual steps before delivery.
+    - Signal contribution: {"matches": {"niche_focus": ["client", "practice"], "workflow_signal": ["manual", "client", "report"]}, "recommendation": "ignore", "total": 5}
+    - Notes: Matched niche_focus, workflow_signal; score 5.
+
+### r/etsysellers: inventory
+
+- Card: `card-0edd4fc7acea`
+- Target user: r/etsysellers
+- Workflow: inventory
+- Confidence: medium
+- Evidence count: 3
+- Next action: interview
+- Evidence:
+  - URL: https://www.reddit.com/r/EtsySellers/comments/18ugzij/what_records_external_of_etsy_do_you_keep
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers "sales tax" spreadsheet monthly orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller downloads Etsy CSVs monthly, sorts and totals inventory, fees, shipping, and sales in a master spreadsheet for annual tax records.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1oaryma/how_do_you_track_inventory_for_physical_products
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers inventory spreadsheet SKU
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A small shop is overwhelmed by spreadsheets used to track material and product stock, showing a repeated manual inventory workflow.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "workflow_signal": ["spreadsheet", "manual"]}, "recommendation": "ignore", "total": 4}
+    - Notes: Matched feasibility, workflow_signal; score 4.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/tf4q87/inventory_tracking
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers inventory spreadsheet SKU
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller uses a spreadsheet to count and plan physical inventory, with repeated manual stock updates across products.
+    - Signal contribution: {"matches": {"feasibility": ["spreadsheet"], "niche_focus": ["seller"], "workflow_signal": ["spreadsheet", "manual", "tracking"]}, "recommendation": "watch", "total": 6}
+    - Notes: Matched feasibility, niche_focus, workflow_signal; score 6.
+
+### r/etsysellers: client follow up
+
+- Card: `card-11fb670979f0`
+- Target user: r/etsysellers
+- Workflow: client_follow_up
+- Confidence: low
+- Evidence count: 3
+- Next action: collect-more-evidence
+- Evidence:
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1bod4my/how_often_does_mail_get_lost
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A sticker shop reports recurring non-delivery messages and uses tracking and manual buyer follow-up to handle missing orders.
+    - Signal contribution: {"matches": {"workflow_signal": ["manual", "tracking", "report"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1je2y9h/tracking_number_lesdon
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: The seller describes a recurring tracking and delivery-status problem that requires manual checking and buyer follow-up.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["manual", "tracking"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched niche_focus, workflow_signal; score 3.
+  - URL: https://www.reddit.com/r/EtsySellers/comments/1rol9g6/buyer_said_item_hasnt_arrived_even_thought_it
+    - Subreddit: r/EtsySellers
+    - Channel: public-web-search
+    - Original query: site:reddit.com/r/EtsySellers shipping tracking orders
+    - Discovery method: public-web-search+manual-page-review
+    - Batch: mvp-real-2026-08-10-01
+    - Review/access: reviewed/accessible
+    - Candidate summary: A seller repeatedly handles missing-order claims and replacements even when tracking shows delivery, creating manual order follow-up.
+    - Signal contribution: {"matches": {"niche_focus": ["seller"], "workflow_signal": ["manual", "tracking"]}, "recommendation": "ignore", "total": 3}
+    - Notes: Matched niche_focus, workflow_signal; score 3.

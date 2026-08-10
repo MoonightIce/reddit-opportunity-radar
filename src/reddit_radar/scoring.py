@@ -17,11 +17,11 @@ def score_candidate(candidate: CandidatePost, rules: dict) -> ScoredSignal:
             matches[category] = found
             total += weights.get(category, 1) * len(found)
 
-    if candidate.comments >= 20:
+    if candidate.comments is not None and candidate.comments >= 20:
         total += weights.get("frequency", 1)
         matches.setdefault("frequency", []).append("20+ comments")
 
-    if candidate.score >= 50:
+    if candidate.score is not None and candidate.score >= 50:
         total += weights.get("evidence_quality", 1)
         matches.setdefault("evidence_quality", []).append("50+ score")
 

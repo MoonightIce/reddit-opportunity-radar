@@ -1,0 +1,274 @@
+{
+  "pack_id": "pack-card-84bdaeffe3db",
+  "card_id": "card-84bdaeffe3db",
+  "cluster_id": "cluster-67ef063b7971",
+  "review_action": "validate",
+  "reviewed_at": "2026-08-10T16:30:00+08:00",
+  "batch_id": "mvp-real-2026-08-10-01",
+  "direction_title": "r/freelance: invoicing",
+  "target_user": "r/freelance",
+  "suspected_buyer": "Independent freelancer, consultant, or small agency owner responsible for invoices and payment follow-up.",
+  "repeated_workflow": "invoicing",
+  "core_pain": "R/Freelance repeatedly report friction in invoicing.",
+  "current_workaround": "client and form and manual and spreadsheet",
+  "alternatives": [
+    "Current manual process",
+    "Existing workflow tool"
+  ],
+  "unmet_need": "A focused way to reduce invoicing and time waste.",
+  "mvp_hypothesis": "A narrow invoicing workflow for r/freelance can be validated before building a broader platform.",
+  "evidence": [
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/dzy17r/how_do_you_keep_track_of_all_your_projects",
+      "subreddit": "freelance",
+      "short_summary": "A freelancer tracks stages, client information, deadlines, tasks, and invoices across active projects, using a spreadsheet and separate task tools.",
+      "signal_contribution": {
+        "total": 11,
+        "matches": {
+          "paying_signal": [
+            "invoice"
+          ],
+          "feasibility": [
+            "spreadsheet",
+            "form"
+          ],
+          "niche_focus": [
+            "client"
+          ],
+          "workflow_signal": [
+            "spreadsheet",
+            "client"
+          ],
+          "urgency": [
+            "deadline"
+          ]
+        },
+        "recommendation": "review-now"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/freelance \"projects\" \"deadlines\" \"spreadsheet\"",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the invoicing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/1c07p9a/any_monthtomonth_freelancers_use_a_spreadsheet",
+      "subreddit": "freelance",
+      "short_summary": "Project deadlines move and change expected cash flow; the freelancer maintains a spreadsheet that combines project tracking, invoices, and outstanding payments.",
+      "signal_contribution": {
+        "total": 8,
+        "matches": {
+          "paying_signal": [
+            "invoice"
+          ],
+          "feasibility": [
+            "spreadsheet"
+          ],
+          "workflow_signal": [
+            "spreadsheet",
+            "tracking"
+          ],
+          "urgency": [
+            "deadline"
+          ]
+        },
+        "recommendation": "watch"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/freelance \"track\" clients projects spreadsheet",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the invoicing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/1osnpex/how_do_you_keep_your_freelance_finances_in_order",
+      "subreddit": "freelance",
+      "short_summary": "A freelancer uses a spreadsheet and finance tools with regular checks to manage recurring invoices, cash flow, and late payments; the workaround remains partly manual.",
+      "signal_contribution": {
+        "total": 6,
+        "matches": {
+          "paying_signal": [
+            "invoice"
+          ],
+          "feasibility": [
+            "spreadsheet"
+          ],
+          "workflow_signal": [
+            "spreadsheet",
+            "manual"
+          ]
+        },
+        "recommendation": "watch"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/freelance track clients spreadsheet project tracking",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the invoicing workflow."
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/qm5omp/steps_when_a_client_is_late_on_payment",
+      "subreddit": "freelance",
+      "short_summary": "A copywriter is at the end of Net 30 without payment and asks when to remind, whether to pause work, and how to handle the late-invoice process.",
+      "signal_contribution": {
+        "total": 4,
+        "matches": {
+          "paying_signal": [
+            "invoice"
+          ],
+          "niche_focus": [
+            "client"
+          ],
+          "workflow_signal": [
+            "client"
+          ]
+        },
+        "recommendation": "ignore"
+      },
+      "channel": "public-web-search",
+      "original_query": "site:reddit.com/r/freelance/comments (invoice OR invoicing OR \"late payment\") (reminder OR spreadsheet OR manual)",
+      "discovery_method": "public-web-search+manual-page-review",
+      "batch_id": "mvp-real-2026-08-10-01",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "why_selected": "Selected as a high-signal independent example of the invoicing workflow."
+    }
+  ],
+  "counterevidence_and_risks": [
+    {
+      "risk": "Generic invoicing tools already compete for this workflow.",
+      "source_ref": "cluster-67ef063b7971"
+    },
+    {
+      "risk": "Payment and collection language can cross legal or contractual boundaries.",
+      "source_ref": "cluster-67ef063b7971"
+    },
+    {
+      "risk": "Payment-platform permissions and data handling may constrain integrations.",
+      "source_ref": "cluster-67ef063b7971"
+    }
+  ],
+  "validation_questions": [
+    "How often do overdue invoices require follow-up in a typical month?",
+    "Which invoice-status fields and reminder steps are tracked manually today?",
+    "Would the participant try a two-week reminder rehearsal without automatic payment collection?",
+    "Which invoicing tool is already paid for, and what gap remains?"
+  ],
+  "experiment": {
+    "type": "problem interviews plus opt-in landing-page or concierge reminder rehearsal",
+    "hypothesis": "Freelancers and small agencies will confirm recurring late-invoice follow-up and opt into a narrow reminder workflow without automatic collection.",
+    "audience": "Independent freelancers, consultants, and small agency owners who own invoice follow-up.",
+    "recruitment_channel": [
+      "Opt-in freelancer communities",
+      "referrals from independent consultants"
+    ],
+    "steps": [
+      "Run five consented interviews about overdue frequency, reminder cadence, and current paid tools.",
+      "Present a lightweight value proposition or manual reminder script to opt-in participants.",
+      "Rehearse a two-week status-only concierge flow; do not connect payment accounts or send messages automatically.",
+      "Record direct commitments, paid alternatives, and objections; stop at any legal or privacy boundary."
+    ],
+    "timebox_days": 14,
+    "sample_size": {
+      "problem_interviews": 5,
+      "concierge_or_landing_page_participants": 5
+    },
+    "success_metrics": [
+      "At least 3 of 5 interviews confirm monthly overdue follow-up.",
+      "At least 2 participants accept a two-week opt-in rehearsal."
+    ],
+    "cost_time_boundary": "Two weeks and no more than 10 person-hours; no paid ads, automatic payment collection, or payment-account integration.",
+    "status": "planned"
+  },
+  "pass_criteria": [
+    {
+      "metric": "interviewees confirming monthly overdue follow-up",
+      "operator": ">=",
+      "threshold": "3/5",
+      "evidence_required": "timestamped consented interview notes"
+    },
+    {
+      "metric": "participants willing to provide an anonymized invoice-status workflow",
+      "operator": ">=",
+      "threshold": "2/5",
+      "evidence_required": "explicit opt-in without invoice documents or account credentials"
+    },
+    {
+      "metric": "participants accepting a two-week reminder rehearsal",
+      "operator": ">=",
+      "threshold": "2/5",
+      "evidence_required": "written opt-in and rehearsal log"
+    },
+    {
+      "metric": "participants naming a paid substitute, budget, or payment commitment",
+      "operator": ">=",
+      "threshold": "1/5",
+      "evidence_required": "direct statement or payment behavior, not Reddit popularity"
+    }
+  ],
+  "fail_criteria": [
+    {
+      "metric": "interviews confirming monthly overdue follow-up",
+      "operator": "<",
+      "threshold": "3/5",
+      "evidence_required": "complete interview tally"
+    },
+    {
+      "metric": "participants accepting a two-week reminder rehearsal",
+      "operator": "<",
+      "threshold": "2/5",
+      "evidence_required": "opt-in or refusal log"
+    }
+  ],
+  "stop_conditions": [
+    {
+      "condition": "the proposed flow would automatically debit, threaten, or pursue a payment",
+      "operator": "==",
+      "threshold": "true",
+      "action": "stop and remove that behavior from scope"
+    },
+    {
+      "condition": "a participant requests payment credentials or sensitive invoice documents to be stored",
+      "operator": "==",
+      "threshold": "true",
+      "action": "stop the rehearsal and retain no such data"
+    }
+  ],
+  "distribution_channels": [
+    {
+      "channel": "freelancer and independent-consultant communities",
+      "mode": "public opt-in call for participants",
+      "authorization": "moderator and participant permission required",
+      "reddit_outreach": "no unsolicited Reddit messages"
+    },
+    {
+      "channel": "consultant referrals and opt-in newsletter placements",
+      "mode": "consented referral",
+      "authorization": "participant opt-in required",
+      "reddit_outreach": "not used"
+    }
+  ],
+  "compliance_and_platform_dependencies": [
+    "Do not automate collection, threaten non-payment consequences, or present legal or debt-collection advice.",
+    "Do not connect payment accounts, store payment credentials, or ingest invoice documents in this planned rehearsal.",
+    "Use only public or consented opt-in recruitment; do not scrape or privately message Reddit users without permission."
+  ],
+  "willingness_to_pay_boundary": "Only a direct interview statement, explicit commitment to a trial, existing paid substitute, budget, or payment behavior counts as willingness-to-pay evidence; Reddit score, comments, and heat do not.",
+  "next_step": "Prepare the consented interview script and a non-automated reminder concept; recruit only opt-in participants and do not contact Reddit users without permission.",
+  "status": "planned",
+  "traceability": {
+    "review_decision_id": "card-84bdaeffe3db",
+    "card_id": "card-84bdaeffe3db",
+    "cluster_id": "cluster-67ef063b7971",
+    "source_batch_id": "mvp-real-2026-08-10-01",
+    "card_source": "opportunity_cards.json",
+    "review_source": "review/review-decisions.json",
+    "review_summary_source": "review/review-summary.json"
+  }
+}

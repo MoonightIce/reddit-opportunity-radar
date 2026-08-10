@@ -1,0 +1,708 @@
+{
+  "batch_id": "mvp-real-2026-08-10-01",
+  "status": "real_gate_passed_pipeline_not_run",
+  "started_at": "2026-08-10T14:52:03+08:00",
+  "completed_at": "2026-08-10T15:56:27+08:00",
+  "channel": "public-web-search; public subreddit search/RSS attempted but not accepted as provenance",
+  "access_method": "Public Web Search and attempted public subreddit-search/RSS discovery followed by opening each selected public Reddit page; no login-state browser, no Reddit API, no access-control bypass.",
+  "provenance_correction": {
+    "corrected_at": "2026-08-10T15:56:27+08:00",
+    "reason": "The public subreddit search, RSS, and old.reddit discovery surfaces failed in this run; accepted evidence was discovered through public Web Search and then manually reviewed on direct public Reddit thread pages.",
+    "accepted_rows_corrected": 55,
+    "channel_before": "reddit-public-search-or-rss",
+    "channel_after": "public-web-search",
+    "discovery_method_before": "public-subreddit-search+manual-page-review",
+    "discovery_method_after": "public-web-search+manual-page-review",
+    "original_query_backslashes_before": 16,
+    "original_query_backslashes_after": 0,
+    "rss_or_subreddit_search_accepted_as_provenance": false
+  },
+  "target_count": 90,
+  "acceptable_count_range": [80, 120],
+  "query_matrix": [
+    {
+      "query": "site:reddit.com/r/smallbusiness (\"client follow up\" OR \"client follow-up\") manual",
+      "attempted": 4,
+      "accepted": 2,
+      "rejected": 2,
+      "inaccessible": 0,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/smallbusiness/comments reporting spreadsheet manual monthly reports",
+      "attempted": 3,
+      "accepted": 1,
+      "rejected": 1,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/smallbusiness/comments \"report automation\" manual",
+      "attempted": 3,
+      "accepted": 1,
+      "rejected": 1,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/smallbusiness/comments \"monthly report\" spreadsheet",
+      "attempted": 3,
+      "accepted": 1,
+      "rejected": 2,
+      "inaccessible": 0,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/smallbusiness/comments client follow-up reminders CRM spreadsheet",
+      "attempted": 5,
+      "accepted": 3,
+      "rejected": 2,
+      "inaccessible": 0,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/freelance/comments \"follow up\" client",
+      "attempted": 3,
+      "accepted": 1,
+      "rejected": 1,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/freelance/comments (invoice OR invoicing OR \"late payment\") (reminder OR spreadsheet OR manual)",
+      "attempted": 5,
+      "accepted": 1,
+      "rejected": 3,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/bookkeeping/comments (\"missing documents\" OR receipts OR \"client documents\") (chasing OR reminders OR manual)",
+      "attempted": 5,
+      "accepted": 3,
+      "rejected": 1,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/bookkeeping/comments client follow up documents receipts email",
+      "attempted": 2,
+      "accepted": 1,
+      "rejected": 0,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/bookkeeping/comments (receipts OR \"client documents\") (chasing OR follow-up OR spreadsheet)",
+      "attempted": 2,
+      "accepted": 1,
+      "rejected": 0,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/shopify/comments (inventory OR \"stock count\") (spreadsheet OR manual)",
+      "attempted": 5,
+      "accepted": 2,
+      "rejected": 2,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/shopify/comments inventory spreadsheet manual stock",
+      "attempted": 5,
+      "accepted": 4,
+      "rejected": 0,
+      "inaccessible": 1,
+      "duplicate": 0
+    },
+    {
+      "query": "site:reddit.com/r/EtsySellers/comments (tracking OR shipping) order seller",
+      "attempted": 11,
+      "accepted": 4,
+      "rejected": 2,
+      "inaccessible": 5,
+      "duplicate": 0
+    }
+  ],
+  "discovery_surface_failures": [
+    {
+      "surface": "www_search",
+      "url": "https://www.reddit.com/r/freelance/search/?q=late%20invoice%20payment%20reminder&restrict_sr=1&sort=new&t=year",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "surface": "rss",
+      "url": "https://www.reddit.com/r/freelance/search.rss?q=late%20invoice%20payment%20reminder&restrict_sr=1&sort=new&t=year",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "surface": "old_reddit",
+      "url": "https://old.reddit.com/r/freelance/search?q=late+invoice+payment+reminder&restrict_sr=1&sort=new&t=year",
+      "reason": "unsafe_url"
+    }
+  ],
+  "passes": [
+    {
+      "pass_id": "pass-1",
+      "accepted_count": 25,
+      "attempted": 56,
+      "rejected": 17,
+      "inaccessible": 14,
+      "duplicate": 0,
+      "candidate_count_after_pass": 25,
+      "status": "preserved"
+    },
+    {
+      "pass_id": "pass-2",
+      "started_at": "2026-08-10T15:00:00+08:00",
+      "completed_at": "2026-08-10T15:21:22+08:00",
+      "discovery_surfaces": [
+        "public subreddit search/RSS attempted",
+        "public Web Search fallback",
+        "direct public Reddit page review"
+      ],
+      "attempted": 95,
+      "accepted": 42,
+      "rejected": 27,
+      "inaccessible": 26,
+      "duplicate": 0,
+      "discovered_not_opened_count": 0,
+      "query_matrix": [
+        {
+          "query": "site:reddit.com/r/smallbusiness client follow-up unpaid invoices manual",
+          "attempted": 12,
+          "accepted": 3,
+          "rejected": 9,
+          "inaccessible": 0,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/freelance late invoice chasing client payment",
+          "attempted": 7,
+          "accepted": 1,
+          "rejected": 4,
+          "inaccessible": 2,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/freelance late invoice payment reminder",
+          "attempted": 3,
+          "accepted": 1,
+          "rejected": 1,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/freelance track clients spreadsheet project tracking",
+          "attempted": 3,
+          "accepted": 1,
+          "rejected": 1,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/bookkeeping month end reporting spreadsheet",
+          "attempted": 6,
+          "accepted": 2,
+          "rejected": 1,
+          "inaccessible": 3,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/bookkeeping client reporting reports",
+          "attempted": 3,
+          "accepted": 1,
+          "rejected": 1,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/bookkeeping chase clients documents receipts",
+          "attempted": 4,
+          "accepted": 2,
+          "rejected": 1,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/bookkeeping client documents portal reminder",
+          "attempted": 3,
+          "accepted": 3,
+          "rejected": 0,
+          "inaccessible": 0,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/shopify inventory stockout spreadsheet manual",
+          "attempted": 8,
+          "accepted": 4,
+          "rejected": 1,
+          "inaccessible": 3,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/shopify inventory sync manual",
+          "attempted": 6,
+          "accepted": 3,
+          "rejected": 1,
+          "inaccessible": 2,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/shopify order tracking fulfillment manual",
+          "attempted": 8,
+          "accepted": 5,
+          "rejected": 2,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/shopify manual inventory order syncing",
+          "attempted": 2,
+          "accepted": 1,
+          "rejected": 0,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/EtsySellers inventory spreadsheet SKU",
+          "attempted": 10,
+          "accepted": 5,
+          "rejected": 2,
+          "inaccessible": 3,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/EtsySellers shipping tracking orders",
+          "attempted": 20,
+          "accepted": 10,
+          "rejected": 3,
+          "inaccessible": 7,
+          "duplicate": 0
+        }
+      ],
+      "rejection_summary": {
+        "one_off_or_personal_case": 9,
+        "generic_or_market_research": 6,
+        "promotion_or_product_pitch": 4,
+        "wrong_subreddit_or_off_topic": 4,
+        "insufficient_context": 4
+      },
+      "status": "completed_without_gate"
+    },
+    {
+      "pass_id": "pass-3",
+      "started_at": "2026-08-10T15:31:12+08:00",
+      "completed_at": "2026-08-10T15:33:38+08:00",
+      "scope": {
+        "freelance": 7,
+        "smallbusiness": 3,
+        "bookkeeping": 3,
+        "shopify": 0,
+        "EtsySellers": 0
+      },
+      "discovery_surfaces": [
+        "public Web Search",
+        "direct public Reddit page review"
+      ],
+      "attempted": 13,
+      "accepted": 6,
+      "rejected": 2,
+      "inaccessible": 5,
+      "duplicate": 0,
+      "discovered_not_opened_count": 0,
+      "query_matrix": [
+        {
+          "query": "site:reddit.com/r/freelance project tracking client spreadsheet manual",
+          "attempted": 7,
+          "accepted": 5,
+          "rejected": 1,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/smallbusiness scheduling intake client follow-up spreadsheet manual",
+          "attempted": 3,
+          "accepted": 1,
+          "rejected": 1,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/bookkeeping month end reporting document portal invoice tracking manual",
+          "attempted": 3,
+          "accepted": 0,
+          "rejected": 0,
+          "inaccessible": 3,
+          "duplicate": 0
+        }
+      ],
+      "rejected_evidence": [
+        {
+          "url": "https://www.reddit.com/r/freelance/comments/1rou7xh/what_is_the_simplest_way_you_track_clients_and/",
+          "reason": "removed_by_moderator"
+        },
+        {
+          "url": "https://www.reddit.com/r/smallbusiness/comments/1s40bzq/how_are_you_guys_actually_handling_scheduling/",
+          "reason": "generic_or_market_research"
+        }
+      ],
+      "inaccessible_evidence": [
+        {
+          "url": "https://www.reddit.com/r/freelance/comments/1cb0c46",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/smallbusiness/comments/eun8ay",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/Bookkeeping/comments/1gtjc3u",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/Bookkeeping/comments/1q4obt3",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/Bookkeeping/comments/1c1lmog",
+          "reason": "inaccessible_cache_miss"
+        }
+      ],
+      "status": "completed_without_gate"
+    },
+    {
+      "pass_id": "pass-4",
+      "started_at": "2026-08-10T15:34:00+08:00",
+      "completed_at": "2026-08-10T15:43:57+08:00",
+      "scope": {
+        "freelance": 0,
+        "smallbusiness": 0,
+        "bookkeeping": 0,
+        "shopify": 2,
+        "EtsySellers": 5
+      },
+      "discovery_surfaces": [
+        "public Web Search",
+        "direct public Reddit page review"
+      ],
+      "attempted": 12,
+      "accepted": 7,
+      "rejected": 0,
+      "inaccessible": 5,
+      "duplicate": 0,
+      "discovered_not_opened_count": 0,
+      "query_matrix": [
+        {
+          "query": "site:reddit.com/r/shopify (\"order tracking\" OR fulfillment OR returns OR refunds OR analytics) spreadsheet manual -app -built -launch -survey -research",
+          "attempted": 4,
+          "accepted": 1,
+          "rejected": 0,
+          "inaccessible": 3,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/EtsySellers (\"sales report\" OR tax report OR customer messages) spreadsheet manual -app -built -launch -survey -research",
+          "attempted": 3,
+          "accepted": 2,
+          "rejected": 0,
+          "inaccessible": 1,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/shopify \"refunds\" \"spreadsheet\" returns workflow",
+          "attempted": 1,
+          "accepted": 1,
+          "rejected": 0,
+          "inaccessible": 0,
+          "duplicate": 0
+        },
+        {
+          "query": "site:reddit.com/r/EtsySellers \"sales tax\" spreadsheet monthly orders",
+          "attempted": 4,
+          "accepted": 3,
+          "rejected": 0,
+          "inaccessible": 1,
+          "duplicate": 0
+        }
+      ],
+      "inaccessible_evidence": [
+        {
+          "url": "https://www.reddit.com/r/shopify/comments/1u0zdsz6/returns_analytics/",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/shopify/comments/1q5k04o4/report_for_returns/",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/shopify/comments/1lm6qit/",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/EtsySellers/comments/rstz3l/help_i_need_to_extract_vat_detailed_reports_in_excel_like_format/",
+          "reason": "inaccessible_cache_miss"
+        },
+        {
+          "url": "https://www.reddit.com/r/EtsySellers/comments/lz9vbp/a_warning_about_etsy_and_sales_tax_for_usa_based/",
+          "reason": "inaccessible_cache_miss"
+        }
+      ],
+      "status": "completed_with_default_gate"
+    }
+  ],
+  "collection_counts": {
+    "input_count": 176,
+    "accepted_count": 80,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "invalid_count": 0,
+    "rejected_count": 46,
+    "inaccessible_count": 50,
+    "query_matrix_total_attempted": 176
+  },
+  "candidate_file_counts": {
+    "rows": 80,
+    "unique_canonical_urls": 80,
+    "subreddits": 5,
+    "workflows": {
+      "client_follow_up": 7,
+      "reporting": 9,
+      "invoicing": 9,
+      "document_chasing": 9,
+      "inventory": 18,
+      "order_tracking": 20,
+      "project_tracking": 2,
+      "scope_tracking": 1,
+      "intake": 1,
+      "returns_refunds": 1,
+      "sales_tax_reporting": 3
+    }
+  },
+  "subreddit_summary": {
+    "smallbusiness": 12,
+    "freelance": 10,
+    "bookkeeping": 13,
+    "shopify": 21,
+    "EtsySellers": 24
+  },
+  "channel_summary": {
+    "public-web-search": 80
+  },
+  "discovery_method_summary": {
+    "public-web-search+manual-page-review": 80
+  },
+  "rejection_summary": {
+    "promotion": 6,
+    "generic_or_market_research": 5,
+    "wrong_subreddit_or_off_topic": 4,
+    "removed_or_unavailable_content": 2,
+    "insufficient_context": 2
+  },
+  "rejection_summary_by_pass": {
+    "pass-1": {
+      "promotion": 6,
+      "generic_or_market_research": 5,
+      "wrong_subreddit_or_off_topic": 4,
+      "removed_or_unavailable_content": 2,
+      "insufficient_context": 2
+    },
+    "pass-2": {
+      "one_off_or_personal_case": 9,
+      "generic_or_market_research": 6,
+      "promotion_or_product_pitch": 4,
+      "wrong_subreddit_or_off_topic": 4,
+      "insufficient_context": 4
+    },
+    "pass-3": {
+      "removed_by_moderator": 1,
+      "generic_or_market_research": 1
+    },
+    "pass-4": {
+      "inaccessible_cache_miss": 5
+    }
+  },
+  "rejected_evidence": [
+    {
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1qvq4d4/whats_your_current_system_for_remembering_client/",
+      "reason": "promotion"
+    },
+    {
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1thl7gg/how_are_you_handling_lead_followup_in_your/",
+      "reason": "generic_or_market_research"
+    },
+    {
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1rgbpv2/finally_automated_my_monthly_reporting_workflow/",
+      "reason": "promotion"
+    },
+    {
+      "url": "https://www.reddit.com/r/smallbusiness/comments/1rn3e5f/sales_report/",
+      "reason": "generic_or_market_research"
+    },
+    {
+      "url": "https://www.reddit.com/r/Freelancers/comments/1sj14r0/how_do_you_handle_clients_who_dont_pay_invoices/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/freelancing/comments/1uf2emx/how_do_you_guys_handle_late_invoice_followups/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1s718q4/how_do_you_get_clients_to_actually_send_you_what/",
+      "reason": "removed_or_unavailable_content"
+    },
+    {
+      "url": "https://www.reddit.com/r/Bookkeeping/comments/1mig8a2",
+      "reason": "removed_or_unavailable_content"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopifyDev/comments/1s0zgfm/inventory_software_recommendations/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/ShopifyeCommerce/comments/1te10xi/how_do_you_manage_inventory_well_in_shopify/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/w7vrft/exporting_etsy_orders_to_spreadsheet_template/",
+      "reason": "promotion"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/1al90oq/etsy_seller_finance_summary_spreadsheet/",
+      "reason": "insufficient_context"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/1mwhora/simpler_accounting_methods/",
+      "reason": "insufficient_context"
+    },
+    {
+      "url": "https://www.reddit.com/r/Freelancers/comments/1sdk0d6/how_do_you_manage_invoicing_and_payment_reminders/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/Freelancers/comments/1sj14r0/how_do_you_handle_clients_who_dont_pay_invoices/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/freelancing/comments/1uf2emx/how_do_you_guys_handle_late_invoice_followups/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/freelanceWriters/comments/1u3p9fr/how_often_should_you_follow_up_on_a_potential/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/Etsy/comments/1p48ovl/why_do_sellers_print_a_shipping_label_quickly_but/",
+      "reason": "wrong_subreddit_or_off_topic"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/jbiq0o/we_are_developing_an_app_that_will_create_an_order_tracking_page_in_your_store/",
+      "reason": "promotion"
+    }
+  ],
+  "inaccessible_evidence": [
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/lc1hd5",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/u6wzcu",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/syu56n",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/freelance/comments/cz5y4t",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/1h0gorl",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/191of1a",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/17bhczd",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/xfsxc9",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/1h06kmr",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/1hfbwse",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/grkscx",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/1d2ed4l",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/smallbusiness/comments/qmpepr",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/bookkeeping/comments/1jyhjmv",
+      "reason": "inaccessible_fetch_error"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/1u0zdsz6/returns_analytics/",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/1q5k04o4/report_for_returns/",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/shopify/comments/1lm6qit/",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/rstz3l/help_i_need_to_extract_vat_detailed_reports_in_excel_like_format/",
+      "reason": "inaccessible_cache_miss"
+    },
+    {
+      "url": "https://www.reddit.com/r/EtsySellers/comments/lz9vbp/a_warning_about_etsy_and_sales_tax_for_usa_based/",
+      "reason": "inaccessible_cache_miss"
+    }
+  ],
+  "gate": {
+    "require_real_data": true,
+    "minimum": 80,
+    "maximum": 120,
+    "passed": true,
+    "errors": [],
+    "not_run": "The real-data gate passed; the MVP opportunity pipeline was intentionally not run in bounded pass-4 pending source review."
+  },
+  "integrity": {
+    "synthetic_fixture": false,
+    "sample_data": false,
+    "placeholder_text": false,
+    "long_post_or_comment_body_saved": false,
+    "token_saved": false,
+    "private_machine_path_saved": false,
+    "candidates_sha256": "bf9e647f74a8d72f036dd6db28fe4b4c415e024e655c572ba1663028d3176aec"
+  },
+  "limitations": [
+    "After the strictly bounded pass-4, the batch has 80 accepted rows and passes the default 80–120 real-data gate; the opportunity pipeline was not run pending source review.",
+    "Provenance was corrected after audit: all 80 accepted rows now use channel=public-web-search and discovery_method=public-web-search+manual-page-review; no RSS/search-page success is claimed.",
+    "Several exact-target results were market-research or product-promotion posts and were rejected even when the page was readable.",
+    "Several exact-target Reddit pages and the public subreddit search/RSS surfaces could not be opened due cache miss, unsafe URL handling, or fetch errors; search snippets were not promoted to reviewed evidence.",
+    "Pass-3 was limited to freelance 7, smallbusiness 3, and bookkeeping 3; pass-4 was limited to Shopify and EtsySellers and added exactly 7 rows.",
+    "No opportunity cards, clusters, processed output, or NAN-63 run observations were produced.",
+    "No purchase intent is inferred from public score, comment count, or discussion intensity; those fields remain empty when not visibly confirmed on the opened page."
+  ]
+}
