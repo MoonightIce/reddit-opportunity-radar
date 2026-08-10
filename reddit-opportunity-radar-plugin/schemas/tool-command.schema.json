@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./tool-command.schema.json",
+  "title": "RadarCommandInput",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "batchId", "requireRealData"],
+      "properties": {
+        "kind": {"const": "run-analysis"},
+        "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+        "limit": {"type": "integer", "minimum": 5, "maximum": 10},
+        "requireRealData": {"const": true}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "batchId", "expectedRunDigest", "decisions", "observations"],
+      "properties": {
+        "kind": {"const": "validate-review"},
+        "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+        "expectedRunDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+        "decisions": {"type": "array"},
+        "observations": {"type": "array"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "batchId", "expectedReviewDigest"],
+      "properties": {
+        "kind": {"const": "prepare-validation"},
+        "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+        "expectedReviewDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "batchId", "expectedValidationDigest"],
+      "properties": {
+        "kind": {"const": "run-acceptance"},
+        "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+        "expectedValidationDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {"const": "inspect-history"},
+        "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"}
+      }
+    }
+  ]
+}

@@ -201,6 +201,27 @@ traceability, the structured review Gate, validation packs, full test result,
 and tracked clean paths. A failed acceptance exits non-zero; the optional
 record is the only requested write.
 
+## Workbench Adapter P0 status
+
+The host-independent Adapter slice lives in
+`reddit-opportunity-radar-plugin/`. It provides the local manifest, strict
+process-JSONL parser, typed commands, fixed Python argv snapshots, `shell=false`,
+environment allowlisting, process-group cancellation, result/artifact digest checks,
+and negative security fixtures.
+
+Probe it locally with:
+
+```bash
+./reddit-opportunity-radar-plugin/bin/radar-adapter.mjs --workbench-probe
+```
+
+Until Workbench freezes ToolDataBinding pre-dispatch, ArtifactGateway/domain-receipt
+pre-transition, CapabilityRouter/PolicyEngine dispatch, JobStore/writer-lease and
+declarative-view contracts, the probe intentionally reports degraded and valid job
+requests fail closed. This package does not claim Workbench installation or App
+integration, does not include business history, and does not perform automatic
+discovery, OAuth, page review, outreach, interviews, or payment experiments.
+
 The older helper remains available for compatibility:
 
 ```bash

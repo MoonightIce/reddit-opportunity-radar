@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "reddit-opportunity-radar.source-snapshot/v1",
+  "repository": "reddit-opportunity-radar",
+  "commit": "dc7025cf35c63efcb0d36b935c522c7a4a76038e",
+  "radarVersion": "0.1.0",
+  "protocolVersion": "workbench.process-jsonl/v1",
+  "relativeRoot": "tool",
+  "sourceDigest": "sha256:c1064c30d4202454cb4b6d759b2645d4bbaba75ac8a18d9a0e93f61169f7de0f"
+}

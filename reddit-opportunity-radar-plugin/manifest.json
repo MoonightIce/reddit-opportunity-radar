@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "workbench.plugin/v1",
+  "id": "reddit-opportunity-radar",
+  "name": "Reddit Opportunity Radar",
+  "version": "1.0.0",
+  "protocolVersion": "workbench.process-jsonl/v1",
+  "kinds": ["tool"],
+  "capabilities": [
+    {
+      "name": "tool.job.start",
+      "longRunning": true,
+      "commands": ["radar.run-analysis"],
+      "inputSchema": "schemas/tool-command.schema.json"
+    },
+    {
+      "name": "tool.job.continue",
+      "longRunning": true,
+      "commands": [
+        "radar.validate-review",
+        "radar.prepare-validation",
+        "radar.run-acceptance"
+      ],
+      "inputSchema": "schemas/tool-command.schema.json"
+    },
+    {
+      "name": "tool.job.inspect",
+      "commands": ["radar.inspect-history"]
+    }
+  ],
+  "runtime": {
+    "type": "process",
+    "adapter": "process-jsonl",
+    "executable": "./bin/radar-adapter.mjs",
+    "probeArgs": ["--workbench-probe"]
+  },
+  "permissions": {
+    "filesystem": {
+      "read": ["bindings/history"],
+      "write": ["bindings/history"]
+    },
+    "readScopes": ["tool.history", "tool.artifacts"],
+    "writeScopes": ["tool.jobs", "tool.review-inputs", "tool.artifacts"],
+    "network": [],
+    "secretRefs": [],
+    "requiresConfirmation": ["tool.job.start", "tool.job.continue"]
+  },
+  "dataRetention": {
+    "program": "remove-on-uninstall",
+    "cache": "remove-by-default",
+    "business": "keep-by-default"
+  },
+  "compatibility": {
+    "workbench": ">=1.0.0",
+    "python": ">=3.11,<3.12",
+    "historySchema": "reddit-opportunity-radar.history/v1"
+  }
+}

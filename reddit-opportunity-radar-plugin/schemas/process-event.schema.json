@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./process-event.schema.json",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "requestId", "jobId", "at"],
+      "properties": {
+        "type": {"const": "accepted"},
+        "requestId": {"type": "string"},
+        "jobId": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "requestId", "jobId", "at", "stage", "progress", "message"],
+      "properties": {
+        "type": {"const": "progress"},
+        "requestId": {"type": "string"},
+        "jobId": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"},
+        "stage": {"enum": ["analysis", "review", "validation", "acceptance"]},
+        "progress": {"type": "number", "minimum": 0, "maximum": 1},
+        "message": {"type": "string", "maxLength": 1000}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "requestId", "jobId", "at", "level", "message"],
+      "properties": {
+        "type": {"const": "log"},
+        "requestId": {"type": "string"},
+        "jobId": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"},
+        "level": {"enum": ["info", "warn", "error"]},
+        "message": {"type": "string", "maxLength": 1000}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "requestId", "jobId", "at", "result", "resultDigest"],
+      "properties": {
+        "type": {"const": "result"},
+        "requestId": {"type": "string"},
+        "jobId": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"},
+        "result": {"type": "object", "description": "Opaque local result draft; host acceptance is not frozen."},
+        "resultDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "requestId", "jobId", "at", "code", "message"],
+      "properties": {
+        "type": {"const": "error"},
+        "requestId": {"type": "string"},
+        "jobId": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"},
+        "code": {"type": "string"},
+        "message": {"type": "string", "maxLength": 1000}
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "requestId", "jobId", "at", "code", "message"],
+      "properties": {
+        "type": {"const": "canceled"},
+        "requestId": {"type": "string"},
+        "jobId": {"type": "string"},
+        "at": {"type": "string", "format": "date-time"},
+        "code": {"const": "RADAR_CANCELLED"},
+        "message": {"type": "string", "maxLength": 1000}
+      }
+    }
+  ]
+}

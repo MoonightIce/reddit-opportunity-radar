@@ -1,0 +1,9 @@
+[project]
+name = "reddit-opportunity-radar"
+version = "0.1.0"
+description = "A local workflow for finding and reviewing product opportunity signals from Reddit."
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

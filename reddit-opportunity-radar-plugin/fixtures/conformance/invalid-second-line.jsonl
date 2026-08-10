@@ -1,0 +1,2 @@
+{"schemaVersion":"workbench.process-request/v1","requestId":"request-001","pluginId":"reddit-opportunity-radar","capability":"tool.job.start","jobId":"job-001","command":"radar.run-analysis","input":{"kind":"run-analysis","batchId":"batch-001","limit":10,"requireRealData":true},"bindings":{"history":"binding:history/default","runtimeCache":"binding:runtime/default"},"authority":{"confirmed":true}}
+{"unexpected":true}

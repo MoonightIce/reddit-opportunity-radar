@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "./tool-result.schema.json",
+  "title": "Unfrozen local result draft",
+  "description": "Opaque local draft only; host result acceptance shape is intentionally not frozen.",
+  "type": "object"
+}

@@ -1,0 +1,232 @@
+{
+  "subreddits": [
+    {
+      "name": "smallbusiness",
+      "priority": "high",
+      "persona": "Small business owners and operators",
+      "themes": ["manual workflow", "operations", "payments", "reporting"],
+      "why": "Small business owners often describe manual workflows, tool dissatisfaction, and willingness to pay for time savings."
+    },
+    {
+      "name": "freelance",
+      "priority": "high",
+      "persona": "Freelancers and solo service providers",
+      "themes": ["client collaboration", "invoicing", "scope control", "revisions"],
+      "why": "Freelancers frequently discuss client communication, invoicing, onboarding, and revision pain."
+    },
+    {
+      "name": "bookkeeping",
+      "priority": "high",
+      "persona": "Bookkeepers and accounting operators",
+      "themes": ["document collection", "client reminders", "monthly close", "reconciliation"],
+      "why": "Bookkeeping work has recurring client-chasing and document-collection pain that can support focused tools."
+    },
+    {
+      "name": "realtors",
+      "priority": "high",
+      "persona": "Real estate agents and brokers",
+      "themes": ["lead follow-up", "paperwork", "showing coordination", "CRM fatigue"],
+      "why": "Realtors often run high-touch workflows with fragmented tools and repeated follow-up tasks."
+    },
+    {
+      "name": "shopify",
+      "priority": "high",
+      "persona": "Shopify merchants and ecommerce operators",
+      "themes": ["store operations", "inventory", "customer support", "reporting"],
+      "why": "Commerce operators often reveal workflow, reporting, and integration gaps."
+    },
+    {
+      "name": "EtsySellers",
+      "priority": "high",
+      "persona": "Marketplace sellers and microbusiness owners",
+      "themes": ["orders", "inventory", "customer messages", "pricing"],
+      "why": "Marketplace sellers tend to expose concrete operational problems and lightweight tool opportunities."
+    },
+    {
+      "name": "Teachers",
+      "priority": "high",
+      "persona": "Teachers and education staff",
+      "themes": ["lesson prep", "grading", "parent communication", "admin burden"],
+      "why": "Teachers repeatedly discuss paperwork, communication, and time-saving needs with clear workflows."
+    },
+    {
+      "name": "therapists",
+      "priority": "high",
+      "persona": "Therapists and mental-health practice owners",
+      "themes": ["private practice admin", "notes", "scheduling", "intake"],
+      "why": "Private-practice workflows are niche, repetitive, and often underserved by general SaaS."
+    },
+    {
+      "name": "SaaS",
+      "priority": "medium",
+      "persona": "SaaS builders and operators",
+      "themes": ["founder pain", "B2B tools", "pricing", "support"],
+      "why": "Useful for meta-signals from builders, but needs filtering to avoid solution-first posts."
+    },
+    {
+      "name": "Entrepreneur",
+      "priority": "medium",
+      "persona": "Founders and business experimenters",
+      "themes": ["business operations", "validation", "tools", "growth"],
+      "why": "Broad business pain discovery, with a high noise floor."
+    },
+    {
+      "name": "indiehackers",
+      "priority": "medium",
+      "persona": "Independent software builders",
+      "themes": ["builder problems", "distribution", "validation", "tooling"],
+      "why": "Good source for builder-side problems and validation patterns, but can be biased toward makers."
+    },
+    {
+      "name": "productivity",
+      "priority": "medium",
+      "persona": "Productivity tool users",
+      "themes": ["task systems", "habits", "workflow design", "tool switching"],
+      "why": "Useful for recurring workflow complaints and tool fatigue."
+    },
+    {
+      "name": "Notion",
+      "priority": "medium",
+      "persona": "Notion power users and workspace builders",
+      "themes": ["templates", "databases", "automation gaps", "team workflows"],
+      "why": "Reveals where flexible tools become too manual or brittle."
+    },
+    {
+      "name": "ObsidianMD",
+      "priority": "medium",
+      "persona": "PKM and note-taking power users",
+      "themes": ["knowledge management", "plugins", "research workflows", "sync"],
+      "why": "Good for niche knowledge-work problems and plugin-sized opportunities."
+    },
+    {
+      "name": "ADHD",
+      "priority": "medium",
+      "persona": "People managing attention and executive-function workflows",
+      "themes": ["reminders", "planning", "follow-through", "low-friction tools"],
+      "why": "High pain intensity, but requires careful handling and avoids medical claims."
+    },
+    {
+      "name": "NoCode",
+      "priority": "medium",
+      "persona": "No-code builders and automators",
+      "themes": ["automation gaps", "integration pain", "maintenance", "workarounds"],
+      "why": "Frequently exposes workflows people already try to automate with imperfect tools."
+    },
+    {
+      "name": "Zapier",
+      "priority": "medium",
+      "persona": "Automation users",
+      "themes": ["workflow failures", "integration limits", "maintenance", "pricing"],
+      "why": "Good for finding repetitive automation pain and brittle edge cases."
+    },
+    {
+      "name": "CustomerSuccess",
+      "priority": "medium",
+      "persona": "Customer success managers",
+      "themes": ["account tracking", "renewals", "handoffs", "status reporting"],
+      "why": "Operational B2B workflows can reveal small, valuable internal-tool opportunities."
+    },
+    {
+      "name": "marketing",
+      "priority": "medium",
+      "persona": "Marketers and growth operators",
+      "themes": ["content workflow", "reporting", "campaign ops", "client approval"],
+      "why": "Marketing teams often describe repeated reporting and approval bottlenecks."
+    },
+    {
+      "name": "socialmedia",
+      "priority": "medium",
+      "persona": "Social media managers and creators",
+      "themes": ["content calendar", "repurposing", "analytics", "client approval"],
+      "why": "Good source for creator and agency workflow pain."
+    },
+    {
+      "name": "DataAnalysis",
+      "priority": "low",
+      "persona": "Analysts and spreadsheet-heavy workers",
+      "themes": ["reporting", "data cleaning", "stakeholder requests", "dashboards"],
+      "why": "Can reveal tool gaps, but may skew technical and broad."
+    },
+    {
+      "name": "Excel",
+      "priority": "low",
+      "persona": "Spreadsheet power users",
+      "themes": ["spreadsheet workarounds", "manual reporting", "templates", "data cleanup"],
+      "why": "Useful for finding manual workflows hidden in spreadsheets."
+    },
+    {
+      "name": "Accounting",
+      "priority": "low",
+      "persona": "Accountants and finance operators",
+      "themes": ["month-end close", "client documents", "reconciliation", "reporting"],
+      "why": "Potentially valuable, but requires care around professional and compliance boundaries."
+    },
+    {
+      "name": "legaladviceofftopic",
+      "priority": "low",
+      "persona": "People discussing legal-process questions",
+      "themes": ["forms", "process confusion", "document workflows", "information gaps"],
+      "why": "Can reveal workflow pain, but avoid legal advice products without expert review."
+    },
+    {
+      "name": "HomeImprovement",
+      "priority": "low",
+      "persona": "Homeowners and contractors",
+      "themes": ["project planning", "contractor coordination", "estimates", "maintenance"],
+      "why": "Useful for consumer workflow problems, but signal can be less software-buying oriented."
+    }
+  ],
+  "queries": [
+    "site:reddit.com/r/smallbusiness spreadsheet manual software",
+    "site:reddit.com/r/freelance client portal invoice pain",
+    "site:reddit.com/r/bookkeeping client documents reminder",
+    "site:reddit.com/r/realtors CRM follow up spreadsheet",
+    "site:reddit.com/r/EtsySellers inventory orders manual",
+    "site:reddit.com/r/Teachers grading lesson planning admin workload",
+    "site:reddit.com/r/therapists private practice scheduling intake notes",
+    "site:reddit.com/r/Entrepreneur \"wish there was\" app",
+    "site:reddit.com/r/SaaS \"too expensive\" \"alternative\"",
+    "site:reddit.com/r/shopify \"manual\" \"tracking\"",
+    "site:reddit.com/r/Notion automation manual workflow",
+    "site:reddit.com/r/ObsidianMD plugin workflow frustrated",
+    "site:reddit.com/r/NoCode integration pain automation",
+    "site:reddit.com/r/Zapier too expensive alternative",
+    "site:reddit.com/r/CustomerSuccess renewal tracking spreadsheet",
+    "site:reddit.com/r/socialmedia client approval content calendar"
+  ],
+  "theme_keywords": [
+    "pain",
+    "workflow",
+    "automation",
+    "AI",
+    "tool",
+    "alternative",
+    "frustrated",
+    "too expensive",
+    "manual",
+    "spreadsheet",
+    "copy paste",
+    "client",
+    "reminder",
+    "tracking",
+    "reporting",
+    "intake",
+    "approval",
+    "follow up"
+  ],
+  "exclude_patterns": [
+    "meme",
+    "joke",
+    "giveaway",
+    "self promotion",
+    "show off",
+    "hiring",
+    "job application",
+    "homework",
+    "politics-only",
+    "pure entertainment",
+    "medical diagnosis",
+    "legal conclusion"
+  ],
+  "manual_links": []
+}

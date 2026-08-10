@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reddit Opportunity Radar Candidate",
+  "type": "object",
+  "required": [
+    "title",
+    "url",
+    "subreddit",
+    "text",
+    "source",
+    "channel",
+    "batch_id",
+    "collected_at",
+    "review_status",
+    "access_status",
+    "score",
+    "comments"
+  ],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "url": {
+      "type": "string",
+      "pattern": "^https://www\\.reddit\\.com/r/[^/]+/comments/[^/]+(?:/.*)?$"
+    },
+    "subreddit": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "maxLength": 500},
+    "source": {"type": "string", "minLength": 1},
+    "channel": {"type": "string", "minLength": 1},
+    "original_query": {"type": "string"},
+    "discovery_method": {"type": "string"},
+    "batch_id": {"type": "string", "minLength": 1},
+    "collected_at": {"type": "string", "format": "date-time"},
+    "review_status": {
+      "type": "string",
+      "enum": ["pending", "reviewed", "unavailable", "rejected"]
+    },
+    "access_status": {
+      "type": "string",
+      "enum": ["accessible", "unavailable", "restricted", "unknown"]
+    },
+    "score": {"type": ["integer", "null"]},
+    "comments": {"type": ["integer", "null"]},
+    "created_at": {"type": ["string", "null"], "format": "date-time"},
+    "provenance_complete": {
+      "type": "boolean",
+      "readOnly": true,
+      "description": "Computed by normalization from explicit provenance fields; input values are ignored."
+    }
+  },
+  "anyOf": [
+    {"required": ["original_query"]},
+    {"required": ["discovery_method"]}
+  ],
+  "additionalProperties": true
+}

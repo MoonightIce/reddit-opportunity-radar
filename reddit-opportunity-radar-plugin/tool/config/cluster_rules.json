@@ -1,0 +1,31 @@
+{
+  "persona_aliases": {},
+  "workflow_tags": {
+    "client_follow_up": ["follow up", "follow-up", "followup", "lead follow-up", "client reminder"],
+    "document_chasing": ["document", "documents", "receipt", "receipts", "statement", "statements"],
+    "invoicing": ["invoice", "invoicing", "billing", "payment reminder"],
+    "reporting": ["reporting", "report", "dashboard", "metrics", "analytics"],
+    "inventory": ["inventory", "stockout", "stock", "sku"],
+    "order_tracking": ["order tracking", "orders", "fulfillment", "shipment", "shipping"],
+    "content_approval": ["content approval", "approve content", "client approval", "review content"],
+    "scheduling": ["schedule", "scheduling", "appointment", "calendar", "booking"],
+    "intake": ["intake", "onboarding", "application form", "client intake"]
+  },
+  "workflow_priority": {
+    "client_follow_up": 100,
+    "document_chasing": 90,
+    "invoicing": 80,
+    "reporting": 70,
+    "inventory": 60,
+    "order_tracking": 50,
+    "content_approval": 40,
+    "scheduling": 30,
+    "intake": 20
+  },
+  "problem_tags": {
+    "time_waste": ["waste of time", "time-consuming", "hours every", "copy paste", "manual"],
+    "tool_dissatisfaction": ["too expensive", "bloated", "overkill", "clunky", "missing feature", "doesn't work"],
+    "visibility_gap": ["lose track", "can't see", "no visibility", "status update"],
+    "coordination_gap": ["handoff", "chasing", "waiting for", "approval delay"]
+  }
+}

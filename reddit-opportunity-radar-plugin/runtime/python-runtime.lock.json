@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "reddit-opportunity-radar.runtime/v1",
+  "kind": "managed-python-venv",
+  "python": ">=3.11,<3.12",
+  "dependencies": [],
+  "provisioning": "host-managed",
+  "executableRef": "workbench-runtime://reddit-opportunity-radar/python-3.11"
+}

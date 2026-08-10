@@ -1,0 +1,106 @@
+{
+  "weights": {
+    "pain_intensity": 3,
+    "frequency": 2,
+    "alternative_dissatisfaction": 2,
+    "paying_signal": 2,
+    "feasibility": 2,
+    "niche_focus": 1,
+    "evidence_quality": 2,
+    "workflow_signal": 1,
+    "urgency": 2,
+    "negative_filter": -3
+  },
+  "thresholds": {
+    "review_now": 10,
+    "watch": 6,
+    "ignore_below": 6
+  },
+  "keywords": {
+    "pain_intensity": [
+      "hate",
+      "frustrated",
+      "annoying",
+      "pain",
+      "struggle",
+      "nightmare",
+      "waste of time",
+      "burned out",
+      "drives me crazy",
+      "so tired of"
+    ],
+    "alternative_dissatisfaction": [
+      "too expensive",
+      "bloated",
+      "overkill",
+      "bad ux",
+      "doesn't work",
+      "alternative",
+      "clunky",
+      "missing feature",
+      "switching from"
+    ],
+    "paying_signal": [
+      "pay for",
+      "paid",
+      "subscription",
+      "worth it",
+      "budget",
+      "invoice",
+      "pricing",
+      "refund",
+      "charge"
+    ],
+    "feasibility": [
+      "spreadsheet",
+      "template",
+      "checklist",
+      "dashboard",
+      "reminder",
+      "form",
+      "automation"
+    ],
+    "niche_focus": [
+      "client",
+      "customer",
+      "practice",
+      "seller",
+      "merchant",
+      "teacher",
+      "agent",
+      "bookkeeper",
+      "therapist"
+    ],
+    "workflow_signal": [
+      "spreadsheet",
+      "manual",
+      "copy paste",
+      "tracking",
+      "reminder",
+      "client",
+      "report",
+      "approval",
+      "intake",
+      "follow up",
+      "status update"
+    ],
+    "urgency": [
+      "asap",
+      "urgent",
+      "deadline",
+      "every week",
+      "every month",
+      "daily",
+      "constantly"
+    ],
+    "negative_filter": [
+      "meme",
+      "giveaway",
+      "homework",
+      "hiring",
+      "resume",
+      "joke",
+      "self promotion"
+    ]
+  }
+}
