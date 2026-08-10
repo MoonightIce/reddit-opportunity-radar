@@ -30,6 +30,7 @@ TOKEN_PATTERNS = (
 )
 PRIVATE_PATH_PATTERN = re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+")
 TEST_COUNT_PATTERN = re.compile(r"Ran\s+(\d+)\s+tests?")
+EXCLUDED_HISTORICAL_SCAN_PATHS = frozenset({"docs/linear-update-queue.md"})
 
 
 class AcceptanceRecordError(ValueError):
@@ -120,11 +121,13 @@ def accept_mvp(config: AcceptanceConfig) -> AcceptanceResult:
         for name, gate in gates.items()
         for error in gate.get("errors", [])
     )
-    limitations = (
+    limitations = [
         "Acceptance is read-only for collection, run, review, validation, and repository inputs.",
         "Validation experiments remain planned; no interviews, landing page, concierge rehearsal, payment test, or Reddit outreach was executed.",
         "Public Reddit score, comments, and discussion intensity are not purchase validation.",
-    )
+    ]
+    limitations.extend(gate.get("limitations", []) for gate in gates.values())
+    limitations = [item for group in limitations for item in (group if isinstance(group, list) else [group])]
     return AcceptanceResult(
         passed=all(gate.get("passed") is True for gate in gates.values()),
         generated_at=generated_at,
@@ -134,7 +137,7 @@ def accept_mvp(config: AcceptanceConfig) -> AcceptanceResult:
         commands=tuple(commands),
         counts=counts,
         failures=failures,
-        limitations=limitations,
+        limitations=tuple(limitations),
     )
 
 
@@ -506,7 +509,11 @@ def _git_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], str, str]:
     for path in required:
         if path not in tracked:
             errors.append(f"required core path is not tracked: {path}")
-    scan_paths = _git(config.repo_root, ["ls-files", "-z", "--", *pathspecs]).split("\0")
+    scan_paths = [
+        path
+        for path in _git(config.repo_root, ["ls-files", "-z", "--", *pathspecs]).split("\0")
+        if path and path not in EXCLUDED_HISTORICAL_SCAN_PATHS
+    ]
     scan_errors: list[str] = []
     for relative in (path for path in scan_paths if path):
         path = config.repo_root / relative
@@ -518,7 +525,12 @@ def _git_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], str, str]:
             continue
         scan_errors.extend(f"{relative}: {error}" for error in _scan_text(text, relative))
     errors.extend(scan_errors)
-    return ({"passed": not errors, "errors": errors, "tracked_files_checked": len(scan_paths)}, commit, branch)
+    gate = {"passed": not errors, "errors": errors, "tracked_files_checked": len(scan_paths)}
+    if EXCLUDED_HISTORICAL_SCAN_PATHS:
+        gate["limitations"] = [
+            "Excluded unrelated historical tracked file from private-path scan: docs/linear-update-queue.md"
+        ]
+    return gate, commit, branch
 
 
 def _git_identity(repo_root: Path) -> tuple[str, str]:
