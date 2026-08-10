@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "generated_at": "2026-08-10T09:10:18.480730+00:00",
+  "branch": "codex/reddit-radar-mvp",
+  "implementation_commit": "c19da35bd45d1311d1568af6dd8e04bd940db76a",
+  "gates": {
+    "collection": {
+      "passed": true,
+      "counts": {
+        "rows": 80,
+        "subreddits": 5,
+        "unique_canonical_urls": 80
+      }
+    },
+    "run": {
+      "passed": true,
+      "counts": {
+        "normalized": 80,
+        "scored": 80,
+        "clusters": 18,
+        "cards": 10
+      }
+    },
+    "review": {
+      "passed": true,
+      "counts": {
+        "cards": 10,
+        "decisions": 10,
+        "observations": 6,
+        "selected": 2
+      },
+      "selected_card_ids": [
+        "card-84bdaeffe3db",
+        "card-f4e6f1ed0402"
+      ]
+    },
+    "validation": {
+      "passed": true,
+      "pack_count": 2,
+      "selected_card_ids": [
+        "card-84bdaeffe3db",
+        "card-f4e6f1ed0402"
+      ]
+    },
+    "python": {
+      "passed": true,
+      "command": "python3.11 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "test_count": 86
+    },
+    "git": {
+      "passed": true,
+      "tracked_files_checked": 79
+    }
+  },
+  "counts": {
+    "collection_rows": 80,
+    "collection_subreddits": 5,
+    "collection_unique_urls": 80,
+    "normalized_count": 80,
+    "scored_count": 80,
+    "cluster_count": 18,
+    "card_count": 10,
+    "review_cards": 10,
+    "review_decisions": 10,
+    "review_observations": 6,
+    "selected_card_count": 2,
+    "validation_pack_count": 2,
+    "validation_selected_count": 2
+  },
+  "failures": [],
+  "limitations": [
+    "Acceptance is read-only for collection, run, review, validation, and repository inputs.",
+    "Validation experiments remain planned; no interviews, landing page, concierge rehearsal, payment test, or Reddit outreach was executed.",
+    "Public Reddit score, comments, and discussion intensity are not purchase validation.",
+    "Excluded unrelated historical tracked file from private-path scan: docs/linear-update-queue.md"
+  ]
+}
