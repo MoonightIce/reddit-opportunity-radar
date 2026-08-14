@@ -192,28 +192,41 @@ class WorkbenchAdapterTest(unittest.TestCase):
         # buildFixedArgv -> spawnFixedProcess -> real `python -m
         # src.reddit_radar.cli run-mvp` -> real domain-Gate + artifact-digest
         # validation -> a real process-jsonl result event) -- not a mock.
+        #
+        # input_root and output_root are deliberately TWO SEPARATE
+        # directories, matching the real host's materialized-projection
+        # contract (stage-projection.mjs): request.inputBindings.<name> is a
+        # read-only copy of only what manifest.json's projectionPolicy
+        # declares for this stage, and request.bindings.<name> is a fresh,
+        # empty tree for this invocation's own new output -- the host never
+        # hands the adapter one shared directory for both. A prior version
+        # of this test used a single shared directory and would not have
+        # caught the real bug this was written to catch.
         with tempfile.TemporaryDirectory() as tmpdir:
-            history_root = Path(tmpdir) / "history"
+            input_root = Path(tmpdir) / "inputs"
+            output_root = Path(tmpdir) / "outputs"
+            output_root.mkdir()
             # Must match request_payload()'s default input.batchId exactly --
             # buildFixedArgv derives the CLI's --batch-id from the request, and
             # the CSV rows' own batch_id column must agree with it too (the
             # domain CLI itself rejects a row whose batch_id doesn't match).
             batch_id = "batch-001"
-            collection_dir = history_root / "batches" / batch_id / "collection"
+            collection_dir = input_root / "batches" / batch_id / "collection"
             collection_dir.mkdir(parents=True)
             write_candidates_csv(collection_dir / "candidates.csv", synthetic_candidate_rows(batch_id))
 
             payload = request_payload(
-                bindings={"history": str(history_root)},
+                bindings={"history": str(output_root)},
+                inputBindings={"history": str(input_root)},
                 projection={
                     "schemaVersion": "workbench.materialized-projection/v1",
-                    "inputs": {},
-                    "outputs": {"history": str(history_root)},
+                    "inputs": {"history": str(input_root)},
+                    "outputs": {"history": str(output_root)},
                 },
                 sandbox={
                     "inputRoot": str(Path(tmpdir) / "sandbox-inputs"),
                     "outputRoot": str(Path(tmpdir) / "sandbox-outputs"),
-                    "outputRoots": {"history": str(history_root)},
+                    "outputRoots": {"history": str(output_root)},
                 },
             )
             completed = run_adapter(json.dumps(payload) + "\n")
@@ -233,7 +246,7 @@ class WorkbenchAdapterTest(unittest.TestCase):
                 self.assertRegex(artifact["artifactId"], r"^[A-Za-z0-9._:@/-]{1,240}$")
                 self.assertRegex(artifact["bindingId"], r"^binding_[a-f0-9]{24,64}$")
                 self.assertRegex(artifact["digest"], r"^[0-9a-f]{64}$")
-                target = history_root / "batches" / batch_id / "run" / artifact["relativePath"]
+                target = output_root / "batches" / batch_id / "run" / artifact["relativePath"]
                 self.assertEqual(target.stat().st_size, artifact["size"])
             # Bare hex, matching the real host's own resultDigest(event.result).
             self.assertRegex(result_event["resultDigest"], r"^[0-9a-f]{64}$")
@@ -264,11 +277,14 @@ class WorkbenchAdapterTest(unittest.TestCase):
         self.assertEqual(events[0]["code"], "RADAR_BINDING_INVALID")
 
     def test_fixed_analysis_argv_is_derived_from_trusted_context(self) -> None:
+        # inputRoot/outputRoot are deliberately two different directories --
+        # matching the real host's materialized-projection contract, which
+        # never hands the adapter one shared directory for both.
         script = """
 import { buildFixedArgv } from './reddit-opportunity-radar-plugin/adapter/commands.mjs';
 const result = buildFixedArgv(
   {kind: 'run-analysis', batchId: 'batch-001', limit: 10, requireRealData: true},
-  {pluginRoot: '/plugin', historyRoot: '/history', pythonExecutable: '/runtime/python'}
+  {pluginRoot: '/plugin', inputRoot: '/inputs', outputRoot: '/outputs', pythonExecutable: '/runtime/python'}
 );
 process.stdout.write(JSON.stringify(result));
 """
@@ -291,11 +307,11 @@ process.stdout.write(JSON.stringify(result));
                 "src.reddit_radar.cli",
                 "run-mvp",
                 "--input",
-                "/history/batches/batch-001/collection/candidates.csv",
+                "/inputs/batches/batch-001/collection/candidates.csv",
                 "--batch-id",
                 "batch-001",
                 "--output-dir",
-                "/history/batches/batch-001/run",
+                "/outputs/batches/batch-001/run",
                 "--limit",
                 "10",
                 "--require-real-data",
@@ -317,7 +333,7 @@ process.stdout.write(JSON.stringify(result));
     def test_review_and_validation_argv_are_fixed_and_acceptance_stays_blocked(self) -> None:
         script = """
 import { buildFixedArgv } from './reddit-opportunity-radar-plugin/adapter/commands.mjs';
-const context = {pluginRoot: '/plugin', historyRoot: '/history', pythonExecutable: '/runtime/python'};
+const context = {pluginRoot: '/plugin', inputRoot: '/inputs', outputRoot: '/outputs', pythonExecutable: '/runtime/python'};
 const review = buildFixedArgv({kind: 'validate-review', batchId: 'batch-001', expectedRunDigest: 'sha256:' + 'a'.repeat(64), decisions: [], observations: []}, context);
 const validation = buildFixedArgv({kind: 'prepare-validation', batchId: 'batch-001', expectedReviewDigest: 'sha256:' + 'b'.repeat(64)}, context);
 let blocked;
@@ -341,13 +357,13 @@ process.stdout.write(JSON.stringify({review: review.argv, validation: validation
                 "src.reddit_radar.cli",
                 "review-decisions-validate",
                 "--cards",
-                "/history/batches/batch-001/run/opportunity_cards.json",
+                "/inputs/batches/batch-001/run/opportunity_cards.json",
                 "--decisions",
-                "/history/batches/batch-001/inputs/review/decisions.json",
+                "/inputs/batches/batch-001/inputs/review/decisions.json",
                 "--observations",
-                "/history/batches/batch-001/inputs/review/observations.json",
+                "/inputs/batches/batch-001/inputs/review/observations.json",
                 "--output-dir",
-                "/history/batches/batch-001/review",
+                "/outputs/batches/batch-001/review",
             ],
         )
         self.assertEqual(
@@ -357,13 +373,13 @@ process.stdout.write(JSON.stringify({review: review.argv, validation: validation
                 "src.reddit_radar.cli",
                 "prepare-validation",
                 "--cards",
-                "/history/batches/batch-001/run/opportunity_cards.json",
+                "/inputs/batches/batch-001/run/opportunity_cards.json",
                 "--decisions",
-                "/history/batches/batch-001/review/review-decisions.json",
+                "/inputs/batches/batch-001/review/review-decisions.json",
                 "--review-summary",
-                "/history/batches/batch-001/review/review-summary.json",
+                "/inputs/batches/batch-001/review/review-summary.json",
                 "--output-dir",
-                "/history/batches/batch-001/validation",
+                "/outputs/batches/batch-001/validation",
             ],
         )
         self.assertEqual(result["blocked"], "RADAR_PREREQUISITE_FAILED")
@@ -443,7 +459,7 @@ catch (error) {{ process.stdout.write(error.code); }}
 import { buildFixedArgv } from './reddit-opportunity-radar-plugin/adapter/commands.mjs';
 import { spawnFixedProcess } from './reddit-opportunity-radar-plugin/adapter/process-tree.mjs';
 let captured;
-const command = buildFixedArgv({kind: 'run-analysis', batchId: 'batch-001', limit: 10, requireRealData: true}, {pluginRoot: '/plugin', historyRoot: '/history', pythonExecutable: '/runtime/python'});
+const command = buildFixedArgv({kind: 'run-analysis', batchId: 'batch-001', limit: 10, requireRealData: true}, {pluginRoot: '/plugin', inputRoot: '/inputs', outputRoot: '/outputs', pythonExecutable: '/runtime/python'});
 spawnFixedProcess(
   command,
   {environment: {PATH: '/safe', REDDIT_BEARER_TOKEN: 'must-not-pass'}, spawnImpl: (...args) => { captured = args; return {pid: 42}; }}

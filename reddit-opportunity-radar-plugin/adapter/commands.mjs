@@ -246,10 +246,21 @@ function commandEnvelope(executable, argv, cwd) {
   };
 }
 
+// inputRoot/outputRoot are deliberately separate roots, not one shared
+// historyRoot: the real Workbench host's materialized-projection contract
+// (stage-projection.mjs, always active for process-jsonl plugins) hands the
+// adapter two DIFFERENT directories per invocation -- inputRoot is a
+// read-only copy of only the files the manifest's projectionPolicy declares
+// for this stage, outputRoot is a fresh empty tree for this invocation's new
+// output. Passing a single directory for both (as an earlier version of
+// this file did) works only when the adapter is driven directly and bypasses
+// the host's own projection step -- it silently reads/writes the wrong
+// directory when driven through a real orchestrated job.
 export function buildFixedArgv(input, context) {
   validateInput(input);
   const pluginRoot = trustedAbsolutePath(context?.pluginRoot, "pluginRoot");
-  const historyRoot = trustedAbsolutePath(context?.historyRoot, "historyRoot");
+  const inputRoot = trustedAbsolutePath(context?.inputRoot, "inputRoot");
+  const outputRoot = trustedAbsolutePath(context?.outputRoot, "outputRoot");
   const pythonExecutable = trustedAbsolutePath(context?.pythonExecutable, "pythonExecutable");
   if (input.kind === "run-acceptance" || input.kind === "inspect-history") {
     throw new AdapterError(
@@ -258,7 +269,8 @@ export function buildFixedArgv(input, context) {
     );
   }
   const batchId = input.batchId;
-  const batch = batchDirectory(historyRoot, batchId);
+  const inputBatch = batchDirectory(inputRoot, batchId);
+  const outputBatch = batchDirectory(outputRoot, batchId);
   const cwd = path.join(pluginRoot, "tool");
   if (input.kind === "run-analysis") {
     return commandEnvelope(
@@ -273,11 +285,11 @@ export function buildFixedArgv(input, context) {
         "src.reddit_radar.cli",
         "run-mvp",
         "--input",
-        path.join(batch, "collection", "candidates.csv"),
+        path.join(inputBatch, "collection", "candidates.csv"),
         "--batch-id",
         batchId,
         "--output-dir",
-        path.join(batch, "run"),
+        path.join(outputBatch, "run"),
         "--limit",
         String(input.limit ?? 10),
         "--require-real-data",
@@ -305,13 +317,13 @@ export function buildFixedArgv(input, context) {
         "src.reddit_radar.cli",
         "review-decisions-validate",
         "--cards",
-        path.join(batch, "run", "opportunity_cards.json"),
+        path.join(inputBatch, "run", "opportunity_cards.json"),
         "--decisions",
-        path.join(batch, "inputs", "review", "decisions.json"),
+        path.join(inputBatch, "inputs", "review", "decisions.json"),
         "--observations",
-        path.join(batch, "inputs", "review", "observations.json"),
+        path.join(inputBatch, "inputs", "review", "observations.json"),
         "--output-dir",
-        path.join(batch, "review"),
+        path.join(outputBatch, "review"),
       ],
       cwd,
     );
@@ -324,13 +336,13 @@ export function buildFixedArgv(input, context) {
         "src.reddit_radar.cli",
         "prepare-validation",
         "--cards",
-        path.join(batch, "run", "opportunity_cards.json"),
+        path.join(inputBatch, "run", "opportunity_cards.json"),
         "--decisions",
-        path.join(batch, "review", "review-decisions.json"),
+        path.join(inputBatch, "review", "review-decisions.json"),
         "--review-summary",
-        path.join(batch, "review", "review-summary.json"),
+        path.join(inputBatch, "review", "review-summary.json"),
         "--output-dir",
-        path.join(batch, "validation"),
+        path.join(outputBatch, "validation"),
       ],
       cwd,
     );

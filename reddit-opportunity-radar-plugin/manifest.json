@@ -10,7 +10,15 @@
       "name": "tool.job.start",
       "longRunning": true,
       "commands": ["radar.run-analysis"],
-      "inputSchema": "schemas/tool-command.schema.json"
+      "inputSchema": "schemas/tool-command.schema.json",
+      "projectionPolicy": {
+        "stages": {
+          "analysis": {
+            "inputs": { "history": ["batches/*/collection/**"] },
+            "outputs": { "history": ["batches/*/run/**"] }
+          }
+        }
+      }
     },
     {
       "name": "tool.job.continue",

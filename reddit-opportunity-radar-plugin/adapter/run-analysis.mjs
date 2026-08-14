@@ -48,9 +48,25 @@ function buildArtifactRef(root, relativePath, bindingId) {
 // review-decisions-validate / prepare-validation / run-acceptance stay
 // exactly as blocked as they were before this file existed -- this is a
 // deliberately narrow first slice, not a general dispatcher.
+//
+// request.bindings.history and request.inputBindings.history are TWO
+// DIFFERENT directories under the real host's materialized-projection
+// contract (stage-projection.mjs) -- inputBindings is a read-only copy of
+// only what manifest.json's projectionPolicy declares as this stage's
+// inputs (batches/*/collection/**), bindings is a fresh empty tree for this
+// invocation's own new output (batches/*/run/**). An earlier version of
+// this file read/wrote a single "historyRoot" for both, which only worked
+// when the adapter was driven directly (bypassing real materialization) --
+// verified empirically to fail (missing candidates.csv) through a real
+// orchestrated job, since the real inputBindings/bindings are never the
+// same directory.
 export async function runAnalysis(request, { pluginRoot }) {
-  const historyRoot = request.bindings?.history;
-  if (typeof historyRoot !== "string" || historyRoot.length === 0) {
+  const inputRoot = request.inputBindings?.history;
+  if (typeof inputRoot !== "string" || inputRoot.length === 0) {
+    throw new AdapterError("RADAR_BINDING_INVALID", "a 'history' inputBindings entry is required for run-analysis");
+  }
+  const outputRoot = request.bindings?.history;
+  if (typeof outputRoot !== "string" || outputRoot.length === 0) {
     throw new AdapterError("RADAR_BINDING_INVALID", "a 'history' binding is required for run-analysis");
   }
   const bindingId = request.bindingRefs?.history;
@@ -58,7 +74,7 @@ export async function runAnalysis(request, { pluginRoot }) {
     throw new AdapterError("RADAR_BINDING_INVALID", "a 'history' bindingRefs entry is required for run-analysis");
   }
   const pythonExecutable = resolvePython311();
-  const command = buildFixedArgv(request.input, { pluginRoot, historyRoot, pythonExecutable });
+  const command = buildFixedArgv(request.input, { pluginRoot, inputRoot, outputRoot, pythonExecutable });
   const child = spawnFixedProcess(command);
   const { code, signal } = await waitForExit(child);
   if (code !== 0 || signal) {
@@ -68,7 +84,7 @@ export async function runAnalysis(request, { pluginRoot }) {
     // safe, and the exit code alone is enough to fail the stage closed.
     throw new AdapterError("RADAR_GATE_FAILED", `run-mvp did not complete successfully (exit ${code ?? `signal ${signal}`})`);
   }
-  const batchDir = path.join(historyRoot, "batches", request.input.batchId);
+  const batchDir = path.join(outputRoot, "batches", request.input.batchId);
   const runDir = path.join(batchDir, "run");
   let receipt;
   try {
