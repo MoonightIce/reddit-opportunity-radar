@@ -5,7 +5,16 @@ import { AdapterError } from "./errors.mjs";
 const BATCH_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const DIGEST = /^sha256:[0-9a-f]{64}$/;
-const BINDING_REFERENCE = /^binding:[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/;
+// The real Workbench host's process-jsonl invoke request carries per-binding
+// values as real resolved (sandboxed/materialized) absolute paths -- not an
+// opaque "binding:xxx" reference string. The opaque bindingId itself travels
+// separately in `bindingRefs`, matching tool-contract.mjs's
+// validateToolRequest (Obsidian repo, src/manager/tool-contract.mjs). This
+// package was originally built without checking that against the real host,
+// so PATH_VALUE replaces the old BINDING_REFERENCE opaque-prefix format.
+const PATH_VALUE_MAX_LENGTH = 4096;
+const BINDING_ID = /^binding_[a-f0-9]{24,64}$/;
+const BINDING_NAME = /^[A-Za-z0-9._-]{1,128}$/;
 export const FIXED_COMMAND = Symbol("reddit-opportunity-radar.fixed-command");
 const REQUEST_KEYS = [
   "schemaVersion",
@@ -16,6 +25,17 @@ const REQUEST_KEYS = [
   "command",
   "input",
   "bindings",
+  // Every real process-jsonl plugin currently gets requiresMaterializedProjection
+  // forced true by the host (runtime-port.mjs), so bindingRefs/inputBindings/
+  // projection/sandbox are always present on a real invoke request, not just
+  // conditionally for a "materialized-sandbox-v1" opt-in. All four must be
+  // accepted (their own internal shape is not validated by the real host's
+  // own wire schema either -- see tool-contract.mjs's validateToolRequest,
+  // which passes them through unvalidated).
+  "bindingRefs",
+  "inputBindings",
+  "projection",
+  "sandbox",
   "authority",
 ];
 
@@ -106,16 +126,55 @@ function validateInput(input) {
   return input;
 }
 
-function validateBindings(bindings) {
-  if (!isRecord(bindings) || Object.keys(bindings).length === 0) {
-    throw new AdapterError("RADAR_BINDING_INVALID", "opaque binding references are required");
+function validatePathMap(value, label, { required = true } = {}) {
+  if (value === undefined) {
+    if (required) throw new AdapterError("RADAR_BINDING_INVALID", `${label} is required`);
+    return value;
   }
-  for (const [key, value] of Object.entries(bindings)) {
-    if (typeof key !== "string" || typeof value !== "string" || !BINDING_REFERENCE.test(value)) {
-      throw new AdapterError("RADAR_BINDING_INVALID", "opaque binding reference is invalid");
+  if (!isRecord(value) || (required && Object.keys(value).length === 0)) {
+    throw new AdapterError("RADAR_BINDING_INVALID", `${label} must be a non-empty object`);
+  }
+  for (const [key, path] of Object.entries(value)) {
+    if (!BINDING_NAME.test(key) || typeof path !== "string" || path.length === 0 || path.length > PATH_VALUE_MAX_LENGTH || path.includes("\0")) {
+      throw new AdapterError("RADAR_BINDING_INVALID", `${label} contains an invalid entry`);
     }
   }
-  return bindings;
+  return value;
+}
+
+function validateBindings(bindings) {
+  return validatePathMap(bindings, "bindings", { required: true });
+}
+
+function validateInputBindings(inputBindings) {
+  return validatePathMap(inputBindings, "inputBindings", { required: false });
+}
+
+function validateBindingRefs(bindingRefs) {
+  if (bindingRefs === undefined) return bindingRefs;
+  if (!isRecord(bindingRefs)) {
+    throw new AdapterError("RADAR_BINDING_INVALID", "bindingRefs must be an object");
+  }
+  for (const [key, value] of Object.entries(bindingRefs)) {
+    if (!BINDING_NAME.test(key) || typeof value !== "string" || !BINDING_ID.test(value)) {
+      throw new AdapterError("RADAR_BINDING_INVALID", "bindingRefs contains an invalid entry");
+    }
+  }
+  return bindingRefs;
+}
+
+// projection/sandbox are host-internal materialized-projection bookkeeping
+// (see stage-projection.mjs / tool-job-orchestrator.mjs in the Obsidian
+// repo). The real host's own wire schema does not validate their internal
+// shape either -- only that, when present, they are plain objects -- since
+// this package does not currently consume them directly (run-analysis reads
+// its input/output directories from `bindings`/`inputBindings` by name).
+function validatePlainObject(value, label) {
+  if (value === undefined) return value;
+  if (!isRecord(value)) {
+    throw new AdapterError("RADAR_REQUEST_INVALID", `${label} must be an object`);
+  }
+  return value;
 }
 
 export function validateProcessRequest(request) {
@@ -146,6 +205,10 @@ export function validateProcessRequest(request) {
     throw new AdapterError("RADAR_COMMAND_FORBIDDEN", "command and input kind do not match");
   }
   validateBindings(request.bindings);
+  validateInputBindings(request.inputBindings);
+  validateBindingRefs(request.bindingRefs);
+  validatePlainObject(request.projection, "projection");
+  validatePlainObject(request.sandbox, "sandbox");
   exactKeys(request.authority, ["confirmed"], "authority");
   if (request.authority.confirmed !== true) {
     throw new AdapterError("RADAR_AUTHORITY_REQUIRED", "explicit authority confirmation is required");
@@ -201,6 +264,11 @@ export function buildFixedArgv(input, context) {
     return commandEnvelope(
       pythonExecutable,
       [
+        // -B: never write __pycache__/*.pyc into the vendored tool/
+        // snapshot. This package's own package-digest walk already
+        // excludes __pycache__, but nothing else should be able to leave
+        // build artifacts inside a plugin package tree either.
+        "-B",
         "-m",
         "src.reddit_radar.cli",
         "run-mvp",

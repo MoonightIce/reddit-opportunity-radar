@@ -34,23 +34,41 @@ function validateRelativePath(relativePath) {
   }
 }
 
+// Matches the real Workbench host's artifact ref shape (Obsidian repo,
+// history-projection.mjs's normalizeArtifact / artifact-gateway.mjs):
+// {artifactId, bindingId, relativePath, digest (bare hex, no "sha256:"
+// prefix), size, format, mime}. This package originally invented its own
+// {relativePath, sha256, size, mime, schemaVersion} shape without checking
+// against the real host -- artifactId/bindingId were missing entirely and
+// digest used the wrong field name/prefix, which would have made every real
+// artifact ref fail host-side validation.
+const ARTIFACT_ID = /^[A-Za-z0-9._:@/-]{1,240}$/;
+const BINDING_ID = /^binding_[a-f0-9]{24,64}$/;
+const DIGEST_HEX = /^[0-9a-f]{64}$/;
+
 function validateRefShape(ref) {
   if (ref === null || typeof ref !== "object" || Array.isArray(ref)) {
     reject("RADAR_ARTIFACT_SCHEMA_INVALID", "artifact reference must be an object");
   }
-  for (const key of ["relativePath", "sha256", "size", "mime", "schemaVersion"]) {
+  for (const key of ["artifactId", "bindingId", "relativePath", "digest", "size", "mime"]) {
     if (!(key in ref)) {
       reject("RADAR_ARTIFACT_SCHEMA_INVALID", "artifact reference is incomplete");
     }
   }
+  if (typeof ref.artifactId !== "string" || !ARTIFACT_ID.test(ref.artifactId)) {
+    reject("RADAR_ARTIFACT_SCHEMA_INVALID", "artifactId is invalid");
+  }
+  if (typeof ref.bindingId !== "string" || !BINDING_ID.test(ref.bindingId)) {
+    reject("RADAR_ARTIFACT_SCHEMA_INVALID", "bindingId is invalid");
+  }
   validateRelativePath(ref.relativePath);
-  if (typeof ref.sha256 !== "string" || !/^sha256:[0-9a-f]{64}$/.test(ref.sha256)) {
+  if (typeof ref.digest !== "string" || !DIGEST_HEX.test(ref.digest)) {
     reject("RADAR_ARTIFACT_SCHEMA_INVALID", "artifact digest is invalid");
   }
   if (!Number.isInteger(ref.size) || ref.size < 0 || ref.size > MAX_ARTIFACT_BYTES) {
     reject("RADAR_ARTIFACT_SCHEMA_INVALID", "artifact size is invalid");
   }
-  if (typeof ref.mime !== "string" || typeof ref.schemaVersion !== "string" || ref.schemaVersion.length === 0) {
+  if (typeof ref.mime !== "string") {
     reject("RADAR_ARTIFACT_SCHEMA_INVALID", "artifact metadata is invalid");
   }
   const expectedMime = ALLOWED_MIME.get(path.extname(ref.relativePath).toLowerCase());
@@ -134,8 +152,8 @@ export function validateArtifacts(root, artifactRefs) {
       }
       const bytes = fs.readFileSync(target);
       scanContent(bytes);
-      const actual = `sha256:${crypto.createHash("sha256").update(bytes).digest("hex")}`;
-      if (actual !== ref.sha256) {
+      const actual = crypto.createHash("sha256").update(bytes).digest("hex");
+      if (actual !== ref.digest) {
         reject("RADAR_RESULT_DIGEST_MISMATCH", "artifact digest does not match its receipt");
       }
       if (ref.mime === "application/json") {

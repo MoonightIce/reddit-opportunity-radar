@@ -2,10 +2,13 @@
 
 import {AdapterError, isAdapterError} from "../adapter/errors.mjs";
 import {buildProbe, DEFAULT_PACKAGE_ROOT} from "../adapter/doctor.mjs";
+import {runAnalysis} from "../adapter/run-analysis.mjs";
+import {resolvePython311} from "../adapter/runtime.mjs";
 import {
   acceptedEvent,
   errorEvent,
   parseSingleRequest,
+  resultEvent,
   writeEvent,
 } from "../adapter/protocol.mjs";
 
@@ -26,9 +29,23 @@ function blockedUntilHostContract() {
   );
 }
 
+// Only run-analysis is wired to real execution in this first implementation
+// slice. review-decisions-validate / prepare-validation / run-acceptance /
+// inspect-history stay exactly as blocked as before -- this is a
+// deliberately narrow slice, not a general dispatcher, per the design doc's
+// own "implementation should not start as one undifferentiated effort".
+async function runtimeProvisionedForProbe() {
+  try {
+    resolvePython311();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function main() {
   if (process.argv.length === 3 && process.argv[2] === "--workbench-probe") {
-    writeEvent(buildProbe({packageRoot: PACKAGE_ROOT, runtimeProvisioned: false}));
+    writeEvent(buildProbe({packageRoot: PACKAGE_ROOT, runtimeProvisioned: await runtimeProvisionedForProbe()}));
     return 0;
   }
   if (process.argv.length !== 2) {
@@ -47,9 +64,14 @@ async function main() {
         "this command remains blocked until host contracts are frozen",
       );
     }
-    // Binding resolution, RuntimeProvisioner and host Gate ordering are deliberately not
-    // implemented here. This local P0 binary must fail closed before it can run Python.
-    throw blockedUntilHostContract();
+    if (request.command !== "radar.run-analysis") {
+      // validate-review / prepare-validation are not wired to real
+      // execution in this first slice -- exactly as blocked as before.
+      throw blockedUntilHostContract();
+    }
+    const {result, artifacts} = await runAnalysis(request, {pluginRoot: PACKAGE_ROOT});
+    writeEvent(resultEvent(request, result, artifacts));
+    return 0;
   } catch (error) {
     writeEvent(errorEvent(error, request));
     return 0;

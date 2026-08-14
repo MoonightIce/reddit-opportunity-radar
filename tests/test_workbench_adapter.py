@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -11,9 +13,81 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "reddit-opportunity-radar-plugin"
 ADAPTER = PLUGIN / "bin" / "radar-adapter.mjs"
+CSV_FIELDS = [
+    "title", "url", "subreddit", "text", "source", "channel", "original_query",
+    "discovery_method", "batch_id", "collected_at", "review_status",
+    "access_status", "score", "comments", "created_at",
+]
+
+
+def real_python311() -> str | None:
+    """A real, already-installed system Python 3.11 -- not this package's own
+    resolvePython311() (this must stay an independent check, or a bug in the
+    resolver could make itself invisible by skipping every test that would
+    catch it)."""
+    for candidate in (shutil.which("python3.11"), "/opt/homebrew/bin/python3.11", "/usr/local/bin/python3.11"):
+        if candidate and Path(candidate).exists():
+            return candidate
+    return None
+
+
+def synthetic_candidate_rows(batch_id: str, count: int = 80) -> list[dict]:
+    """Extends tests/test_pipeline.py's fixture_rows() pattern (already
+    proven to publish real opportunity cards through the real CLI) up to
+    `count` rows -- buildFixedArgv fixes --minimum-count/--maximum-count at
+    80/120, so a real run-analysis invocation needs at least 80 real,
+    distinct-URL candidates to pass the CLI's own Gate, not just 15."""
+    groups = [
+        ("bookkeeping", "Client document collection", "I collect client documents and receipts every month."),
+        ("freelance", "Invoice billing", "I manage invoices and billing after every project."),
+        ("shopify", "Inventory tracking", "I track inventory and stock manually before replenishment."),
+        ("EtsySellers", "Order shipments", "I track orders and shipments across a spreadsheet."),
+        ("marketing", "Content approval", "I wait for client approval before publishing content."),
+    ]
+    per_group = -(-count // len(groups))
+    rows = []
+    index = 0
+    for subreddit, title, summary in groups:
+        for member in range(per_group):
+            if len(rows) >= count:
+                break
+            index += 1
+            rows.append({
+                "title": f"{title} example {member}",
+                "url": f"https://reddit.com/r/{subreddit}/comments/{index:04x}/synthetic-thread/",
+                "subreddit": subreddit,
+                "text": summary,
+                "source": "synthetic-fixture",
+                "channel": "manual-import",
+                "original_query": title.lower(),
+                "discovery_method": "synthetic-fixture",
+                "batch_id": batch_id,
+                "collected_at": "2026-08-10T00:00:00+00:00",
+                "review_status": "reviewed",
+                "access_status": "accessible",
+                "score": 40 + member,
+                "comments": 8 + member,
+                "created_at": "2026-08-09T00:00:00+00:00",
+            })
+    return rows
+
+
+def write_candidates_csv(path: Path, rows: list[dict]) -> None:
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 def request_payload(**overrides: object) -> dict[str, object]:
+    # `bindings`/`inputBindings` carry the real host's resolved absolute paths
+    # (Obsidian repo tool-contract.mjs's validateToolRequest: any non-empty
+    # string up to 4096 chars, no "binding:" prefix format) -- the opaque
+    # bindingId travels separately in `bindingRefs`. Every real process-jsonl
+    # invoke request also currently includes `projection`/`sandbox` because
+    # the host forces requiresMaterializedProjection=true for all such
+    # plugins (runtime-port.mjs), not only ones opting into
+    # filesystemBoundary: 'materialized-sandbox-v1'.
     payload: dict[str, object] = {
         "schemaVersion": "workbench.process-request/v1",
         "requestId": "request-001",
@@ -28,8 +102,21 @@ def request_payload(**overrides: object) -> dict[str, object]:
             "requireRealData": True,
         },
         "bindings": {
-            "history": "binding:history/default",
-            "runtimeCache": "binding:runtime/default",
+            "history": "/history",
+        },
+        "bindingRefs": {
+            "history": "binding_" + "a" * 24,
+        },
+        "inputBindings": {},
+        "projection": {
+            "schemaVersion": "workbench.materialized-projection/v1",
+            "inputs": {},
+            "outputs": {"history": "/history"},
+        },
+        "sandbox": {
+            "inputRoot": "/sandbox/inputs",
+            "outputRoot": "/sandbox/outputs",
+            "outputRoots": {"history": "/history"},
         },
         "authority": {"confirmed": True},
     }
@@ -49,7 +136,12 @@ def run_adapter(stdin: str = "", *args: str) -> subprocess.CompletedProcess[str]
 
 
 class WorkbenchAdapterTest(unittest.TestCase):
-    def test_probe_is_read_only_and_reports_runtime_degraded_without_provisioning(self) -> None:
+    def test_probe_is_read_only_and_reports_runtime_readiness_honestly(self) -> None:
+        # The probe now really checks for a usable Python 3.11 (resolvePython311())
+        # instead of a hardcoded `runtimeProvisioned: false` -- it must report
+        # "ready" when this host actually has one (as this dev/test host does),
+        # and "degraded" only when it genuinely doesn't. Either way it must
+        # still be a read-only check.
         before = sorted(str(path.relative_to(PLUGIN)) for path in PLUGIN.rglob("*") if path.is_file()) if PLUGIN.exists() else []
         completed = run_adapter("", "--workbench-probe")
         after = sorted(str(path.relative_to(PLUGIN)) for path in PLUGIN.rglob("*") if path.is_file()) if PLUGIN.exists() else []
@@ -60,12 +152,31 @@ class WorkbenchAdapterTest(unittest.TestCase):
         lines = [line for line in completed.stdout.splitlines() if line.strip()]
         self.assertEqual(len(lines), 1)
         probe = json.loads(lines[0])
-        self.assertEqual(probe["status"], "degraded")
-        self.assertEqual(probe["code"], "RADAR_RUNTIME_PROVISION_REQUIRED")
         self.assertEqual(probe["protocolVersion"], "workbench.process-jsonl/v1")
+        if real_python311():
+            self.assertEqual(probe["status"], "ready")
+            self.assertNotIn("code", probe)
+        else:
+            self.assertEqual(probe["status"], "degraded")
+            self.assertEqual(probe["code"], "RADAR_RUNTIME_PROVISION_REQUIRED")
 
-    def test_valid_request_emits_accepted_then_safe_runtime_error(self) -> None:
-        completed = run_adapter(json.dumps(request_payload()) + "\n")
+    def test_still_blocked_command_emits_accepted_then_safe_runtime_error(self) -> None:
+        # review-decisions-validate / prepare-validation are not wired to
+        # real execution in this first slice -- run-analysis is the only
+        # command that now actually runs (see
+        # test_real_run_analysis_executes_python_and_emits_a_waiting_result).
+        payload = request_payload(
+            command="radar.validate-review",
+            capability="tool.job.continue",
+            input={
+                "kind": "validate-review",
+                "batchId": "batch-001",
+                "expectedRunDigest": "sha256:" + "a" * 64,
+                "decisions": [],
+                "observations": [],
+            },
+        )
+        completed = run_adapter(json.dumps(payload) + "\n")
 
         self.assertEqual(completed.returncode, 0, completed.stderr)
         events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
@@ -74,6 +185,58 @@ class WorkbenchAdapterTest(unittest.TestCase):
         self.assertEqual(events[1]["code"], "RADAR_RUNTIME_UNAVAILABLE")
         self.assertNotIn("/Users/", events[1]["message"])
         self.assertNotIn("/runtime/", events[1]["message"])
+
+    @unittest.skipUnless(real_python311(), "no real system Python 3.11 interpreter found on this host")
+    def test_real_run_analysis_executes_python_and_emits_a_waiting_result(self) -> None:
+        # This is the real, wired execution path (bin/radar-adapter.mjs ->
+        # buildFixedArgv -> spawnFixedProcess -> real `python -m
+        # src.reddit_radar.cli run-mvp` -> real domain-Gate + artifact-digest
+        # validation -> a real process-jsonl result event) -- not a mock.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            history_root = Path(tmpdir) / "history"
+            # Must match request_payload()'s default input.batchId exactly --
+            # buildFixedArgv derives the CLI's --batch-id from the request, and
+            # the CSV rows' own batch_id column must agree with it too (the
+            # domain CLI itself rejects a row whose batch_id doesn't match).
+            batch_id = "batch-001"
+            collection_dir = history_root / "batches" / batch_id / "collection"
+            collection_dir.mkdir(parents=True)
+            write_candidates_csv(collection_dir / "candidates.csv", synthetic_candidate_rows(batch_id))
+
+            payload = request_payload(
+                bindings={"history": str(history_root)},
+                projection={
+                    "schemaVersion": "workbench.materialized-projection/v1",
+                    "inputs": {},
+                    "outputs": {"history": str(history_root)},
+                },
+                sandbox={
+                    "inputRoot": str(Path(tmpdir) / "sandbox-inputs"),
+                    "outputRoot": str(Path(tmpdir) / "sandbox-outputs"),
+                    "outputRoots": {"history": str(history_root)},
+                },
+            )
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "result"], completed.stdout)
+            result_event = events[1]
+            result = result_event["result"]
+            self.assertEqual(result["outcome"], "waiting")
+            self.assertEqual(result["waitingFor"], "human-review")
+            self.assertEqual(result["nextStage"], "review")
+            self.assertTrue(result["domainReceipt"]["output_gate"]["passed"])
+            self.assertGreaterEqual(result["domainReceipt"]["counts"]["card_count"], 5)
+            self.assertIn("opportunity_cards.json", {item["relativePath"] for item in result["artifacts"]})
+            for artifact in result["artifacts"]:
+                self.assertRegex(artifact["artifactId"], r"^[A-Za-z0-9._:@/-]{1,240}$")
+                self.assertRegex(artifact["bindingId"], r"^binding_[a-f0-9]{24,64}$")
+                self.assertRegex(artifact["digest"], r"^[0-9a-f]{64}$")
+                target = history_root / "batches" / batch_id / "run" / artifact["relativePath"]
+                self.assertEqual(target.stat().st_size, artifact["size"])
+            # Bare hex, matching the real host's own resultDigest(event.result).
+            self.assertRegex(result_event["resultDigest"], r"^[0-9a-f]{64}$")
 
     def test_second_nonempty_line_is_rejected_without_accepted_event(self) -> None:
         stdin = json.dumps(request_payload()) + "\n{" + '"unexpected":true}' + "\n"
@@ -91,12 +254,14 @@ class WorkbenchAdapterTest(unittest.TestCase):
         event = json.loads(completed.stdout)
         self.assertEqual(event["code"], "RADAR_REQUEST_INVALID")
 
-        path_input = request_payload(
-            bindings={"history": "/tmp/history", "runtimeCache": "binding:runtime/default"}
-        )
+        # A real absolute path is now a VALID bindings value (the host sends
+        # real resolved paths, not an opaque "binding:xxx" reference) -- an
+        # empty string is what must still be rejected.
+        path_input = request_payload(bindings={"history": ""})
         completed = run_adapter(json.dumps(path_input) + "\n")
-        event = json.loads(completed.stdout)
-        self.assertEqual(event["code"], "RADAR_BINDING_INVALID")
+        events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+        self.assertEqual([event["type"] for event in events], ["error"])
+        self.assertEqual(events[0]["code"], "RADAR_BINDING_INVALID")
 
     def test_fixed_analysis_argv_is_derived_from_trusted_context(self) -> None:
         script = """
@@ -121,6 +286,7 @@ process.stdout.write(JSON.stringify(result));
         self.assertEqual(
             result["argv"],
             [
+                "-B",
                 "-m",
                 "src.reddit_radar.cli",
                 "run-mvp",
@@ -219,16 +385,23 @@ process.stdout.write(resultDigest({b: 'x', a: 1}));
         self.assertEqual(completed.stdout, expected)
 
     def test_artifact_digest_and_symlink_mismatches_fail_closed(self) -> None:
+        # Matches the real host's artifact ref shape (Obsidian repo,
+        # history-projection.mjs's normalizeArtifact): {artifactId,
+        # bindingId, relativePath, digest (bare hex), size, format, mime}.
+        # This was previously a Radar-invented {relativePath, sha256 (with
+        # prefix), size, mime, schemaVersion} shape that never matched host
+        # reality.
+        binding_id = "binding_" + "a" * 24
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             artifact = root / "manifest.json"
             artifact.write_text('{"schemaVersion":"radar.manifest/v1"}\n', encoding="utf-8")
-            digest = f"sha256:{hashlib.sha256(artifact.read_bytes()).hexdigest()}"
+            digest = hashlib.sha256(artifact.read_bytes()).hexdigest()
             script = f"""
 import {{ validateArtifacts }} from './reddit-opportunity-radar-plugin/adapter/artifacts.mjs';
 const root = {json.dumps(str(root))};
-const good = {{relativePath: 'manifest.json', sha256: {json.dumps(digest)}, size: 38, mime: 'application/json', schemaVersion: 'radar.manifest/v1'}};
-for (const item of [good, {{...good, sha256: 'sha256:' + '0'.repeat(64)}}, {{...good, relativePath: '../manifest.json'}}]) {{
+const good = {{artifactId: 'manifest', bindingId: {json.dumps(binding_id)}, relativePath: 'manifest.json', digest: {json.dumps(digest)}, size: 38, mime: 'application/json'}};
+for (const item of [good, {{...good, digest: '0'.repeat(64)}}, {{...good, relativePath: '../manifest.json'}}]) {{
   try {{ validateArtifacts(root, [item]); process.stdout.write('ok\\n'); }}
   catch (error) {{ process.stdout.write(error.code + '\\n'); }}
 }}
@@ -252,7 +425,7 @@ for (const item of [good, {{...good, sha256: 'sha256:' + '0'.repeat(64)}}, {{...
                 self.skipTest("symlink is unavailable in this test environment")
             link_script = f"""
 import {{ validateArtifacts }} from './reddit-opportunity-radar-plugin/adapter/artifacts.mjs';
-try {{ validateArtifacts({json.dumps(str(root))}, [{{relativePath: 'linked.json', sha256: {json.dumps(digest)}, size: 38, mime: 'application/json', schemaVersion: 'radar.manifest/v1'}}]); process.stdout.write('ok'); }}
+try {{ validateArtifacts({json.dumps(str(root))}, [{{artifactId: 'manifest', bindingId: {json.dumps(binding_id)}, relativePath: 'linked.json', digest: {json.dumps(digest)}, size: 38, mime: 'application/json'}}]); process.stdout.write('ok'); }}
 catch (error) {{ process.stdout.write(error.code); }}
 """
             completed = subprocess.run(
@@ -374,7 +547,11 @@ process.stdout.write(JSON.stringify({type: result.type, requestId: result.reques
         self.assertEqual(result["type"], "result")
         self.assertEqual(result["requestId"], "request-001")
         self.assertEqual(result["jobId"], "job-001")
-        self.assertRegex(result["digest"], r"^sha256:[0-9a-f]{64}$")
+        # Bare hex, no "sha256:" prefix -- must byte-match the real host's
+        # own resultDigest(event.result) recomputation (Obsidian repo,
+        # runtime-port.mjs / manifest.mjs's stableDigest), which never adds
+        # this prefix.
+        self.assertRegex(result["digest"], r"^[0-9a-f]{64}$")
         self.assertNotIn("/private/var", result["redacted"])
         self.assertNotIn("sk-abcdefghijklmnopqrstuvwxyz", result["redacted"])
 
@@ -456,20 +633,21 @@ process.stdout.write(JSON.stringify(outputs));
         )
 
     def test_publication_composes_domain_gate_and_artifact_digest_checks(self) -> None:
+        binding_id = "binding_" + "b" * 24
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             artifact = root / "manifest.json"
             content = '{"schemaVersion":"radar.manifest/v1"}\n'
             artifact.write_text(content, encoding="utf-8")
-            digest = f"sha256:{hashlib.sha256(content.encode()).hexdigest()}"
+            digest = hashlib.sha256(content.encode()).hexdigest()
             script = f"""
 import {{ validateStagePublication }} from './reddit-opportunity-radar-plugin/adapter/publication.mjs';
 const root = {json.dumps(str(root))};
 const receipt = {{batch_id: 'batch-001', config: {{real_data_acceptance: true}}, output_gate: {{passed: true}}, counts: {{card_count: 5}}, files: ['manifest.json']}};
-const artifact = {{relativePath: 'manifest.json', sha256: {json.dumps(digest)}, size: 38, mime: 'application/json', schemaVersion: 'radar.manifest/v1'}};
+const artifact = {{artifactId: 'manifest', bindingId: {json.dumps(binding_id)}, relativePath: 'manifest.json', digest: {json.dumps(digest)}, size: 38, mime: 'application/json'}};
 const outputs = [];
 try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, artifacts: [artifact]}}); outputs.push('ok'); }} catch (error) {{ outputs.push(error.code); }}
-try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, artifacts: [{{...artifact, sha256: 'sha256:' + '0'.repeat(64)}}]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
+try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, artifacts: [{{...artifact, digest: '0'.repeat(64)}}]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
 try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt: {{...receipt, output_gate: {{passed: false}}}}, artifactRoot: root, artifacts: [artifact]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
 process.stdout.write(JSON.stringify(outputs));
 """

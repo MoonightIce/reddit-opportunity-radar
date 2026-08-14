@@ -119,21 +119,45 @@ export function logEvent(request, level, message) {
   };
 }
 
-export function resultEvent(request, result, artifacts = []) {
-  const digestInput = {
-    requestId: request.requestId,
-    jobId: request.jobId,
-    stage: result.stage,
+// Mirrors tool-contract.mjs's validateToolResult (Obsidian repo): the real
+// host rejects the whole result event if outcome isn't one of these two
+// values, or if a waiting outcome's waitingFor isn't one of these four.
+// Checked here too so a malformed domain result fails closed inside the
+// adapter with a clear RADAR_* code, instead of shipping a resultDigest for
+// a result the host will reject anyway.
+const RESULT_OUTCOMES = new Set(["succeeded", "waiting"]);
+const WAITING_FOR_VALUES = new Set(["human-review", "confirmation", "input", "external"]);
+
+// The digested object is exactly {outcome, waitingFor, nextStage, artifacts,
+// domainReceipt} -- nothing more. This must byte-match the Workbench host's
+// own recomputation (runtime-port.mjs's resultDigest(event.result), a bare
+// stableDigest with no requestId/jobId/stage and no "sha256:" prefix) or
+// every real invocation fails closed with PLUGIN_RESULT_DIGEST_MISMATCH.
+// jobId/stage identity is already pinned by the Job-scoped dispatch call
+// itself; it does not need to be re-encoded into the digest (see
+// generic-cli-adapter.md §2 in the Workbench repo).
+export function canonicalResult(result, artifacts = []) {
+  if (!RESULT_OUTCOMES.has(result?.outcome)) {
+    throw new AdapterError("RADAR_RESULT_INVALID", "result outcome must be succeeded or waiting");
+  }
+  if (result.outcome === "waiting" && !WAITING_FOR_VALUES.has(result.waitingFor)) {
+    throw new AdapterError("RADAR_RESULT_INVALID", "waiting result requires a recognized waitingFor value");
+  }
+  return {
     outcome: result.outcome,
-    nextStage: result.nextStage,
-    waitingFor: result.waitingFor,
+    waitingFor: result.waitingFor ?? null,
+    nextStage: result.nextStage ?? null,
     domainReceipt: result.domainReceipt ?? {},
     artifacts: [...artifacts].sort((left, right) => left.relativePath.localeCompare(right.relativePath)),
   };
+}
+
+export function resultEvent(request, result, artifacts = []) {
+  const canonical = canonicalResult(result, artifacts);
   return {
     ...eventBase("result", request.requestId, request.jobId),
-    result,
-    resultDigest: `sha256:${resultDigest(digestInput)}`,
+    result: canonical,
+    resultDigest: resultDigest(canonical),
   };
 }
 
