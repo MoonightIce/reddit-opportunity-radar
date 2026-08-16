@@ -5,6 +5,7 @@ import {buildProbe, DEFAULT_PACKAGE_ROOT} from "../adapter/doctor.mjs";
 import {runAnalysis} from "../adapter/run-analysis.mjs";
 import {runValidateReview} from "../adapter/run-validate-review.mjs";
 import {runPrepareValidation} from "../adapter/run-prepare-validation.mjs";
+import {runAcceptance} from "../adapter/run-acceptance.mjs";
 import {resolvePython311} from "../adapter/runtime.mjs";
 import {
   acceptedEvent,
@@ -31,11 +32,10 @@ function blockedUntilHostContract() {
   );
 }
 
-// run-analysis, validate-review, and prepare-validation are wired to real
-// execution. run-acceptance / inspect-history stay exactly as blocked as
-// before -- this remains a deliberately narrow slice, not a general
-// dispatcher, per the design doc's own "implementation should not start as
-// one undifferentiated effort".
+// run-analysis, validate-review, prepare-validation, and run-acceptance are
+// wired to real execution. inspect-history stays blocked -- it is invoked
+// through the host's separate short-execution (RunSupervisor) path, which
+// has no binding-resolution mechanism at all today (see commands.mjs).
 //
 // Dispatch keys off request.input.kind, not request.command: the real host
 // pins request.command/request.capability to their submit()-time values for
@@ -67,7 +67,7 @@ async function main() {
   try {
     request = parseSingleRequest(raw);
     writeEvent(acceptedEvent(request));
-    if (request.input?.kind === "run-acceptance" || request.input?.kind === "inspect-history") {
+    if (request.input?.kind === "inspect-history") {
       throw new AdapterError(
         "RADAR_PREREQUISITE_FAILED",
         "this command remains blocked until host contracts are frozen",
@@ -80,6 +80,8 @@ async function main() {
       outcome = await runValidateReview(request, {pluginRoot: PACKAGE_ROOT});
     } else if (request.input?.kind === "prepare-validation") {
       outcome = await runPrepareValidation(request, {pluginRoot: PACKAGE_ROOT});
+    } else if (request.input?.kind === "run-acceptance") {
+      outcome = await runAcceptance(request, {pluginRoot: PACKAGE_ROOT});
     } else {
       throw blockedUntilHostContract();
     }

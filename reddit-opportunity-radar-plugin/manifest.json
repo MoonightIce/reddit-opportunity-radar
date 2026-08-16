@@ -32,6 +32,12 @@
               "history": ["batches/*/run/**", "batches/*/review/**"]
             },
             "outputs": { "history": ["batches/*/validation/**"] }
+          },
+          "acceptance": {
+            "inputs": {
+              "history": ["batches/*/collection/**", "batches/*/run/**", "batches/*/review/**", "batches/*/validation/**"]
+            },
+            "outputs": { "history": ["batches/*/acceptance/**"] }
           }
         }
       }

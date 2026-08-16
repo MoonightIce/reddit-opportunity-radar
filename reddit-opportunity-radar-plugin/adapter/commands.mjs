@@ -275,10 +275,17 @@ export function buildFixedArgv(input, context) {
   const inputRoot = trustedAbsolutePath(context?.inputRoot, "inputRoot");
   const outputRoot = trustedAbsolutePath(context?.outputRoot, "outputRoot");
   const pythonExecutable = trustedAbsolutePath(context?.pythonExecutable, "pythonExecutable");
-  if (input.kind === "run-acceptance" || input.kind === "inspect-history") {
+  if (input.kind === "inspect-history") {
+    // inspect-history is invoked through the host's separate short-execution
+    // (RunSupervisor) path, not tool-jobs -- that path has no
+    // binding-resolution mechanism at all today (confirmed against
+    // workbench-manager.mjs/capability-router.mjs/sandboxed-process-runner.mjs
+    // in the Obsidian repo: a bare {intent} request resolves to an empty
+    // scratch workspace, zero access to any real history data). Real host
+    // work, not yet started.
     throw new AdapterError(
       "RADAR_PREREQUISITE_FAILED",
-      "this command remains blocked until the host and dual-source acceptance contracts are frozen",
+      "this command remains blocked until the host supports binding resolution for short executions",
     );
   }
   const batchId = input.batchId;
@@ -358,6 +365,33 @@ export function buildFixedArgv(input, context) {
         path.join(inputBatch, "review", "review-summary.json"),
         "--output-dir",
         path.join(outputBatch, "validation"),
+      ],
+      cwd,
+    );
+  }
+  if (input.kind === "run-acceptance") {
+    return commandEnvelope(
+      pythonExecutable,
+      [
+        "-B",
+        "-m",
+        "src.reddit_radar.cli",
+        "mvp-accept",
+        "--collection-dir",
+        path.join(inputBatch, "collection"),
+        "--run-dir",
+        path.join(inputBatch, "run"),
+        "--review-dir",
+        path.join(inputBatch, "review"),
+        "--validation-dir",
+        path.join(inputBatch, "validation"),
+        // code_root is the vendored package snapshot itself (same cwd every
+        // other stage already runs in) -- it is where the real installed
+        // tests/ and src/reddit_radar/ live, not a git checkout.
+        "--code-root",
+        cwd,
+        "--output",
+        path.join(outputBatch, "acceptance", "mvp-acceptance.json"),
       ],
       cwd,
     );

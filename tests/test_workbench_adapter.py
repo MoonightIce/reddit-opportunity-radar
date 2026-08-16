@@ -161,21 +161,20 @@ class WorkbenchAdapterTest(unittest.TestCase):
             self.assertEqual(probe["code"], "RADAR_RUNTIME_PROVISION_REQUIRED")
 
     def test_still_blocked_command_emits_accepted_then_safe_runtime_error(self) -> None:
-        # run-acceptance/inspect-history are not wired to real execution in
-        # this slice -- run-analysis, validate-review, and prepare-validation
-        # are the three that now actually run (see
-        # test_real_run_analysis_executes_python_and_emits_a_waiting_result,
-        # test_real_validate_review_executes_python_and_emits_a_waiting_result,
-        # test_real_prepare_validation_executes_python_and_emits_a_waiting_result).
-        # command/capability stay at request_payload()'s defaults
-        # (radar.run-analysis / tool.job.start): the real host pins both to
-        # their submit()-time values for a job's entire lifetime, so
-        # input.kind is the only field that changes per stage.
+        # inspect-history is the one remaining unwired kind -- run-analysis,
+        # validate-review, prepare-validation, and run-acceptance now all run
+        # for real (see test_real_*_executes_python_and_emits_a_waiting_result).
+        # Unlike the other four, inspect-history is invoked through the
+        # host's separate tool.job.inspect/radar.inspect-history
+        # capability/command pair (not a continuation of the
+        # tool.job.start/radar.run-analysis job), so both must be overridden
+        # here rather than left at request_payload()'s defaults.
         payload = request_payload(
+            capability="tool.job.inspect",
+            command="radar.inspect-history",
             input={
-                "kind": "run-acceptance",
+                "kind": "inspect-history",
                 "batchId": "batch-001",
-                "expectedValidationDigest": "a" * 64,
             },
         )
         completed = run_adapter(json.dumps(payload) + "\n")
@@ -541,6 +540,90 @@ class WorkbenchAdapterTest(unittest.TestCase):
             self.assertEqual([event["type"] for event in events], ["accepted", "error"])
             self.assertEqual(events[1]["code"], "RADAR_RESULT_DIGEST_MISMATCH")
 
+    @unittest.skipUnless(real_python311(), "no real system Python 3.11 interpreter found on this host")
+    def test_real_run_acceptance_executes_python_and_emits_a_succeeded_result(self) -> None:
+        # Real end to end, but sourced from the existing real, already
+        # mutually-consistent production fixture (the same one
+        # tests/test_acceptance.py verifies directly) rather than a freshly
+        # chained synthetic run: accept_mvp's review Gate hard-requires
+        # exactly 10 cards/decisions, which the shared
+        # synthetic_candidate_rows() fixture (tuned for the review/validation
+        # adapter tests, which only need 1-3 selected cards, not an exact
+        # count) does not produce. Reusing the real fixture keeps this test
+        # about the ADAPTER's own wiring (expectedValidationDigest check,
+        # real subprocess invocation, artifact publication) rather than
+        # re-deriving a synthetic dataset that happens to cluster into
+        # exactly 10 cards.
+        real_batch = "mvp-real-2026-08-10-01"
+        real_raw = PLUGIN.parent / "data" / "raw" / real_batch
+        real_processed = PLUGIN.parent / "data" / "processed" / real_batch
+        with tempfile.TemporaryDirectory() as tmpdir:
+            history_root = Path(tmpdir) / "history"
+            batch_dir = history_root / "batches" / real_batch
+            shutil.copytree(real_raw, batch_dir / "collection")
+            shutil.copytree(real_processed, batch_dir / "run")
+            shutil.move(str(batch_dir / "run" / "review"), str(batch_dir / "review"))
+            shutil.move(str(batch_dir / "run" / "validation"), str(batch_dir / "validation"))
+            expected_validation_digest = hashlib.sha256((batch_dir / "validation" / "manifest.json").read_bytes()).hexdigest()
+
+            acceptance_output = Path(tmpdir) / "acceptance-outputs"
+            payload = request_payload(
+                input={"kind": "run-acceptance", "batchId": real_batch, "expectedValidationDigest": expected_validation_digest},
+                bindings={"history": str(acceptance_output)},
+                inputBindings={"history": str(history_root)},
+                projection={
+                    "schemaVersion": "workbench.materialized-projection/v1",
+                    "inputs": {"history": str(history_root)},
+                    "outputs": {"history": str(acceptance_output)},
+                },
+                sandbox={
+                    "inputRoot": str(Path(tmpdir) / "sandbox-inputs"),
+                    "outputRoot": str(Path(tmpdir) / "sandbox-outputs"),
+                    "outputRoots": {"history": str(acceptance_output)},
+                },
+            )
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "result"], completed.stdout)
+            result_event = events[1]
+            result = result_event["result"]
+            self.assertEqual(result["outcome"], "succeeded")
+            self.assertIsNone(result["waitingFor"])
+            self.assertTrue(result["domainReceipt"]["passed"], result["domainReceipt"])
+            for gate_name in ("collection", "run", "review", "validation", "python", "history"):
+                self.assertTrue(result["domainReceipt"]["gates"][gate_name]["passed"], (gate_name, result["domainReceipt"]["gates"][gate_name]))
+            stage_prefix = f"batches/{real_batch}/acceptance"
+            relative_paths = {item["relativePath"] for item in result["artifacts"]}
+            self.assertEqual(relative_paths, {f"{stage_prefix}/mvp-acceptance.json"})
+            for artifact in result["artifacts"]:
+                self.assertRegex(artifact["digest"], r"^[0-9a-f]{64}$")
+            self.assertRegex(result_event["resultDigest"], r"^[0-9a-f]{64}$")
+
+    def test_real_run_acceptance_rejects_a_stale_expected_validation_digest(self) -> None:
+        # The Gate-bypass check: an acceptance run must be looking at the
+        # exact validation pack set that was really accepted, not a
+        # substituted copy.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            batch_id = "batch-001"
+            history_root = Path(tmpdir) / "history"
+            validation_dir = history_root / "batches" / batch_id / "validation"
+            validation_dir.mkdir(parents=True)
+            (validation_dir / "manifest.json").write_text("{}", encoding="utf-8")
+            acceptance_output = Path(tmpdir) / "acceptance-outputs"
+            payload = request_payload(
+                input={"kind": "run-acceptance", "batchId": batch_id, "expectedValidationDigest": "0" * 64},
+                bindings={"history": str(acceptance_output)},
+                inputBindings={"history": str(history_root)},
+            )
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "error"])
+            self.assertEqual(events[1]["code"], "RADAR_RESULT_DIGEST_MISMATCH")
+
     def test_second_nonempty_line_is_rejected_without_accepted_event(self) -> None:
         stdin = json.dumps(request_payload()) + "\n{" + '"unexpected":true}' + "\n"
         completed = run_adapter(stdin)
@@ -620,16 +703,17 @@ process.stdout.write(JSON.stringify(result));
             ],
         )
 
-    def test_review_and_validation_argv_are_fixed_and_acceptance_stays_blocked(self) -> None:
+    def test_review_validation_and_acceptance_argv_are_fixed_and_inspect_history_stays_blocked(self) -> None:
         script = """
 import { buildFixedArgv } from './reddit-opportunity-radar-plugin/adapter/commands.mjs';
 const context = {pluginRoot: '/plugin', inputRoot: '/inputs', outputRoot: '/outputs', pythonExecutable: '/runtime/python'};
 const review = buildFixedArgv({kind: 'validate-review', batchId: 'batch-001', expectedRunDigest: 'a'.repeat(64)}, context);
 const validation = buildFixedArgv({kind: 'prepare-validation', batchId: 'batch-001', expectedReviewDigest: 'b'.repeat(64)}, context);
+const acceptance = buildFixedArgv({kind: 'run-acceptance', batchId: 'batch-001', expectedValidationDigest: 'c'.repeat(64)}, context);
 let blocked;
-try { buildFixedArgv({kind: 'run-acceptance', batchId: 'batch-001', expectedValidationDigest: 'c'.repeat(64)}, context); }
+try { buildFixedArgv({kind: 'inspect-history', batchId: 'batch-001'}, context); }
 catch (error) { blocked = error.code; }
-process.stdout.write(JSON.stringify({review: review.argv, validation: validation.argv, blocked}));
+process.stdout.write(JSON.stringify({review: review.argv, validation: validation.argv, acceptance: acceptance.argv, blocked}));
 """
         completed = subprocess.run(
             ["node", "--input-type=module", "-e", script],
@@ -672,6 +756,27 @@ process.stdout.write(JSON.stringify({review: review.argv, validation: validation
                 "/inputs/batches/batch-001/review/review-summary.json",
                 "--output-dir",
                 "/outputs/batches/batch-001/validation",
+            ],
+        )
+        self.assertEqual(
+            result["acceptance"],
+            [
+                "-B",
+                "-m",
+                "src.reddit_radar.cli",
+                "mvp-accept",
+                "--collection-dir",
+                "/inputs/batches/batch-001/collection",
+                "--run-dir",
+                "/inputs/batches/batch-001/run",
+                "--review-dir",
+                "/inputs/batches/batch-001/review",
+                "--validation-dir",
+                "/inputs/batches/batch-001/validation",
+                "--code-root",
+                "/plugin/tool",
+                "--output",
+                "/outputs/batches/batch-001/acceptance/mvp-acceptance.json",
             ],
         )
         self.assertEqual(result["blocked"], "RADAR_PREREQUISITE_FAILED")
@@ -772,6 +877,10 @@ process.stdout.write(JSON.stringify({executable: captured[0], argv: captured[1],
         self.assertTrue(captured["options"]["detached"])
         self.assertNotIn("REDDIT_BEARER_TOKEN", captured["options"]["env"])
         self.assertEqual(captured["options"]["env"]["PYTHONUNBUFFERED"], "1")
+        # Propagates to every descendant subprocess (unlike a per-invocation
+        # -B flag), including ones run-acceptance's mvp-accept spawns
+        # internally that do not each pass -B themselves.
+        self.assertEqual(captured["options"]["env"]["PYTHONDONTWRITEBYTECODE"], "1")
 
     def test_unbranded_spawn_command_is_rejected(self) -> None:
         script = """

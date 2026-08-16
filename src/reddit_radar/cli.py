@@ -182,7 +182,7 @@ def mvp_accept(args: argparse.Namespace) -> int:
         run_dir=Path(args.run_dir),
         review_dir=Path(args.review_dir),
         validation_dir=Path(args.validation_dir),
-        repo_root=Path(args.repo_root),
+        code_root=Path(args.code_root),
         output=Path(args.output) if args.output else None,
     )
     try:
@@ -449,7 +449,7 @@ def main() -> int:
     acceptance_parser.add_argument("--run-dir", required=True)
     acceptance_parser.add_argument("--review-dir", required=True)
     acceptance_parser.add_argument("--validation-dir", required=True)
-    acceptance_parser.add_argument("--repo-root", default=".")
+    acceptance_parser.add_argument("--code-root", default=".")
     acceptance_parser.add_argument("--output", default="")
 
     review_decisions_parser = subparsers.add_parser("review-decisions-template")

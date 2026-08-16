@@ -61,7 +61,12 @@ export function validateDomainReceipt(stage, receipt, {batchId} = {}) {
     }
   } else if (stage === "acceptance") {
     passed(value.passed, "acceptance Gate did not pass");
-    for (const gate of ["collection", "run", "review", "validation", "python", "git"]) {
+    // "history" replaces the old "git" gate name: the real adapter never has
+    // direct access to a live git working tree for either the installed
+    // package or the synced history repo (see acceptance.py's _history_gate
+    // docstring) -- it is a secret/private-path content scan across the
+    // materialized batch directories instead of a git-status check.
+    for (const gate of ["collection", "run", "review", "validation", "python", "history"]) {
       passed(value.gates?.[gate]?.passed, `acceptance ${gate} Gate did not pass`);
     }
   } else {

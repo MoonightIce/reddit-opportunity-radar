@@ -22,9 +22,8 @@ def _config(root: Path, *, collection: Path | None = None, run: Path | None = No
         run_dir=run or PROJECT_ROOT / "data" / "processed" / BATCH,
         review_dir=review or PROJECT_ROOT / "data" / "processed" / BATCH / "review",
         validation_dir=validation or PROJECT_ROOT / "data" / "processed" / BATCH / "validation",
-        repo_root=PROJECT_ROOT,
+        code_root=PROJECT_ROOT,
         run_full_tests=False,
-        check_git=False,
     )
 
 
@@ -36,8 +35,30 @@ class AcceptanceTest(unittest.TestCase):
         self.assertTrue(result.gates["run"]["passed"], result.gates["run"])
         self.assertTrue(result.gates["review"]["passed"], result.gates["review"])
         self.assertTrue(result.gates["validation"]["passed"], result.gates["validation"])
+        self.assertTrue(result.gates["history"]["passed"], result.gates["history"])
+        self.assertGreater(result.gates["history"]["files_checked"], 0)
         self.assertFalse(result.passed)
         self.assertTrue(any("full unittest" in item.lower() for item in result.failures))
+
+    def test_history_gate_scans_every_batch_directory_not_just_collection(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            validation = root / "validation"
+            copytree(PROJECT_ROOT / "data" / "processed" / BATCH / "validation", validation)
+            # Plant a secret-looking value in a validation pack file specifically
+            # (not collection) to prove the history Gate scans all four batch
+            # directories, not just the one the old git-gate's pathspec happened
+            # to name first.
+            manifest_path = validation / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["_planted"] = "token: sk-" + ("a" * 24)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            result = accept_mvp(_config(root, validation=validation))
+
+            self.assertFalse(result.gates["history"]["passed"])
+            self.assertTrue(any("secret" in error.lower() or "credential" in error.lower() for error in result.gates["history"]["errors"]))
+            self.assertFalse(result.passed)
 
     def test_collection_hash_break_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

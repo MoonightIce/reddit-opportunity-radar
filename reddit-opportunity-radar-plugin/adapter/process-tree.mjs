@@ -15,6 +15,15 @@ export function allowlistedEnvironment(source = process.env) {
     }
   }
   environment.PYTHONUNBUFFERED = "1";
+  // Unlike the per-invocation -B flag (which only covers the one process it
+  // is passed to), this env var is inherited by every descendant subprocess
+  // by default -- including the ones run-acceptance's mvp-accept spawns
+  // internally (a nested `python3.11 -m unittest discover` for its own
+  // python Gate, which in turn spawns further subprocess.run([sys.executable,
+  // ...]) calls from individual test files that do not each pass -B
+  // themselves). Without this, any of those descendants can still leave
+  // __pycache__/*.pyc inside the vendored tool/ package snapshot.
+  environment.PYTHONDONTWRITEBYTECODE = "1";
   return environment;
 }
 

@@ -30,9 +30,6 @@ TOKEN_PATTERNS = (
 )
 PRIVATE_PATH_PATTERN = re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+")
 TEST_COUNT_PATTERN = re.compile(r"Ran\s+(\d+)\s+tests?")
-EXCLUDED_HISTORICAL_SCAN_PATHS = frozenset({"docs/linear-update-queue.md"})
-
-
 class AcceptanceRecordError(ValueError):
     pass
 
@@ -43,10 +40,20 @@ class AcceptanceConfig:
     run_dir: Path
     review_dir: Path
     validation_dir: Path
-    repo_root: Path
+    # code_root is where the *installed* package's own src/reddit_radar and
+    # tests live (the real plugin invocation points this at the vendored
+    # snapshot, e.g. reddit-opportunity-radar-plugin/tool) -- it is used only
+    # to run the real test suite. It is deliberately not assumed to be a git
+    # checkout: the installed package and the synced batch history live in
+    # two separate places in the real Workbench architecture, and neither is
+    # reachable as a live git working tree from inside the sandboxed adapter
+    # process. Code identity/tamper-evidence is the host's job (Git Plugin
+    # Source / RuntimeProvisioner pin and verify the installed package before
+    # this process ever runs); this Gate is a functional health check, not an
+    # identity check.
+    code_root: Path
     output: Path | None = None
     run_full_tests: bool = True
-    check_git: bool = True
 
 
 @dataclass(frozen=True)
@@ -102,19 +109,11 @@ def accept_mvp(config: AcceptanceConfig) -> AcceptanceResult:
     gates["python"] = python_gate
     commands.extend(python_commands)
 
-    if config.check_git:
-        try:
-            git_gate, commit, branch = _git_gate(config)
-        except (OSError, subprocess.CalledProcessError, ValueError) as exc:
-            git_gate = {"passed": False, "errors": [f"Git reproducibility check failed: {exc}"]}
-            commit, branch = _git_identity(config.repo_root)
-    else:
-        git_gate = {
-            "passed": False,
-            "errors": ["Git reproducibility gate was not run."],
-        }
-        commit, branch = _git_identity(config.repo_root)
-    gates["git"] = git_gate
+    history_gate, history_counts = _run_gate("history", lambda: _history_gate(config))
+    gates["history"] = history_gate
+    counts.update(history_counts)
+
+    commit, branch = _git_identity(config.code_root)
 
     failures = tuple(
         f"{name}: {error}"
@@ -462,9 +461,13 @@ def _python_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], list[dict[st
         return ({"passed": False, "errors": ["full unittest was not run in this acceptance invocation"]}, [])
     if sys_version_less_than_311():
         return ({"passed": False, "errors": ["Python >=3.11 is required"]}, [])
-    command = ["python3.11", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    # -B: never write __pycache__/*.pyc into code_root -- in the real plugin
+    # invocation this is the vendored tool/ package snapshot, which must stay
+    # exactly as installed (see the -B usage in commands.mjs's buildFixedArgv
+    # for the same reasoning, applied there to the other three CLI commands).
+    command = ["python3.11", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
     try:
-        completed = subprocess.run(command, cwd=config.repo_root, capture_output=True, text=True, check=False)
+        completed = subprocess.run(command, cwd=config.code_root, capture_output=True, text=True, check=False)
     except OSError as exc:
         return ({"passed": False, "errors": [f"full unittest could not start: {exc}"]}, [])
     output = f"{completed.stdout}\n{completed.stderr}"
@@ -483,54 +486,34 @@ def _python_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], list[dict[st
     return ({"passed": not errors, "errors": errors, "test_count": test_count}, [command_record])
 
 
-def _git_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], str, str]:
-    commit, branch = _git_identity(config.repo_root)
-    pathspecs = [
-        "README.md",
-        "docs",
-        "src/reddit_radar",
-        "tests",
-        "config",
-        "templates",
-        "data/raw/candidate_import_template.csv",
-        f"data/raw/{_batch_from_path(config.collection_dir)}",
-        f"data/processed/{_batch_from_path(config.run_dir)}",
-    ]
-    status = _git(config.repo_root, ["status", "--short", "--untracked-files=all", "--", *pathspecs])
-    tracked = _git(config.repo_root, ["ls-files", "--", *pathspecs]).splitlines()
-    required = (
-        "src/reddit_radar/acceptance.py",
-        "src/reddit_radar/cli.py",
-        "tests/test_acceptance.py",
-    )
+def _history_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Scan every materialized batch file (collection/run/review/validation)
+    for secrets and private paths.
+
+    This replaces the old git-status-based Gate: the real Workbench adapter
+    only ever sees a host-materialized, read-only copy of the batch data
+    (stage-projection.mjs), never the real synced history repository's own
+    .git directory, so a live git-status check is not something this process
+    can perform. Byte-level tamper-evidence for already-accepted stage
+    artifacts is the host's own job (every readback re-verifies digest/size,
+    per the Workbench's Job-scoped artifact integrity contract) -- this Gate
+    exists to catch content this process CAN see: secrets or private paths
+    that should never have been published into the history at all.
+    """
     errors: list[str] = []
-    if status.strip():
-        errors.append(f"relevant paths are modified or untracked: {status.strip()}")
-    for path in required:
-        if path not in tracked:
-            errors.append(f"required core path is not tracked: {path}")
-    scan_paths = [
-        path
-        for path in _git(config.repo_root, ["ls-files", "-z", "--", *pathspecs]).split("\0")
-        if path and path not in EXCLUDED_HISTORICAL_SCAN_PATHS
-    ]
-    scan_errors: list[str] = []
-    for relative in (path for path in scan_paths if path):
-        path = config.repo_root / relative
-        if not path.is_file():
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except UnicodeDecodeError:
-            continue
-        scan_errors.extend(f"{relative}: {error}" for error in _scan_text(text, relative))
-    errors.extend(scan_errors)
-    gate = {"passed": not errors, "errors": errors, "tracked_files_checked": len(scan_paths)}
-    if EXCLUDED_HISTORICAL_SCAN_PATHS:
-        gate["limitations"] = [
-            "Excluded unrelated historical tracked file from private-path scan: docs/linear-update-queue.md"
-        ]
-    return gate, commit, branch
+    scanned = 0
+    for directory in (config.collection_dir, config.run_dir, config.review_dir, config.validation_dir):
+        for path in sorted(directory.rglob("*")):
+            if not path.is_file():
+                continue
+            scanned += 1
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            relative = str(path.relative_to(directory.parent))
+            errors.extend(f"{relative}: {error}" for error in _scan_text(text, relative))
+    return ({"passed": not errors, "errors": errors, "files_checked": scanned}, {"history_files_checked": scanned})
 
 
 def _git_identity(repo_root: Path) -> tuple[str, str]:
@@ -586,10 +569,6 @@ def _sha256(path: Path) -> str:
 def _range_from_manifest(manifest: dict[str, Any]) -> tuple[int, int]:
     values = manifest.get("acceptable_count_range", [80, 120])
     return int(values[0]), int(values[1])
-
-
-def _batch_from_path(path: Path) -> str:
-    return path.name
 
 
 def _canonical_or_empty(value: Any) -> str:
