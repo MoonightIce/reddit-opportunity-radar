@@ -161,19 +161,19 @@ class WorkbenchAdapterTest(unittest.TestCase):
             self.assertEqual(probe["code"], "RADAR_RUNTIME_PROVISION_REQUIRED")
 
     def test_still_blocked_command_emits_accepted_then_safe_runtime_error(self) -> None:
-        # review-decisions-validate / prepare-validation are not wired to
-        # real execution in this first slice -- run-analysis is the only
-        # command that now actually runs (see
-        # test_real_run_analysis_executes_python_and_emits_a_waiting_result).
+        # prepare-validation is not wired to real execution in this slice --
+        # run-analysis and validate-review are the two commands that now
+        # actually run (see test_real_run_analysis_executes_python_and_emits_a_waiting_result
+        # and test_real_validate_review_executes_python_and_emits_a_waiting_result).
+        # command/capability stay at request_payload()'s defaults
+        # (radar.run-analysis / tool.job.start): the real host pins both to
+        # their submit()-time values for a job's entire lifetime, so
+        # input.kind is the only field that changes per stage.
         payload = request_payload(
-            command="radar.validate-review",
-            capability="tool.job.continue",
             input={
-                "kind": "validate-review",
+                "kind": "prepare-validation",
                 "batchId": "batch-001",
-                "expectedRunDigest": "sha256:" + "a" * 64,
-                "decisions": [],
-                "observations": [],
+                "expectedReviewDigest": "a" * 64,
             },
         )
         completed = run_adapter(json.dumps(payload) + "\n")
@@ -241,15 +241,159 @@ class WorkbenchAdapterTest(unittest.TestCase):
             self.assertEqual(result["nextStage"], "review")
             self.assertTrue(result["domainReceipt"]["output_gate"]["passed"])
             self.assertGreaterEqual(result["domainReceipt"]["counts"]["card_count"], 5)
-            self.assertIn("opportunity_cards.json", {item["relativePath"] for item in result["artifacts"]})
+            # relativePath is relative to the full materialized outputRoot
+            # (request.bindings.history), not this stage's own subdirectory --
+            # it must match the manifest's declaredOutputs glob
+            # ("batches/*/run/**") on the real host.
+            self.assertIn(f"batches/{batch_id}/run/opportunity_cards.json", {item["relativePath"] for item in result["artifacts"]})
             for artifact in result["artifacts"]:
                 self.assertRegex(artifact["artifactId"], r"^[A-Za-z0-9._:@/-]{1,240}$")
                 self.assertRegex(artifact["bindingId"], r"^binding_[a-f0-9]{24,64}$")
                 self.assertRegex(artifact["digest"], r"^[0-9a-f]{64}$")
-                target = output_root / "batches" / batch_id / "run" / artifact["relativePath"]
+                target = output_root / artifact["relativePath"]
                 self.assertEqual(target.stat().st_size, artifact["size"])
             # Bare hex, matching the real host's own resultDigest(event.result).
             self.assertRegex(result_event["resultDigest"], r"^[0-9a-f]{64}$")
+
+    @unittest.skipUnless(real_python311(), "no real system Python 3.11 interpreter found on this host")
+    def test_real_validate_review_executes_python_and_emits_a_waiting_result(self) -> None:
+        # Real end to end: run the real run-mvp CLI directly (matching this
+        # project's own test convention, e.g. tests/test_review_cli.py) to
+        # produce a real opportunity_cards.json, "publish" it into a shared
+        # history root (simulating what the real host does after the analysis
+        # stage's own Result Gate accepts it), write real decisions.json/
+        # observations.json into the batch's inputs/review/ directory
+        # (simulating what materializeStageProjection would have written from
+        # two real DecisionReceipts), then drive the real wired adapter for
+        # radar.validate-review with separate input/output roots.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            batch_id = "batch-001"
+            history_root = Path(tmpdir) / "history"
+            analysis_input = Path(tmpdir) / "analysis-inputs"
+            analysis_output = Path(tmpdir) / "analysis-outputs"
+            collection_dir = analysis_input / "batches" / batch_id / "collection"
+            collection_dir.mkdir(parents=True)
+            write_candidates_csv(collection_dir / "candidates.csv", synthetic_candidate_rows(batch_id))
+            run_dir = analysis_output / "batches" / batch_id / "run"
+            run_dir.parent.mkdir(parents=True)
+            result = subprocess.run(
+                [
+                    real_python311(), "-B", "-m", "src.reddit_radar.cli", "run-mvp",
+                    "--input", str(collection_dir / "candidates.csv"),
+                    "--batch-id", batch_id,
+                    "--output-dir", str(run_dir),
+                    "--limit", "10", "--require-real-data",
+                    "--minimum-count", "80", "--maximum-count", "120",
+                    "--rules", str(PLUGIN / "tool" / "config" / "signals.json"),
+                    "--cluster-rules", str(PLUGIN / "tool" / "config" / "cluster_rules.json"),
+                    "--sources", str(PLUGIN / "tool" / "config" / "sources.json"),
+                    "--adapter", "manual",
+                ],
+                cwd=PLUGIN / "tool", capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            cards_path = run_dir / "opportunity_cards.json"
+            run_digest = hashlib.sha256(cards_path.read_bytes()).hexdigest()
+
+            # "Publish" the analysis stage's real output into the shared
+            # history root -- this is what the real host's Result Gate +
+            # artifact publish step does after accepting a completed stage.
+            published_run_dir = history_root / "batches" / batch_id / "run"
+            published_run_dir.parent.mkdir(parents=True)
+            shutil.copytree(run_dir, published_run_dir)
+
+            cards = json.loads(cards_path.read_text(encoding="utf-8"))
+            decisions_dir = history_root / "batches" / batch_id / "inputs" / "review"
+            decisions_dir.mkdir(parents=True)
+            reviewed_at = "2026-08-14T00:00:00+00:00"
+            decisions = [
+                {
+                    "card_id": card["card_id"], "cluster_id": card["cluster_id"],
+                    # "collect-more-evidence" for a low-scored card is an
+                    # upward override the CLI's own Gate rejects without an
+                    # explicit override record -- "discard" is the neutral
+                    # (non-upgrading) action for everything not selected.
+                    "action": "validate" if index < 2 else "discard",
+                    # Must literally contain "owner preference unknown" --
+                    # the CLI's Gate requires this exact justification phrase
+                    # whenever personal_interest is scored 1.
+                    "rationale": "Specific review finds a repeatable workflow; owner preference unknown and buyer proof is incomplete.",
+                    "reviewed_at": reviewed_at, "reviewer": "owner",
+                    "cluster_assessment": {"assessment": "coherent", "rationale": "Single persona per cluster.", "false_merge_urls": [], "missed_merge_cluster_ids": []},
+                    "evidence_assessment": {"independent_url_count": 3, "specific_workflow": True, "workaround_present": True, "buyer_signal": False, "payment_signal": False, "counterevidence": [], "risks": []},
+                    "scorecard": {dimension: 2 if index < 2 else 1 for dimension in ("pain", "feasibility", "distribution", "monetization", "personal_interest", "technical_fit", "evidence_quality", "compliance_risk")},
+                    "overrides": {},
+                    "next_validation_reason": "Interview users about frequency and budget.",
+                }
+                for index, card in enumerate(cards)
+            ]
+            # The CLI's Gate requires at least 5 observations.
+            observations = [
+                {"type": kind, "finding": f"Formal review finding for {kind}.", "evidence_ref": f"{cards[0]['card_id']}", "proposed_change": "Keep the current Gate and collect targeted evidence."}
+                for kind in ("scoring", "clustering", "template", "channel", "scoring")
+            ]
+            (decisions_dir / "decisions.json").write_text(json.dumps(decisions), encoding="utf-8")
+            (decisions_dir / "observations.json").write_text(json.dumps(observations), encoding="utf-8")
+
+            review_output = Path(tmpdir) / "review-outputs"
+            # command/capability stay at request_payload()'s defaults -- see
+            # the note in test_still_blocked_command_emits_accepted_then_safe_runtime_error.
+            payload = request_payload(
+                input={"kind": "validate-review", "batchId": batch_id, "expectedRunDigest": run_digest},
+                bindings={"history": str(review_output)},
+                inputBindings={"history": str(history_root)},
+                projection={
+                    "schemaVersion": "workbench.materialized-projection/v1",
+                    "inputs": {"history": str(history_root)},
+                    "outputs": {"history": str(review_output)},
+                },
+                sandbox={
+                    "inputRoot": str(Path(tmpdir) / "sandbox-inputs"),
+                    "outputRoot": str(Path(tmpdir) / "sandbox-outputs"),
+                    "outputRoots": {"history": str(review_output)},
+                },
+            )
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "result"], completed.stdout)
+            result_event = events[1]
+            result = result_event["result"]
+            self.assertEqual(result["outcome"], "waiting")
+            self.assertEqual(result["waitingFor"], "confirmation")
+            self.assertEqual(result["nextStage"], "validation")
+            self.assertTrue(result["domainReceipt"]["gate_passed"])
+            self.assertEqual(result["domainReceipt"]["coverage"]["cards"], result["domainReceipt"]["coverage"]["decisions"])
+            self.assertEqual(len(result["domainReceipt"]["selected_card_ids"]), 2)
+            relative_paths = {item["relativePath"] for item in result["artifacts"]}
+            stage_prefix = f"batches/{batch_id}/review"
+            self.assertEqual(relative_paths, {f"{stage_prefix}/review-decisions.json", f"{stage_prefix}/review-summary.json", f"{stage_prefix}/review-summary.md"})
+            for artifact in result["artifacts"]:
+                self.assertRegex(artifact["digest"], r"^[0-9a-f]{64}$")
+            self.assertRegex(result_event["resultDigest"], r"^[0-9a-f]{64}$")
+
+    def test_real_validate_review_rejects_a_stale_expected_run_digest(self) -> None:
+        # The Gate-bypass check: a reviewer must be looking at the exact
+        # cards the analysis stage really published, not a substituted copy.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            batch_id = "batch-001"
+            history_root = Path(tmpdir) / "history"
+            run_dir = history_root / "batches" / batch_id / "run"
+            run_dir.mkdir(parents=True)
+            (run_dir / "opportunity_cards.json").write_text("[]", encoding="utf-8")
+            review_output = Path(tmpdir) / "review-outputs"
+            payload = request_payload(
+                input={"kind": "validate-review", "batchId": batch_id, "expectedRunDigest": "0" * 64},
+                bindings={"history": str(review_output)},
+                inputBindings={"history": str(history_root)},
+            )
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "error"])
+            self.assertEqual(events[1]["code"], "RADAR_RESULT_DIGEST_MISMATCH")
 
     def test_second_nonempty_line_is_rejected_without_accepted_event(self) -> None:
         stdin = json.dumps(request_payload()) + "\n{" + '"unexpected":true}' + "\n"
@@ -334,10 +478,10 @@ process.stdout.write(JSON.stringify(result));
         script = """
 import { buildFixedArgv } from './reddit-opportunity-radar-plugin/adapter/commands.mjs';
 const context = {pluginRoot: '/plugin', inputRoot: '/inputs', outputRoot: '/outputs', pythonExecutable: '/runtime/python'};
-const review = buildFixedArgv({kind: 'validate-review', batchId: 'batch-001', expectedRunDigest: 'sha256:' + 'a'.repeat(64), decisions: [], observations: []}, context);
-const validation = buildFixedArgv({kind: 'prepare-validation', batchId: 'batch-001', expectedReviewDigest: 'sha256:' + 'b'.repeat(64)}, context);
+const review = buildFixedArgv({kind: 'validate-review', batchId: 'batch-001', expectedRunDigest: 'a'.repeat(64)}, context);
+const validation = buildFixedArgv({kind: 'prepare-validation', batchId: 'batch-001', expectedReviewDigest: 'b'.repeat(64)}, context);
 let blocked;
-try { buildFixedArgv({kind: 'run-acceptance', batchId: 'batch-001', expectedValidationDigest: 'sha256:' + 'c'.repeat(64)}, context); }
+try { buildFixedArgv({kind: 'run-acceptance', batchId: 'batch-001', expectedValidationDigest: 'c'.repeat(64)}, context); }
 catch (error) { blocked = error.code; }
 process.stdout.write(JSON.stringify({review: review.argv, validation: validation.argv, blocked}));
 """
@@ -353,6 +497,7 @@ process.stdout.write(JSON.stringify({review: review.argv, validation: validation
         self.assertEqual(
             result["review"],
             [
+                "-B",
                 "-m",
                 "src.reddit_radar.cli",
                 "review-decisions-validate",
@@ -369,6 +514,7 @@ process.stdout.write(JSON.stringify({review: review.argv, validation: validation
         self.assertEqual(
             result["validation"],
             [
+                "-B",
                 "-m",
                 "src.reddit_radar.cli",
                 "prepare-validation",
@@ -652,7 +798,12 @@ process.stdout.write(JSON.stringify(outputs));
         binding_id = "binding_" + "b" * 24
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
-            artifact = root / "manifest.json"
+            # artifact.relativePath is relative to the full outputRoot (root
+            # here), matching the real "batches/<id>/run/<file>" convention --
+            # not a bare filename directly under root.
+            stage_dir = root / "batches" / "batch-001" / "run"
+            stage_dir.mkdir(parents=True)
+            artifact = stage_dir / "manifest.json"
             content = '{"schemaVersion":"radar.manifest/v1"}\n'
             artifact.write_text(content, encoding="utf-8")
             digest = hashlib.sha256(content.encode()).hexdigest()
@@ -660,11 +811,15 @@ process.stdout.write(JSON.stringify(outputs));
 import {{ validateStagePublication }} from './reddit-opportunity-radar-plugin/adapter/publication.mjs';
 const root = {json.dumps(str(root))};
 const receipt = {{batch_id: 'batch-001', config: {{real_data_acceptance: true}}, output_gate: {{passed: true}}, counts: {{card_count: 5}}, files: ['manifest.json']}};
-const artifact = {{artifactId: 'manifest', bindingId: {json.dumps(binding_id)}, relativePath: 'manifest.json', digest: {json.dumps(digest)}, size: 38, mime: 'application/json'}};
+// receipt.files stays bare (the real domain CLI's own convention);
+// artifact.relativePath is relative to the full outputRoot instead, so the
+// stagePrefix passed to validateStagePublication must reconcile the two.
+const stagePrefix = 'batches/batch-001/run';
+const artifact = {{artifactId: 'manifest', bindingId: {json.dumps(binding_id)}, relativePath: `${{stagePrefix}}/manifest.json`, digest: {json.dumps(digest)}, size: 38, mime: 'application/json'}};
 const outputs = [];
-try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, artifacts: [artifact]}}); outputs.push('ok'); }} catch (error) {{ outputs.push(error.code); }}
-try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, artifacts: [{{...artifact, digest: '0'.repeat(64)}}]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
-try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt: {{...receipt, output_gate: {{passed: false}}}}, artifactRoot: root, artifacts: [artifact]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
+try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, stagePrefix, artifacts: [artifact]}}); outputs.push('ok'); }} catch (error) {{ outputs.push(error.code); }}
+try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt, artifactRoot: root, stagePrefix, artifacts: [{{...artifact, digest: '0'.repeat(64)}}]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
+try {{ validateStagePublication({{stage: 'analysis', batchId: 'batch-001', receipt: {{...receipt, output_gate: {{passed: false}}}}, artifactRoot: root, stagePrefix, artifacts: [artifact]}}); outputs.push('unexpected'); }} catch (error) {{ outputs.push(error.code); }}
 process.stdout.write(JSON.stringify(outputs));
 """
             completed = subprocess.run(

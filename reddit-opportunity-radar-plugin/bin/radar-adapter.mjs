@@ -3,6 +3,7 @@
 import {AdapterError, isAdapterError} from "../adapter/errors.mjs";
 import {buildProbe, DEFAULT_PACKAGE_ROOT} from "../adapter/doctor.mjs";
 import {runAnalysis} from "../adapter/run-analysis.mjs";
+import {runValidateReview} from "../adapter/run-validate-review.mjs";
 import {resolvePython311} from "../adapter/runtime.mjs";
 import {
   acceptedEvent,
@@ -29,11 +30,18 @@ function blockedUntilHostContract() {
   );
 }
 
-// Only run-analysis is wired to real execution in this first implementation
-// slice. review-decisions-validate / prepare-validation / run-acceptance /
-// inspect-history stay exactly as blocked as before -- this is a
-// deliberately narrow slice, not a general dispatcher, per the design doc's
-// own "implementation should not start as one undifferentiated effort".
+// run-analysis and validate-review are wired to real execution.
+// prepare-validation / run-acceptance / inspect-history stay exactly as
+// blocked as before -- this remains a deliberately narrow slice, not a
+// general dispatcher, per the design doc's own "implementation should not
+// start as one undifferentiated effort".
+//
+// Dispatch keys off request.input.kind, not request.command: the real host
+// pins request.command/request.capability to their submit()-time values for
+// a job's entire lifetime, so a continue-dispatch of the same job always
+// resends "radar.run-analysis" even when driving the review/validation/
+// acceptance stage -- input.kind is the only field that actually changes
+// per invocation (see adapter/commands.mjs's KINDS_FOR_COMMAND).
 async function runtimeProvisionedForProbe() {
   try {
     resolvePython311();
@@ -58,19 +66,23 @@ async function main() {
   try {
     request = parseSingleRequest(raw);
     writeEvent(acceptedEvent(request));
-    if (request.command === "radar.run-acceptance" || request.command === "radar.inspect-history") {
+    if (request.input?.kind === "run-acceptance" || request.input?.kind === "inspect-history") {
       throw new AdapterError(
         "RADAR_PREREQUISITE_FAILED",
         "this command remains blocked until host contracts are frozen",
       );
     }
-    if (request.command !== "radar.run-analysis") {
-      // validate-review / prepare-validation are not wired to real
-      // execution in this first slice -- exactly as blocked as before.
+    let outcome;
+    if (request.input?.kind === "run-analysis") {
+      outcome = await runAnalysis(request, {pluginRoot: PACKAGE_ROOT});
+    } else if (request.input?.kind === "validate-review") {
+      outcome = await runValidateReview(request, {pluginRoot: PACKAGE_ROOT});
+    } else {
+      // prepare-validation is not wired to real execution in this slice --
+      // exactly as blocked as before.
       throw blockedUntilHostContract();
     }
-    const {result, artifacts} = await runAnalysis(request, {pluginRoot: PACKAGE_ROOT});
-    writeEvent(resultEvent(request, result, artifacts));
+    writeEvent(resultEvent(request, outcome.result, outcome.artifacts));
     return 0;
   } catch (error) {
     writeEvent(errorEvent(error, request));

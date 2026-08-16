@@ -86,6 +86,15 @@ export async function runAnalysis(request, { pluginRoot }) {
   }
   const batchDir = path.join(outputRoot, "batches", request.input.batchId);
   const runDir = path.join(batchDir, "run");
+  // Artifact relativePath must be relative to the FULL materialized output
+  // root (the same directory the host hands back as request.bindings.history)
+  // -- not to this stage's own subdirectory -- because the host's
+  // stage-artifact.mjs matches it against the capability's declaredOutputs
+  // glob ("batches/*/run/**"), which a bare filename like "clusters.json"
+  // can never satisfy. An earlier version of this file used runDir-relative
+  // paths, which only "worked" because no real-orchestrator run had ever
+  // reached the acceptResult/provenance-check step before.
+  const stagePrefix = `batches/${request.input.batchId}/run`;
   let receipt;
   try {
     receipt = JSON.parse(fs.readFileSync(path.join(runDir, "manifest.json"), "utf8"));
@@ -93,12 +102,13 @@ export async function runAnalysis(request, { pluginRoot }) {
     throw new AdapterError("RADAR_ARTIFACT_MISSING", "run-mvp completed but its manifest could not be read");
   }
   const declaredFiles = Array.isArray(receipt.files) ? receipt.files : [];
-  const artifacts = declaredFiles.map((file) => buildArtifactRef(runDir, file, bindingId));
+  const artifacts = declaredFiles.map((file) => buildArtifactRef(outputRoot, `${stagePrefix}/${file}`, bindingId));
   const { receipt: validatedReceipt, artifacts: validatedArtifacts } = validateStagePublication({
     stage: "analysis",
     batchId: request.input.batchId,
     receipt,
-    artifactRoot: runDir,
+    artifactRoot: outputRoot,
+    stagePrefix,
     artifacts,
   });
   return {

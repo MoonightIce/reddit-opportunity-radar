@@ -8,9 +8,12 @@
     "schemaVersion": {"const": "workbench.process-request/v1"},
     "requestId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
     "pluginId": {"const": "reddit-opportunity-radar"},
-    "capability": {"enum": ["tool.job.start", "tool.job.continue", "tool.job.inspect"]},
+    "capability": {"enum": ["tool.job.start", "tool.job.inspect"]},
     "jobId": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"},
-    "command": {"enum": ["radar.run-analysis", "radar.validate-review", "radar.prepare-validation", "radar.run-acceptance", "radar.inspect-history"]},
+    "command": {
+      "enum": ["radar.run-analysis", "radar.inspect-history"],
+      "description": "radar.run-analysis names the whole analysis-through-acceptance job family, not just the first stage -- the real host pins command/capability to their submit()-time values for a job's entire lifetime, so request.input.kind (see tool-command.schema.json) is the real per-invocation stage discriminator."
+    },
     "input": {"$ref": "./tool-command.schema.json"},
     "bindings": {
       "type": "object",

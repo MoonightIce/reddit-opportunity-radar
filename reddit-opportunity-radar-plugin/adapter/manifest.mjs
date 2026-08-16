@@ -44,7 +44,15 @@ export function validatePluginManifest(packageRoot) {
   if ("views" in manifest) {
     fail("declarative views are blocked until the host schema is frozen");
   }
-  if (!Array.isArray(manifest.capabilities) || manifest.capabilities.length !== 3) {
+  // tool.job.start and tool.job.continue were merged into one capability:
+  // the real host's ToolJobOrchestrator.dispatch() pins request.command and
+  // request.capability to whatever submit() used for a job's entire
+  // lifetime -- a continue-dispatch's body can never swap in a different
+  // command or capability. A second "tool.job.continue" capability
+  // declaring different commands would therefore never actually be used;
+  // request.input.kind is the real per-invocation stage discriminator
+  // instead (see commands.mjs's KINDS_FOR_COMMAND).
+  if (!Array.isArray(manifest.capabilities) || manifest.capabilities.length !== 2) {
     fail("plugin capabilities are incomplete");
   }
   for (const capability of manifest.capabilities) {

@@ -16,19 +16,19 @@
           "analysis": {
             "inputs": { "history": ["batches/*/collection/**"] },
             "outputs": { "history": ["batches/*/run/**"] }
+          },
+          "review": {
+            "inputs": {
+              "history": [
+                "batches/*/run/**",
+                { "pathGlob": "batches/*/inputs/review/decisions.json", "mime": "application/json", "schemaVersion": "reddit-opportunity-radar.review-decisions/v1", "maxBytes": 262144 },
+                { "pathGlob": "batches/*/inputs/review/observations.json", "mime": "application/json", "schemaVersion": "reddit-opportunity-radar.review-observations/v1", "maxBytes": 262144 }
+              ]
+            },
+            "outputs": { "history": ["batches/*/review/**"] }
           }
         }
       }
-    },
-    {
-      "name": "tool.job.continue",
-      "longRunning": true,
-      "commands": [
-        "radar.validate-review",
-        "radar.prepare-validation",
-        "radar.run-acceptance"
-      ],
-      "inputSchema": "schemas/tool-command.schema.json"
     },
     {
       "name": "tool.job.inspect",
@@ -50,7 +50,7 @@
     "writeScopes": ["tool.jobs", "tool.review-inputs", "tool.artifacts"],
     "network": [],
     "secretRefs": [],
-    "requiresConfirmation": ["tool.job.start", "tool.job.continue"]
+    "requiresConfirmation": ["tool.job.start"]
   },
   "dataRetention": {
     "program": "remove-on-uninstall",

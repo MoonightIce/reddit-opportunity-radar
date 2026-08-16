@@ -4,7 +4,11 @@ import { AdapterError } from "./errors.mjs";
 
 const BATCH_ID = /^[a-z0-9][a-z0-9._-]{0,63}$/;
 const IDENTIFIER = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
-const DIGEST = /^sha256:[0-9a-f]{64}$/;
+// expectedRunDigest/expectedReviewDigest/expectedValidationDigest reference
+// the real Workbench artifact digest a reviewer would see in a prior
+// stage's `artifacts` list (history-projection.mjs's normalizeArtifact:
+// bare hex, no "sha256:" prefix) -- not a Radar-invented prefixed format.
+const DIGEST = /^[0-9a-f]{64}$/;
 // The real Workbench host's process-jsonl invoke request carries per-binding
 // values as real resolved (sandboxed/materialized) absolute paths -- not an
 // opaque "binding:xxx" reference string. The opaque bindingId itself travels
@@ -41,18 +45,37 @@ const REQUEST_KEYS = [
 
 const INPUT_KEYS = {
   "run-analysis": ["kind", "batchId", "limit", "requireRealData"],
-  "validate-review": ["kind", "batchId", "expectedRunDigest", "decisions", "observations"],
+  // decisions/observations are NOT request.input fields -- real human
+  // decision content only ever arrives via DecisionReceipt, materialized as
+  // real files under request.inputBindings (see run-validate-review.mjs).
+  // Modeling them as JSON arrays here was a wrong assumption never checked
+  // against the real host contract; expectedRunDigest is the only input
+  // this stage legitimately needs (proof the cards being reviewed are the
+  // ones the analysis stage actually published, not a stale/tampered copy).
+  "validate-review": ["kind", "batchId", "expectedRunDigest"],
   "prepare-validation": ["kind", "batchId", "expectedReviewDigest"],
   "run-acceptance": ["kind", "batchId", "expectedValidationDigest"],
   "inspect-history": ["kind", "batchId"],
 };
 
+// The real host's ToolJobOrchestrator.dispatch() pins request.command and
+// request.capability to whatever submit() used for a job's entire lifetime
+// -- a continue-dispatch (POST /tool-jobs/:id/commands) can never swap in a
+// different command or capability (confirmed against the Obsidian repo's
+// tool-job-orchestrator.mjs and workbench-api.mjs). "radar.run-analysis"
+// therefore names the whole analysis-through-acceptance job family, not
+// just the first stage; input.kind (see KINDS_FOR_COMMAND/validateInput) is
+// the real per-invocation stage discriminator. An earlier version of this
+// file modeled each stage as its own command, which never validated against
+// a real continue-dispatched job -- see docs/workbench-plugin-adapter-design.md.
 const CAPABILITY_FOR_COMMAND = {
   "radar.run-analysis": "tool.job.start",
-  "radar.validate-review": "tool.job.continue",
-  "radar.prepare-validation": "tool.job.continue",
-  "radar.run-acceptance": "tool.job.continue",
   "radar.inspect-history": "tool.job.inspect",
+};
+
+const KINDS_FOR_COMMAND = {
+  "radar.run-analysis": new Set(["run-analysis", "validate-review", "prepare-validation", "run-acceptance"]),
+  "radar.inspect-history": new Set(["inspect-history"]),
 };
 
 function isRecord(value) {
@@ -113,9 +136,6 @@ function validateInput(input) {
   }
   if (input.kind === "validate-review") {
     validateDigest(input.expectedRunDigest, "input.expectedRunDigest");
-    if (!Array.isArray(input.decisions) || !Array.isArray(input.observations)) {
-      throw new AdapterError("RADAR_REQUEST_INVALID", "review input must be arrays");
-    }
   }
   if (input.kind === "prepare-validation") {
     validateDigest(input.expectedReviewDigest, "input.expectedReviewDigest");
@@ -194,15 +214,8 @@ export function validateProcessRequest(request) {
     throw new AdapterError("RADAR_COMMAND_FORBIDDEN", "capability does not permit command");
   }
   const input = validateInput(request.input);
-  const expectedKind = {
-    "radar.run-analysis": "run-analysis",
-    "radar.validate-review": "validate-review",
-    "radar.prepare-validation": "prepare-validation",
-    "radar.run-acceptance": "run-acceptance",
-    "radar.inspect-history": "inspect-history",
-  }[request.command];
-  if (input.kind !== expectedKind) {
-    throw new AdapterError("RADAR_COMMAND_FORBIDDEN", "command and input kind do not match");
+  if (!KINDS_FOR_COMMAND[request.command]?.has(input.kind)) {
+    throw new AdapterError("RADAR_COMMAND_FORBIDDEN", "command does not permit this input kind");
   }
   validateBindings(request.bindings);
   validateInputBindings(request.inputBindings);
@@ -313,6 +326,7 @@ export function buildFixedArgv(input, context) {
     return commandEnvelope(
       pythonExecutable,
       [
+        "-B",
         "-m",
         "src.reddit_radar.cli",
         "review-decisions-validate",
@@ -332,6 +346,7 @@ export function buildFixedArgv(input, context) {
     return commandEnvelope(
       pythonExecutable,
       [
+        "-B",
         "-m",
         "src.reddit_radar.cli",
         "prepare-validation",

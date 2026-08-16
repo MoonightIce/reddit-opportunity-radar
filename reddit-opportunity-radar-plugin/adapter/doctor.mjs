@@ -59,7 +59,7 @@ export function buildProbe({packageRoot = DEFAULT_PACKAGE_ROOT, runtimeProvision
       python: ">=3.11,<3.12",
       provisioned: runtimeProvisioned === true,
     },
-    capabilities: ["tool.job.start", "tool.job.continue", "tool.job.inspect"],
+    capabilities: ["tool.job.start", "tool.job.inspect"],
     packageDigest: packageDigest(packageRoot),
   };
   if (!runtimeProvisioned) {
