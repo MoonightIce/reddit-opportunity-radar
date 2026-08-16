@@ -4,6 +4,7 @@ import {AdapterError, isAdapterError} from "../adapter/errors.mjs";
 import {buildProbe, DEFAULT_PACKAGE_ROOT} from "../adapter/doctor.mjs";
 import {runAnalysis} from "../adapter/run-analysis.mjs";
 import {runValidateReview} from "../adapter/run-validate-review.mjs";
+import {runPrepareValidation} from "../adapter/run-prepare-validation.mjs";
 import {resolvePython311} from "../adapter/runtime.mjs";
 import {
   acceptedEvent,
@@ -30,11 +31,11 @@ function blockedUntilHostContract() {
   );
 }
 
-// run-analysis and validate-review are wired to real execution.
-// prepare-validation / run-acceptance / inspect-history stay exactly as
-// blocked as before -- this remains a deliberately narrow slice, not a
-// general dispatcher, per the design doc's own "implementation should not
-// start as one undifferentiated effort".
+// run-analysis, validate-review, and prepare-validation are wired to real
+// execution. run-acceptance / inspect-history stay exactly as blocked as
+// before -- this remains a deliberately narrow slice, not a general
+// dispatcher, per the design doc's own "implementation should not start as
+// one undifferentiated effort".
 //
 // Dispatch keys off request.input.kind, not request.command: the real host
 // pins request.command/request.capability to their submit()-time values for
@@ -77,9 +78,9 @@ async function main() {
       outcome = await runAnalysis(request, {pluginRoot: PACKAGE_ROOT});
     } else if (request.input?.kind === "validate-review") {
       outcome = await runValidateReview(request, {pluginRoot: PACKAGE_ROOT});
+    } else if (request.input?.kind === "prepare-validation") {
+      outcome = await runPrepareValidation(request, {pluginRoot: PACKAGE_ROOT});
     } else {
-      // prepare-validation is not wired to real execution in this slice --
-      // exactly as blocked as before.
       throw blockedUntilHostContract();
     }
     writeEvent(resultEvent(request, outcome.result, outcome.artifacts));

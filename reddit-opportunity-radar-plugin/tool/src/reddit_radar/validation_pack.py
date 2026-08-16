@@ -581,8 +581,8 @@ def _bookkeeping_profile() -> dict[str, Any]:
             {"condition": "the workflow requires accounting advice or regulated interpretation", "operator": "==", "threshold": "true", "action": "stop and do not extend the product scope"},
         ],
         "distribution_channels": [
-            {"channel": "professional bookkeeping communities", "mode": "public opt-in call for participants", "authorization": "moderator and participant permission required", "reddit_outreach": "no unsolicited Reddit messages"},
-            {"channel": "bookkeeping operator referrals", "mode": "consented referral", "authorization": "participant opt-in required", "reddit_outreach": "not used"},
+            {"channel": "professional bookkeeping communities", "mode": "public opt-in call for participants", "permission_basis": "moderator and participant permission required", "reddit_outreach": "no unsolicited Reddit messages"},
+            {"channel": "bookkeeping operator referrals", "mode": "consented referral", "permission_basis": "participant opt-in required", "reddit_outreach": "not used"},
         ],
         "compliance": [
             "Do not store client documents, financial account numbers, identity data, or document contents.",
@@ -645,8 +645,8 @@ def _freelance_profile() -> dict[str, Any]:
             {"condition": "a participant requests payment credentials or sensitive invoice documents to be stored", "operator": "==", "threshold": "true", "action": "stop the rehearsal and retain no such data"},
         ],
         "distribution_channels": [
-            {"channel": "freelancer and independent-consultant communities", "mode": "public opt-in call for participants", "authorization": "moderator and participant permission required", "reddit_outreach": "no unsolicited Reddit messages"},
-            {"channel": "consultant referrals and opt-in newsletter placements", "mode": "consented referral", "authorization": "participant opt-in required", "reddit_outreach": "not used"},
+            {"channel": "freelancer and independent-consultant communities", "mode": "public opt-in call for participants", "permission_basis": "moderator and participant permission required", "reddit_outreach": "no unsolicited Reddit messages"},
+            {"channel": "consultant referrals and opt-in newsletter placements", "mode": "consented referral", "permission_basis": "participant opt-in required", "reddit_outreach": "not used"},
         ],
         "compliance": [
             "Do not automate collection, threaten non-payment consequences, or present legal or debt-collection advice.",
@@ -699,7 +699,7 @@ def _generic_profile(workflow: str, target_user: str, buyer: str) -> dict[str, A
             {"condition": "unapproved platform access is required", "operator": "==", "threshold": "true", "action": "stop and do not automate"},
         ],
         "distribution_channels": [
-            {"channel": "professional communities", "mode": "public opt-in call", "authorization": "moderator and participant permission required", "reddit_outreach": "no unsolicited Reddit messages"},
+            {"channel": "professional communities", "mode": "public opt-in call", "permission_basis": "moderator and participant permission required", "reddit_outreach": "no unsolicited Reddit messages"},
         ],
         "compliance": [
             "Use opt-in participants and retain only short structured notes.",
@@ -764,8 +764,8 @@ def _validate_pack(
     if not pack.distribution_channels:
         errors.append(f"{prefix}: distribution_channels is required")
     for index, item in enumerate(pack.distribution_channels, 1):
-        if not isinstance(item, dict) or not all(_text(item.get(field)) for field in ("channel", "mode", "authorization")):
-            errors.append(f"{prefix}: distribution channel {index} requires channel, mode, and authorization")
+        if not isinstance(item, dict) or not all(_text(item.get(field)) for field in ("channel", "mode", "permission_basis")):
+            errors.append(f"{prefix}: distribution channel {index} requires channel, mode, and permission_basis")
         if "automated outreach" in _flatten_text(item).lower() or "without permission" in _flatten_text(item).lower():
             errors.append(f"{prefix}: distribution channel {index} permits unauthorized outreach")
     if not pack.compliance_and_platform_dependencies or not all(_text(item) for item in pack.compliance_and_platform_dependencies):
