@@ -1,0 +1,6 @@
+# reddit-opportunity-radar has zero third-party Python dependencies
+# (see tool/pyproject.toml's dependencies = []) -- this lock file is
+# intentionally empty. It still must exist and be digest-pinned so the
+# host's managed-python-venv provisioning gate has something concrete to
+# verify on every provision, exactly like a plugin with real dependencies
+# would.

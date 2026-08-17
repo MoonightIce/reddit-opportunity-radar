@@ -284,6 +284,22 @@ def _base_counts(input_count: int, invalid_count: int, filtered: Any) -> dict[st
     }
 
 
+_BREAKDOWN_KEY_MAX_LENGTH = 120
+
+
+def _breakdown_key(value: str) -> str:
+    # Workbench history receipts cap object keys at 128 chars (a generic
+    # anti-abuse limit, not specific to this field); free-text search
+    # queries routinely exceed that, so truncate here rather than ask the
+    # host to relax a limit meant for every plugin. This is a pure
+    # reporting/count breakdown, not used in scoring or card generation, so
+    # collisions between two queries sharing a long common prefix are an
+    # acceptable precision loss.
+    if len(value) <= _BREAKDOWN_KEY_MAX_LENGTH:
+        return value
+    return f"{value[:_BREAKDOWN_KEY_MAX_LENGTH - 1]}…"
+
+
 def _breakdowns(candidates: Any) -> dict[str, dict[str, int]]:
     result = {"subreddit": {}, "channel": {}, "query": {}, "access_status": {}}
     for candidate in candidates:
@@ -294,7 +310,8 @@ def _breakdowns(candidates: Any) -> dict[str, dict[str, int]]:
             "access_status": candidate.access_status or "unknown",
         }
         for group, value in values.items():
-            result[group][value] = result[group].get(value, 0) + 1
+            key = _breakdown_key(value)
+            result[group][key] = result[group].get(key, 0) + 1
     return {group: dict(sorted(values.items())) for group, values in result.items()}
 
 

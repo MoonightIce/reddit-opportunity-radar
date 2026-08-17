@@ -51,15 +51,23 @@
     "type": "process",
     "adapter": "process-jsonl",
     "executable": "./bin/radar-adapter.mjs",
-    "probeArgs": ["--workbench-probe"]
+    "probeArgs": ["--workbench-probe"],
+    "auxiliaryProvisioner": {
+      "provisioner": "managed-python-venv",
+      "envVar": "REDDIT_RADAR_PYTHON",
+      "interpreterId": "managed-cpython-311",
+      "requirementsPath": "requirements.txt",
+      "requirementsDigest": "616dc53738d070c5dc7fb086af41d1e14ef8050d2764e8df534885ce01fa8c74",
+      "wheelhouse": "wheelhouse",
+      "wheelhouseDigest": "a04accf9deba82613aa2b8dd8f07b48bb336b63f086d51e069f5d02d0afb18a7",
+      "entrypoint": "tool/src/reddit_radar/cli.py"
+    }
   },
   "permissions": {
     "filesystem": {
-      "read": ["bindings/history"],
-      "write": ["bindings/history"]
+      "read": ["Sources/"],
+      "write": ["Sources/"]
     },
-    "readScopes": ["tool.history", "tool.artifacts"],
-    "writeScopes": ["tool.jobs", "tool.review-inputs", "tool.artifacts"],
     "network": [],
     "secretRefs": [],
     "requiresConfirmation": ["tool.job.start"]

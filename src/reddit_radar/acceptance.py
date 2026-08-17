@@ -465,7 +465,12 @@ def _python_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], list[dict[st
     # invocation this is the vendored tool/ package snapshot, which must stay
     # exactly as installed (see the -B usage in commands.mjs's buildFixedArgv
     # for the same reasoning, applied there to the other three CLI commands).
-    command = ["python3.11", "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    # sys.executable, not a bare "python3.11": inside the real sandbox, PATH
+    # is restricted and a bare command name resolves to nothing (this is the
+    # same class of problem the host's auxiliaryProvisioner mechanism solves
+    # for the top-level adapter process). The interpreter already running
+    # this Gate check is by construction the correct managed Python 3.11.
+    command = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
     try:
         completed = subprocess.run(command, cwd=config.code_root, capture_output=True, text=True, check=False)
     except OSError as exc:
@@ -473,8 +478,12 @@ def _python_gate(config: AcceptanceConfig) -> tuple[dict[str, Any], list[dict[st
     output = f"{completed.stdout}\n{completed.stderr}"
     match = TEST_COUNT_PATTERN.search(output)
     test_count = int(match.group(1)) if match else None
+    # The published record must not embed sys.executable's real absolute
+    # path (leaks the local username/filesystem layout, and trips this same
+    # file's own PRIVATE_PATH_PATTERN scan below) -- report a stable logical
+    # label for what actually ran instead of the resolved interpreter path.
     command_record = {
-        "command": " ".join(command),
+        "command": " ".join(["python3.11", *command[1:]]),
         "exit_code": completed.returncode,
         "test_count": test_count,
     }

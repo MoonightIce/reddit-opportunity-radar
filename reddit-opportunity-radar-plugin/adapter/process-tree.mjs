@@ -4,7 +4,15 @@ import {spawn} from "node:child_process";
 import {FIXED_COMMAND} from "./commands.mjs";
 import {AdapterError} from "./errors.mjs";
 
-const ENV_ALLOWLIST = ["PATH", "LANG", "LC_ALL", "PYTHONUNBUFFERED"];
+// TMPDIR: the host's own sandboxed-process-runner.mjs sets this to a real,
+// sandbox-writable scratch directory before ever spawning this adapter's top
+// -level process. Without forwarding it here, every descendant (including
+// mvp-accept's own nested `python3.11 -m unittest discover`, and any test
+// file that calls tempfile.TemporaryDirectory() with no explicit dir=) falls
+// back to hardcoded /tmp, /var/tmp, /usr/tmp -- none of which the sandbox
+// grants access to -- and fails closed with "No usable temporary directory
+// found" instead of using the one directory the sandbox actually allows.
+const ENV_ALLOWLIST = ["PATH", "LANG", "LC_ALL", "PYTHONUNBUFFERED", "TMPDIR"];
 export const PROCESS_OWNERSHIP = Symbol("reddit-opportunity-radar.process-ownership");
 
 export function allowlistedEnvironment(source = process.env) {

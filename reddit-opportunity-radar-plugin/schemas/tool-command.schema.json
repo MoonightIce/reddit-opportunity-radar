@@ -17,13 +17,11 @@
     {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "batchId", "expectedRunDigest", "decisions", "observations"],
+      "required": ["kind", "batchId", "expectedRunDigest"],
       "properties": {
         "kind": {"const": "validate-review"},
         "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
-        "expectedRunDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
-        "decisions": {"type": "array"},
-        "observations": {"type": "array"}
+        "expectedRunDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
     {
@@ -33,7 +31,7 @@
       "properties": {
         "kind": {"const": "prepare-validation"},
         "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
-        "expectedReviewDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        "expectedReviewDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
     {
@@ -43,7 +41,7 @@
       "properties": {
         "kind": {"const": "run-acceptance"},
         "batchId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
-        "expectedValidationDigest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}
+        "expectedValidationDigest": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
       }
     },
     {
