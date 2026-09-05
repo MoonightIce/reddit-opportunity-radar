@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from dataclasses import asdict
 from datetime import date
@@ -8,6 +9,26 @@ from pathlib import Path
 
 from .acceptance import AcceptanceConfig, AcceptanceRecordError, accept_mvp, write_acceptance_record
 from .collection_plan import build_collection_plan, write_collection_plan
+from .discovery_plan import (
+    DiscoveryPlanError,
+    build_discovery_plan,
+    build_discovery_plan_from_seed,
+    write_discovery_plan,
+)
+from .discovery_continue import DiscoveryContinueError, continue_public_web_search
+from .discovery_acceptance import (
+    DiscoveryAcceptanceError,
+    accept_discovery,
+    write_discovery_acceptance,
+)
+from .discovery_run import DiscoveryRunError, run_discovery
+from .page_review import PageReviewError, continue_page_review
+from .keyword_cluster import KeywordClusterError, continue_keyword_cluster
+from .market_gate_rules import (
+    MarketGateRulesError,
+    continue_market_gate_rules,
+)
+from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .importing import CandidateImportError, import_candidates
 from .knowledge_base import (
     KnowledgeBaseError,
@@ -46,6 +67,25 @@ SCORED_CANDIDATES = ROOT / "data" / "processed" / "scored_candidates.json"
 OPPORTUNITY_CARDS = ROOT / "data" / "processed" / "opportunity_cards.json"
 SIGNALS = ROOT / "config" / "signals.json"
 SOURCES = ROOT / "config" / "sources.json"
+
+
+class _DuplicateJSONKey(ValueError):
+    """Raised when a seed-plan JSON object contains an ambiguous key."""
+
+
+def _strict_json_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result: dict[str, object] = {}
+    for key, value in pairs:
+        if key in result:
+            raise _DuplicateJSONKey(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def _load_seed_json(path: Path) -> object:
+    """Load a seed plan with duplicate-key rejection at every object depth."""
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle, object_pairs_hook=_strict_json_object)
 
 
 def init_data() -> None:
@@ -207,6 +247,112 @@ def collection_plan(args: argparse.Namespace) -> None:
     output_path = Path(args.output) if args.output else ROOT / "reports" / f"{date.today().isoformat()}-collection-plan.md"
     write_collection_plan(plan, output_path)
     print(f"Wrote {output_path}")
+
+
+def discover_plan(args: argparse.Namespace) -> int:
+    try:
+        if args.seed_plan:
+            seed = _load_seed_json(Path(args.seed_plan))
+            plan = build_discovery_plan_from_seed(
+                seed,
+                batch_id=args.batch_id,
+                channels=args.channels,
+            )
+        else:
+            sources_path = Path(args.sources or SOURCES)
+            sources = load_json(sources_path)
+            if not isinstance(sources, dict):
+                raise DiscoveryPlanError("sources configuration must be an object")
+            plan = build_discovery_plan(
+                sources,
+                batch_id=args.batch_id,
+                channels=args.channels,
+                country=args.country or "US",
+                locale=args.locale or "en-US",
+            )
+        manifest = write_discovery_plan(plan, Path(args.output_dir))
+    except (OSError, ValueError, DiscoveryPlanError) as exc:
+        print(f"discover plan failed: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"Published discovery plan {plan['batch_id']} to {args.output_dir} "
+        f"({plan['counts']['entries']} entries, manifest {manifest['manifest_digest']})"
+    )
+    return 0
+
+
+def discover_run(args: argparse.Namespace) -> int:
+    try:
+        result = run_discovery(
+            Path(args.plan_dir),
+            Path(args.output_dir),
+            manual_input=Path(args.manual_input) if args.manual_input else None,
+        )
+    except (OSError, ValueError, DiscoveryRunError) as exc:
+        print(f"discover run failed: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"Published discovery run {result.stage_manifest['batch_id']} to {args.output_dir} "
+        f"state={result.stage_manifest['state']}"
+    )
+    return 0
+
+
+def discover_continue(args: argparse.Namespace) -> int:
+    try:
+        if args.receipt_kind == "keyword-cluster":
+            result = continue_keyword_cluster(
+                Path(args.run_dir), Path(args.receipt), Path(args.output_dir)
+            )
+        elif args.receipt_kind == "market-gate-rules":
+            result = continue_market_gate_rules(
+                Path(args.run_dir), Path(args.receipt), Path(args.output_dir)
+            )
+        elif args.receipt_kind == "market-evidence":
+            result = continue_market_evidence(
+                Path(args.run_dir), Path(args.receipt), Path(args.output_dir)
+            )
+        elif args.receipt_kind == "page-review":
+            result = continue_page_review(
+                Path(args.run_dir), Path(args.receipt), Path(args.output_dir)
+            )
+        else:
+            result = continue_public_web_search(
+                Path(args.run_dir),
+                Path(args.receipt),
+                Path(args.output_dir),
+                receipt_kind=args.receipt_kind,
+            )
+    except (
+        OSError,
+        ValueError,
+        DiscoveryContinueError,
+        PageReviewError,
+        KeywordClusterError,
+        MarketGateRulesError,
+        MarketEvidenceError,
+    ) as exc:
+        print(f"discover continue failed: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"Published discovery continuation {result.stage_manifest['batch_id']} to {args.output_dir} "
+        f"state={result.stage_manifest['state']}"
+    )
+    return 0
+
+
+def discover_accept(args: argparse.Namespace) -> int:
+    try:
+        result = accept_discovery(Path(args.run_dir))
+        write_discovery_acceptance(result, Path(args.output))
+    except (OSError, ValueError, DiscoveryAcceptanceError) as exc:
+        print(f"discover accept failed: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"Wrote discovery acceptance to {args.output} "
+        f"outcome={result.outcome}"
+    )
+    return 0
 
 
 def reddit_api_search(args: argparse.Namespace) -> None:
@@ -467,6 +613,29 @@ def main() -> int:
     collection_plan_parser.add_argument("--output", default="")
     collection_plan_parser.add_argument("--target-count", type=int, default=30)
 
+    discover_parser = subparsers.add_parser("discover")
+    discover_subparsers = discover_parser.add_subparsers(dest="discover_command", required=True)
+    discover_plan_parser = discover_subparsers.add_parser("plan")
+    discover_plan_parser.add_argument("--sources", default=None)
+    discover_plan_parser.add_argument("--seed-plan", default=None)
+    discover_plan_parser.add_argument("--batch-id", required=True)
+    discover_plan_parser.add_argument("--channels", action="append", default=None)
+    discover_plan_parser.add_argument("--country", default=None)
+    discover_plan_parser.add_argument("--locale", default=None)
+    discover_plan_parser.add_argument("--output-dir", required=True)
+    discover_run_parser = discover_subparsers.add_parser("run")
+    discover_run_parser.add_argument("--plan-dir", required=True)
+    discover_run_parser.add_argument("--output-dir", required=True)
+    discover_run_parser.add_argument("--manual-input", default=None)
+    discover_continue_parser = discover_subparsers.add_parser("continue")
+    discover_continue_parser.add_argument("--run-dir", required=True)
+    discover_continue_parser.add_argument("--receipt-kind", required=True)
+    discover_continue_parser.add_argument("--receipt", required=True)
+    discover_continue_parser.add_argument("--output-dir", required=True)
+    discover_accept_parser = discover_subparsers.add_parser("accept")
+    discover_accept_parser.add_argument("--run-dir", required=True)
+    discover_accept_parser.add_argument("--output", required=True)
+
     reddit_parser = subparsers.add_parser("reddit-api-search")
     reddit_parser.add_argument("--subreddit", required=True)
     reddit_parser.add_argument("--query", required=True)
@@ -544,6 +713,15 @@ def main() -> int:
         return review_decisions_validate(args)
     elif args.command == "collection-plan":
         collection_plan(args)
+    elif args.command == "discover":
+        if args.discover_command == "plan":
+            return discover_plan(args)
+        if args.discover_command == "run":
+            return discover_run(args)
+        if args.discover_command == "continue":
+            return discover_continue(args)
+        if args.discover_command == "accept":
+            return discover_accept(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)

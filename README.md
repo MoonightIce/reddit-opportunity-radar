@@ -85,6 +85,95 @@ The normalized candidate contract is documented in
 non-real-data mode but marks missing provenance so the real-data gate rejects
 them.
 
+The offline discovery seam is driven by a published plan and never interprets
+page meaning in Python. A candidate receives the stable
+`cand_<sha256(canonical Reddit URL)>` identity during normalization. A run with
+accepted candidates stops at `waiting_for_page_review` and publishes
+`page-review-template.json`; consume a human receipt into a new directory with:
+
+```bash
+python3.11 -m src.reddit_radar.cli discover plan \
+  --sources config/sources.json \
+  --batch-id <batch-id> \
+  --output-dir /tmp/reddit-radar-plan
+
+python3.11 -m src.reddit_radar.cli discover run \
+  --plan-dir /tmp/reddit-radar-plan \
+  --manual-input <manual.csv-or-json> \
+  --output-dir /tmp/reddit-radar-discovery
+
+python3.11 -m src.reddit_radar.cli discover continue \
+  --run-dir /tmp/reddit-radar-discovery \
+  --receipt-kind page-review \
+  --receipt <page-review-receipt.json> \
+  --output-dir /tmp/reddit-radar-page-reviewed
+```
+
+The page-review receipt must cover every candidate exactly once using only the
+closed access/review/relevance status combinations. A successful page review
+publishes `keyword-cluster-template.json`; keyword, intent, and pain meaning
+remain human or Skill-provided inputs, not CLI guesses.
+
+After a human or approved Skill supplies a closed keyword-cluster receipt, import
+it with the same controlled continuation seam:
+
+```bash
+python3.11 -m src.reddit_radar.cli discover continue \
+  --run-dir /tmp/reddit-radar-page-reviewed \
+  --receipt-kind keyword-cluster \
+  --receipt <keyword-cluster-receipt.json> \
+  --output-dir /tmp/reddit-radar-keyword-clusters
+```
+
+The receipt must reference only relevant reviewed candidates from the template.
+The CLI computes stable cluster IDs and publishes an empty-slot
+`market-evidence-template.json`; it does not infer keyword meaning or collect
+market metrics. Before importing any market metrics, register an explicit
+typed rules receipt:
+
+```bash
+python3.11 -m src.reddit_radar.cli discover continue \
+  --run-dir /tmp/reddit-radar-keyword-clusters \
+  --receipt-kind market-gate-rules \
+  --receipt <market-gate-rules-receipt.json> \
+  --output-dir /tmp/reddit-radar-market-ready
+```
+
+This records thresholds and their stable digest while keeping all market
+metric slots empty; it does not compute a market pass/fail result.
+
+Receipt `actor` fields are provenance declarations, not CLI authentication.
+The CLI validates the declared shape and evidence bindings; identity
+authenticity must be supplied by the controlled Skill, a Workbench
+DecisionReceipt, or the calling operator. The real-batch receipts record their
+Skill actors explicitly and do not claim stronger identity guarantees.
+
+After an approved provider or human reviewer supplies one complete market
+evidence receipt covering every exact keyword, import it offline:
+
+```bash
+python3.11 -m src.reddit_radar.cli discover continue \
+  --run-dir /tmp/reddit-radar-market-ready \
+  --receipt-kind market-evidence \
+  --receipt <market-evidence-receipt.json> \
+  --output-dir /tmp/reddit-radar-market-gate
+```
+
+The CLI does not contact a market provider. It computes the Gate from the
+pre-registered rules, preserves the raw receipt, and publishes either a
+`passed` or `failed` `market-gate.json`; both are auditable business results.
+
+Finally, run the independent, read-only discovery acceptance check. It
+re-reads the complete local evidence chain and recomputes the market Gate; it
+does not contact providers. A technically valid but failed market Gate writes
+an `outcome` of `rejected` and still exits successfully as a business result.
+
+```bash
+python3.11 -m src.reddit_radar.cli discover accept \
+  --run-dir /tmp/reddit-radar-market-gate \
+  --output /tmp/reddit-radar-discovery-acceptance.json
+```
+
 ## Local Knowledge Base Link
 
 Connect this project to a local, read-only Obsidian knowledge base without
