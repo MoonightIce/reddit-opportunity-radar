@@ -1,0 +1,221 @@
+{
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "candidates": [
+    {
+      "candidate_id": "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when",
+      "channel": "public-web-search-receipt",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "public-web-search-receipt",
+          "discovery_method": "public-web-search-receipt",
+          "origin": "public_web_search_receipt",
+          "original_query": "used ev battery health",
+          "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+          "source": "public-web-search:public-web-search",
+          "source_record_id": "ev02-web-q5-battery-01"
+        }
+      ],
+      "original_query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "review_summary": "二手 EV 买家发现经销商常无法提供电池健康数据，需要在购买决策中获得可验证的电池状态。",
+      "subreddit": "electricvehicles",
+      "title": "Assessing Battery Health and Its Importance When Looking For a Used EUV - What are your thoughts?"
+    },
+    {
+      "candidate_id": "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+      "canonical_url": "https://www.reddit.com/r/electriccars/comments/1vjq9mn/help_me_choose_my_next_ev_ix3_cla_glc_ev_eqe_i5",
+      "channel": "manual-import",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "manual-import",
+          "discovery_method": "reddit-public-feed:https://www.reddit.com/r/electriccars/new/+manual-page-review",
+          "origin": "manual_input",
+          "original_query": "",
+          "query_id": "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+          "source": "manual-public-feed-review",
+          "source_record_id": "manual-input-003"
+        }
+      ],
+      "original_query": "",
+      "query_id": "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+      "review_summary": "买家需要在多款 EV 间反复比较高速续航、充电曲线、空间、可靠性、软件导航和折旧，当前缺少统一决策框架。",
+      "subreddit": "electriccars",
+      "title": "Help me choose my next EV: iX3, CLA, GLC EV, EQE, i5, Model Y, Xiaomi YU7 and others"
+    },
+    {
+      "candidate_id": "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1sv2sq6/used_evs_now_have_the_lowest_total_cost_of",
+      "channel": "public-web-search-receipt",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "public-web-search-receipt",
+          "discovery_method": "public-web-search-receipt",
+          "origin": "public_web_search_receipt",
+          "original_query": "ev total cost of ownership",
+          "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+          "source": "public-web-search:public-web-search",
+          "source_record_id": "ev02-web-q3-tco-01"
+        }
+      ],
+      "original_query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "review_summary": "关于二手 EV TCO 的讨论反复权衡折旧、能源、保险、维护、充电条件和潜在维修风险，说明计算依赖情境参数。",
+      "subreddit": "electricvehicles",
+      "title": "Used EVs now have the lowest total cost of ownership, far outperforming both new and used gas cars."
+    },
+    {
+      "candidate_id": "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1vlq2v7/locating_charging_stations",
+      "channel": "manual-import",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "manual-import",
+          "discovery_method": "reddit-public-feed:https://www.reddit.com/r/electricvehicles/new/+manual-page-review",
+          "origin": "manual_input",
+          "original_query": "",
+          "query_id": "q_e1db6860c72c850b23c48db3b4edfac9066889ac805ce2fa8aafd8e4a9712ac3",
+          "source": "manual-public-feed-review",
+          "source_record_id": "manual-input-001"
+        }
+      ],
+      "original_query": "",
+      "query_id": "q_e1db6860c72c850b23c48db3b4edfac9066889ac805ce2fa8aafd8e4a9712ac3",
+      "review_summary": "新 EV 车主在充电站应用之间反复比对覆盖、接口、筛选和实时可用性，以规划路线并确认可用充电点。",
+      "subreddit": "electricvehicles",
+      "title": "Locating charging stations"
+    },
+    {
+      "candidate_id": "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+      "canonical_url": "https://www.reddit.com/r/electriccars/comments/1vit3hx/buying_an_ev",
+      "channel": "manual-import",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "manual-import",
+          "discovery_method": "reddit-public-feed:https://www.reddit.com/r/electriccars/new/+manual-page-review",
+          "origin": "manual_input",
+          "original_query": "",
+          "query_id": "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+          "source": "manual-public-feed-review",
+          "source_record_id": "manual-input-004"
+        }
+      ],
+      "original_query": "",
+      "query_id": "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+      "review_summary": "二手 EV 买家需要比较车型可靠性、维修风险和电池健康，并在看车前后寻找可重复的电池状态检查方法。",
+      "subreddit": "electriccars",
+      "title": "Buying an EV"
+    },
+    {
+      "candidate_id": "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1roywk6/trying_to_math_early_in_the_morning",
+      "channel": "public-web-search-receipt",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "public-web-search-receipt",
+          "discovery_method": "public-web-search-receipt",
+          "origin": "public_web_search_receipt",
+          "original_query": "electric car cost calculator",
+          "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+          "source": "public-web-search:public-web-search",
+          "source_record_id": "ev02-web-q2-cost-01"
+        }
+      ],
+      "original_query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "review_summary": "准备从柴油车换 EV 的车主尝试计算燃料成本，并发现还需纳入能耗、充电和车辆购置等变量。",
+      "subreddit": "electricvehicles",
+      "title": "trying to math early in the morning 😞"
+    },
+    {
+      "candidate_id": "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1qd5u0w/ev_battery_testing_is_it_accurate",
+      "channel": "public-web-search-receipt",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "public-web-search-receipt",
+          "discovery_method": "public-web-search-receipt",
+          "origin": "public_web_search_receipt",
+          "original_query": "used ev battery health",
+          "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+          "source": "public-web-search:public-web-search",
+          "source_record_id": "ev02-web-q5-battery-02"
+        }
+      ],
+      "original_query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "review_summary": "二手 EV 购买者询问如何在交易前测试电池健康，讨论 OBD、车辆诊断数据和独立检测的可行性。",
+      "subreddit": "electricvehicles",
+      "title": "EV Battery Testing? Is it accurate?"
+    },
+    {
+      "candidate_id": "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+      "canonical_url": "https://www.reddit.com/r/electriccars/comments/1vjv8r2/ioniq_6_rwd_vs_ev6_awd",
+      "channel": "manual-import",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "manual-import",
+          "discovery_method": "reddit-public-feed:https://www.reddit.com/r/electriccars/new/+manual-page-review",
+          "origin": "manual_input",
+          "original_query": "",
+          "query_id": "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+          "source": "manual-public-feed-review",
+          "source_record_id": "manual-input-002"
+        }
+      ],
+      "original_query": "",
+      "query_id": "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+      "review_summary": "买家在二手 EV6 与新款 Ioniq 6 之间比较价格、车况、保修年限和个人偏好，当前难以判断长期价值取舍。",
+      "subreddit": "electriccars",
+      "title": "Ioniq 6 RWD vs EV6 AWD"
+    },
+    {
+      "candidate_id": "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+      "channel": "public-web-search-receipt",
+      "discovery_refs": [
+        {
+          "adapter_query": "",
+          "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+          "channel": "public-web-search-receipt",
+          "discovery_method": "public-web-search-receipt",
+          "origin": "public_web_search_receipt",
+          "original_query": "ev comparison tool",
+          "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+          "source": "public-web-search:public-web-search",
+          "source_record_id": "ev02-web-q1-comparison-01"
+        }
+      ],
+      "original_query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "review_summary": "买家想按市场、价格、续航、补贴和维护数据比较 EV，但现有工具难以同时覆盖车型对比与真实 TCO。",
+      "subreddit": "electricvehicles",
+      "title": "Website to compare EVs and estimate TCO in different markets?"
+    }
+  ],
+  "country": "US",
+  "instructions": "Human or an approved Skill must supply primary_keyword, intent, and pain_statement. The Python CLI does not interpret keyword meaning.",
+  "keyword_cluster_id_algorithm": "kwc_<sha256(country + NUL + locale + NUL + normalized primary_keyword UTF-8 bytes)>",
+  "locale": "en-US",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_projection_digest": "sha256:b5ec8d103f6ac2bb0b977757264ed684b1da8cd29f6fd47036bbf5ab97aef8f9",
+  "prior_stage_projection_digest_basis": "sha256 of canonical page-review stage-manifest JSON after removing manifest_digest, page_review_template_binding, keyword_cluster_template_binding, the keyword-cluster template artifact descriptors, and the keyword-cluster template file entry",
+  "receipt_kind": "keyword-cluster",
+  "schema_version": "keyword_cluster_template_v1"
+}

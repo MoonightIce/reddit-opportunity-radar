@@ -1,0 +1,55 @@
+{
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "clusters": [
+    {
+      "cluster_id": "kwc_012342244476d1d4cab42a51e7f9802261a452fba00589a7c8f87aee6ee80363",
+      "exact_keywords": [
+        "EV battery state of health"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "EV battery state of health",
+      "variants": []
+    },
+    {
+      "cluster_id": "kwc_776eceaafde9d5d0a8e8736f98f155b8539d8d4e0054a4b46c132dfa54571213",
+      "exact_keywords": [
+        "EV charging route planner"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "EV charging route planner",
+      "variants": []
+    },
+    {
+      "cluster_id": "kwc_9e5c02ab4127daea320b9d09d3cfae0b9a213f82ea62548c67aac1a7194fdf0f",
+      "exact_keywords": [
+        "EV comparison tool"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "EV comparison tool",
+      "variants": []
+    }
+  ],
+  "country": "US",
+  "instructions": "Populate market evidence only through a later controlled receipt. No market metrics or pass/fail conclusion has been inferred.",
+  "locale": "en-US",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_projection_digest": "sha256:cf00f365037aa5c9058fb405c3c977857ecf86f1a12033f7eee81de6679519a3",
+  "prior_stage_projection_digest_basis": "sha256 of canonical keyword-cluster stage-manifest JSON after removing manifest_digest, market_evidence_template_binding, the market-evidence template descriptors from input/artifacts/output_artifacts, and the market-evidence template file entry",
+  "receipt_kind": "market-evidence",
+  "schema_version": "market_evidence_template_v1"
+}

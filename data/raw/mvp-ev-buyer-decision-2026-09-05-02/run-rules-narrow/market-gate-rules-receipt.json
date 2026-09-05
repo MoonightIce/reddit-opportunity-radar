@@ -1,0 +1,25 @@
+{
+  "schema_version": "market_gate_rules_receipt_v1",
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_manifest_digest": "sha256:2a3986d5dc76ebb10ed76b88e3b94937aa05f301c459f84aec7080652e865722",
+  "author": {
+    "actor_id": "reddit-radar-market-gate-rules",
+    "actor_type": "skill"
+  },
+  "business_model": "US consumer SEO lead-generation tools for EV comparison, charging and used-battery purchase decisions, monetized through consented referrals.",
+  "registered_at": "2026-09-05T16:32:05+08:00",
+  "rules": {
+    "cpc_currency": "USD",
+    "keyword_scope": "all_exact",
+    "logic": "all",
+    "max_kd": 45,
+    "metric_freshness_days": 30,
+    "min_cpc": 0.5,
+    "min_search_volume": 100,
+    "required_serp_intents": [
+      "commercial",
+      "transactional"
+    ]
+  }
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "author": {
+      "actor_id": "reddit-radar-keyword-cluster",
+      "actor_type": "skill"
+    },
+    "candidate_ids": [
+      "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+      "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+      "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+    ],
+    "channels": [
+      "manual-import",
+      "public-web-search-receipt"
+    ],
+    "cluster_id": "kwc_012342244476d1d4cab42a51e7f9802261a452fba00589a7c8f87aee6ee80363",
+    "country": "US",
+    "generated_at": "2026-09-05T16:31:46+08:00",
+    "intent": "commercial",
+    "keyword_evidence": [
+      {
+        "candidate_ids": [
+          "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+          "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+          "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+        ],
+        "keyword": "EV battery state of health"
+      }
+    ],
+    "locale": "en-US",
+    "pain_statement": "二手 EV 买家在交易前无法稳定获得可验证的电池健康信息，需要把车辆诊断或电池报告纳入选车与议价流程。",
+    "primary_keyword": "EV battery state of health",
+    "query_ids": [
+      "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2"
+    ],
+    "variants": []
+  },
+  {
+    "author": {
+      "actor_id": "reddit-radar-keyword-cluster",
+      "actor_type": "skill"
+    },
+    "candidate_ids": [
+      "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1"
+    ],
+    "channels": [
+      "manual-import"
+    ],
+    "cluster_id": "kwc_776eceaafde9d5d0a8e8736f98f155b8539d8d4e0054a4b46c132dfa54571213",
+    "country": "US",
+    "generated_at": "2026-09-05T16:31:46+08:00",
+    "intent": "commercial",
+    "keyword_evidence": [
+      {
+        "candidate_ids": [
+          "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1"
+        ],
+        "keyword": "EV charging route planner"
+      }
+    ],
+    "locale": "en-US",
+    "pain_statement": "EV 车主需要把不同充电应用的覆盖、接口、筛选、实时状态和路线规划结果放在一起核对，以避免到站后发现不可用。",
+    "primary_keyword": "EV charging route planner",
+    "query_ids": [
+      "q_e1db6860c72c850b23c48db3b4edfac9066889ac805ce2fa8aafd8e4a9712ac3"
+    ],
+    "variants": []
+  },
+  {
+    "author": {
+      "actor_id": "reddit-radar-keyword-cluster",
+      "actor_type": "skill"
+    },
+    "candidate_ids": [
+      "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+      "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1",
+      "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+      "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+      "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8"
+    ],
+    "channels": [
+      "manual-import",
+      "public-web-search-receipt"
+    ],
+    "cluster_id": "kwc_9e5c02ab4127daea320b9d09d3cfae0b9a213f82ea62548c67aac1a7194fdf0f",
+    "country": "US",
+    "generated_at": "2026-09-05T16:31:46+08:00",
+    "intent": "commercial",
+    "keyword_evidence": [
+      {
+        "candidate_ids": [
+          "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+          "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1",
+          "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+          "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+          "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8"
+        ],
+        "keyword": "EV comparison tool"
+      }
+    ],
+    "locale": "en-US",
+    "pain_statement": "买家需要把车型、价格、续航、补贴、能源、维护和折旧放进同一套可按地区调整的比较流程，但现有工具无法同时覆盖这些维度。",
+    "primary_keyword": "EV comparison tool",
+    "query_ids": [
+      "q_4111980fdef566ec360b92315098dd2b3e9aa4ee6189884b00a84963ed6ce2b2",
+      "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f"
+    ],
+    "variants": []
+  }
+]
