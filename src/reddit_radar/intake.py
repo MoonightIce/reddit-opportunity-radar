@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Iterable, Optional, Protocol
 
 from .canonicalization import canonicalize_reddit_url
+from .candidate_identity import candidate_id_for_url
 from .models import (
     ACCESS_STATUSES,
     CandidatePost,
@@ -223,7 +224,11 @@ def normalize_row(
     )
     computed_provenance = _has_explicit_provenance(row) and has_complete_provenance(candidate)
     return CandidatePost(
-        **{**candidate.as_dict(), "provenance_complete": computed_provenance}
+        **{
+            **candidate.as_dict(),
+            "candidate_id": candidate_id_for_url(canonical_url),
+            "provenance_complete": computed_provenance,
+        }
     )
 
 

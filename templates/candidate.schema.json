@@ -5,6 +5,7 @@
   "required": [
     "title",
     "url",
+    "candidate_id",
     "subreddit",
     "text",
     "source",
@@ -17,6 +18,12 @@
     "comments"
   ],
   "properties": {
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^cand_[0-9a-f]{64}$",
+      "readOnly": true,
+      "description": "Computed as cand_ plus SHA-256 of the canonical Reddit URL UTF-8 bytes."
+    },
     "title": {"type": "string", "minLength": 1},
     "url": {
       "type": "string",

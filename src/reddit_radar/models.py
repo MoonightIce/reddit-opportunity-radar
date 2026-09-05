@@ -2,6 +2,7 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from typing import Any, Optional
 
+from .candidate_identity import candidate_id_for_url
 
 REVIEW_STATUSES = frozenset({"pending", "reviewed", "unavailable", "rejected"})
 ACCESS_STATUSES = frozenset({"accessible", "unavailable", "restricted", "unknown"})
@@ -31,6 +32,7 @@ class CandidatePost:
     original_query: str = ""
     discovery_method: str = ""
     batch_id: str = ""
+    candidate_id: str = ""
     review_status: str = "pending"
     access_status: str = "unknown"
     score: Optional[int] = None
@@ -38,6 +40,16 @@ class CandidatePost:
     created_at: Optional[str] = None
     collected_at: str = field(default_factory=utc_now_iso)
     provenance_complete: bool = False
+
+    def __post_init__(self) -> None:
+        # Candidate identity is derived from the URL, never from an input claim.
+        if self.url:
+            try:
+                object.__setattr__(self, "candidate_id", candidate_id_for_url(self.url))
+            except ValueError:
+                # Legacy non-Reddit sample rows remain readable; discovery validators
+                # reject them before they can become a discovery candidate.
+                object.__setattr__(self, "candidate_id", "")
 
     @property
     def canonical_url(self) -> str:
@@ -57,6 +69,7 @@ class CandidatePost:
             original_query=str(row.get("original_query") or "").strip(),
             discovery_method=str(row.get("discovery_method") or "").strip(),
             batch_id=str(row.get("batch_id") or "").strip(),
+            candidate_id="",
             review_status=str(row.get("review_status") or "pending").strip(),
             access_status=str(row.get("access_status") or "unknown").strip().lower(),
             score=_optional_int(row.get("score")),
