@@ -11,3 +11,10 @@ reports/*.md
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+
+# LoopX / Codex local goal state (project-local, never pushed)
+.loopx/
+.codex/
+
+# Local spreadsheet working copies
+*.numbers
