@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Discovery Acceptance"
+  short_description: "Independently verify a completed discovery evidence chain"
+  default_prompt: "Use $reddit-radar-discovery-acceptance to run the fixed read-only discovery acceptance gate."

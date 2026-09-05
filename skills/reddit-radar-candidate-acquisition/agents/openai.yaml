@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Candidate Acquisition"
+  short_description: "Route approved candidate discovery flows"
+  default_prompt: "Use $reddit-radar-candidate-acquisition to run an approved Reddit candidate discovery flow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Market Evidence"
+  short_description: "Import provider and SERP market evidence"
+  default_prompt: "Use $reddit-radar-market-evidence to validate market evidence and compute the registered Gate."

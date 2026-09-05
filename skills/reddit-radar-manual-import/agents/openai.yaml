@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Manual Import"
+  short_description: "Import reviewed Reddit links safely"
+  default_prompt: "Use $reddit-radar-manual-import to import a controlled manual Reddit candidate batch."

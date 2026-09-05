@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Keyword Cluster"
+  short_description: "Import evidence-backed keyword clusters"
+  default_prompt: "Use $reddit-radar-keyword-cluster to validate a keyword-cluster receipt and hand off to market gate rules."

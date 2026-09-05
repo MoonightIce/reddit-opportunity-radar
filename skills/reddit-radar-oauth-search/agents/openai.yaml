@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar OAuth Search"
+  short_description: "Run approved Reddit OAuth queries"
+  default_prompt: "Use $reddit-radar-oauth-search to run approved plan-bound Reddit OAuth discovery."

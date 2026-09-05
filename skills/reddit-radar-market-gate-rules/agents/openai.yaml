@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Market Gate Rules"
+  short_description: "Register explicit market gate rules"
+  default_prompt: "Use $reddit-radar-market-gate-rules to register explicit rules before market evidence collection."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Page Review"
+  short_description: "Import controlled page review receipts"
+  default_prompt: "Use $reddit-radar-page-review to validate a page-review receipt and hand off to keyword clustering."

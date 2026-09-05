@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reddit Radar Public Search Receipt"
+  short_description: "Import controlled public search receipts"
+  default_prompt: "Use $reddit-radar-public-search-receipt to import a plan-bound public search receipt."
