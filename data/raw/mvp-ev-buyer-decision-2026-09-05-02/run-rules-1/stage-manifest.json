@@ -1,0 +1,1061 @@
+{
+  "adapter_versions": {
+    "keyword-cluster-receipt": "KeywordClusterReceipt/v1",
+    "manual-import": "ManualBatchAdapter/v1",
+    "market-gate-rules-receipt": "MarketGateRulesReceipt/v1",
+    "public-web-search-receipt": "PublicWebSearchReceipt/v1",
+    "runner": "reddit-opportunity-radar.discovery-run/v1"
+  },
+  "artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:10f794c7d9bf90c5cf21f8d4599e324c0ad5fbb666292bad592ce0fbc904ef5b",
+      "size": 18039
+    },
+    "keyword-cluster-receipt.json": {
+      "mime": "application/json",
+      "path": "keyword-cluster-receipt.json",
+      "sha256": "sha256:bab6eed405372cffca11c6ef7b458aed5409e997b5ad26c36724411dfac2ee3d",
+      "size": 5400
+    },
+    "keyword-cluster-template.json": {
+      "mime": "application/json",
+      "path": "keyword-cluster-template.json",
+      "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+      "size": 12039
+    },
+    "keyword-clusters.json": {
+      "mime": "application/json",
+      "path": "keyword-clusters.json",
+      "sha256": "sha256:9bd8d678f0161846255b2b98c4c833d41cc64dca6d14fbe2d664a3add1422127",
+      "size": 6377
+    },
+    "market-evidence-template.json": {
+      "mime": "application/json",
+      "path": "market-evidence-template.json",
+      "sha256": "sha256:a4085b15198748492b2834bd1d1a65f47b115a82e6802d3defb5a9b29526f4e5",
+      "size": 3126
+    },
+    "market-evidence-template.keyword-stage.json": {
+      "mime": "application/json",
+      "path": "market-evidence-template.keyword-stage.json",
+      "sha256": "sha256:7f9f793dd02fef2b5054ceb4bba45a1357cb3235b4c9d3800f838ac4d6f429ef",
+      "size": 2482
+    },
+    "market-gate-rules-receipt.json": {
+      "mime": "application/json",
+      "path": "market-gate-rules-receipt.json",
+      "sha256": "sha256:59de080d59f6a4400dd097d02e01b277bb0648d82c7619e48569a33b8f77d734",
+      "size": 895
+    },
+    "page-review-receipt.json": {
+      "mime": "application/json",
+      "path": "page-review-receipt.json",
+      "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+      "size": 3747
+    },
+    "page-review-template.json": {
+      "mime": "application/json",
+      "path": "page-review-template.json",
+      "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+      "size": 3887
+    },
+    "public-web-search-receipt.json": {
+      "mime": "application/json",
+      "path": "public-web-search-receipt.json",
+      "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+      "size": 2773
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+      "size": 8223
+    }
+  },
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "channels": [
+    {
+      "accepted_count": 4,
+      "candidate_contribution_count": 4,
+      "channel": "manual-import",
+      "executed": true,
+      "reason": "manual records were imported; page review remains required",
+      "result_count": 4,
+      "status": "completed",
+      "waiting_for": "page_review"
+    },
+    {
+      "accepted_count": 5,
+      "candidate_contribution_count": 5,
+      "channel": "public-web-search-receipt",
+      "executed": true,
+      "reason": "public Web Search receipt imported; page review remains required",
+      "result_count": 5,
+      "status": "completed",
+      "waiting_for": "page_review"
+    }
+  ],
+  "country": "US",
+  "counts": {
+    "accepted_count": 9,
+    "candidate_count": 9,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "input_count": 9,
+    "invalid_count": 0,
+    "keyword_cluster_count": 3,
+    "market_gate_rules_count": 1,
+    "relevant_count": 9
+  },
+  "credentials": {
+    "source": "environment",
+    "status": "not_required"
+  },
+  "exclude_patterns": [],
+  "files": [
+    "raw-discovery.jsonl",
+    "candidates.json",
+    "page-review-template.json",
+    "public-web-search-receipt.json",
+    "page-review-receipt.json",
+    "keyword-cluster-template.json",
+    "keyword-cluster-receipt.json",
+    "keyword-clusters.json",
+    "market-evidence-template.keyword-stage.json",
+    "market-evidence-template.json",
+    "market-gate-rules-receipt.json",
+    "stage-manifest.json"
+  ],
+  "finished_at": "2026-09-05T12:13:54+08:00",
+  "generated_at": "2026-09-05T12:13:54+08:00",
+  "input_artifacts": {
+    "keyword-cluster-receipt.json": {
+      "mime": "application/json",
+      "path": "keyword-cluster-receipt.json",
+      "sha256": "sha256:bab6eed405372cffca11c6ef7b458aed5409e997b5ad26c36724411dfac2ee3d",
+      "size": 5400
+    },
+    "keyword-cluster-template.json": {
+      "mime": "application/json",
+      "path": "keyword-cluster-template.json",
+      "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+      "size": 12039
+    },
+    "manifest.json": {
+      "mime": "application/json",
+      "scope": "plan-dir",
+      "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+      "size": 1693
+    },
+    "manual-input": {
+      "format": "json",
+      "scope": "typed --manual-input source",
+      "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+      "size": 3214
+    },
+    "market-evidence-template.json": {
+      "mime": "application/json",
+      "path": "market-evidence-template.json",
+      "sha256": "sha256:a4085b15198748492b2834bd1d1a65f47b115a82e6802d3defb5a9b29526f4e5",
+      "size": 3126
+    },
+    "market-evidence-template.keyword-stage.json": {
+      "mime": "application/json",
+      "path": "market-evidence-template.keyword-stage.json",
+      "sha256": "sha256:7f9f793dd02fef2b5054ceb4bba45a1357cb3235b4c9d3800f838ac4d6f429ef",
+      "size": 2482
+    },
+    "market-gate-rules-receipt.json": {
+      "mime": "application/json",
+      "path": "market-gate-rules-receipt.json",
+      "sha256": "sha256:59de080d59f6a4400dd097d02e01b277bb0648d82c7619e48569a33b8f77d734",
+      "size": 895
+    },
+    "page-review-receipt.json": {
+      "mime": "application/json",
+      "path": "page-review-receipt.json",
+      "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+      "size": 3747
+    },
+    "page-review-template.json": {
+      "mime": "application/json",
+      "path": "page-review-template.json",
+      "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+      "size": 3887
+    },
+    "plan.json": {
+      "mime": "application/json",
+      "scope": "validated plan directory",
+      "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+      "size": 5287
+    },
+    "prior-stage-manifest.json": {
+      "mime": "application/json",
+      "scope": "prior keyword-cluster stage-manifest.json",
+      "sha256": "sha256:140be8f80f62d0b55c9e5a16eaedabdbb0ed4e4e33f6befd62b11a74af797582",
+      "size": 29470
+    },
+    "public-web-search-receipt.json": {
+      "mime": "application/json",
+      "path": "public-web-search-receipt.json",
+      "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+      "size": 2773
+    }
+  },
+  "keyword_cluster_id_algorithm": "kwc_<sha256(country + NUL + locale + NUL + normalized primary_keyword UTF-8 bytes)>",
+  "limitations": [
+    "no network request was made",
+    "page review was not executed; candidates remain at the next review boundary",
+    "unsupported plan channels are pending and were not marked completed",
+    "public Web Search receipt was validated and imported; the CLI did not search the web",
+    "page review receipt was consumed; keyword meaning and cluster labels remain a human or Skill responsibility",
+    "keyword meanings were supplied by the receipt author; the CLI did not infer semantics",
+    "market evidence is planned only; no search volume, difficulty, CPC, or SERP result has been collected",
+    "market gate rules were registered before metrics; no market evidence or pass/fail result was computed"
+  ],
+  "locale": "en-US",
+  "manifest_digest": "sha256:781d49e9df033dfc0b38c53a66b00731424154ed1639606c995ff3073364460e",
+  "market_evidence_template_binding": {
+    "basis": "sha256 of canonical keyword-cluster stage-manifest JSON after removing manifest_digest, market_evidence_template_binding, the market-evidence template descriptors from input/artifacts/output_artifacts, and the market-evidence template file entry",
+    "schema_version": "market_evidence_template_v1",
+    "sha256": "sha256:a4babb21185550fb4764a241150c05922758b641685295196a93ffee0d32877c"
+  },
+  "market_gate_rules": {
+    "author": {
+      "actor_id": "reddit-radar-market-gate-rules",
+      "actor_type": "skill"
+    },
+    "business_model": "US consumer SEO lead-generation tools for EV comparison, charging and used-battery purchase decisions, monetized through consented referrals.",
+    "registered_at": "2026-09-05T12:13:54+08:00",
+    "rules_digest": "sha256:4b90749629ea86f7ec92486f269dc532ff53505c8c8dbb7a2962bf73bbd7b7c6",
+    "schema_version": "market_gate_rules_receipt_v1"
+  },
+  "output_artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:10f794c7d9bf90c5cf21f8d4599e324c0ad5fbb666292bad592ce0fbc904ef5b",
+      "size": 18039
+    },
+    "keyword-cluster-receipt.json": {
+      "mime": "application/json",
+      "path": "keyword-cluster-receipt.json",
+      "sha256": "sha256:bab6eed405372cffca11c6ef7b458aed5409e997b5ad26c36724411dfac2ee3d",
+      "size": 5400
+    },
+    "keyword-cluster-template.json": {
+      "mime": "application/json",
+      "path": "keyword-cluster-template.json",
+      "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+      "size": 12039
+    },
+    "keyword-clusters.json": {
+      "mime": "application/json",
+      "path": "keyword-clusters.json",
+      "sha256": "sha256:9bd8d678f0161846255b2b98c4c833d41cc64dca6d14fbe2d664a3add1422127",
+      "size": 6377
+    },
+    "market-evidence-template.json": {
+      "mime": "application/json",
+      "path": "market-evidence-template.json",
+      "sha256": "sha256:a4085b15198748492b2834bd1d1a65f47b115a82e6802d3defb5a9b29526f4e5",
+      "size": 3126
+    },
+    "market-evidence-template.keyword-stage.json": {
+      "mime": "application/json",
+      "path": "market-evidence-template.keyword-stage.json",
+      "sha256": "sha256:7f9f793dd02fef2b5054ceb4bba45a1357cb3235b4c9d3800f838ac4d6f429ef",
+      "size": 2482
+    },
+    "market-gate-rules-receipt.json": {
+      "mime": "application/json",
+      "path": "market-gate-rules-receipt.json",
+      "sha256": "sha256:59de080d59f6a4400dd097d02e01b277bb0648d82c7619e48569a33b8f77d734",
+      "size": 895
+    },
+    "page-review-receipt.json": {
+      "mime": "application/json",
+      "path": "page-review-receipt.json",
+      "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+      "size": 3747
+    },
+    "page-review-template.json": {
+      "mime": "application/json",
+      "path": "page-review-template.json",
+      "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+      "size": 3887
+    },
+    "public-web-search-receipt.json": {
+      "mime": "application/json",
+      "path": "public-web-search-receipt.json",
+      "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+      "size": 2773
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+      "size": 8223
+    }
+  },
+  "pending_channels": [],
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage": {
+    "artifacts": {
+      "candidates.json": {
+        "mime": "application/json",
+        "path": "candidates.json",
+        "sha256": "sha256:10f794c7d9bf90c5cf21f8d4599e324c0ad5fbb666292bad592ce0fbc904ef5b",
+        "size": 18039
+      },
+      "keyword-cluster-receipt.json": {
+        "mime": "application/json",
+        "path": "keyword-cluster-receipt.json",
+        "sha256": "sha256:bab6eed405372cffca11c6ef7b458aed5409e997b5ad26c36724411dfac2ee3d",
+        "size": 5400
+      },
+      "keyword-cluster-template.json": {
+        "mime": "application/json",
+        "path": "keyword-cluster-template.json",
+        "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+        "size": 12039
+      },
+      "keyword-clusters.json": {
+        "mime": "application/json",
+        "path": "keyword-clusters.json",
+        "sha256": "sha256:9bd8d678f0161846255b2b98c4c833d41cc64dca6d14fbe2d664a3add1422127",
+        "size": 6377
+      },
+      "market-evidence-template.keyword-stage.json": {
+        "mime": "application/json",
+        "path": "market-evidence-template.keyword-stage.json",
+        "sha256": "sha256:7f9f793dd02fef2b5054ceb4bba45a1357cb3235b4c9d3800f838ac4d6f429ef",
+        "size": 2482
+      },
+      "page-review-receipt.json": {
+        "mime": "application/json",
+        "path": "page-review-receipt.json",
+        "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+        "size": 3747
+      },
+      "page-review-template.json": {
+        "mime": "application/json",
+        "path": "page-review-template.json",
+        "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+        "size": 3887
+      },
+      "public-web-search-receipt.json": {
+        "mime": "application/json",
+        "path": "public-web-search-receipt.json",
+        "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+        "size": 2773
+      },
+      "raw-discovery.jsonl": {
+        "mime": "application/jsonl",
+        "path": "raw-discovery.jsonl",
+        "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+        "size": 8223
+      }
+    },
+    "files": [
+      "raw-discovery.jsonl",
+      "candidates.json",
+      "page-review-template.json",
+      "public-web-search-receipt.json",
+      "page-review-receipt.json",
+      "keyword-cluster-template.json",
+      "keyword-cluster-receipt.json",
+      "keyword-clusters.json",
+      "market-evidence-template.keyword-stage.json"
+    ],
+    "input_artifacts": {
+      "keyword-cluster-receipt.json": {
+        "mime": "application/json",
+        "path": "keyword-cluster-receipt.json",
+        "sha256": "sha256:bab6eed405372cffca11c6ef7b458aed5409e997b5ad26c36724411dfac2ee3d",
+        "size": 5400
+      },
+      "keyword-cluster-template.json": {
+        "mime": "application/json",
+        "path": "keyword-cluster-template.json",
+        "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+        "size": 12039
+      },
+      "manifest.json": {
+        "mime": "application/json",
+        "scope": "plan-dir",
+        "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+        "size": 1693
+      },
+      "manual-input": {
+        "format": "json",
+        "scope": "typed --manual-input source",
+        "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+        "size": 3214
+      },
+      "market-evidence-template.keyword-stage.json": {
+        "mime": "application/json",
+        "path": "market-evidence-template.keyword-stage.json",
+        "sha256": "sha256:7f9f793dd02fef2b5054ceb4bba45a1357cb3235b4c9d3800f838ac4d6f429ef",
+        "size": 2482
+      },
+      "page-review-receipt.json": {
+        "mime": "application/json",
+        "path": "page-review-receipt.json",
+        "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+        "size": 3747
+      },
+      "page-review-template.json": {
+        "mime": "application/json",
+        "path": "page-review-template.json",
+        "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+        "size": 3887
+      },
+      "plan.json": {
+        "mime": "application/json",
+        "scope": "validated plan directory",
+        "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+        "size": 5287
+      },
+      "prior-stage-manifest.json": {
+        "mime": "application/json",
+        "scope": "prior page-review stage-manifest.json",
+        "sha256": "sha256:687048d00e0ad05040bf7dd5c62c59a38aa58d3c21a49c81b0b1290a5ff76567",
+        "size": 21084
+      },
+      "public-web-search-receipt.json": {
+        "mime": "application/json",
+        "path": "public-web-search-receipt.json",
+        "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+        "size": 2773
+      }
+    },
+    "lineage": {
+      "artifacts": {
+        "candidates.json": {
+          "mime": "application/json",
+          "path": "candidates.json",
+          "sha256": "sha256:10f794c7d9bf90c5cf21f8d4599e324c0ad5fbb666292bad592ce0fbc904ef5b",
+          "size": 18039
+        },
+        "keyword-cluster-template.json": {
+          "mime": "application/json",
+          "path": "keyword-cluster-template.json",
+          "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+          "size": 12039
+        },
+        "page-review-receipt.json": {
+          "mime": "application/json",
+          "path": "page-review-receipt.json",
+          "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+          "size": 3747
+        },
+        "page-review-template.json": {
+          "mime": "application/json",
+          "path": "page-review-template.json",
+          "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+          "size": 3887
+        },
+        "public-web-search-receipt.json": {
+          "mime": "application/json",
+          "path": "public-web-search-receipt.json",
+          "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+          "size": 2773
+        },
+        "raw-discovery.jsonl": {
+          "mime": "application/jsonl",
+          "path": "raw-discovery.jsonl",
+          "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+          "size": 8223
+        }
+      },
+      "files": [
+        "raw-discovery.jsonl",
+        "candidates.json",
+        "page-review-template.json",
+        "public-web-search-receipt.json",
+        "page-review-receipt.json",
+        "keyword-cluster-template.json",
+        "stage-manifest.json"
+      ],
+      "input_artifacts": {
+        "manifest.json": {
+          "mime": "application/json",
+          "scope": "plan-dir",
+          "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+          "size": 1693
+        },
+        "manual-input": {
+          "format": "json",
+          "scope": "typed --manual-input source",
+          "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+          "size": 3214
+        },
+        "page-review-receipt.json": {
+          "mime": "application/json",
+          "path": "page-review-receipt.json",
+          "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+          "size": 3747
+        },
+        "page-review-template.json": {
+          "mime": "application/json",
+          "path": "page-review-template.json",
+          "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+          "size": 3887
+        },
+        "plan.json": {
+          "mime": "application/json",
+          "scope": "validated plan directory",
+          "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+          "size": 5287
+        },
+        "prior-stage-manifest.json": {
+          "mime": "application/json",
+          "scope": "prior discovery page-review stage-manifest.json",
+          "sha256": "sha256:53fde22c8267b61192e610bf7c0f3e4953b2a2b8086d30b5d87da24a959f0f0c",
+          "size": 14996
+        },
+        "public-web-search-receipt.json": {
+          "mime": "application/json",
+          "path": "public-web-search-receipt.json",
+          "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+          "size": 2773
+        }
+      },
+      "keyword_cluster_template_binding": {
+        "basis": "sha256 of canonical page-review stage-manifest JSON after removing manifest_digest, page_review_template_binding, keyword_cluster_template_binding, the keyword-cluster template artifact descriptors, and the keyword-cluster template file entry",
+        "schema_version": "keyword_cluster_template_v1",
+        "sha256": "sha256:b5ec8d103f6ac2bb0b977757264ed684b1da8cd29f6fd47036bbf5ab97aef8f9"
+      },
+      "lineage": {
+        "artifacts": {
+          "candidates.json": {
+            "mime": "application/json",
+            "path": "candidates.json",
+            "sha256": "sha256:752fd1a28b3f6bb28a985ff9a5bc3b53733ae1b27722230417dfc683dd1c8110",
+            "size": 14973
+          },
+          "page-review-template.json": {
+            "mime": "application/json",
+            "path": "page-review-template.json",
+            "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+            "size": 3887
+          },
+          "public-web-search-receipt.json": {
+            "mime": "application/json",
+            "path": "public-web-search-receipt.json",
+            "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+            "size": 2773
+          },
+          "raw-discovery.jsonl": {
+            "mime": "application/jsonl",
+            "path": "raw-discovery.jsonl",
+            "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+            "size": 8223
+          }
+        },
+        "files": [
+          "raw-discovery.jsonl",
+          "candidates.json",
+          "public-web-search-receipt.json",
+          "page-review-template.json",
+          "stage-manifest.json"
+        ],
+        "input_artifacts": {
+          "manifest.json": {
+            "mime": "application/json",
+            "scope": "plan-dir",
+            "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+            "size": 1693
+          },
+          "manual-input": {
+            "format": "json",
+            "scope": "typed --manual-input source",
+            "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+            "size": 3214
+          },
+          "plan.json": {
+            "mime": "application/json",
+            "scope": "validated plan directory",
+            "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+            "size": 5287
+          },
+          "prior-stage-manifest.json": {
+            "mime": "application/json",
+            "scope": "prior discovery run stage-manifest.json",
+            "sha256": "sha256:ab108c5fedad897b8c6a61cdabb9a10160b8dea9a90bc756bcaa7fe5c6bdb45e",
+            "size": 6618
+          },
+          "public-web-search-receipt.json": {
+            "mime": "application/json",
+            "path": "public-web-search-receipt.json",
+            "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+            "size": 2773
+          }
+        },
+        "lineage": {
+          "artifacts": {
+            "candidates.json": {
+              "mime": "application/json",
+              "path": "candidates.json",
+              "sha256": "sha256:1cb157ad22bccbb46f13daf0042da6487ab10abaa1f93ddf7fa762135f0b90f9",
+              "size": 6897
+            },
+            "public-web-search-template.json": {
+              "mime": "application/json",
+              "path": "public-web-search-template.json",
+              "sha256": "sha256:de36393f08b77190dce4af7ab7c6d08326e3d56008db9af7697f0dfc820e3816",
+              "size": 2714
+            },
+            "raw-discovery.jsonl": {
+              "mime": "application/jsonl",
+              "path": "raw-discovery.jsonl",
+              "sha256": "sha256:dc03ae68f1291f72d5b254c798e775d61b463f7c5fd5a390f993e35eceffa3fe",
+              "size": 3834
+            }
+          },
+          "files": [
+            "raw-discovery.jsonl",
+            "candidates.json",
+            "public-web-search-template.json",
+            "stage-manifest.json"
+          ],
+          "input_artifacts": {
+            "manifest.json": {
+              "mime": "application/json",
+              "scope": "plan-dir",
+              "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+              "size": 1693
+            },
+            "manual-input": {
+              "format": "json",
+              "scope": "typed --manual-input source",
+              "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+              "size": 3214
+            },
+            "plan.json": {
+              "mime": "application/json",
+              "scope": "validated plan directory",
+              "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+              "size": 5287
+            }
+          },
+          "manifest_digest": "sha256:b584013fec5189ef74848909cc621d3d47d40d2321fa43400c977bb7483c6bd0",
+          "output_artifacts": {
+            "candidates.json": {
+              "mime": "application/json",
+              "path": "candidates.json",
+              "sha256": "sha256:1cb157ad22bccbb46f13daf0042da6487ab10abaa1f93ddf7fa762135f0b90f9",
+              "size": 6897
+            },
+            "public-web-search-template.json": {
+              "mime": "application/json",
+              "path": "public-web-search-template.json",
+              "sha256": "sha256:de36393f08b77190dce4af7ab7c6d08326e3d56008db9af7697f0dfc820e3816",
+              "size": 2714
+            },
+            "raw-discovery.jsonl": {
+              "mime": "application/jsonl",
+              "path": "raw-discovery.jsonl",
+              "sha256": "sha256:dc03ae68f1291f72d5b254c798e775d61b463f7c5fd5a390f993e35eceffa3fe",
+              "size": 3834
+            }
+          },
+          "projection_digest": "sha256:fcd618d3f3a88e6139dc19b6f2f56d53175e64e7eb7c561957f7728f0163d823",
+          "stage": "discover",
+          "state": "waiting_for_source_receipt"
+        },
+        "manifest_digest": "sha256:dc59d70093336cd6bcbc4326c1e156c1cb9786c5f5931685afd6f292fe5c1f35",
+        "output_artifacts": {
+          "candidates.json": {
+            "mime": "application/json",
+            "path": "candidates.json",
+            "sha256": "sha256:752fd1a28b3f6bb28a985ff9a5bc3b53733ae1b27722230417dfc683dd1c8110",
+            "size": 14973
+          },
+          "page-review-template.json": {
+            "mime": "application/json",
+            "path": "page-review-template.json",
+            "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+            "size": 3887
+          },
+          "public-web-search-receipt.json": {
+            "mime": "application/json",
+            "path": "public-web-search-receipt.json",
+            "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+            "size": 2773
+          },
+          "raw-discovery.jsonl": {
+            "mime": "application/jsonl",
+            "path": "raw-discovery.jsonl",
+            "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+            "size": 8223
+          }
+        },
+        "page_review_template_binding": {
+          "basis": "sha256 of canonical stage-manifest JSON after removing manifest_digest, page_review_template_binding, the page-review template artifact descriptors, and the page-review template file entry",
+          "schema_version": "page_review_prior_stage_projection_v1",
+          "sha256": "sha256:013d488c10a825fbe7f9075718d6f37b1dd2cf375edc8c5d014df1a22f6749eb"
+        },
+        "projection_digest": "sha256:013d488c10a825fbe7f9075718d6f37b1dd2cf375edc8c5d014df1a22f6749eb",
+        "stage": "discover",
+        "state": "waiting_for_page_review"
+      },
+      "manifest_digest": "sha256:fe531ff2ef701c1f45aec102b82e847d83ced96225d783a145145270ddb2ee12",
+      "output_artifacts": {
+        "candidates.json": {
+          "mime": "application/json",
+          "path": "candidates.json",
+          "sha256": "sha256:10f794c7d9bf90c5cf21f8d4599e324c0ad5fbb666292bad592ce0fbc904ef5b",
+          "size": 18039
+        },
+        "keyword-cluster-template.json": {
+          "mime": "application/json",
+          "path": "keyword-cluster-template.json",
+          "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+          "size": 12039
+        },
+        "page-review-receipt.json": {
+          "mime": "application/json",
+          "path": "page-review-receipt.json",
+          "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+          "size": 3747
+        },
+        "page-review-template.json": {
+          "mime": "application/json",
+          "path": "page-review-template.json",
+          "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+          "size": 3887
+        },
+        "public-web-search-receipt.json": {
+          "mime": "application/json",
+          "path": "public-web-search-receipt.json",
+          "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+          "size": 2773
+        },
+        "raw-discovery.jsonl": {
+          "mime": "application/jsonl",
+          "path": "raw-discovery.jsonl",
+          "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+          "size": 8223
+        }
+      },
+      "projection_digest": "sha256:b5ec8d103f6ac2bb0b977757264ed684b1da8cd29f6fd47036bbf5ab97aef8f9",
+      "required_next_steps": [
+        "keyword_cluster_receipt"
+      ],
+      "stage": "page_review",
+      "state": "waiting_for_keyword_cluster_receipt",
+      "waiting_for": "keyword_cluster_receipt"
+    },
+    "manifest_digest": "sha256:7821b89beb9dd5ea3d92fdd1ca66701cdbd662e5745b64fcc097e630f9a2a53d",
+    "market_evidence_template_binding": {
+      "basis": "sha256 of canonical keyword-cluster stage-manifest JSON after removing manifest_digest, market_evidence_template_binding, the market-evidence template descriptors from input/artifacts/output_artifacts, and the market-evidence template file entry",
+      "schema_version": "market_evidence_template_v1",
+      "sha256": "sha256:386e1b418cb8a8e98f230154e58607b25b4a6b5f56c8df7278c8380959ab01a7"
+    },
+    "output_artifacts": {
+      "candidates.json": {
+        "mime": "application/json",
+        "path": "candidates.json",
+        "sha256": "sha256:10f794c7d9bf90c5cf21f8d4599e324c0ad5fbb666292bad592ce0fbc904ef5b",
+        "size": 18039
+      },
+      "keyword-cluster-receipt.json": {
+        "mime": "application/json",
+        "path": "keyword-cluster-receipt.json",
+        "sha256": "sha256:bab6eed405372cffca11c6ef7b458aed5409e997b5ad26c36724411dfac2ee3d",
+        "size": 5400
+      },
+      "keyword-cluster-template.json": {
+        "mime": "application/json",
+        "path": "keyword-cluster-template.json",
+        "sha256": "sha256:0a5e408cccb7700a294839c52cac7acdba9bbf5576ea2ec25797d9c48b3bf063",
+        "size": 12039
+      },
+      "keyword-clusters.json": {
+        "mime": "application/json",
+        "path": "keyword-clusters.json",
+        "sha256": "sha256:9bd8d678f0161846255b2b98c4c833d41cc64dca6d14fbe2d664a3add1422127",
+        "size": 6377
+      },
+      "market-evidence-template.keyword-stage.json": {
+        "mime": "application/json",
+        "path": "market-evidence-template.keyword-stage.json",
+        "sha256": "sha256:7f9f793dd02fef2b5054ceb4bba45a1357cb3235b4c9d3800f838ac4d6f429ef",
+        "size": 2482
+      },
+      "page-review-receipt.json": {
+        "mime": "application/json",
+        "path": "page-review-receipt.json",
+        "sha256": "sha256:d14aec9594c80720359cf4f72e3083610aef633993954bd911ab0f3d4b146689",
+        "size": 3747
+      },
+      "page-review-template.json": {
+        "mime": "application/json",
+        "path": "page-review-template.json",
+        "sha256": "sha256:5adcb0d1ba90659aa202021324367b6b230819a1540f751c77470998d99c935e",
+        "size": 3887
+      },
+      "public-web-search-receipt.json": {
+        "mime": "application/json",
+        "path": "public-web-search-receipt.json",
+        "sha256": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+        "size": 2773
+      },
+      "raw-discovery.jsonl": {
+        "mime": "application/jsonl",
+        "path": "raw-discovery.jsonl",
+        "sha256": "sha256:c3201245930dbee73dc1a04a9c62ac9cb9c69b258fbb8941d98083fa24bea706",
+        "size": 8223
+      }
+    },
+    "projection_digest": "sha256:386e1b418cb8a8e98f230154e58607b25b4a6b5f56c8df7278c8380959ab01a7",
+    "public_receipt_summary": {
+      "actor": {
+        "actor_id": "reddit-radar-public-search-receipt",
+        "actor_type": "skill"
+      },
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "provider": "public-web-search",
+      "receipt_digest": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+      "schema_version": "public_web_search_receipt_v1"
+    },
+    "required_next_steps": [
+      "market_gate_rules"
+    ],
+    "stage": "keyword_cluster",
+    "state": "waiting_for_market_gate_rules",
+    "waiting_for": "market_gate_rules"
+  },
+  "public_query_specs": [
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev charging cost calculator",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "sort": "relevance",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "public_receipt_summary": {
+    "actor": {
+      "actor_id": "reddit-radar-public-search-receipt",
+      "actor_type": "skill"
+    },
+    "observed_at": "2026-09-05T11:55:00+08:00",
+    "provider": "public-web-search",
+    "receipt_digest": "sha256:7f5b7e8f94f5c777169d88bb4de1fc819061d25a77c7df0f82898998fc659700",
+    "schema_version": "public_web_search_receipt_v1"
+  },
+  "query_receipts": [
+    {
+      "accepted_count": 1,
+      "adapter_query": "ev comparison tool",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 1,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "ev comparison tool",
+      "provider": "public-web-search",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "requested_limit": 10,
+      "result_count": 1,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 1,
+      "adapter_query": "electric car cost calculator",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 1,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "electric car cost calculator",
+      "provider": "public-web-search",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "requested_limit": 10,
+      "result_count": 1,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 1,
+      "adapter_query": "ev total cost of ownership",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 1,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "ev total cost of ownership",
+      "provider": "public-web-search",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "requested_limit": 10,
+      "result_count": 1,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 0,
+      "adapter_query": "ev charging cost calculator",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 0,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 1,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "ev charging cost calculator",
+      "provider": "public-web-search",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "requested_limit": 10,
+      "result_count": 0,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed_empty",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 2,
+      "adapter_query": "used ev battery health",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 2,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "used ev battery health",
+      "provider": "public-web-search",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "requested_limit": 10,
+      "result_count": 2,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "receipt": {
+    "author": {
+      "actor_id": "reddit-radar-market-gate-rules",
+      "actor_type": "skill"
+    },
+    "business_model": "US consumer SEO lead-generation tools for EV comparison, charging and used-battery purchase decisions, monetized through consented referrals.",
+    "registered_at": "2026-09-05T12:13:54+08:00",
+    "schema_version": "market_gate_rules_receipt_v1"
+  },
+  "required_next_steps": [
+    "market_evidence"
+  ],
+  "review": {
+    "candidate_count": 9,
+    "relevant_count": 9,
+    "reviewed_at": "2026-09-05T12:05:00+08:00",
+    "reviewer": {
+      "actor_id": "reddit-radar-page-review",
+      "actor_type": "skill"
+    },
+    "schema_version": "page_review_receipt_v1"
+  },
+  "rules_digest": "sha256:4b90749629ea86f7ec92486f269dc532ff53505c8c8dbb7a2962bf73bbd7b7c6",
+  "schema_version": "reddit-opportunity-radar.discovery-run/v1",
+  "source_config_digest": "sha256:0768d6ea235dad3799e7c41ef5666761e3a9b152a890ef5194ace3aa2b83a90d",
+  "stage": "market_gate_rules",
+  "started_at": "2026-09-05T12:13:54+08:00",
+  "state": "waiting_for_market_evidence",
+  "waiting_for": "market_evidence"
+}

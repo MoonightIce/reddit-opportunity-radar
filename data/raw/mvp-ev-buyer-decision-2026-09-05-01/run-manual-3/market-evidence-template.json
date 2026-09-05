@@ -1,0 +1,47 @@
+{
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+  "clusters": [
+    {
+      "cluster_id": "kwc_20f5cb55bc074e08a630622e180de4dd2009f0c27a0a2486ef305100a8ff6356",
+      "exact_keywords": [
+        "EV total cost calculator",
+        "electric vehicle cost comparison"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "EV total cost calculator",
+      "variants": [
+        "electric vehicle cost comparison"
+      ]
+    },
+    {
+      "cluster_id": "kwc_99220f6c285ac6c6e080b505964dc60b1c0a20a57f0655d7e1f9879de8d2ded5",
+      "exact_keywords": [
+        "used EV battery health report",
+        "used electric vehicle battery test"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "used EV battery health report",
+      "variants": [
+        "used electric vehicle battery test"
+      ]
+    }
+  ],
+  "country": "US",
+  "instructions": "Populate market evidence only through a later controlled receipt. No market metrics or pass/fail conclusion has been inferred.",
+  "locale": "en-US",
+  "plan_digest": "sha256:9af7277540b57b724e73a3113d13a0cbc029edb011a8dc243a73a288f0383163",
+  "prior_stage_projection_digest": "sha256:d6a2c2a1831db47be0cb82f1a5b38e6d7c1a2990f2dbca4cdea767e90818a9d0",
+  "prior_stage_projection_digest_basis": "sha256 of canonical keyword-cluster stage-manifest JSON after removing manifest_digest, market_evidence_template_binding, the market-evidence template descriptors from input/artifacts/output_artifacts, and the market-evidence template file entry",
+  "receipt_kind": "market-evidence",
+  "schema_version": "market_evidence_template_v1"
+}

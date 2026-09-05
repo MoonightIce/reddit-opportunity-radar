@@ -1,0 +1,168 @@
+{
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "channels": [
+    "manual-import",
+    "public-web-search-receipt"
+  ],
+  "country": "US",
+  "counts": {
+    "entries": 5,
+    "manual_links": 0,
+    "query_specs": 5
+  },
+  "entries": [
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev charging cost calculator",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "sort": "relevance",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "exclude_patterns": [],
+  "fixed_queries": [
+    "ev comparison tool",
+    "electric car cost calculator",
+    "ev total cost of ownership",
+    "ev charging cost calculator",
+    "used ev battery health"
+  ],
+  "generated_at": "2026-09-05T03:48:16.866647+00:00",
+  "locale": "en-US",
+  "manual_links": [],
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "query_specs": [
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev charging cost calculator",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "sort": "relevance",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "entry_type": "query",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "schema_version": "reddit-opportunity-radar.discovery-plan/v1",
+  "source_config_digest": "sha256:0768d6ea235dad3799e7c41ef5666761e3a9b152a890ef5194ace3aa2b83a90d",
+  "source_config_digest_basis": "sha256 of canonical JSON for the validated sources configuration; the input file is not published in this plan directory",
+  "stage": "plan",
+  "state": "planned",
+  "subreddits": [
+    "electricvehicles",
+    "electriccars"
+  ]
+}

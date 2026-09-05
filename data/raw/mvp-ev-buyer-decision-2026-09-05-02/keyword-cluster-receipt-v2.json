@@ -1,0 +1,128 @@
+{
+  "schema_version": "keyword_cluster_receipt_v1",
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_manifest_digest": "sha256:fe531ff2ef701c1f45aec102b82e847d83ced96225d783a145145270ddb2ee12",
+  "author": {
+    "actor_type": "skill",
+    "actor_id": "reddit-radar-keyword-cluster"
+  },
+  "generated_at": "2026-09-05T12:10:00+08:00",
+  "clusters": [
+    {
+      "primary_keyword": "EV comparison and ownership cost",
+      "variants": [
+        "EV comparison tool",
+        "EV TCO calculator"
+      ],
+      "intent": "commercial",
+      "pain_statement": "买家需要把车型、价格、续航、补贴、能源、维护和折旧放进同一套可按地区调整的比较流程，但现有工具无法同时覆盖这些维度。",
+      "candidate_ids": [
+        "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+        "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+        "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+        "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+        "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1"
+      ],
+      "keyword_evidence": [
+        {
+          "keyword": "EV comparison and ownership cost",
+          "candidate_ids": [
+            "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+            "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+            "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+            "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+            "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1"
+          ]
+        },
+        {
+          "keyword": "EV comparison tool",
+          "candidate_ids": [
+            "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+            "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+            "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8"
+          ]
+        },
+        {
+          "keyword": "EV TCO calculator",
+          "candidate_ids": [
+            "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+            "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+            "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1"
+          ]
+        }
+      ]
+    },
+    {
+      "primary_keyword": "used EV battery health report",
+      "variants": [
+        "pre-purchase battery test",
+        "EV battery state of health"
+      ],
+      "intent": "commercial",
+      "pain_statement": "二手 EV 买家在交易前无法稳定获得可验证的电池健康信息，需要把车辆诊断或电池报告纳入选车与议价流程。",
+      "candidate_ids": [
+        "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+        "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+        "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+      ],
+      "keyword_evidence": [
+        {
+          "keyword": "used EV battery health report",
+          "candidate_ids": [
+            "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+            "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+            "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+          ]
+        },
+        {
+          "keyword": "pre-purchase battery test",
+          "candidate_ids": [
+            "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+            "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+          ]
+        },
+        {
+          "keyword": "EV battery state of health",
+          "candidate_ids": [
+            "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+            "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+            "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+          ]
+        }
+      ]
+    },
+    {
+      "primary_keyword": "EV charging route planner",
+      "variants": [
+        "charger availability map",
+        "EV station finder"
+      ],
+      "intent": "commercial",
+      "pain_statement": "EV 车主需要把不同充电应用的覆盖、接口、筛选、实时状态和路线规划结果放在一起核对，以避免到站后发现不可用。",
+      "candidate_ids": [
+        "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1"
+      ],
+      "keyword_evidence": [
+        {
+          "keyword": "EV charging route planner",
+          "candidate_ids": [
+            "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1"
+          ]
+        },
+        {
+          "keyword": "charger availability map",
+          "candidate_ids": [
+            "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1"
+          ]
+        },
+        {
+          "keyword": "EV station finder",
+          "candidate_ids": [
+            "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1"
+          ]
+        }
+      ]
+    }
+  ]
+}

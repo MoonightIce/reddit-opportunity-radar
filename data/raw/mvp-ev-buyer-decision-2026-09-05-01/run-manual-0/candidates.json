@@ -1,0 +1,110 @@
+[
+  {
+    "access_status": "unknown",
+    "adapter_query": "",
+    "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+    "candidate_id": "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+    "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+    "channel": "manual-import",
+    "collected_at": "2026-09-05T11:24:38+08:00",
+    "comments": null,
+    "created_at": null,
+    "discovery_method": "public-web-search+manual-page-review",
+    "discovery_refs": [
+      {
+        "adapter_query": "",
+        "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+        "channel": "manual-import",
+        "discovery_method": "public-web-search+manual-page-review",
+        "origin": "manual_input",
+        "original_query": "electric car cost calculator",
+        "query_id": "q_e0a4518397c602da54e91d7c687f9779db0e128f333f15feac140e1758df9e21",
+        "source": "manual-public-page-review",
+        "source_record_id": "manual-input-002"
+      }
+    ],
+    "original_query": "electric car cost calculator",
+    "provenance_complete": true,
+    "query_id": "q_e0a4518397c602da54e91d7c687f9779db0e128f333f15feac140e1758df9e21",
+    "review_status": "pending",
+    "score": null,
+    "source": "manual-public-page-review",
+    "source_record_id": "manual-input-002",
+    "subreddit": "electricvehicles",
+    "text": "买家想比较不同市场的 EV 价格、补贴和真实总拥有成本，但现有网站缺少本地化数据与复杂分析。",
+    "title": "Website to compare EVs and estimate TCO in different markets?",
+    "url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in"
+  },
+  {
+    "access_status": "unknown",
+    "adapter_query": "",
+    "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+    "candidate_id": "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+    "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when",
+    "channel": "manual-import",
+    "collected_at": "2026-09-05T11:24:38+08:00",
+    "comments": null,
+    "created_at": null,
+    "discovery_method": "public-web-search+manual-page-review",
+    "discovery_refs": [
+      {
+        "adapter_query": "",
+        "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+        "channel": "manual-import",
+        "discovery_method": "public-web-search+manual-page-review",
+        "origin": "manual_input",
+        "original_query": "used ev battery health",
+        "query_id": "q_9c5a0ef6569dc94b726e1aa792e2a5b62ad477076f77de3d99b1933d38181edf",
+        "source": "manual-public-page-review",
+        "source_record_id": "manual-input-003"
+      }
+    ],
+    "original_query": "used ev battery health",
+    "provenance_complete": true,
+    "query_id": "q_9c5a0ef6569dc94b726e1aa792e2a5b62ad477076f77de3d99b1933d38181edf",
+    "review_status": "pending",
+    "score": null,
+    "source": "manual-public-page-review",
+    "source_record_id": "manual-input-003",
+    "subreddit": "electricvehicles",
+    "text": "二手 EV 买家发现经销商常无法提供电池健康信息，希望在购买前获得可验证的单车电池状态。",
+    "title": "Assessing Battery Health and Its Importance When Looking For a Used EUV - What are your thoughts?",
+    "url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when"
+  },
+  {
+    "access_status": "unknown",
+    "adapter_query": "",
+    "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+    "candidate_id": "cand_12b74f829151f4836e6eef3a6b544900fe5131cc662e9d0fc64ec6d2c32f3860",
+    "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1tyfmbf/theres_a_gap_in_the_market_for_a_good_ev",
+    "channel": "manual-import",
+    "collected_at": "2026-09-05T11:24:38+08:00",
+    "comments": null,
+    "created_at": null,
+    "discovery_method": "public-web-search+manual-page-review",
+    "discovery_refs": [
+      {
+        "adapter_query": "",
+        "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+        "channel": "manual-import",
+        "discovery_method": "public-web-search+manual-page-review",
+        "origin": "manual_input",
+        "original_query": "ev comparison tool",
+        "query_id": "q_0f675b431b07065cd1fbd95333ba8af312a4c744e1359642b4fe95e7e09cc1a7",
+        "source": "manual-public-page-review",
+        "source_record_id": "manual-input-001"
+      }
+    ],
+    "original_query": "ev comparison tool",
+    "provenance_complete": true,
+    "query_id": "q_0f675b431b07065cd1fbd95333ba8af312a4c744e1359642b4fe95e7e09cc1a7",
+    "review_status": "pending",
+    "score": null,
+    "source": "manual-public-page-review",
+    "source_record_id": "manual-input-001",
+    "subreddit": "electricvehicles",
+    "text": "买家希望按价格、续航、电池、尺寸和充电速度比较在售 EV，并支持多级排序与保存选项。",
+    "title": "There's a gap in the market for a good EV comparison tool/website",
+    "url": "https://www.reddit.com/r/electricvehicles/comments/1tyfmbf/theres_a_gap_in_the_market_for_a_good_ev"
+  }
+]

@@ -1,0 +1,68 @@
+{
+  "schema_version": "public_web_search_receipt_v1",
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_manifest_digest": "sha256:b584013fec5189ef74848909cc621d3d47d40d2321fa43400c977bb7483c6bd0",
+  "provider": "public-web-search",
+  "actor": {
+    "actor_type": "skill",
+    "actor_id": "reddit-radar-public-search-receipt"
+  },
+  "observed_at": "2026-09-05T11:55:00+08:00",
+  "queries": [
+    {
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "results": [
+        {
+          "source_record_id": "ev02-web-q1-comparison-01",
+          "title": "Website to compare EVs and estimate TCO in different markets?",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    },
+    {
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "results": [
+        {
+          "source_record_id": "ev02-web-q2-cost-01",
+          "title": "trying to math early in the morning 😞",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1roywk6/trying_to_math_early_in_the_morning",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    },
+    {
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "results": [
+        {
+          "source_record_id": "ev02-web-q3-tco-01",
+          "title": "Used EVs now have the lowest total cost of ownership, far outperforming both new and used gas cars.",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1sv2sq6/used_evs_now_have_the_lowest_total_cost_of",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    },
+    {
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "results": []
+    },
+    {
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "results": [
+        {
+          "source_record_id": "ev02-web-q5-battery-01",
+          "title": "Assessing Battery Health and Its Importance When Looking For a Used EUV - What are your thoughts?",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when",
+          "subreddit": "electricvehicles"
+        },
+        {
+          "source_record_id": "ev02-web-q5-battery-02",
+          "title": "Testing battery strength on a used EV",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1i7onvr/testing_battery_strength_on_a_used_ev",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    }
+  ]
+}

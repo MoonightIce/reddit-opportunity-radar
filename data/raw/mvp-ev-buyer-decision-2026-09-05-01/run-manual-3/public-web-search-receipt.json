@@ -1,0 +1,92 @@
+{
+  "schema_version": "public_web_search_receipt_v1",
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+  "plan_digest": "sha256:9af7277540b57b724e73a3113d13a0cbc029edb011a8dc243a73a288f0383163",
+  "prior_stage_manifest_digest": "sha256:4b0a8138d4aac8beafd02a10d8f40ebae8f0fc471913f4976321eec186160393",
+  "provider": "public-web-search",
+  "actor": {
+    "actor_type": "human",
+    "actor_id": "local-owner"
+  },
+  "observed_at": "2026-09-05T11:24:38+08:00",
+  "queries": [
+    {
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "results": [
+        {
+          "source_record_id": "ev-q1-comparison-gap-01",
+          "title": "There's a gap in the market for a good EV comparison tool/website",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1tyfmbf/theres_a_gap_in_the_market_for_a_good_ev",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    },
+    {
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "results": [
+        {
+          "source_record_id": "ev-q2-tco-tool-01",
+          "title": "Website to compare EVs and estimate TCO in different markets?",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+          "subreddit": "electricvehicles"
+        },
+        {
+          "source_record_id": "ev-q2-cost-math-01",
+          "title": "trying to math early in the morning 😞",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1roywk6/trying_to_math_early_in_the_morning",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    },
+    {
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "results": [
+        {
+          "source_record_id": "ev-q3-used-tco-01",
+          "title": "Used EVs now have the lowest total cost of ownership, far outperforming both new and used gas cars.",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1sv2sq6/used_evs_now_have_the_lowest_total_cost_of",
+          "subreddit": "electricvehicles"
+        },
+        {
+          "source_record_id": "ev-q3-maintenance-tco-01",
+          "title": "Are EVs relatively cheaper to maintain in long run",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1ook01k/are_evs_relatively_cheaper_to_maintain_in_long_run",
+          "subreddit": "electricvehicles"
+        },
+        {
+          "source_record_id": "ev-q3-tco-tool-01",
+          "title": "Website to compare EVs and estimate TCO in different markets?",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    },
+    {
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "results": []
+    },
+    {
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "results": [
+        {
+          "source_record_id": "ev-q5-euv-battery-health-01",
+          "title": "Assessing Battery Health and Its Importance When Looking For a Used EUV - What are your thoughts?",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when",
+          "subreddit": "electricvehicles"
+        },
+        {
+          "source_record_id": "ev-q5-battery-strength-01",
+          "title": "Testing battery strength on a used EV",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1i7onvr/testing_battery_strength_on_a_used_ev",
+          "subreddit": "electricvehicles"
+        },
+        {
+          "source_record_id": "ev-q5-battery-testing-01",
+          "title": "EV Battery Testing? Is it accurate?",
+          "url": "https://www.reddit.com/r/electricvehicles/comments/1qd5u0w/ev_battery_testing_is_it_accurate",
+          "subreddit": "electricvehicles"
+        }
+      ]
+    }
+  ]
+}

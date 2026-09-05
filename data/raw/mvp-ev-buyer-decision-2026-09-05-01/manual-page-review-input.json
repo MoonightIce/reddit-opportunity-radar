@@ -1,0 +1,53 @@
+[
+  {
+    "title": "There's a gap in the market for a good EV comparison tool/website",
+    "url": "https://www.reddit.com/r/electricvehicles/comments/1tyfmbf/theres_a_gap_in_the_market_for_a_good_ev",
+    "subreddit": "electricvehicles",
+    "text": "买家希望按价格、续航、电池、尺寸和充电速度比较在售 EV，并支持多级排序与保存选项。",
+    "source": "manual-public-page-review",
+    "channel": "manual-import",
+    "original_query": "ev comparison tool",
+    "discovery_method": "public-web-search+manual-page-review",
+    "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+    "collected_at": "2026-09-05T11:24:38+08:00",
+    "review_status": "reviewed",
+    "access_status": "accessible",
+    "score": null,
+    "comments": null,
+    "created_at": null
+  },
+  {
+    "title": "Website to compare EVs and estimate TCO in different markets?",
+    "url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+    "subreddit": "electricvehicles",
+    "text": "买家想比较不同市场的 EV 价格、补贴和真实总拥有成本，但现有网站缺少本地化数据与复杂分析。",
+    "source": "manual-public-page-review",
+    "channel": "manual-import",
+    "original_query": "electric car cost calculator",
+    "discovery_method": "public-web-search+manual-page-review",
+    "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+    "collected_at": "2026-09-05T11:24:38+08:00",
+    "review_status": "reviewed",
+    "access_status": "accessible",
+    "score": null,
+    "comments": null,
+    "created_at": null
+  },
+  {
+    "title": "Assessing Battery Health and Its Importance When Looking For a Used EUV - What are your thoughts?",
+    "url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when",
+    "subreddit": "electricvehicles",
+    "text": "二手 EV 买家发现经销商常无法提供电池健康信息，希望在购买前获得可验证的单车电池状态。",
+    "source": "manual-public-page-review",
+    "channel": "manual-import",
+    "original_query": "used ev battery health",
+    "discovery_method": "public-web-search+manual-page-review",
+    "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+    "collected_at": "2026-09-05T11:24:38+08:00",
+    "review_status": "reviewed",
+    "access_status": "accessible",
+    "score": null,
+    "comments": null,
+    "created_at": null
+  }
+]

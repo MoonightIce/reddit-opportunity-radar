@@ -1,0 +1,65 @@
+{
+  "schema_version": "reddit-opportunity-radar.discovery-seed/v1",
+  "topic": "EV buyer decision",
+  "country": "US",
+  "locale": "en-US",
+  "channels": ["public-web-search", "manual-import"],
+  "exclude_patterns": [],
+  "queries": [
+    {
+      "query": "ev comparison tool",
+      "subreddit": "electricvehicles",
+      "channel": "public-web-search",
+      "country": "US",
+      "locale": "en-US",
+      "sort": "relevance",
+      "timeframe": "year",
+      "limit": 10,
+      "authorization": "public_no_token"
+    },
+    {
+      "query": "electric car cost calculator",
+      "subreddit": "electricvehicles",
+      "channel": "public-web-search",
+      "country": "US",
+      "locale": "en-US",
+      "sort": "relevance",
+      "timeframe": "year",
+      "limit": 10,
+      "authorization": "public_no_token"
+    },
+    {
+      "query": "ev total cost of ownership",
+      "subreddit": "electricvehicles",
+      "channel": "public-web-search",
+      "country": "US",
+      "locale": "en-US",
+      "sort": "relevance",
+      "timeframe": "year",
+      "limit": 10,
+      "authorization": "public_no_token"
+    },
+    {
+      "query": "ev charging cost calculator",
+      "subreddit": "electriccars",
+      "channel": "public-web-search",
+      "country": "US",
+      "locale": "en-US",
+      "sort": "relevance",
+      "timeframe": "year",
+      "limit": 10,
+      "authorization": "public_no_token"
+    },
+    {
+      "query": "used ev battery health",
+      "subreddit": "electricvehicles",
+      "channel": "public-web-search",
+      "country": "US",
+      "locale": "en-US",
+      "sort": "relevance",
+      "timeframe": "year",
+      "limit": 10,
+      "authorization": "public_no_token"
+    }
+  ]
+}

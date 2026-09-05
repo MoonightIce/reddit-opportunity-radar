@@ -1,0 +1,67 @@
+{
+  "schema_version": "keyword_cluster_receipt_v1",
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+  "plan_digest": "sha256:9af7277540b57b724e73a3113d13a0cbc029edb011a8dc243a73a288f0383163",
+  "prior_stage_manifest_digest": "sha256:456b38c1ee1a3a2c448fc07a0553117c4897f4f2ef55b56f8e1c0d998eb55031",
+  "author": {
+    "actor_type": "human",
+    "actor_id": "local-owner"
+  },
+  "generated_at": "2026-09-05T11:38:00+08:00",
+  "clusters": [
+    {
+      "primary_keyword": "EV total cost calculator",
+      "variants": ["electric vehicle cost comparison"],
+      "intent": "commercial",
+      "pain_statement": "EV buyers need a localized way to compare purchase and energy costs before choosing a vehicle.",
+      "candidate_ids": [
+        "cand_12b74f829151f4836e6eef3a6b544900fe5131cc662e9d0fc64ec6d2c32f3860",
+        "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+        "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8"
+      ],
+      "keyword_evidence": [
+        {
+          "keyword": "EV total cost calculator",
+          "candidate_ids": [
+            "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+            "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8"
+          ]
+        },
+        {
+          "keyword": "electric vehicle cost comparison",
+          "candidate_ids": [
+            "cand_12b74f829151f4836e6eef3a6b544900fe5131cc662e9d0fc64ec6d2c32f3860",
+            "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8"
+          ]
+        }
+      ]
+    },
+    {
+      "primary_keyword": "used EV battery health report",
+      "variants": ["used electric vehicle battery test"],
+      "intent": "commercial",
+      "pain_statement": "Used EV buyers lack a clear, trusted way to assess battery health before purchase.",
+      "candidate_ids": [
+        "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+        "cand_86b8b58c58807f2811b37ae0ce9951fe8c4e1c6214d77d7b119fceee59e89114",
+        "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+      ],
+      "keyword_evidence": [
+        {
+          "keyword": "used EV battery health report",
+          "candidate_ids": [
+            "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+            "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+          ]
+        },
+        {
+          "keyword": "used electric vehicle battery test",
+          "candidate_ids": [
+            "cand_86b8b58c58807f2811b37ae0ce9951fe8c4e1c6214d77d7b119fceee59e89114",
+            "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090"
+          ]
+        }
+      ]
+    }
+  ]
+}

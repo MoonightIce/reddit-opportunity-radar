@@ -1,0 +1,431 @@
+{
+  "adapter_versions": {
+    "manual-import": "ManualBatchAdapter/v1",
+    "public-web-search-receipt": "PublicWebSearchReceipt/v1",
+    "runner": "reddit-opportunity-radar.discovery-run/v1"
+  },
+  "artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:916b4d07b894e16b69298912b3b9971e70943e2b48dd13c9a077106afa45abf7",
+      "size": 14983
+    },
+    "page-review-template.json": {
+      "mime": "application/json",
+      "path": "page-review-template.json",
+      "sha256": "sha256:03b220f719df4fa94ef795b7eba7514d7ebda657002bb74ade514ba34a83d6da",
+      "size": 3893
+    },
+    "public-web-search-receipt.json": {
+      "mime": "application/json",
+      "path": "public-web-search-receipt.json",
+      "sha256": "sha256:5cee250e4ce4bf54820bd34b78ae8b7c8f4e2c33465ce70fa2e7f7e4badfd46b",
+      "size": 2779
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:59fb81756796c8e5540c09d06065e00d355eafaf9af3479bb753f38ca3d6c997",
+      "size": 8233
+    }
+  },
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "channels": [
+    {
+      "accepted_count": 4,
+      "candidate_contribution_count": 4,
+      "channel": "manual-import",
+      "executed": true,
+      "reason": "manual records were imported; page review remains required",
+      "result_count": 4,
+      "status": "completed",
+      "waiting_for": "page_review"
+    },
+    {
+      "accepted_count": 5,
+      "candidate_contribution_count": 5,
+      "channel": "public-web-search-receipt",
+      "executed": true,
+      "reason": "public Web Search receipt imported; page review remains required",
+      "result_count": 5,
+      "status": "completed",
+      "waiting_for": "page_review"
+    }
+  ],
+  "country": "US",
+  "counts": {
+    "accepted_count": 9,
+    "candidate_count": 9,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "input_count": 9,
+    "invalid_count": 0
+  },
+  "credentials": {
+    "source": "environment",
+    "status": "not_required"
+  },
+  "exclude_patterns": [],
+  "files": [
+    "raw-discovery.jsonl",
+    "candidates.json",
+    "public-web-search-receipt.json",
+    "page-review-template.json",
+    "stage-manifest.json"
+  ],
+  "finished_at": "2026-09-05T03:57:12.567092+00:00",
+  "generated_at": "2026-09-05T03:57:12.567092+00:00",
+  "input_artifacts": {
+    "manifest.json": {
+      "mime": "application/json",
+      "scope": "plan-dir",
+      "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+      "size": 1693
+    },
+    "manual-input": {
+      "format": "json",
+      "scope": "typed --manual-input source",
+      "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+      "size": 3214
+    },
+    "plan.json": {
+      "mime": "application/json",
+      "scope": "validated plan directory",
+      "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+      "size": 5287
+    },
+    "prior-stage-manifest.json": {
+      "mime": "application/json",
+      "scope": "prior discovery run stage-manifest.json",
+      "sha256": "sha256:ab108c5fedad897b8c6a61cdabb9a10160b8dea9a90bc756bcaa7fe5c6bdb45e",
+      "size": 6618
+    },
+    "public-web-search-receipt.json": {
+      "mime": "application/json",
+      "path": "public-web-search-receipt.json",
+      "sha256": "sha256:5cee250e4ce4bf54820bd34b78ae8b7c8f4e2c33465ce70fa2e7f7e4badfd46b",
+      "size": 2779
+    }
+  },
+  "limitations": [
+    "no network request was made",
+    "page review was not executed; candidates remain at the next review boundary",
+    "unsupported plan channels are pending and were not marked completed",
+    "public Web Search receipt was validated and imported; the CLI did not search the web"
+  ],
+  "locale": "en-US",
+  "manifest_digest": "sha256:81a0d6b50649d793d82573f4bd991fdb8b1065fdde69d371ec38641c3b6d56a6",
+  "output_artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:916b4d07b894e16b69298912b3b9971e70943e2b48dd13c9a077106afa45abf7",
+      "size": 14983
+    },
+    "page-review-template.json": {
+      "mime": "application/json",
+      "path": "page-review-template.json",
+      "sha256": "sha256:03b220f719df4fa94ef795b7eba7514d7ebda657002bb74ade514ba34a83d6da",
+      "size": 3893
+    },
+    "public-web-search-receipt.json": {
+      "mime": "application/json",
+      "path": "public-web-search-receipt.json",
+      "sha256": "sha256:5cee250e4ce4bf54820bd34b78ae8b7c8f4e2c33465ce70fa2e7f7e4badfd46b",
+      "size": 2779
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:59fb81756796c8e5540c09d06065e00d355eafaf9af3479bb753f38ca3d6c997",
+      "size": 8233
+    }
+  },
+  "page_review_template_binding": {
+    "basis": "sha256 of canonical stage-manifest JSON after removing manifest_digest, page_review_template_binding, the page-review template artifact descriptors, and the page-review template file entry",
+    "schema_version": "page_review_prior_stage_projection_v1",
+    "sha256": "sha256:091957a04468cff43023432213087fd660e9fc24fcd30d47a6a6ea4dd0a8e9e2"
+  },
+  "pending_channels": [],
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage": {
+    "artifacts": {
+      "candidates.json": {
+        "mime": "application/json",
+        "path": "candidates.json",
+        "sha256": "sha256:1cb157ad22bccbb46f13daf0042da6487ab10abaa1f93ddf7fa762135f0b90f9",
+        "size": 6897
+      },
+      "public-web-search-template.json": {
+        "mime": "application/json",
+        "path": "public-web-search-template.json",
+        "sha256": "sha256:de36393f08b77190dce4af7ab7c6d08326e3d56008db9af7697f0dfc820e3816",
+        "size": 2714
+      },
+      "raw-discovery.jsonl": {
+        "mime": "application/jsonl",
+        "path": "raw-discovery.jsonl",
+        "sha256": "sha256:dc03ae68f1291f72d5b254c798e775d61b463f7c5fd5a390f993e35eceffa3fe",
+        "size": 3834
+      }
+    },
+    "files": [
+      "raw-discovery.jsonl",
+      "candidates.json",
+      "public-web-search-template.json",
+      "stage-manifest.json"
+    ],
+    "input_artifacts": {
+      "manifest.json": {
+        "mime": "application/json",
+        "scope": "plan-dir",
+        "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+        "size": 1693
+      },
+      "manual-input": {
+        "format": "json",
+        "scope": "typed --manual-input source",
+        "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+        "size": 3214
+      },
+      "plan.json": {
+        "mime": "application/json",
+        "scope": "validated plan directory",
+        "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+        "size": 5287
+      }
+    },
+    "manifest_digest": "sha256:b584013fec5189ef74848909cc621d3d47d40d2321fa43400c977bb7483c6bd0",
+    "output_artifacts": {
+      "candidates.json": {
+        "mime": "application/json",
+        "path": "candidates.json",
+        "sha256": "sha256:1cb157ad22bccbb46f13daf0042da6487ab10abaa1f93ddf7fa762135f0b90f9",
+        "size": 6897
+      },
+      "public-web-search-template.json": {
+        "mime": "application/json",
+        "path": "public-web-search-template.json",
+        "sha256": "sha256:de36393f08b77190dce4af7ab7c6d08326e3d56008db9af7697f0dfc820e3816",
+        "size": 2714
+      },
+      "raw-discovery.jsonl": {
+        "mime": "application/jsonl",
+        "path": "raw-discovery.jsonl",
+        "sha256": "sha256:dc03ae68f1291f72d5b254c798e775d61b463f7c5fd5a390f993e35eceffa3fe",
+        "size": 3834
+      }
+    },
+    "projection_digest": "sha256:fcd618d3f3a88e6139dc19b6f2f56d53175e64e7eb7c561957f7728f0163d823",
+    "stage": "discover",
+    "state": "waiting_for_source_receipt"
+  },
+  "public_query_specs": [
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev charging cost calculator",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "sort": "relevance",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "query_receipts": [
+    {
+      "accepted_count": 1,
+      "adapter_query": "ev comparison tool",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 1,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "ev comparison tool",
+      "provider": "public-web-search",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "requested_limit": 10,
+      "result_count": 1,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 1,
+      "adapter_query": "electric car cost calculator",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 1,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "electric car cost calculator",
+      "provider": "public-web-search",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "requested_limit": 10,
+      "result_count": 1,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 1,
+      "adapter_query": "ev total cost of ownership",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 1,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "ev total cost of ownership",
+      "provider": "public-web-search",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "requested_limit": 10,
+      "result_count": 1,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 0,
+      "adapter_query": "ev charging cost calculator",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 0,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 1,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "ev charging cost calculator",
+      "provider": "public-web-search",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "requested_limit": 10,
+      "result_count": 0,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed_empty",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "accepted_count": 2,
+      "adapter_query": "used ev battery health",
+      "authorization": "manual_receipt",
+      "candidate_contribution_count": 2,
+      "channel": "public-web-search-receipt",
+      "completed_at": "2026-09-05T11:55:00+08:00",
+      "completed_count": 1,
+      "effective_limit": 10,
+      "empty_count": 0,
+      "executed": true,
+      "failed_count": 0,
+      "observed_at": "2026-09-05T11:55:00+08:00",
+      "original_query": "used ev battery health",
+      "provider": "public-web-search",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "requested_limit": 10,
+      "result_count": 2,
+      "sort": "relevance",
+      "started_at": "2026-09-05T11:55:00+08:00",
+      "started_count": 1,
+      "status": "completed",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "receipt": {
+    "actor": {
+      "actor_id": "reddit-radar-public-search-receipt",
+      "actor_type": "skill"
+    },
+    "observed_at": "2026-09-05T11:55:00+08:00",
+    "provider": "public-web-search",
+    "schema_version": "public_web_search_receipt_v1"
+  },
+  "required_next_steps": [
+    "page_review"
+  ],
+  "schema_version": "reddit-opportunity-radar.discovery-run/v1",
+  "source_config_digest": "sha256:0768d6ea235dad3799e7c41ef5666761e3a9b152a890ef5194ace3aa2b83a90d",
+  "stage": "discover",
+  "started_at": "2026-09-05T03:57:12.567092+00:00",
+  "state": "waiting_for_page_review",
+  "waiting_for": "page_review"
+}

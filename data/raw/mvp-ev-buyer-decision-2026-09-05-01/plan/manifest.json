@@ -1,0 +1,50 @@
+{
+  "adapter_versions": {
+    "planner": "reddit-opportunity-radar.discovery-plan/v1"
+  },
+  "artifacts": {
+    "plan.json": {
+      "mime": "application/json",
+      "path": "plan.json",
+      "sha256": "sha256:26f505468dcd8b4cc58cd84a77a1f1ece6807fe55427fd03fc82a76a8b7c363c",
+      "size": 5287
+    }
+  },
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+  "channels": [
+    "manual-import",
+    "public-web-search-receipt"
+  ],
+  "counts": {
+    "entries": 5,
+    "manual_links": 0,
+    "query_specs": 5
+  },
+  "files": [
+    "plan.json",
+    "manifest.json"
+  ],
+  "finished_at": "2026-09-05T03:21:23.578519+00:00",
+  "generated_at": "2026-09-05T03:21:23.578519+00:00",
+  "limitations": [
+    "offline plan compilation only; no network request was made",
+    "plan entries require a later adapter or manual receipt stage"
+  ],
+  "manifest_digest": "sha256:005feca126fdd9ba1dedaeb1b03002fd00274dfa30a387c083b9bffd871b658e",
+  "output_artifacts": {
+    "plan.json": {
+      "mime": "application/json",
+      "path": "plan.json",
+      "sha256": "sha256:26f505468dcd8b4cc58cd84a77a1f1ece6807fe55427fd03fc82a76a8b7c363c",
+      "size": 5287
+    }
+  },
+  "plan_digest": "sha256:9af7277540b57b724e73a3113d13a0cbc029edb011a8dc243a73a288f0383163",
+  "schema_version": "reddit-opportunity-radar.discovery-manifest/v1",
+  "source_config_digest": "sha256:0768d6ea235dad3799e7c41ef5666761e3a9b152a890ef5194ace3aa2b83a90d",
+  "source_config_digest_basis": "sha256 of canonical JSON for the validated sources configuration; the input file is not published in this plan directory",
+  "stage": "plan",
+  "started_at": "2026-09-05T03:21:23.578519+00:00",
+  "state": "planned",
+  "waiting_for": null
+}

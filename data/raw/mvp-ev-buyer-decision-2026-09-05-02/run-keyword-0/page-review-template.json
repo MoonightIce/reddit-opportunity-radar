@@ -1,0 +1,68 @@
+{
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "candidate_id_algorithm": "sha256(canonical Reddit URL UTF-8 bytes)",
+  "candidates": [
+    {
+      "candidate_id": "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1s917c9/assessing_battery_health_and_its_importance_when",
+      "subreddit": "electricvehicles",
+      "title": "Assessing Battery Health and Its Importance When Looking For a Used EUV - What are your thoughts?"
+    },
+    {
+      "candidate_id": "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+      "canonical_url": "https://www.reddit.com/r/electriccars/comments/1vjq9mn/help_me_choose_my_next_ev_ix3_cla_glc_ev_eqe_i5",
+      "subreddit": "electriccars",
+      "title": "Help me choose my next EV: iX3, CLA, GLC EV, EQE, i5, Model Y, Xiaomi YU7 and others"
+    },
+    {
+      "candidate_id": "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1sv2sq6/used_evs_now_have_the_lowest_total_cost_of",
+      "subreddit": "electricvehicles",
+      "title": "Used EVs now have the lowest total cost of ownership, far outperforming both new and used gas cars."
+    },
+    {
+      "candidate_id": "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1vlq2v7/locating_charging_stations",
+      "subreddit": "electricvehicles",
+      "title": "Locating charging stations"
+    },
+    {
+      "candidate_id": "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+      "canonical_url": "https://www.reddit.com/r/electriccars/comments/1vit3hx/buying_an_ev",
+      "subreddit": "electriccars",
+      "title": "Buying an EV"
+    },
+    {
+      "candidate_id": "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1roywk6/trying_to_math_early_in_the_morning",
+      "subreddit": "electricvehicles",
+      "title": "trying to math early in the morning 😞"
+    },
+    {
+      "candidate_id": "cand_86b8b58c58807f2811b37ae0ce9951fe8c4e1c6214d77d7b119fceee59e89114",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1i7onvr/testing_battery_strength_on_a_used_ev",
+      "subreddit": "electricvehicles",
+      "title": "Testing battery strength on a used EV"
+    },
+    {
+      "candidate_id": "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+      "canonical_url": "https://www.reddit.com/r/electriccars/comments/1vjv8r2/ioniq_6_rwd_vs_ev6_awd",
+      "subreddit": "electriccars",
+      "title": "Ioniq 6 RWD vs EV6 AWD"
+    },
+    {
+      "candidate_id": "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+      "canonical_url": "https://www.reddit.com/r/electricvehicles/comments/1s7mls4/website_to_compare_evs_and_estimate_tco_in",
+      "subreddit": "electricvehicles",
+      "title": "Website to compare EVs and estimate TCO in different markets?"
+    }
+  ],
+  "country": "US",
+  "instructions": "Open each canonical Reddit thread and provide only the receipt fields. The CLI does not infer relevance, keywords, intent, or pain statements.",
+  "locale": "en-US",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_projection_digest": "sha256:091957a04468cff43023432213087fd660e9fc24fcd30d47a6a6ea4dd0a8e9e2",
+  "prior_stage_projection_digest_basis": "sha256 of canonical stage-manifest JSON after removing manifest_digest, page_review_template_binding, the page-review template artifact descriptors, and the page-review template file entry",
+  "receipt_kind": "page-review",
+  "schema_version": "page_review_template_v1"
+}

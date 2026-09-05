@@ -1,0 +1,76 @@
+{
+  "schema_version": "page_review_receipt_v1",
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_manifest_digest": "sha256:dc59d70093336cd6bcbc4326c1e156c1cb9786c5f5931685afd6f292fe5c1f35",
+  "reviewer": {
+    "actor_type": "skill",
+    "actor_id": "reddit-radar-page-review"
+  },
+  "reviewed_at": "2026-09-05T12:05:00+08:00",
+  "items": [
+    {
+      "candidate_id": "cand_6546f11fb336b21ac5fe822cec61581242e010399a29193c874fd1f74b265580",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "二手 EV 买家需要比较车型可靠性、维修风险和电池健康，并在看车前后寻找可重复的电池状态检查方法。"
+    },
+    {
+      "candidate_id": "cand_121fccdf06df216ceb5b06a09d10888d0e2ef45b3bf67e8a4ea33cddd31b1c76",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "买家需要在多款 EV 间反复比较高速续航、充电曲线、空间、可靠性、软件导航和折旧，当前缺少统一决策框架。"
+    },
+    {
+      "candidate_id": "cand_b1e51e141b00bd62d3d6d75c54333de9b93f73a1415734b85d97ed9e2b4d9d67",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "买家在二手 EV6 与新款 Ioniq 6 之间比较价格、车况、保修年限和个人偏好，当前难以判断长期价值取舍。"
+    },
+    {
+      "candidate_id": "cand_1f97c268b247674daed9e39d9ea583bb9c19a78c48b12db52dae378c8e3524e1",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "新 EV 车主在充电站应用之间反复比对覆盖、接口、筛选和实时可用性，以规划路线并确认可用充电点。"
+    },
+    {
+      "candidate_id": "cand_d5272574255517158a4a5cff0d698b8039e6e7291e3584ccd95000c606be7eb8",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "买家想按市场、价格、续航、补贴和维护数据比较 EV，但现有工具难以同时覆盖车型对比与真实 TCO。"
+    },
+    {
+      "candidate_id": "cand_7ca0bcc1324a71b8e0846d9a7f26f5b32136b8553d3a6b32a1a40ae8056f94e3",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "准备从柴油车换 EV 的车主尝试计算燃料成本，并发现还需纳入能耗、充电和车辆购置等变量。"
+    },
+    {
+      "candidate_id": "cand_15583f50acc4cf8195cfc18a4a020da0e8451b4d7aed65a700a3157e8704f2c1",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "关于二手 EV TCO 的讨论反复权衡折旧、能源、保险、维护、充电条件和潜在维修风险，说明计算依赖情境参数。"
+    },
+    {
+      "candidate_id": "cand_08e5878690ff37d42e20c0b4a7a6031bda6406566a137e1b95cea66129b44054",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "二手 EV 买家发现经销商常无法提供电池健康数据，需要在购买决策中获得可验证的电池状态。"
+    },
+    {
+      "candidate_id": "cand_a66ab1899ba6b5f5711fa3cbe7ee0a47a1b970d3ff8bd1ef4a2c715f48b51090",
+      "access_status": "accessible",
+      "review_status": "reviewed",
+      "relevance": "relevant",
+      "summary": "二手 EV 购买者询问如何在交易前测试电池健康，讨论 OBD、车辆诊断数据和独立检测的可行性。"
+    }
+  ]
+}

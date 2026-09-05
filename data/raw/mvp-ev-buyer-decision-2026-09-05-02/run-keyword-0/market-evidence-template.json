@@ -1,0 +1,70 @@
+{
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "clusters": [
+    {
+      "cluster_id": "kwc_776eceaafde9d5d0a8e8736f98f155b8539d8d4e0054a4b46c132dfa54571213",
+      "exact_keywords": [
+        "EV charging route planner",
+        "charger availability map",
+        "EV station finder"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "EV charging route planner",
+      "variants": [
+        "charger availability map",
+        "EV station finder"
+      ]
+    },
+    {
+      "cluster_id": "kwc_96282d2fa1662735f0f35b5676d26c6cb49bf47d8f240e1e7a5813ba4245d8e3",
+      "exact_keywords": [
+        "EV comparison and ownership cost",
+        "EV comparison tool",
+        "EV TCO calculator"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "EV comparison and ownership cost",
+      "variants": [
+        "EV comparison tool",
+        "EV TCO calculator"
+      ]
+    },
+    {
+      "cluster_id": "kwc_99220f6c285ac6c6e080b505964dc60b1c0a20a57f0655d7e1f9879de8d2ded5",
+      "exact_keywords": [
+        "used EV battery health report",
+        "pre-purchase battery test",
+        "EV battery state of health"
+      ],
+      "metric_slots": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "search_volume": null,
+        "serp_intent": null
+      },
+      "primary_keyword": "used EV battery health report",
+      "variants": [
+        "pre-purchase battery test",
+        "EV battery state of health"
+      ]
+    }
+  ],
+  "country": "US",
+  "instructions": "Populate market evidence only through a later controlled receipt. No market metrics or pass/fail conclusion has been inferred.",
+  "locale": "en-US",
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "prior_stage_projection_digest": "sha256:6cb7231726aa3fee639622fee861ba2d758662b617fed85c95d0c158feae2f70",
+  "prior_stage_projection_digest_basis": "sha256 of canonical keyword-cluster stage-manifest JSON after removing manifest_digest, market_evidence_template_binding, the market-evidence template descriptors from input/artifacts/output_artifacts, and the market-evidence template file entry",
+  "receipt_kind": "market-evidence",
+  "schema_version": "market_evidence_template_v1"
+}

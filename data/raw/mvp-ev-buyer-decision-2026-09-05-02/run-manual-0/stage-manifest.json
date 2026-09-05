@@ -1,0 +1,200 @@
+{
+  "adapter_versions": {
+    "manual-import": "ManualBatchAdapter/v1",
+    "runner": "reddit-opportunity-radar.discovery-run/v1"
+  },
+  "artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:1cb157ad22bccbb46f13daf0042da6487ab10abaa1f93ddf7fa762135f0b90f9",
+      "size": 6897
+    },
+    "public-web-search-template.json": {
+      "mime": "application/json",
+      "path": "public-web-search-template.json",
+      "sha256": "sha256:de36393f08b77190dce4af7ab7c6d08326e3d56008db9af7697f0dfc820e3816",
+      "size": 2714
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:dc03ae68f1291f72d5b254c798e775d61b463f7c5fd5a390f993e35eceffa3fe",
+      "size": 3834
+    }
+  },
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-02",
+  "channels": [
+    {
+      "accepted_count": 4,
+      "candidate_contribution_count": 4,
+      "channel": "manual-import",
+      "executed": true,
+      "reason": "manual records were imported; page review remains required",
+      "result_count": 4,
+      "status": "completed",
+      "waiting_for": "page_review"
+    },
+    {
+      "accepted_count": 0,
+      "candidate_contribution_count": 0,
+      "channel": "public-web-search-receipt",
+      "executed": false,
+      "reason": "adapter is not implemented in P0-2a",
+      "result_count": 0,
+      "status": "pending",
+      "waiting_for": "source_receipt"
+    }
+  ],
+  "country": "US",
+  "counts": {
+    "accepted_count": 4,
+    "candidate_count": 4,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "input_count": 4,
+    "invalid_count": 0
+  },
+  "credentials": {
+    "source": "environment",
+    "status": "not_required"
+  },
+  "exclude_patterns": [],
+  "files": [
+    "raw-discovery.jsonl",
+    "candidates.json",
+    "public-web-search-template.json",
+    "stage-manifest.json"
+  ],
+  "finished_at": "2026-09-05T03:55:33.754533+00:00",
+  "generated_at": "2026-09-05T03:55:33.754533+00:00",
+  "input_artifacts": {
+    "manifest.json": {
+      "mime": "application/json",
+      "scope": "plan-dir",
+      "sha256": "sha256:b277597a8aacdfe620e488a9bf7605f6dc9f0db23dffd6a575510e0cc2dc2929",
+      "size": 1693
+    },
+    "manual-input": {
+      "format": "json",
+      "scope": "typed --manual-input source",
+      "sha256": "sha256:2231cbdd9c8e613e090e7fe2fc33c5328a339eb65fb68c199ece45f097c31b2a",
+      "size": 3214
+    },
+    "plan.json": {
+      "mime": "application/json",
+      "scope": "validated plan directory",
+      "sha256": "sha256:cbad53c9c529a5f678c844c890ccd0705d326e496a7c952acb56e804567e293e",
+      "size": 5287
+    }
+  },
+  "limitations": [
+    "no network request was made",
+    "page review was not executed; candidates remain at the next review boundary",
+    "unsupported plan channels are pending and were not marked completed"
+  ],
+  "locale": "en-US",
+  "manifest_digest": "sha256:b584013fec5189ef74848909cc621d3d47d40d2321fa43400c977bb7483c6bd0",
+  "output_artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:1cb157ad22bccbb46f13daf0042da6487ab10abaa1f93ddf7fa762135f0b90f9",
+      "size": 6897
+    },
+    "public-web-search-template.json": {
+      "mime": "application/json",
+      "path": "public-web-search-template.json",
+      "sha256": "sha256:de36393f08b77190dce4af7ab7c6d08326e3d56008db9af7697f0dfc820e3816",
+      "size": 2714
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:dc03ae68f1291f72d5b254c798e775d61b463f7c5fd5a390f993e35eceffa3fe",
+      "size": 3834
+    }
+  },
+  "pending_channels": [
+    "public-web-search-receipt"
+  ],
+  "plan_digest": "sha256:99ca1e89f57f67f897b715a0d06902c95c73957d1aeebecd52bcf378565a606d",
+  "public_query_specs": [
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev charging cost calculator",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "sort": "relevance",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "query_receipts": [],
+  "required_next_steps": [
+    "source_receipt",
+    "page_review"
+  ],
+  "schema_version": "reddit-opportunity-radar.discovery-run/v1",
+  "source_config_digest": "sha256:0768d6ea235dad3799e7c41ef5666761e3a9b152a890ef5194ace3aa2b83a90d",
+  "stage": "discover",
+  "started_at": "2026-09-05T03:55:33.754533+00:00",
+  "state": "waiting_for_source_receipt",
+  "template_binding": {
+    "basis": "sha256 of canonical stage-manifest JSON after removing manifest_digest, template_binding, the public template artifact descriptors, and the template file entry",
+    "schema_version": "public_web_search_prior_stage_projection_v1",
+    "sha256": "sha256:fcd618d3f3a88e6139dc19b6f2f56d53175e64e7eb7c561957f7728f0163d823"
+  },
+  "waiting_for": "source_receipt"
+}

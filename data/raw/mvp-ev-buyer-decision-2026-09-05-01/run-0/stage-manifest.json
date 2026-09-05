@@ -1,0 +1,194 @@
+{
+  "adapter_versions": {
+    "manual-import": "ManualBatchAdapter/v1",
+    "runner": "reddit-opportunity-radar.discovery-run/v1"
+  },
+  "artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    },
+    "public-web-search-template.json": {
+      "mime": "application/json",
+      "path": "public-web-search-template.json",
+      "sha256": "sha256:7f8bc9348fdfd78c77045179d68721516f976448d39cfa29cfc87e5b4269e5df",
+      "size": 2714
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "batch_id": "mvp-ev-buyer-decision-2026-09-05-01",
+  "channels": [
+    {
+      "accepted_count": 0,
+      "candidate_contribution_count": 0,
+      "channel": "manual-import",
+      "executed": false,
+      "reason": "manual input is required before a candidate can reach page review",
+      "result_count": 0,
+      "status": "waiting",
+      "waiting_for": "manual_input"
+    },
+    {
+      "accepted_count": 0,
+      "candidate_contribution_count": 0,
+      "channel": "public-web-search-receipt",
+      "executed": false,
+      "reason": "adapter is not implemented in P0-2a",
+      "result_count": 0,
+      "status": "pending",
+      "waiting_for": "source_receipt"
+    }
+  ],
+  "country": "US",
+  "counts": {
+    "accepted_count": 0,
+    "candidate_count": 0,
+    "duplicate_count": 0,
+    "excluded_count": 0,
+    "input_count": 0,
+    "invalid_count": 0
+  },
+  "credentials": {
+    "source": "environment",
+    "status": "not_required"
+  },
+  "exclude_patterns": [],
+  "files": [
+    "raw-discovery.jsonl",
+    "candidates.json",
+    "public-web-search-template.json",
+    "stage-manifest.json"
+  ],
+  "finished_at": "2026-09-05T03:21:53.405107+00:00",
+  "generated_at": "2026-09-05T03:21:53.405107+00:00",
+  "input_artifacts": {
+    "manifest.json": {
+      "mime": "application/json",
+      "scope": "plan-dir",
+      "sha256": "sha256:23132948a84d1e142d8668c0202bd3a5cf1323c1e8f670ec10bb563f41f5822d",
+      "size": 1693
+    },
+    "plan.json": {
+      "mime": "application/json",
+      "scope": "validated plan directory",
+      "sha256": "sha256:26f505468dcd8b4cc58cd84a77a1f1ece6807fe55427fd03fc82a76a8b7c363c",
+      "size": 5287
+    }
+  },
+  "limitations": [
+    "no network request was made",
+    "page review was not executed; candidates remain at the next review boundary",
+    "unsupported plan channels are pending and were not marked completed"
+  ],
+  "locale": "en-US",
+  "manifest_digest": "sha256:4f46df3fcacfec58de6a4d1ff6b722309e24c7743c31db5599922c359f0229ee",
+  "output_artifacts": {
+    "candidates.json": {
+      "mime": "application/json",
+      "path": "candidates.json",
+      "sha256": "sha256:37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "size": 3
+    },
+    "public-web-search-template.json": {
+      "mime": "application/json",
+      "path": "public-web-search-template.json",
+      "sha256": "sha256:7f8bc9348fdfd78c77045179d68721516f976448d39cfa29cfc87e5b4269e5df",
+      "size": 2714
+    },
+    "raw-discovery.jsonl": {
+      "mime": "application/jsonl",
+      "path": "raw-discovery.jsonl",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    }
+  },
+  "pending_channels": [
+    "public-web-search-receipt"
+  ],
+  "plan_digest": "sha256:9af7277540b57b724e73a3113d13a0cbc029edb011a8dc243a73a288f0383163",
+  "public_query_specs": [
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev comparison tool",
+      "query_id": "q_a7f017242c0ef7efa557f0d1731e4479c6025da3d47467cfa918560009b877cc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "electric car cost calculator",
+      "query_id": "q_5337c45aa843116dd1c7f90d5a75ee42cf8fb60983bb0bb15570966aea7da0dc",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev total cost of ownership",
+      "query_id": "q_c767c296223b88ce1e1a58b717c574b14686026818b121f2e47f9925c0a9e34f",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "ev charging cost calculator",
+      "query_id": "q_c944890bc293629948e91ebd5842e6cf6e83a36478ec2ab7013e4d9bea596381",
+      "sort": "relevance",
+      "subreddit": "electriccars",
+      "timeframe": "year"
+    },
+    {
+      "authorization": "manual_receipt",
+      "channel": "public-web-search-receipt",
+      "country": "US",
+      "limit": 10,
+      "locale": "en-US",
+      "query": "used ev battery health",
+      "query_id": "q_39301c0a0a4515f486cea3b02972f274e137e25c6a4df7e11a8ecca624af32df",
+      "sort": "relevance",
+      "subreddit": "electricvehicles",
+      "timeframe": "year"
+    }
+  ],
+  "query_receipts": [],
+  "required_next_steps": [
+    "source_receipt",
+    "manual_input"
+  ],
+  "schema_version": "reddit-opportunity-radar.discovery-run/v1",
+  "source_config_digest": "sha256:0768d6ea235dad3799e7c41ef5666761e3a9b152a890ef5194ace3aa2b83a90d",
+  "stage": "discover",
+  "started_at": "2026-09-05T03:21:53.405107+00:00",
+  "state": "waiting_for_source_receipt",
+  "template_binding": {
+    "basis": "sha256 of canonical stage-manifest JSON after removing manifest_digest, template_binding, the public template artifact descriptors, and the template file entry",
+    "schema_version": "public_web_search_prior_stage_projection_v1",
+    "sha256": "sha256:a85edbfcd6f49d27e28c0b90da81b2d86a619db8849a57f5551c960be1489416"
+  },
+  "waiting_for": "source_receipt"
+}
