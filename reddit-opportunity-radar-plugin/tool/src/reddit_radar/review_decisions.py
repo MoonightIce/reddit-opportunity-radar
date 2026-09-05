@@ -32,6 +32,10 @@ ACTION_ORDER = {
     "validate": 2,
     "prototype": 3,
 }
+MARKET_VALIDATION_STATUSES = frozenset({"pending", "unverifiable", "failed", "passed"})
+SERP_INTENT_CLASSIFICATIONS = frozenset(
+    {"transactional", "commercial", "mixed", "informational", "ambiguous"}
+)
 
 
 class ReviewDecisionError(ValueError):
@@ -266,6 +270,8 @@ def _validate_decision(
     if len(next_reason) < 10:
         errors.append(f"card {card_id}: next_validation_reason is required")
 
+    errors.extend(_prototype_market_validation_errors(card_id, decision))
+
     was_downward = False
     if total is not None and action in FORMAL_ACTIONS:
         expected_action = _band_action(total)
@@ -323,6 +329,69 @@ def _band_action(total: int) -> str:
     return "prototype"
 
 
+def _prototype_market_validation_errors(card_id: str, decision: dict[str, Any]) -> list[str]:
+    if _text(decision.get("action")) != "prototype":
+        return []
+
+    prefix = f"card {card_id}: prototype requires passed market validation"
+    market = decision.get("market_validation")
+    if not isinstance(market, dict):
+        return [f"{prefix}; market_validation is missing"]
+
+    errors: list[str] = []
+    status = _text(market.get("status"))
+    if status not in MARKET_VALIDATION_STATUSES:
+        errors.append(f"{prefix}; invalid status {status!r}")
+    elif status != "passed":
+        errors.append(f"{prefix}; status is {status!r}")
+
+    preregistration = market.get("preregistration")
+    if not isinstance(preregistration, dict):
+        errors.append(f"{prefix}; preregistration is missing")
+    else:
+        for field in ("keyword_cluster", "target_market", "business_model", "pass_threshold"):
+            if not _text(preregistration.get(field)):
+                errors.append(f"{prefix}; preregistration.{field} is required")
+        if not _timezone_aware(_text(preregistration.get("registered_at"))):
+            errors.append(f"{prefix}; preregistration.registered_at must be timezone-aware ISO-8601")
+
+    for metric_name in ("search_volume", "kd", "cpc"):
+        metric = market.get(metric_name)
+        if not isinstance(metric, dict):
+            errors.append(f"{prefix}; {metric_name} evidence is missing")
+            continue
+        value = metric.get("value")
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or value < 0:
+            errors.append(f"{prefix}; {metric_name}.value must be a non-negative number")
+        for field in ("keyword", "provider", "country", "device"):
+            if not _text(metric.get(field)):
+                errors.append(f"{prefix}; {metric_name}.{field} is required")
+        if not _timezone_aware(_text(metric.get("observed_at"))):
+            errors.append(f"{prefix}; {metric_name}.observed_at must be timezone-aware ISO-8601")
+        if metric_name == "cpc" and not _text(metric.get("currency")):
+            errors.append(f"{prefix}; cpc.currency is required")
+
+    serp = market.get("serp_commercial_intent")
+    if not isinstance(serp, dict):
+        errors.append(f"{prefix}; serp_commercial_intent evidence is missing")
+    else:
+        if serp.get("manual_review") is not True:
+            errors.append(f"{prefix}; serp_commercial_intent.manual_review must be true")
+        for field in ("query", "locale"):
+            if not _text(serp.get(field)):
+                errors.append(f"{prefix}; serp_commercial_intent.{field} is required")
+        classification = _text(serp.get("classification"))
+        if classification not in SERP_INTENT_CLASSIFICATIONS:
+            errors.append(
+                f"{prefix}; invalid SERP intent classification {classification!r}"
+            )
+        if not _timezone_aware(_text(serp.get("observed_at"))):
+            errors.append(
+                f"{prefix}; serp_commercial_intent.observed_at must be timezone-aware ISO-8601"
+            )
+    return errors
+
+
 def _timezone_aware(value: str) -> bool:
     if not value:
         return False
@@ -349,6 +418,8 @@ def select_cards_for_validation(cards: list[dict[str, Any]], decisions: list[dic
             errors.append(f"Decision row {index} is missing title.")
         if action not in LEGACY_ACTIONS:
             errors.append(f"Decision row {index} has invalid action {action!r}; expected one of {sorted(LEGACY_ACTIONS)}.")
+        if action == "prototype":
+            errors.extend(_prototype_market_validation_errors(title or f"row-{index}", decision))
         if title:
             decisions_by_title[title] = decision
 
@@ -397,6 +468,20 @@ def write_decision_template(cards: list[dict[str, Any]], output_path: Path) -> N
                     "risks": [],
                 },
                 "scorecard": {dimension: None for dimension in SCORE_DIMENSIONS},
+                "market_validation": {
+                    "status": "pending",
+                    "preregistration": {
+                        "keyword_cluster": "",
+                        "target_market": "",
+                        "business_model": "",
+                        "pass_threshold": "",
+                        "registered_at": "",
+                    },
+                    "search_volume": {},
+                    "kd": {},
+                    "cpc": {},
+                    "serp_commercial_intent": {},
+                },
                 "overrides": {},
                 "next_validation_reason": "",
             }
@@ -418,6 +503,11 @@ def load_selected_cards(cards_path: Path, decisions_path: Path) -> list[dict[str
         for card in cards:
             decision = decisions_by_id.get(_text(card.get("card_id")))
             if decision and _text(decision.get("action")) in VALIDATION_ACTIONS:
+                market_errors = _prototype_market_validation_errors(
+                    _text(card.get("card_id")), decision
+                )
+                if market_errors:
+                    raise ReviewDecisionError("\n".join(market_errors))
                 enriched = dict(card)
                 enriched["review_action"] = decision["action"]
                 enriched["review_notes"] = _text(decision.get("rationale"))

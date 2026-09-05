@@ -24,6 +24,7 @@ Each opportunity card must include:
 - risks
 - validation questions
 - opportunity score
+- market-validation status and record
 - next action
 
 ## Evidence Rules
@@ -44,7 +45,10 @@ Use `interview` when the target user is clear and there is a strong manual worka
 
 Use `landing-page-test` when the value proposition is easy to explain and distribution path is plausible.
 
-Use `prototype` when the workflow is small enough to build in 1-2 weeks.
+Use `prototype` only when the workflow is small enough to build in 1-2 weeks
+**and** the mandatory market-validation record is `passed`. Reddit evidence and
+a high opportunity score alone cannot authorize an MVP.
 
-Use `create-linear-project` only after the opportunity has multiple evidence sources and a clear MVP path.
-
+Use `create-linear-project` only after the opportunity has multiple evidence
+sources, a clear MVP path, and a passed market-validation record containing
+search volume, KD, CPC, and manual SERP commercial-intent evidence.

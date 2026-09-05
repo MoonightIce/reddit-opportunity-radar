@@ -70,6 +70,37 @@ def _decision(card: dict, *, action: str = "collect-more-evidence", score: int =
     }
 
 
+def _passed_market_validation() -> dict:
+    observed_at = datetime.now(timezone.utc).isoformat()
+    metric = {
+        "keyword": "remote accounts payable workflow",
+        "provider": "Semrush",
+        "country": "US",
+        "device": "desktop",
+        "observed_at": observed_at,
+    }
+    return {
+        "status": "passed",
+        "preregistration": {
+            "keyword_cluster": "remote accounts payable workflow",
+            "target_market": "US construction bookkeeping firms",
+            "business_model": "B2B inbound",
+            "pass_threshold": "All four fields present and commercial SERP evidence.",
+            "registered_at": observed_at,
+        },
+        "search_volume": {**metric, "value": 90},
+        "kd": {**metric, "value": 24},
+        "cpc": {**metric, "value": 8.5, "currency": "USD"},
+        "serp_commercial_intent": {
+            "manual_review": True,
+            "query": "remote accounts payable workflow",
+            "locale": "en-US",
+            "classification": "commercial",
+            "observed_at": observed_at,
+        },
+    }
+
+
 def _observations(count: int = 5) -> list[dict]:
     types = ("scoring", "clustering", "template", "channel", "scoring")
     return [
@@ -92,7 +123,12 @@ class ReviewDecisionsTest(unittest.TestCase):
         ]
         decisions = [
             {"title": "Client document tracker", "action": "validate", "notes": "Repeated workflow pain."},
-            {"title": "Inventory report monitor", "action": "prototype", "notes": "Strong workflow fit."},
+            {
+                "title": "Inventory report monitor",
+                "action": "prototype",
+                "notes": "Strong workflow fit.",
+                "market_validation": _passed_market_validation(),
+            },
             {"title": "Generic productivity idea", "action": "discard", "notes": "Too broad."},
         ]
 
@@ -169,6 +205,39 @@ class ReviewDecisionsTest(unittest.TestCase):
         self.assertFalse(result.passed)
         self.assertTrue(any("upward override" in error for error in result.errors))
         self.assertEqual(result.score_totals["card-0"], 8)
+
+    def test_formal_gate_rejects_prototype_without_passed_market_validation(self) -> None:
+        cards = _cards(10)
+        decisions = []
+        for index, card in enumerate(cards):
+            if index < 3:
+                decisions.append(_decision(card, action="prototype", score=3))
+            else:
+                decision = _decision(card, score=1)
+                decision["scorecard"]["pain"] = 2
+                decisions.append(decision)
+
+        result = validate_review(cards, decisions, _observations())
+
+        self.assertFalse(result.passed)
+        self.assertTrue(any("prototype requires passed market validation" in error for error in result.errors))
+
+    def test_formal_gate_accepts_prototype_with_complete_market_validation(self) -> None:
+        cards = _cards(10)
+        decisions = []
+        for index, card in enumerate(cards):
+            if index < 3:
+                decision = _decision(card, action="prototype", score=3)
+                decision["market_validation"] = _passed_market_validation()
+            else:
+                decision = _decision(card, score=1)
+                decision["scorecard"]["pain"] = 2
+            decisions.append(decision)
+
+        result = validate_review(cards, decisions, _observations())
+
+        self.assertTrue(result.passed, result.errors)
+        self.assertEqual(result.selected_card_ids, tuple(card["card_id"] for card in cards[:3]))
 
     def test_downward_override_requires_a_reason(self) -> None:
         cards = _cards(10)

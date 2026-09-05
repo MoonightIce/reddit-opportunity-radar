@@ -82,6 +82,22 @@ How could this be solved as:
 
 Total:
 
+## Mandatory Market Validation
+
+- Status: `pending | unverifiable | failed | passed`
+- Validation record:
+- Target geography and device:
+- Preregistered threshold:
+- Search volume:
+- KD:
+- CPC and currency:
+- SERP commercial-intent classification:
+- Observed at:
+- Counterevidence:
+
+An opportunity may not use `prototype` or `create-linear-project` while this
+status is `pending`, `unverifiable`, or `failed`.
+
 ## Next Action
 
 - `discard`
@@ -90,4 +106,3 @@ Total:
 - `landing-page-test`
 - `prototype`
 - `create-linear-project`
-

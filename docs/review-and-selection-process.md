@@ -11,8 +11,12 @@ Run this once per week or after every batch of 80-120 candidate records.
 3. Move strong cards into a candidate direction list.
 4. Cluster similar cards into project directions.
 5. Score each direction with the project direction scorecard.
-6. Decide one of four actions: discard, collect more evidence, validate, or build prototype.
-7. Update Linear with the chosen next action.
+6. For directions that could become an MVP, preregister the target market and
+   market pass/fail threshold, then collect search volume, KD, CPC, and SERP
+   commercial-intent evidence.
+7. Apply the market-validation Gate before allowing `prototype`.
+8. Decide one of four actions: discard, collect more evidence, validate, or build prototype.
+9. Update Linear with the chosen next action.
 
 ## Candidate Direction List
 
@@ -62,12 +66,39 @@ Maximum score: 24.
 | 14-18 | Validate | Create validation issue in Linear |
 | 19-24 | Prototype | Create MVP project or implementation issue |
 
+The numeric score is necessary but not sufficient for `Prototype`. A score of
+19-24 remains `Validate` until the mandatory market-validation Gate is `passed`.
+
+## Market-Validation Gate
+
+Complete `templates/market-validation.md` after Reddit screening and before the
+MVP decision. All four evidence groups are mandatory:
+
+| Evidence | Required record |
+| --- | --- |
+| Search volume | Exact keyword, monthly volume, country/database, device, provider, observed date |
+| KD | Exact keyword, provider-specific KD value and scale, country/database, device, observed date |
+| CPC | Exact keyword, CPC value, currency, country/database, device, provider, observed date |
+| SERP commercial intent | Exact query and locale, visible ads, commercial pages in reviewed results, result-type mix, intent classification, observed date |
+
+Rules:
+
+- Preregister the keyword cluster, target geography, business model, and pass/fail threshold before retrieving metrics.
+- Keep exact-keyword values separate from broad/related-keyword totals.
+- Treat Semrush or another provider's values as estimates, not ground truth.
+- Treat Google Trends as relative trend evidence only, never as monthly search volume.
+- A quota/access failure is `unverifiable`, not zero and not a pass.
+- A commercial SERP requires manual review; provider intent labels alone do not satisfy the SERP field.
+- Record counterevidence such as official/free answers, template-dominated results, entrenched products, or irrelevant query meanings.
+- Only `market_validation.status=passed` permits `prototype`, an MVP issue, or an MVP project.
+
 Override the score downward if:
 
 - data access requires unapproved scraping
 - the domain needs regulated professional advice
 - the user cannot be reached for validation
 - the MVP depends on external platform permissions
+- any required market-validation field is missing, blocked, stale, or fails the preregistered threshold
 
 ## From Opportunity Card to Linear
 
@@ -81,9 +112,11 @@ When a card becomes a validation task:
 
 When a direction becomes an MVP:
 
-1. Create a new Linear project only if the direction will require multiple issues.
-2. Otherwise create a single MVP issue under this project.
-3. Add scope guardrails: no dashboard, no full automation, no paid product launch until validation passes.
+1. Confirm the linked market-validation record has status `passed` and contains
+   search volume, KD, CPC, and manual SERP commercial-intent evidence.
+2. Create a new Linear project only if the direction will require multiple issues.
+3. Otherwise create a single MVP issue under this project.
+4. Add scope guardrails: no dashboard, no full automation, no paid product launch until validation passes.
 
 ## Pass/Fail Validation Rules
 
@@ -102,4 +135,3 @@ A direction fails validation when:
 - the workaround is unclear
 - the solution would require broad platform access or regulated advice
 - willingness to pay is absent after direct validation
-

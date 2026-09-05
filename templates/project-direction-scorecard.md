@@ -37,6 +37,22 @@ Total:
 - `validate`
 - `prototype`
 
+## Mandatory Market Validation
+
+- Record: `templates/market-validation.md` copied to the direction's evidence location
+- Status: `pending | unverifiable | failed | passed`
+- Target market / geography:
+- Business model:
+- Preregistered threshold:
+- Search volume checked: `yes | no`
+- KD checked: `yes | no`
+- CPC checked: `yes | no`
+- SERP commercial intent manually reviewed: `yes | no`
+- Evidence date:
+- Reviewer:
+
+`prototype` is invalid unless status is `passed` and all four checks are `yes`.
+
 ## Pass/Fail Threshold
 
 Passes if:
@@ -54,4 +70,3 @@ Fails if:
 - New project title:
 - Owner:
 - Priority:
-
