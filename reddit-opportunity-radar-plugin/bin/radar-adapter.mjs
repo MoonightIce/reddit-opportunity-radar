@@ -6,6 +6,7 @@ import {runAnalysis} from "../adapter/run-analysis.mjs";
 import {runValidateReview} from "../adapter/run-validate-review.mjs";
 import {runPrepareValidation} from "../adapter/run-prepare-validation.mjs";
 import {runAcceptance} from "../adapter/run-acceptance.mjs";
+import {runInspectHistory} from "../adapter/run-inspect-history.mjs";
 import {resolvePython311} from "../adapter/runtime.mjs";
 import {
   acceptedEvent,
@@ -32,10 +33,14 @@ function blockedUntilHostContract() {
   );
 }
 
-// run-analysis, validate-review, prepare-validation, and run-acceptance are
-// wired to real execution. inspect-history stays blocked -- it is invoked
-// through the host's separate short-execution (RunSupervisor) path, which
-// has no binding-resolution mechanism at all today (see commands.mjs).
+// run-analysis, validate-review, prepare-validation, run-acceptance, and now
+// inspect-history are all wired to real execution. inspect-history is
+// invoked through the host's separate short-execution (RunSupervisor) path,
+// which historically had no binding-resolution mechanism at all -- fixed
+// host-side in run-supervisor.mjs (obsidian-generic-cli-adapter-host-goal),
+// which now materializes the same real, read-only 'history' projection for
+// this capability that a Job gets for tool.job.start, per manifest.json's
+// projectionPolicy.stages["tool.job.inspect"].
 //
 // Dispatch keys off request.input.kind, not request.command: the real host
 // pins request.command/request.capability to their submit()-time values for
@@ -67,14 +72,10 @@ async function main() {
   try {
     request = parseSingleRequest(raw);
     writeEvent(acceptedEvent(request));
-    if (request.input?.kind === "inspect-history") {
-      throw new AdapterError(
-        "RADAR_PREREQUISITE_FAILED",
-        "this command remains blocked until host contracts are frozen",
-      );
-    }
     let outcome;
-    if (request.input?.kind === "run-analysis") {
+    if (request.input?.kind === "inspect-history") {
+      outcome = await runInspectHistory(request);
+    } else if (request.input?.kind === "run-analysis") {
       outcome = await runAnalysis(request, {pluginRoot: PACKAGE_ROOT});
     } else if (request.input?.kind === "validate-review") {
       outcome = await runValidateReview(request, {pluginRoot: PACKAGE_ROOT});

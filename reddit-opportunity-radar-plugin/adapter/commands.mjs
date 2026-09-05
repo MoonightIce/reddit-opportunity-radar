@@ -275,19 +275,12 @@ export function buildFixedArgv(input, context) {
   const inputRoot = trustedAbsolutePath(context?.inputRoot, "inputRoot");
   const outputRoot = trustedAbsolutePath(context?.outputRoot, "outputRoot");
   const pythonExecutable = trustedAbsolutePath(context?.pythonExecutable, "pythonExecutable");
-  if (input.kind === "inspect-history") {
-    // inspect-history is invoked through the host's separate short-execution
-    // (RunSupervisor) path, not tool-jobs -- that path has no
-    // binding-resolution mechanism at all today (confirmed against
-    // workbench-manager.mjs/capability-router.mjs/sandboxed-process-runner.mjs
-    // in the Obsidian repo: a bare {intent} request resolves to an empty
-    // scratch workspace, zero access to any real history data). Real host
-    // work, not yet started.
-    throw new AdapterError(
-      "RADAR_PREREQUISITE_FAILED",
-      "this command remains blocked until the host supports binding resolution for short executions",
-    );
-  }
+  // inspect-history never reaches here: it needs no Python subprocess (it
+  // only reads files already materialized under inputBindings.history), so
+  // bin/radar-adapter.mjs dispatches it straight to run-inspect-history.mjs
+  // and never calls buildFixedArgv for it. If it ever were passed here by
+  // mistake, the generic RADAR_COMMAND_FORBIDDEN fallback below is the
+  // correct response, not a special-cased one.
   const batchId = input.batchId;
   const inputBatch = batchDirectory(inputRoot, batchId);
   const outputBatch = batchDirectory(outputRoot, batchId);

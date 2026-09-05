@@ -160,32 +160,114 @@ class WorkbenchAdapterTest(unittest.TestCase):
             self.assertEqual(probe["status"], "degraded")
             self.assertEqual(probe["code"], "RADAR_RUNTIME_PROVISION_REQUIRED")
 
-    def test_still_blocked_command_emits_accepted_then_safe_runtime_error(self) -> None:
-        # inspect-history is the one remaining unwired kind -- run-analysis,
-        # validate-review, prepare-validation, and run-acceptance now all run
-        # for real (see test_real_*_executes_python_and_emits_a_waiting_result).
-        # Unlike the other four, inspect-history is invoked through the
-        # host's separate tool.job.inspect/radar.inspect-history
-        # capability/command pair (not a continuation of the
-        # tool.job.start/radar.run-analysis job), so both must be overridden
-        # here rather than left at request_payload()'s defaults.
+    def _inspect_history_payload(self, input_root: Path, **input_overrides: object) -> dict[str, object]:
+        # inspect-history is invoked through the host's separate
+        # tool.job.inspect/radar.inspect-history capability/command pair (not
+        # a continuation of the tool.job.start/radar.run-analysis job), and
+        # it is read-only -- unlike the other four kinds it needs no
+        # `bindings` output root a Job would publish artifacts into, only a
+        # real `inputBindings.history` to read.
+        return request_payload(
+            capability="tool.job.inspect",
+            command="radar.inspect-history",
+            input={"kind": "inspect-history", **input_overrides},
+            bindings={"history": str(input_root)},
+            inputBindings={"history": str(input_root)},
+            projection={
+                "schemaVersion": "workbench.materialized-projection/v1",
+                "inputs": {"history": str(input_root)},
+                "outputs": {"history": str(input_root)},
+            },
+            sandbox={
+                "inputRoot": str(input_root),
+                "outputRoot": str(input_root),
+                "outputRoots": {},
+            },
+        )
+
+    def test_real_inspect_history_lists_every_materialized_batch(self) -> None:
+        # Real end-to-end: bin/radar-adapter.mjs -> run-inspect-history.mjs
+        # reading real files under a real inputBindings.history directory --
+        # no Python subprocess, no mock. Two real batches, only one of which
+        # has files under "run" and "review"; a third, non-batch-shaped
+        # directory must not be misread as a batch.
+        with tempfile.TemporaryDirectory() as tmpdir:
+            batches_dir = Path(tmpdir) / "batches"
+            (batches_dir / "batch-001" / "run").mkdir(parents=True)
+            (batches_dir / "batch-001" / "run" / "opportunity_cards.json").write_text("[]")
+            (batches_dir / "batch-001" / "review").mkdir(parents=True)
+            (batches_dir / "batch-001" / "review" / "review-summary.json").write_text("{}")
+            (batches_dir / "batch-002" / "collection").mkdir(parents=True)
+            (batches_dir / "batch-002" / "collection" / "candidates.csv").write_text("a,b\n")
+            (batches_dir / "Not_A_Batch_Id").mkdir(parents=True)
+
+            payload = self._inspect_history_payload(Path(tmpdir))
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "result"], completed.stdout)
+            result = events[1]["result"]
+            self.assertEqual(result["outcome"], "succeeded")
+            self.assertEqual(result["artifacts"], [])
+            batches = result["domainReceipt"]["batches"]
+            # Stage order follows STAGE_DIRS's fixed pipeline order
+            # (collection/run/review/validation/acceptance), not alphabetical.
+            self.assertEqual(
+                batches,
+                [
+                    {"batchId": "batch-001", "stages": ["run", "review"]},
+                    {"batchId": "batch-002", "stages": ["collection"]},
+                ],
+            )
+            self.assertRegex(events[1]["resultDigest"], r"^[0-9a-f]{64}$")
+
+    def test_real_inspect_history_reports_one_batchs_files_by_stage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            batch_dir = Path(tmpdir) / "batches" / "batch-001"
+            (batch_dir / "run").mkdir(parents=True)
+            (batch_dir / "run" / "manifest.json").write_text("{}")
+            (batch_dir / "run" / "opportunity_cards.json").write_text("[]")
+
+            payload = self._inspect_history_payload(Path(tmpdir), batchId="batch-001")
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "result"], completed.stdout)
+            batch = events[1]["result"]["domainReceipt"]["batch"]
+            self.assertEqual(batch["batchId"], "batch-001")
+            self.assertEqual(batch["stages"], {"run": ["manifest.json", "opportunity_cards.json"]})
+
+    def test_real_inspect_history_rejects_a_missing_batch_without_leaking_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            (Path(tmpdir) / "batches").mkdir()
+            payload = self._inspect_history_payload(Path(tmpdir), batchId="does-not-exist")
+            completed = run_adapter(json.dumps(payload) + "\n")
+
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
+            self.assertEqual([event["type"] for event in events], ["accepted", "error"])
+            self.assertEqual(events[1]["code"], "RADAR_BATCH_NOT_FOUND")
+            self.assertNotIn("/Users/", events[1]["message"])
+            self.assertNotIn(tmpdir, events[1]["message"])
+
+    def test_inspect_history_batch_id_is_still_validated_before_reaching_the_filesystem(self) -> None:
+        # The generic input.batchId pattern check in validateInput() must
+        # reject a path-traversal attempt before run-inspect-history.mjs ever
+        # touches the filesystem -- this is upstream of, and independent from,
+        # that file's own regex re-check.
         payload = request_payload(
             capability="tool.job.inspect",
             command="radar.inspect-history",
-            input={
-                "kind": "inspect-history",
-                "batchId": "batch-001",
-            },
+            input={"kind": "inspect-history", "batchId": "../../etc"},
         )
         completed = run_adapter(json.dumps(payload) + "\n")
 
         self.assertEqual(completed.returncode, 0, completed.stderr)
         events = [json.loads(line) for line in completed.stdout.splitlines() if line.strip()]
-        self.assertEqual([event["type"] for event in events], ["accepted", "error"])
-        self.assertEqual(events[0]["requestId"], "request-001")
-        self.assertEqual(events[1]["code"], "RADAR_PREREQUISITE_FAILED")
-        self.assertNotIn("/Users/", events[1]["message"])
-        self.assertNotIn("/runtime/", events[1]["message"])
+        self.assertEqual([event["type"] for event in events], ["error"])
+        self.assertEqual(events[0]["code"], "RADAR_REQUEST_INVALID")
 
     @unittest.skipUnless(real_python311(), "no real system Python 3.11 interpreter found on this host")
     def test_real_run_analysis_executes_python_and_emits_a_waiting_result(self) -> None:
@@ -703,7 +785,16 @@ process.stdout.write(JSON.stringify(result));
             ],
         )
 
-    def test_review_validation_and_acceptance_argv_are_fixed_and_inspect_history_stays_blocked(self) -> None:
+    def test_review_validation_and_acceptance_argv_are_fixed_and_inspect_history_never_reaches_buildFixedArgv(self) -> None:
+        # inspect-history needs no Python subprocess -- it only reads files
+        # already materialized under inputBindings.history, so
+        # bin/radar-adapter.mjs dispatches it to run-inspect-history.mjs and
+        # never calls buildFixedArgv for it (see test_real_inspect_history_*
+        # for the real end-to-end behavior). buildFixedArgv itself was never
+        # taught this kind's argv shape -- there isn't one -- so calling it
+        # directly with kind:'inspect-history' falls through to the same
+        # generic RADAR_COMMAND_FORBIDDEN every other unsupported kind gets,
+        # not a special "still blocked" code.
         script = """
 import { buildFixedArgv } from './reddit-opportunity-radar-plugin/adapter/commands.mjs';
 const context = {pluginRoot: '/plugin', inputRoot: '/inputs', outputRoot: '/outputs', pythonExecutable: '/runtime/python'};
@@ -779,7 +870,7 @@ process.stdout.write(JSON.stringify({review: review.argv, validation: validation
                 "/outputs/batches/batch-001/acceptance/mvp-acceptance.json",
             ],
         )
-        self.assertEqual(result["blocked"], "RADAR_PREREQUISITE_FAILED")
+        self.assertEqual(result["blocked"], "RADAR_COMMAND_FORBIDDEN")
 
     def test_result_digest_matches_independent_known_canonical_json(self) -> None:
         script = """

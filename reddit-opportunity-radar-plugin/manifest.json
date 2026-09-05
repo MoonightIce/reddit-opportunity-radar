@@ -44,7 +44,14 @@
     },
     {
       "name": "tool.job.inspect",
-      "commands": ["radar.inspect-history"]
+      "commands": ["radar.inspect-history"],
+      "projectionPolicy": {
+        "stages": {
+          "tool.job.inspect": {
+            "inputs": { "history": ["batches/**"] }
+          }
+        }
+      }
     }
   ],
   "runtime": {
