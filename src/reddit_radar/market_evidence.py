@@ -38,6 +38,13 @@ from .keyword_cluster import (
     _validate_reviewed_candidates,
     market_evidence_projection_digest,
 )
+from .metric_value import (
+    UNAVAILABLE_REASON_KEY,
+    MetricValue,
+    MetricValueError,
+    parse_metric_value,
+    satisfies,
+)
 from .market_gate_rules import (
     MARKET_EVIDENCE_KEYWORD_STAGE_ARCHIVE_NAME,
     MARKET_GATE_RULES_RECEIPT_NAME,
@@ -672,17 +679,18 @@ def _validate_metric(
     numeric_kind: str,
     registered_at: _dt.datetime,
     evaluated_at: _dt.datetime,
-) -> tuple[dict[str, Any], _dt.datetime]:
-    if not isinstance(metric, dict) or set(metric) != expected_keys:
+) -> tuple[dict[str, Any], _dt.datetime, MetricValue]:
+    if not isinstance(metric, dict):
         raise MarketEvidenceError(f"{label} keys are invalid")
-    value = metric.get("value")
-    if numeric_kind == "int":
-        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-            raise MarketEvidenceError(f"{label}.value must be a non-negative integer")
-    elif numeric_kind == "kd":
-        _finite(value, f"{label}.value", minimum=0, maximum=100)
-    else:
-        _finite(value, f"{label}.value", minimum=0)
+    allowed = expected_keys | {UNAVAILABLE_REASON_KEY}
+    if set(metric) not in (expected_keys, allowed):
+        raise MarketEvidenceError(f"{label} keys are invalid")
+    try:
+        parsed_value = parse_metric_value(metric, label, kind=numeric_kind)
+    except MetricValueError as exc:
+        raise MarketEvidenceError(str(exc)) from exc
+    if parsed_value.available and set(metric) != expected_keys:
+        raise MarketEvidenceError(f"{label} keys are invalid")
     provider = _require_text(metric.get("provider"), f"{label}.provider")
     if metric.get("country") != country:
         raise MarketEvidenceError(f"{label}.country does not match the plan")
@@ -695,7 +703,7 @@ def _validate_metric(
         raise MarketEvidenceError(f"{label}.observed_at is outside the registered/evaluated interval")
     result = copy.deepcopy(metric)
     result["provider"] = provider
-    return result, observed_at
+    return result, observed_at, parsed_value
 
 
 def _check(
@@ -750,7 +758,7 @@ def _validate_and_compute(
     if not isinstance(items, list) or not items:
         raise MarketEvidenceError("market evidence receipt items must be non-empty")
     actual_pairs: list[tuple[str, str]] = []
-    validated_items: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any], _dt.datetime]] = []
+    validated_items: list[tuple[dict[str, Any], dict[str, Any], dict[str, Any], dict[str, Any], _dt.datetime, tuple[MetricValue, MetricValue, MetricValue]]] = []
     rules = stage.manifest["market_gate_rules"].get("rules")
     if rules is None:
         rules = template["rules"]
@@ -767,15 +775,15 @@ def _validate_and_compute(
             raise MarketEvidenceError(f"{label} does not exactly reference one template keyword")
         if not isinstance(pair[0], str) or not pair[0].strip() or not isinstance(pair[1], str) or not pair[1].strip():
             raise MarketEvidenceError(f"{label} cluster_id/exact_keyword is invalid")
-        volume, volume_at = _validate_metric(
+        volume, volume_at, volume_v = _validate_metric(
             item["search_volume"], _VOLUME_KEYS, f"{label}.search_volume",
             country=cluster_country, numeric_kind="int", registered_at=registered, evaluated_at=evaluated,
         )
-        kd, kd_at = _validate_metric(
+        kd, kd_at, kd_v = _validate_metric(
             item["keyword_difficulty"], _KD_KEYS, f"{label}.keyword_difficulty",
             country=cluster_country, numeric_kind="kd", registered_at=registered, evaluated_at=evaluated,
         )
-        cpc, cpc_at = _validate_metric(
+        cpc, cpc_at, cpc_v = _validate_metric(
             item["cpc"], _CPC_KEYS, f"{label}.cpc",
             country=cluster_country, numeric_kind="number", registered_at=registered, evaluated_at=evaluated,
         )
@@ -804,13 +812,13 @@ def _validate_and_compute(
         serp = copy.deepcopy(serp)
         serp.update({"provider": provider, "reviewer": reviewer, "result_summary": result_summary, "counterevidence": counterevidence})
         actual_pairs.append(pair)
-        validated_items.append((volume, kd, cpc, serp, max(volume_at, kd_at, cpc_at, serp_at)))
+        validated_items.append((volume, kd, cpc, serp, max(volume_at, kd_at, cpc_at, serp_at), (volume_v, kd_v, cpc_v)))
 
     if sorted(actual_pairs) != sorted(expected_pairs):
         raise MarketEvidenceError("market evidence receipt does not exactly cover all template keywords")
 
     checks: list[dict[str, Any]] = []
-    for (cluster_id, keyword), (volume, kd, cpc, serp, _) in sorted(
+    for (cluster_id, keyword), (volume, kd, cpc, serp, _, (volume_v, kd_v, cpc_v)) in sorted(
         zip(actual_pairs, validated_items), key=lambda pair: pair[0]
     ):
         age_expectation = {
@@ -820,9 +828,9 @@ def _validate_and_compute(
         }
         checks.extend(
             [
-                _check("search_volume_min", cluster_id, keyword, volume["value"], {"operator": ">=", "value": rules["min_search_volume"]}, volume["value"] >= rules["min_search_volume"]),
-                _check("keyword_difficulty_max", cluster_id, keyword, kd["value"], {"operator": "<=", "value": rules["max_kd"]}, kd["value"] <= rules["max_kd"]),
-                _check("cpc_min", cluster_id, keyword, cpc["value"], {"operator": ">=", "value": rules["min_cpc"]}, cpc["value"] >= rules["min_cpc"]),
+                _check("search_volume_min", cluster_id, keyword, volume_v.actual, {"operator": ">=", "value": rules["min_search_volume"]}, satisfies(volume_v, ">=", rules["min_search_volume"])),
+                _check("keyword_difficulty_max", cluster_id, keyword, kd_v.actual, {"operator": "<=", "value": rules["max_kd"]}, satisfies(kd_v, "<=", rules["max_kd"])),
+                _check("cpc_min", cluster_id, keyword, cpc_v.actual, {"operator": ">=", "value": rules["min_cpc"]}, satisfies(cpc_v, ">=", rules["min_cpc"])),
                 _check("cpc_currency", cluster_id, keyword, cpc["currency"], {"operator": "==", "value": rules["cpc_currency"]}, cpc["currency"] == rules["cpc_currency"]),
                 _check("serp_intent", cluster_id, keyword, serp["intent"], {"operator": "in", "value": rules["required_serp_intents"]}, serp["intent"] in rules["required_serp_intents"]),
                 _check("search_volume_freshness", cluster_id, keyword, volume["observed_at"], age_expectation, evaluated - _parse_time(volume["observed_at"], "search_volume.observed_at") <= max_age),

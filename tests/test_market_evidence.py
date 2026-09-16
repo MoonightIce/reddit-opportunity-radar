@@ -360,3 +360,21 @@ class MarketEvidenceTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnavailableMetricTest(unittest.TestCase):
+    """The EV batch's dead end: Semrush had no KD, and the schema demanded a number."""
+
+    def test_unavailable_kd_fails_the_gate_instead_of_passing_as_zero(self) -> None:
+        from src.reddit_radar.metric_value import parse_metric_value, satisfies
+
+        gap = parse_metric_value(
+            {"value": None, "provider": "semrush",
+             "unavailable_reason": "Semrush US/desktop reports 不可用"},
+            "keyword_difficulty", kind="kd",
+        )
+        # Writing 0 would have passed this check and manufactured a false positive.
+        self.assertTrue(satisfies(parse_metric_value({"value": 0}, "kd", kind="kd"), "<=", 45))
+        self.assertFalse(satisfies(gap, "<=", 45))
+        self.assertEqual(gap.actual["status"], "unavailable")
+        self.assertIn("不可用", gap.actual["reason"])
