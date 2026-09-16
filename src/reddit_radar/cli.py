@@ -29,6 +29,7 @@ from .market_gate_rules import (
     continue_market_gate_rules,
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
+from .keyword_import import KeywordImportError, import_semrush_exports
 from .keyword_plan import (
     KeywordPlanError,
     build_keyword_plan,
@@ -400,6 +401,32 @@ def keyword_plan(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def keyword_import(args: argparse.Namespace) -> int:
+    exports: list[Path] = []
+    for raw in args.export or []:
+        path = Path(raw)
+        if path.is_dir():
+            exports.extend(sorted(path.glob("*.csv")))
+        else:
+            exports.append(path)
+    if not exports:
+        print("keyword import failed: no CSV export found", file=sys.stderr)
+        return 2
+    try:
+        manifest = import_semrush_exports(Path(args.run_dir), exports, Path(args.output_dir))
+    except KeywordImportError as exc:
+        print(f"keyword import failed: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        f"Published keyword ranking {manifest['batch_id']} to {args.output_dir} "
+        f"({counts['rows_read']} rows read, {counts['survivors']} survived, "
+        f"{counts['shortlisted']} shortlisted, waiting_for={manifest['waiting_for']})"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -721,6 +748,10 @@ def main() -> int:
         "--rules-source", default="docs/keyword-selection-standard.md"
     )
     keyword_plan_parser.add_argument("--rules-rationale", required=True)
+    keyword_import_parser = keyword_subparsers.add_parser("import")
+    keyword_import_parser.add_argument("--run-dir", required=True)
+    keyword_import_parser.add_argument("--export", action="append", required=True)
+    keyword_import_parser.add_argument("--output-dir", required=True)
 
 
     reddit_parser = subparsers.add_parser("reddit-api-search")
@@ -812,6 +843,8 @@ def main() -> int:
     elif args.command == "keyword":
         if args.keyword_command == "plan":
             return keyword_plan(args)
+        if args.keyword_command == "import":
+            return keyword_import(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)
