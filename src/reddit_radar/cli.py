@@ -30,6 +30,11 @@ from .market_gate_rules import (
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .keyword_import import KeywordImportError, import_semrush_exports
+from .serp_verification import (
+    SerpVerificationError,
+    build_verification_template,
+    import_serp_verification,
+)
 from .keyword_plan import (
     KeywordPlanError,
     build_keyword_plan,
@@ -427,6 +432,34 @@ def keyword_import(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def keyword_verify(args: argparse.Namespace) -> int:
+    try:
+        if args.template:
+            payload = build_verification_template(Path(args.run_dir))
+            out = Path(args.template)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", "utf-8")
+            print(f"Published verification template to {out} ({len(payload['keywords'])} keywords)")
+            return 0
+        if not args.receipt or not args.output_dir:
+            print("keyword verify failed: provide --template, or --receipt with --output-dir",
+                  file=sys.stderr)
+            return 2
+        manifest = import_serp_verification(
+            Path(args.run_dir), Path(args.receipt), Path(args.output_dir)
+        )
+    except SerpVerificationError as exc:
+        print(f"keyword verify failed: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        f"Published SERP verification {manifest['batch_id']} to {args.output_dir} "
+        f"({counts['cleared']}/{counts['shortlisted']} cleared, {counts['vetoed']} vetoed)"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -752,6 +785,11 @@ def main() -> int:
     keyword_import_parser.add_argument("--run-dir", required=True)
     keyword_import_parser.add_argument("--export", action="append", required=True)
     keyword_import_parser.add_argument("--output-dir", required=True)
+    keyword_verify_parser = keyword_subparsers.add_parser("verify")
+    keyword_verify_parser.add_argument("--run-dir", required=True)
+    keyword_verify_parser.add_argument("--template", default=None)
+    keyword_verify_parser.add_argument("--receipt", default=None)
+    keyword_verify_parser.add_argument("--output-dir", default=None)
 
 
     reddit_parser = subparsers.add_parser("reddit-api-search")
@@ -845,6 +883,8 @@ def main() -> int:
             return keyword_plan(args)
         if args.keyword_command == "import":
             return keyword_import(args)
+        if args.keyword_command == "verify":
+            return keyword_verify(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)
