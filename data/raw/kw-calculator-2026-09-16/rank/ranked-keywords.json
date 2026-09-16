@@ -1,0 +1,32 @@
+{
+  "batch_id": "kw-calculator-2026-09-16",
+  "counts": {
+    "duplicates_dropped": 0,
+    "rows_read": 10,
+    "shortlisted": 0,
+    "survivors": 0,
+    "uncomputable_kdroi": 0
+  },
+  "imported_at": "2026-09-16T17:17:30+08:00",
+  "plan_digest": "sha256:53a434b711be33a143dd74fdaf3c9900c632e37350393d13348e4c14c6a8ed2d",
+  "prior_stage_manifest_digest": "sha256:6282934a9e4dc592fd7f5b69be375d69d1789e9b70514eb6e76874ff5706cac7",
+  "rank_formula": "volume * cpc / kd",
+  "ranked_keywords": [],
+  "ranking_digest": "sha256:abf8f2ade7ed8042a9feec155b9d3fe817a32706da456706d87ca3d0dcfeefdb",
+  "rejected_by_reason": {
+    "above_max_kd": 10,
+    "below_min_cpc": 1
+  },
+  "rules_digest": "sha256:11d879acb5dd4629725eda04ce6fd1af9ed94270e379ac4e3f585a18da4e81a1",
+  "schema_version": "reddit-opportunity-radar.keyword-ranking/v1",
+  "sources": [
+    {
+      "file": "seed_7f40e429f70e47556d13f52f32fab1db9f6cf58e7a4fe6af8ccc05a1fc732d11.csv",
+      "intent_column_present": true,
+      "rows": 10,
+      "seed_id": "seed_7f40e429f70e47556d13f52f32fab1db9f6cf58e7a4fe6af8ccc05a1fc732d11",
+      "sha256": "sha256:205b4fe13f05433c9065c77ae93736ea244e8a1f95c7bbd63258bb77210cd9ef"
+    }
+  ],
+  "stage": "keyword_ranking"
+}

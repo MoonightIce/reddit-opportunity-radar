@@ -1,0 +1,8 @@
+{
+  "batch_id": "kw-calculator-2026-09-16",
+  "keywords": [],
+  "plan_digest": "sha256:53a434b711be33a143dd74fdaf3c9900c632e37350393d13348e4c14c6a8ed2d",
+  "ranking_digest": "sha256:abf8f2ade7ed8042a9feec155b9d3fe817a32706da456706d87ca3d0dcfeefdb",
+  "rules_digest": "sha256:11d879acb5dd4629725eda04ce6fd1af9ed94270e379ac4e3f585a18da4e81a1",
+  "schema_version": "reddit-opportunity-radar.keyword-ranking/v1"
+}

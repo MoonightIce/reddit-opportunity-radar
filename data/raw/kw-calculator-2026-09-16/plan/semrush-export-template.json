@@ -1,0 +1,30 @@
+{
+  "batch_id": "kw-calculator-2026-09-16",
+  "instructions": [
+    "对每条 lookup 在 Semrush 中打开对应报表，确认 database/device 与本表一致。",
+    "筛选：Volume >= 600，KD <= 29.0，CPC >= 0.1 USD。",
+    "意图保留 ['commercial', 'informational', 'transactional']，排除 ['navigational']。",
+    "排除包含以下模式的词：['near me']。",
+    "导出 CSV 后交给 `keyword import`（S2）计算 kdroi 并排序。",
+    "本阶段不得填写任何指标数值；阈值已冻结，导出后不可回头调整。"
+  ],
+  "lookups": [
+    {
+      "database": "US",
+      "device": "desktop",
+      "export_as": "seed_7f40e429f70e47556d13f52f32fab1db9f6cf58e7a4fe6af8ccc05a1fc732d11.csv",
+      "report": "keyword_variations",
+      "seed_id": "seed_7f40e429f70e47556d13f52f32fab1db9f6cf58e7a4fe6af8ccc05a1fc732d11",
+      "semrush_query": "Calculator"
+    }
+  ],
+  "plan_digest": "sha256:53a434b711be33a143dd74fdaf3c9900c632e37350393d13348e4c14c6a8ed2d",
+  "required_columns": [
+    "Keyword",
+    "Volume",
+    "Keyword Difficulty",
+    "CPC"
+  ],
+  "rules_digest": "sha256:11d879acb5dd4629725eda04ce6fd1af9ed94270e379ac4e3f585a18da4e81a1",
+  "schema_version": "reddit-opportunity-radar.semrush-export-template/v1"
+}

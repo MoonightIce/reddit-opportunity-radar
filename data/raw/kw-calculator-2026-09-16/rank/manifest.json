@@ -1,0 +1,68 @@
+{
+  "adapter_versions": {
+    "keyword_import": "reddit-opportunity-radar.keyword-ranking/v1"
+  },
+  "artifacts": {
+    "ranked-keywords.json": {
+      "mime": "application/json",
+      "path": "ranked-keywords.json",
+      "sha256": "sha256:62630c6ac4e589544a9bb9503601ce58186eb5f256c07389dc6e83a3de888110",
+      "size": 1215
+    },
+    "shortlist.json": {
+      "mime": "application/json",
+      "path": "shortlist.json",
+      "sha256": "sha256:dcf9a597affd54c4de77640f653948b8ed2ede42d2275496f827bf226f533db6",
+      "size": 410
+    }
+  },
+  "batch_id": "kw-calculator-2026-09-16",
+  "counts": {
+    "duplicates_dropped": 0,
+    "rows_read": 10,
+    "shortlisted": 0,
+    "survivors": 0,
+    "uncomputable_kdroi": 0
+  },
+  "files": [
+    "manifest.json",
+    "ranked-keywords.json",
+    "shortlist.json"
+  ],
+  "finished_at": "2026-09-16T17:17:30+08:00",
+  "generated_at": "2026-09-16T17:17:30+08:00",
+  "limitations": [
+    "offline import only; no network request was made",
+    "thresholds were frozen in the plan stage and are applied, never recomputed",
+    "ranking is independent of any pass/fail gate",
+    "an unavailable metric fails its threshold and is never read as zero"
+  ],
+  "manifest_digest": "sha256:0d8e7e223f949f71ca6612916e8684991c0638f1e3822365af6a36ec7791a552",
+  "output_artifacts": {
+    "ranked-keywords.json": {
+      "mime": "application/json",
+      "path": "ranked-keywords.json",
+      "sha256": "sha256:62630c6ac4e589544a9bb9503601ce58186eb5f256c07389dc6e83a3de888110",
+      "size": 1215
+    },
+    "shortlist.json": {
+      "mime": "application/json",
+      "path": "shortlist.json",
+      "sha256": "sha256:dcf9a597affd54c4de77640f653948b8ed2ede42d2275496f827bf226f533db6",
+      "size": 410
+    }
+  },
+  "plan_digest": "sha256:53a434b711be33a143dd74fdaf3c9900c632e37350393d13348e4c14c6a8ed2d",
+  "prior_stage_manifest_digest": "sha256:6282934a9e4dc592fd7f5b69be375d69d1789e9b70514eb6e76874ff5706cac7",
+  "ranking_digest": "sha256:abf8f2ade7ed8042a9feec155b9d3fe817a32706da456706d87ca3d0dcfeefdb",
+  "rejected_by_reason": {
+    "above_max_kd": 10,
+    "below_min_cpc": 1
+  },
+  "rules_digest": "sha256:11d879acb5dd4629725eda04ce6fd1af9ed94270e379ac4e3f585a18da4e81a1",
+  "schema_version": "reddit-opportunity-radar.keyword-ranking-manifest/v1",
+  "stage": "keyword_ranking",
+  "started_at": "2026-09-16T17:17:30+08:00",
+  "state": "waiting_for_serp_verification",
+  "waiting_for": "serp_verification"
+}
