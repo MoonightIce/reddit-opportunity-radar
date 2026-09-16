@@ -29,6 +29,11 @@ from .market_gate_rules import (
     continue_market_gate_rules,
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
+from .keyword_plan import (
+    KeywordPlanError,
+    build_keyword_plan,
+    write_keyword_plan,
+)
 from .importing import CandidateImportError, import_candidates
 from .knowledge_base import (
     KnowledgeBaseError,
@@ -341,6 +346,60 @@ def discover_continue(args: argparse.Namespace) -> int:
     return 0
 
 
+
+KEYWORD_SEEDS = ROOT / "config" / "keyword-seeds.json"
+
+
+def keyword_plan(args: argparse.Namespace) -> int:
+    seeds: list[dict[str, Any]] = []
+    for term in args.seed or []:
+        seeds.append({"seed_term": term, "domain_filter": args.domain, "report": args.report})
+    if args.all_seeds:
+        try:
+            catalog = json.loads(Path(args.seed_catalog or KEYWORD_SEEDS).read_text("utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"keyword plan failed: cannot read seed catalog: {exc}", file=sys.stderr)
+            return 2
+        for entry in catalog.get("seeds", []):
+            seeds.append(
+                {"seed_term": entry["term"], "domain_filter": args.domain, "report": args.report}
+            )
+    if not seeds:
+        print("keyword plan failed: provide --seed or --all-seeds", file=sys.stderr)
+        return 2
+
+    rules = {
+        "max_kd": args.max_kd,
+        "min_cpc": args.min_cpc,
+        "cpc_currency": args.currency,
+        "min_search_volume": args.min_volume,
+        "excluded_intents": args.exclude_intent,
+        "exclude_patterns": args.exclude_pattern,
+        "rank_by": "kdroi",
+        "shortlist_size": args.shortlist_size,
+        "rules_source": args.rules_source,
+        "rules_rationale": args.rules_rationale,
+    }
+    try:
+        plan = build_keyword_plan(
+            batch_id=args.batch_id,
+            seeds=seeds,
+            rules=rules,
+            country=args.country,
+            locale=args.locale,
+            device=args.device,
+        )
+        manifest = write_keyword_plan(plan, Path(args.output_dir))
+    except KeywordPlanError as exc:
+        print(f"keyword plan failed: {exc}", file=sys.stderr)
+        return 2
+    print(
+        f"Published keyword plan {plan['batch_id']} to {args.output_dir} "
+        f"({manifest['counts']['seeds']} seeds, waiting_for={manifest['waiting_for']})"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -636,6 +695,34 @@ def main() -> int:
     discover_accept_parser.add_argument("--run-dir", required=True)
     discover_accept_parser.add_argument("--output", required=True)
 
+    keyword_parser = subparsers.add_parser("keyword")
+    keyword_subparsers = keyword_parser.add_subparsers(dest="keyword_command", required=True)
+    keyword_plan_parser = keyword_subparsers.add_parser("plan")
+    keyword_plan_parser.add_argument("--batch-id", required=True)
+    keyword_plan_parser.add_argument("--output-dir", required=True)
+    keyword_plan_parser.add_argument("--seed", action="append", default=None)
+    keyword_plan_parser.add_argument("--all-seeds", action="store_true")
+    keyword_plan_parser.add_argument("--seed-catalog", default=None)
+    keyword_plan_parser.add_argument("--domain", default=None)
+    keyword_plan_parser.add_argument("--report", default="keyword_variations")
+    keyword_plan_parser.add_argument("--country", default="US")
+    keyword_plan_parser.add_argument("--locale", default="en-US")
+    keyword_plan_parser.add_argument("--device", default="desktop")
+    keyword_plan_parser.add_argument("--max-kd", type=float, default=29)
+    keyword_plan_parser.add_argument("--min-cpc", type=float, default=0.1)
+    keyword_plan_parser.add_argument("--min-volume", type=int, default=600)
+    keyword_plan_parser.add_argument("--currency", default="USD")
+    keyword_plan_parser.add_argument(
+        "--exclude-intent", action="append", default=["navigational"]
+    )
+    keyword_plan_parser.add_argument("--exclude-pattern", action="append", default=["near me"])
+    keyword_plan_parser.add_argument("--shortlist-size", type=int, default=20)
+    keyword_plan_parser.add_argument(
+        "--rules-source", default="docs/keyword-selection-standard.md"
+    )
+    keyword_plan_parser.add_argument("--rules-rationale", required=True)
+
+
     reddit_parser = subparsers.add_parser("reddit-api-search")
     reddit_parser.add_argument("--subreddit", required=True)
     reddit_parser.add_argument("--query", required=True)
@@ -722,6 +809,9 @@ def main() -> int:
             return discover_continue(args)
         if args.discover_command == "accept":
             return discover_accept(args)
+    elif args.command == "keyword":
+        if args.keyword_command == "plan":
+            return keyword_plan(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)

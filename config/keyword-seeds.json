@@ -1,0 +1,573 @@
+{
+  "schema_version": "reddit-opportunity-radar.keyword-seeds/v1",
+  "seeds": [
+    {
+      "collocations": [
+        "Google Translator",
+        "Online Translator",
+        "Language Translator"
+      ],
+      "meaning": "将一种语言翻译成另一种",
+      "term": "Translator",
+      "user_need": "寻找在线翻译工具，翻译文本、句子或文件",
+      "zh": "翻译器"
+    },
+    {
+      "collocations": [
+        "Password Generator",
+        "Name Generator",
+        "QR Code Generator"
+      ],
+      "meaning": "创建或生成文本、图像、密码等",
+      "term": "Generator",
+      "user_need": "生成随机密码、文章内容、图像",
+      "zh": "生成器"
+    },
+    {
+      "collocations": [
+        "Code Example",
+        "Resume Example",
+        "Math Example"
+      ],
+      "meaning": "表示某种示例或范例",
+      "term": "Example",
+      "user_need": "找示例代码、示例文本或示例问题解答",
+      "zh": "示例"
+    },
+    {
+      "collocations": [
+        "PDF to Word Convert",
+        "Currency Convert",
+        "Video Convert"
+      ],
+      "meaning": "将一种数据或格式转换为另一种",
+      "term": "Convert",
+      "user_need": "将文件、图像或数据换格式或单位",
+      "zh": "转换"
+    },
+    {
+      "collocations": [
+        "Online Shopping",
+        "Online Banking",
+        "Online Learning"
+      ],
+      "meaning": "与互联网连接或在互联网上执行",
+      "term": "Online",
+      "user_need": "找在线工具、资源或服务",
+      "zh": "在线"
+    },
+    {
+      "collocations": [
+        "YouTube Downloader",
+        "MP3 Downloader",
+        "Video Downloader"
+      ],
+      "meaning": "下载文件、音乐、视频到设备",
+      "term": "Downloader",
+      "user_need": "下载在线媒体或文件",
+      "zh": "下载器"
+    },
+    {
+      "collocations": [
+        "Logo Maker",
+        "Video Maker",
+        "Music Maker"
+      ],
+      "meaning": "制作或创建特定内容或产品",
+      "term": "Maker",
+      "user_need": "创建图像、视频、音乐",
+      "zh": "制作器"
+    },
+    {
+      "collocations": [
+        "Content Creator",
+        "Logo Creator",
+        "Game Creator"
+      ],
+      "meaning": "创作或生成各类内容的工具或人",
+      "term": "Creator",
+      "user_need": "找创意工具或了解创作过程",
+      "zh": "创作者"
+    },
+    {
+      "collocations": [
+        "Photo Editor",
+        "Video Editor",
+        "Text Editor"
+      ],
+      "meaning": "编辑文本、图像、视频",
+      "term": "Editor",
+      "user_need": "编辑或修改文件或媒体",
+      "zh": "编辑器"
+    },
+    {
+      "collocations": [
+        "Data Processor",
+        "Image Processor",
+        "Word Processor"
+      ],
+      "meaning": "处理数据或执行特定任务",
+      "term": "Processor",
+      "user_need": "数据处理、图像处理或计算",
+      "zh": "处理器"
+    },
+    {
+      "collocations": [
+        "Graphic Designer",
+        "Web Designer",
+        "Logo Designer"
+      ],
+      "meaning": "从事设计工作的人，也可指设计软件",
+      "term": "Designer",
+      "user_need": "找设计师服务或设计工具",
+      "zh": "设计师"
+    },
+    {
+      "collocations": [
+        "C++ Compiler",
+        "Java Compiler",
+        "Compiler Download"
+      ],
+      "meaning": "将源代码转换为可执行代码",
+      "term": "Compiler",
+      "user_need": "编译程序代码",
+      "zh": "编译器"
+    },
+    {
+      "collocations": [
+        "Data Analyzer",
+        "Text Analyzer",
+        "Performance Analyzer"
+      ],
+      "meaning": "分析数据、文本以提取洞察",
+      "term": "Analyzer",
+      "user_need": "数据分析、文本分析或性能分析",
+      "zh": "分析器"
+    },
+    {
+      "collocations": [
+        "Product Evaluator",
+        "Website Evaluator",
+        "Performance Evaluator"
+      ],
+      "meaning": "评估、分析或审查特定事物",
+      "term": "Evaluator",
+      "user_need": "找产品或服务的评估工具或专家",
+      "zh": "评估器"
+    },
+    {
+      "collocations": [
+        "Email Sender",
+        "Bluetooth Receiver",
+        "Message Receiver"
+      ],
+      "meaning": "消息或数据的发送方／接收方",
+      "term": "Sender",
+      "user_need": "了解或配置电子邮件或通信设置",
+      "zh": "发件人"
+    },
+    {
+      "collocations": [
+        "Email Sender",
+        "Bluetooth Receiver",
+        "Message Receiver"
+      ],
+      "meaning": "消息或数据的发送方／接收方",
+      "term": "Receiver",
+      "user_need": "了解或配置电子邮件或通信设置",
+      "zh": "收件人"
+    },
+    {
+      "collocations": [
+        "Python Interpreter",
+        "JavaScript Interpreter",
+        "PHP Interpreter"
+      ],
+      "meaning": "执行或解释编程语言脚本",
+      "term": "Interpreter",
+      "user_need": "运行特定编程语言脚本",
+      "zh": "解释器"
+    },
+    {
+      "collocations": [
+        "File Uploader",
+        "Image Uploader",
+        "Video Uploader"
+      ],
+      "meaning": "上传文件、媒体到网络或云存储",
+      "term": "Uploader",
+      "user_need": "共享或备份文件",
+      "zh": "上传者"
+    },
+    {
+      "collocations": [
+        "Online Calculator",
+        "Scientific Calculator",
+        "Mortgage Calculator"
+      ],
+      "meaning": "进行数学或科学计算",
+      "term": "Calculator",
+      "user_need": "数学、金融或科学计算",
+      "zh": "计算器"
+    },
+    {
+      "collocations": [
+        "Resume Sample",
+        "Website Template",
+        "Email Template"
+      ],
+      "meaning": "示例／模板样式",
+      "term": "Sample",
+      "user_need": "找示例文件、样本代码或可编辑模板",
+      "zh": "样本"
+    },
+    {
+      "collocations": [
+        "Resume Sample",
+        "Website Template",
+        "Email Template"
+      ],
+      "meaning": "示例／模板样式",
+      "term": "Template",
+      "user_need": "找示例文件、样本代码或可编辑模板",
+      "zh": "模板"
+    },
+    {
+      "collocations": [
+        "Text Format",
+        "Image Format",
+        "Video Format"
+      ],
+      "meaning": "指定数据、文本或媒体的布局样式",
+      "term": "Format",
+      "user_need": "格式化文档、图像或视频",
+      "zh": "格式"
+    },
+    {
+      "collocations": [
+        "App Builder",
+        "Website Builder",
+        "Game Builder"
+      ],
+      "meaning": "构建或创建项目、应用或系统",
+      "term": "Builder",
+      "user_need": "找应用开发工具、网站构建器",
+      "zh": "构建器"
+    },
+    {
+      "collocations": [
+        "Business Scheme",
+        "Knitting Pattern",
+        "Design Pattern"
+      ],
+      "meaning": "计划方案／模式图案设计",
+      "term": "Scheme",
+      "user_need": "找解决问题的计划或设计灵感",
+      "zh": "方案"
+    },
+    {
+      "collocations": [
+        "Business Scheme",
+        "Knitting Pattern",
+        "Design Pattern"
+      ],
+      "meaning": "计划方案／模式图案设计",
+      "term": "Pattern",
+      "user_need": "找解决问题的计划或设计灵感",
+      "zh": "模式"
+    },
+    {
+      "collocations": [
+        "Grammar Checker",
+        "Virus Detector",
+        "Plagiarism Checker"
+      ],
+      "meaning": "检查验证正确性／检测发现问题",
+      "term": "Checker",
+      "user_need": "验证拼写、检测病毒或发现问题",
+      "zh": "检查器"
+    },
+    {
+      "collocations": [
+        "Grammar Checker",
+        "Virus Detector",
+        "Plagiarism Checker"
+      ],
+      "meaning": "检查验证正确性／检测发现问题",
+      "term": "Detector",
+      "user_need": "验证拼写、检测病毒或发现问题",
+      "zh": "检测器"
+    },
+    {
+      "collocations": [
+        "Web Scraper",
+        "Data Scraper",
+        "Email Scraper"
+      ],
+      "meaning": "从网页或数据源提取信息",
+      "term": "Scraper",
+      "user_need": "网页数据采集或爬虫操作",
+      "zh": "爬虫"
+    },
+    {
+      "collocations": [
+        "Project Manager",
+        "Task Manager",
+        "Property Manager"
+      ],
+      "meaning": "管理或监督事物",
+      "term": "Manager",
+      "user_need": "找项目管理、任务管理工具或管理职位",
+      "zh": "管理器"
+    },
+    {
+      "collocations": [
+        "File Explorer",
+        "Web Explorer",
+        "Resource Explorer"
+      ],
+      "meaning": "浏览或探索文件、数据、资源",
+      "term": "Explorer",
+      "user_need": "找文件浏览器、网页浏览器",
+      "zh": "浏览器"
+    },
+    {
+      "collocations": [
+        "Data Dashboard",
+        "Project Dashboard",
+        "Dashboard Design"
+      ],
+      "meaning": "显示数据、指标的可视化工具",
+      "term": "Dashboard",
+      "user_need": "找数据分析仪表盘或管理面板",
+      "zh": "仪表盘"
+    },
+    {
+      "collocations": [
+        "Event Planner",
+        "Trip Planner",
+        "Wedding Planner"
+      ],
+      "meaning": "创建和管理计划、日程",
+      "term": "Planner",
+      "user_need": "找日程安排工具或计划应用",
+      "zh": "计划器"
+    },
+    {
+      "collocations": [
+        "Package Tracker",
+        "Project Tracker",
+        "Fitness Tracker"
+      ],
+      "meaning": "跟踪信息、位置或进度",
+      "term": "Tracker",
+      "user_need": "追踪包裹、项目进度或健康数据",
+      "zh": "追踪器"
+    },
+    {
+      "collocations": [
+        "Audio Recorder",
+        "Video Recorder",
+        "Screen Recorder"
+      ],
+      "meaning": "录制音频、视频或数据",
+      "term": "Recorder",
+      "user_need": "录制音乐、视频教程或会议",
+      "zh": "录制器"
+    },
+    {
+      "collocations": [
+        "PC Optimizer",
+        "Website Optimizer",
+        "SEO Optimizer"
+      ],
+      "meaning": "优化性能、资源或数据",
+      "term": "Optimizer",
+      "user_need": "优化电脑性能、网站速度或广告投放",
+      "zh": "优化器"
+    },
+    {
+      "collocations": [
+        "Meeting Scheduler",
+        "Flight Scheduler",
+        "Work Schedule"
+      ],
+      "meaning": "安排任务、事件或活动",
+      "term": "Scheduler",
+      "user_need": "安排会议、飞行或日程",
+      "zh": "调度器"
+    },
+    {
+      "collocations": [
+        "Currency Converter",
+        "PDF Converter",
+        "Image Converter"
+      ],
+      "meaning": "将数据、格式或单位转换",
+      "term": "Converter",
+      "user_need": "转换文件、图像或货币",
+      "zh": "转换器"
+    },
+    {
+      "collocations": [
+        "PDF Viewer",
+        "Image Viewer",
+        "Video Viewer"
+      ],
+      "meaning": "查看文档、图像、视频",
+      "term": "Viewer",
+      "user_need": "查看 PDF、图像或电影",
+      "zh": "查看器"
+    },
+    {
+      "collocations": [
+        "Text Extractor",
+        "Image Extractor",
+        "Audio Extractor"
+      ],
+      "meaning": "从数据、文本或媒体提取信息",
+      "term": "Extractor",
+      "user_need": "提取文本、图像或音频数据",
+      "zh": "提取器"
+    },
+    {
+      "collocations": [
+        "System Monitor",
+        "Network Monitor",
+        "Health Monitor"
+      ],
+      "meaning": "监视、追踪或监控系统、活动",
+      "term": "Monitor",
+      "user_need": "监视电脑性能、网络活动或健康数据",
+      "zh": "监视器"
+    },
+    {
+      "collocations": [
+        "Email Notifier",
+        "Reminder Notifier",
+        "News Notifier"
+      ],
+      "meaning": "发送通知、提醒或警告",
+      "term": "Notifier",
+      "user_need": "接收邮件通知、日程提醒或新闻更新",
+      "zh": "通知器"
+    },
+    {
+      "collocations": [
+        "Identity Verifier",
+        "Code Verifier",
+        "Data Verifier"
+      ],
+      "meaning": "验证身份、信息或数据",
+      "term": "Verifier",
+      "user_need": "身份验证、验证码验证或数据验证",
+      "zh": "验证器"
+    },
+    {
+      "collocations": [
+        "Flight Simulator",
+        "Driving Simulator",
+        "Game Simulator"
+      ],
+      "meaning": "模拟实际情况、环境或过程",
+      "term": "Simulator",
+      "user_need": "模拟飞行、驾驶或游戏",
+      "zh": "模拟器"
+    },
+    {
+      "collocations": [
+        "Virtual Assistant",
+        "AI Assistant",
+        "Personal Assistant"
+      ],
+      "meaning": "提供帮助、建议或执行任务",
+      "term": "Assistant",
+      "user_need": "找虚拟助手、智能助手或个人助手应用",
+      "zh": "助手"
+    },
+    {
+      "collocations": [
+        "Website Constructor",
+        "Product Constructor",
+        "Building Constructor"
+      ],
+      "meaning": "构建、创建或设计事物",
+      "term": "Constructor",
+      "user_need": "找建筑工具、网站构建器或产品设计师",
+      "zh": "构建者"
+    },
+    {
+      "collocations": [
+        "Price Comparator",
+        "Product Comparator",
+        "Feature Comparator"
+      ],
+      "meaning": "比较数据、信息或选项",
+      "term": "Comparator",
+      "user_need": "比较价格、产品或特性",
+      "zh": "比较器"
+    },
+    {
+      "collocations": [
+        "GPS Navigator",
+        "Map Navigator",
+        "Website Navigator"
+      ],
+      "meaning": "导航、指导或引导用户到目的地",
+      "term": "Navigator",
+      "user_need": "找 GPS 导航、地图应用或网站导航",
+      "zh": "导航器"
+    },
+    {
+      "collocations": [
+        "Phone Syncer",
+        "Cloud Syncer",
+        "Email Syncer"
+      ],
+      "meaning": "同步或协调数据、文件、设备",
+      "term": "Syncer",
+      "user_need": "同步手机、云存储或电子邮件",
+      "zh": "同步器"
+    },
+    {
+      "collocations": [
+        "USB Connector",
+        "Ethernet Connector",
+        "Power Connector"
+      ],
+      "meaning": "连接两个或多个物体、设备、系统或组件的工具、部件或接口，用于传输电信号、电力、数据或液体",
+      "term": "Connector",
+      "user_need": "找特定类型连接器以连接电缆、电线、设备或组件（电子设备、计算机网络、电力传输、汽车等领域）",
+      "zh": "连接器"
+    },
+    {
+      "collocations": [
+        "Library Cataloger",
+        "Online Cataloger",
+        "Digital Asset Cataloger"
+      ],
+      "meaning": "创建、维护或管理目录、索引或分类系统的人或工具",
+      "term": "Cataloger",
+      "user_need": "找目录制作工具、图书馆分类员或数字资源管理工具",
+      "zh": "目录制作人"
+    },
+    {
+      "collocations": [
+        "Emergency Responder",
+        "Customer Support Responder",
+        "Automated Responder"
+      ],
+      "meaning": "回应、响应或处理特定事件、请求或情况的人或系统，用于紧急情况、客户支持或自动化流程",
+      "term": "Responder",
+      "user_need": "找自动响应系统、紧急事件响应团队或客户服务响应工具",
+      "zh": "响应器"
+    }
+  ],
+  "source": {
+    "author": "哥飞（部分由 阳光杉木、三林 补充）",
+    "selection_criteria": "原文未给出遴选标准；为三人收集汇总的工具类词清单",
+    "title": "【收藏】51个挖掘需求时能用得上的财富密码关键词哥飞免费赠送给大家",
+    "usage": "便利清单，非白名单；seed_term 允许自由输入，不受本表约束",
+    "vault_note": "Sources/Person/geek/SEO/养网站防老/00d-51个挖掘需求时能用得上的财富密码关键词.md"
+  }
+}
