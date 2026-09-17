@@ -1,0 +1,48 @@
+{
+  "schema_version": "reddit-opportunity-radar.serp-verification/v1",
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "ranking_digest": "sha256:b5c76e88ceeca01b8fe6c2d555ef3cee23774e117d32eeb9117820d9cdd41938",
+  "author": {
+    "actor_type": "agent",
+    "actor_id": "claude-code"
+  },
+  "items": [
+    {
+      "keyword": "estimate template",
+      "observed_at": "2026-09-17T18:30:00+08:00",
+      "provider": "google",
+      "country": "US",
+      "device": "desktop",
+      "reviewer": {
+        "actor_type": "agent",
+        "actor_id": "claude-code"
+      },
+      "seasonality": {
+        "verdict": "seasonal",
+        "evidence": "Google Trends 美国近12个月：峰值100，最新23，较峰值跌77%。7月5日95→7月12日51单周腰斩，此后10周全部≤52（此前43周仅4周低于该值），均值由77.7降至35.5，未见回升。无法取得5年数据以区分「季节性回落」与「结构性衰退」，但两者都不满足 stable。"
+      },
+      "google_answers_directly": {
+        "verdict": "no",
+        "evidence": "结果页为常规蓝链，无直答框、无精选摘要、非视频主导。People-also-ask 存在但不替代点击。未见 Sponsored 块（与 CPC $5.93 略相左，记录存疑）。"
+      },
+      "authority_pressure": {
+        "verdict": "clear",
+        "evidence": "前10名中高权重域名4个：Canva、QuickBooks(Intuit)、Pinterest、Wave；同时 Docelf、Togal.AI、Skynova 等小站亦在首页，说明并未被权威站封死。判 clear 属 agent 判断，商业上是否打得过建议人工复核。"
+      },
+      "common_phrasing": {
+        "verdict": "no_escalation",
+        "evidence": "Trends 相关上升查询与 SERP「People also search for」给出的高频变体均为本词的子形式（estimate template pdf / word / excel、loan estimate template、work estimate template、pressure washing estimate template），未见同义但更常用的另一种说法。注意：未查询这些变体的 KD，本判定仅基于出现形态。",
+        "detail": {
+          "kd": {
+            "value": null,
+            "unavailable_reason": "未查询替代说法的 KD；该词已因季节性被否，不再驱动用户浏览器取数"
+          }
+        }
+      },
+      "monetizable": {
+        "verdict": "yes",
+        "evidence": "首页由 QuickBooks、Wave、Invoice Simple、Canva 等付费 SaaS 占据，均直接就该查询变现；Semrush CPC $5.93 亦证明广告主愿付费。既可放广告亦可接支付。"
+      }
+    }
+  ]
+}
