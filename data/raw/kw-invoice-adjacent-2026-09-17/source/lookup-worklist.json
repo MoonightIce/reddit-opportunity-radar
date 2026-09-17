@@ -1,0 +1,2653 @@
+{
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "candidates_digest": "sha256:1e2c6f0bf259846021a28de127f18528950f98e4dde74eec3576fd0b7025cff0",
+  "instructions": [
+    "逐词查 Volume / Keyword Difficulty / CPC，按 lookup_order 从上往下。",
+    "Semrush 免费档的 Keyword Overview 可逐词查询，不需要导出权限。",
+    "查不到的指标留空或填 n/a，导入时会记为 unavailable 并判不通过，不要填 0。",
+    "把结果整理成 CSV（Keyword / Intent / Volume / Keyword Difficulty / CPC）后交给 keyword import。",
+    "source_count > 1 表示多个独立来源都排这个词，优先查；这只是排队顺序，不是判据。"
+  ],
+  "lookups": [
+    {
+      "keyword": "are credit notes legal",
+      "lookup_order": 1,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "autobody estimate template",
+      "lookup_order": 2,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "automated payment reminder template",
+      "lookup_order": 3,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "automotive estimate template",
+      "lookup_order": 4,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "bill payment reminder template",
+      "lookup_order": 5,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "bill reminder template",
+      "lookup_order": 6,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "billing statement generator",
+      "lookup_order": 7,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "billing statement generator free",
+      "lookup_order": 8,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "billing statement messages examples",
+      "lookup_order": 9,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator chegg",
+      "lookup_order": 10,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator chicago",
+      "lookup_order": 11,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator chicago manual of style",
+      "lookup_order": 12,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator chicago style",
+      "lookup_order": 13,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator cse",
+      "lookup_order": 14,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator definition",
+      "lookup_order": 15,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator document",
+      "lookup_order": 16,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator documentary",
+      "lookup_order": 17,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator doi",
+      "lookup_order": 18,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator download",
+      "lookup_order": 19,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator easybib",
+      "lookup_order": 20,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator endnote",
+      "lookup_order": 21,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator extension",
+      "lookup_order": 22,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "citation generator extension chrome",
+      "lookup_order": 23,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit card billing statement generator",
+      "lookup_order": 24,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit letter generator",
+      "lookup_order": 25,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit letter generator login",
+      "lookup_order": 26,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit memo generator",
+      "lookup_order": 27,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit note generator",
+      "lookup_order": 28,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit note generator free",
+      "lookup_order": 29,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit note invoice generator",
+      "lookup_order": 30,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit note maker",
+      "lookup_order": 31,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "credit note maker online",
+      "lookup_order": 32,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "daycare payment reminder template",
+      "lookup_order": 33,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "debit note generator",
+      "lookup_order": 34,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "dyson invoice generator",
+      "lookup_order": 35,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate adjective form",
+      "lookup_order": 36,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate bid template",
+      "lookup_order": 37,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate bill template",
+      "lookup_order": 38,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate bill template excel",
+      "lookup_order": 39,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate bill template word",
+      "lookup_order": 40,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate book template",
+      "lookup_order": 41,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate breakdown template",
+      "lookup_order": 42,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate budget template",
+      "lookup_order": 43,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate checklist template",
+      "lookup_order": 44,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate comparison template",
+      "lookup_order": 45,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate construction template excel",
+      "lookup_order": 46,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate contract template",
+      "lookup_order": 47,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate creation template",
+      "lookup_order": 48,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate disclaimer template",
+      "lookup_order": 49,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate document template",
+      "lookup_order": 50,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate email template",
+      "lookup_order": 51,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate format excel",
+      "lookup_order": 52,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template",
+      "lookup_order": 53,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template blank",
+      "lookup_order": 54,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template canva",
+      "lookup_order": 55,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template construction",
+      "lookup_order": 56,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template contractor",
+      "lookup_order": 57,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template cost",
+      "lookup_order": 58,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template creator",
+      "lookup_order": 59,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template design",
+      "lookup_order": 60,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template docs",
+      "lookup_order": 61,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template docx",
+      "lookup_order": 62,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template download",
+      "lookup_order": 63,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template excel",
+      "lookup_order": 64,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template excel free",
+      "lookup_order": 65,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template for construction",
+      "lookup_order": 66,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template free",
+      "lookup_order": 67,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template free download pdf",
+      "lookup_order": 68,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template free pdf",
+      "lookup_order": 69,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template google docs",
+      "lookup_order": 70,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template google sheets",
+      "lookup_order": 71,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template pdf",
+      "lookup_order": 72,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimate template word",
+      "lookup_order": 73,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "estimation template excel for software development",
+      "lookup_order": 74,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "friendly reminder payment due template",
+      "lookup_order": 75,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "how do i get my billing statement",
+      "lookup_order": 76,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "how do you write a payment reminder",
+      "lookup_order": 77,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "how to send reminder for payment",
+      "lookup_order": 78,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator app",
+      "lookup_order": 79,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator com",
+      "lookup_order": 80,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator com login",
+      "lookup_order": 81,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator dhl",
+      "lookup_order": 82,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator download",
+      "lookup_order": 83,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator download for pc",
+      "lookup_order": 84,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator excel",
+      "lookup_order": 85,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator excel template",
+      "lookup_order": 86,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice payment reminder email template",
+      "lookup_order": 87,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice statement generator",
+      "lookup_order": 88,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice statement generator free",
+      "lookup_order": 89,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template",
+      "lookup_order": 90,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template adobe",
+      "lookup_order": 91,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template adobe illustrator",
+      "lookup_order": 92,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template ai",
+      "lookup_order": 93,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template app",
+      "lookup_order": 94,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template app free",
+      "lookup_order": 95,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template ato",
+      "lookup_order": 96,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template australia",
+      "lookup_order": 97,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template australia free",
+      "lookup_order": 98,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template australia no gst",
+      "lookup_order": 99,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template australia word",
+      "lookup_order": 100,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template background",
+      "lookup_order": 101,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template bank details",
+      "lookup_order": 102,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template basic",
+      "lookup_order": 103,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template bir",
+      "lookup_order": 104,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template blank",
+      "lookup_order": 105,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template blank pdf",
+      "lookup_order": 106,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template blue",
+      "lookup_order": 107,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template book",
+      "lookup_order": 108,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template builder",
+      "lookup_order": 109,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template business",
+      "lookup_order": 110,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template canada",
+      "lookup_order": 111,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template canva",
+      "lookup_order": 112,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template canva free",
+      "lookup_order": 113,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template construction",
+      "lookup_order": 114,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template consulting",
+      "lookup_order": 115,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template consulting services",
+      "lookup_order": 116,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template contract work",
+      "lookup_order": 117,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template contractor",
+      "lookup_order": 118,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template copy and paste",
+      "lookup_order": 119,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template creator",
+      "lookup_order": 120,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template design",
+      "lookup_order": 121,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template dj",
+      "lookup_order": 122,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template docs",
+      "lookup_order": 123,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template document",
+      "lookup_order": 124,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template docusign",
+      "lookup_order": 125,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template docx",
+      "lookup_order": 126,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template docx free download",
+      "lookup_order": 127,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template download",
+      "lookup_order": 128,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template download free excel",
+      "lookup_order": 129,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template drive",
+      "lookup_order": 130,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template easy",
+      "lookup_order": 131,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template editable",
+      "lookup_order": 132,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template editable free",
+      "lookup_order": 133,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template etsy",
+      "lookup_order": 134,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template examples",
+      "lookup_order": 135,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template excel",
+      "lookup_order": 136,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template excel free",
+      "lookup_order": 137,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template excel free download india",
+      "lookup_order": 138,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template excel free download with gst",
+      "lookup_order": 139,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template excel google sheets",
+      "lookup_order": 140,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template for freelancers",
+      "lookup_order": 141,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template free",
+      "lookup_order": 142,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template google docs",
+      "lookup_order": 143,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template google sheets",
+      "lookup_order": 144,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template singapore",
+      "lookup_order": 145,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice template word",
+      "lookup_order": 146,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment due reminder email template",
+      "lookup_order": 147,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment due reminder template",
+      "lookup_order": 148,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder ebay example",
+      "lookup_order": 149,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder email format",
+      "lookup_order": 150,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder email template word",
+      "lookup_order": 151,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder examples",
+      "lookup_order": 152,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder letter",
+      "lookup_order": 153,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder letter before legal action",
+      "lookup_order": 154,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder letter to client",
+      "lookup_order": 155,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder letter to customer",
+      "lookup_order": 156,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder logo design template",
+      "lookup_order": 157,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder logo template free download",
+      "lookup_order": 158,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder message example",
+      "lookup_order": 159,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder sample",
+      "lookup_order": 160,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder sample email",
+      "lookup_order": 161,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template",
+      "lookup_order": 162,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template ebay",
+      "lookup_order": 163,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template email",
+      "lookup_order": 164,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template excel",
+      "lookup_order": 165,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template pdf",
+      "lookup_order": 166,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template sms",
+      "lookup_order": 167,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder template word",
+      "lookup_order": 168,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "payment reminder text message example",
+      "lookup_order": 169,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "polite payment reminder email template",
+      "lookup_order": 170,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice",
+      "lookup_order": 171,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice adalah",
+      "lookup_order": 172,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and commercial invoice",
+      "lookup_order": 173,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and commercial invoice difference",
+      "lookup_order": 174,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and invoice",
+      "lookup_order": 175,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and invoice difference",
+      "lookup_order": 176,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and quotation",
+      "lookup_order": 177,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and quotation are same",
+      "lookup_order": 178,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice and tax invoice difference",
+      "lookup_order": 179,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice app",
+      "lookup_order": 180,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice artinya",
+      "lookup_order": 181,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice bank details",
+      "lookup_order": 182,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice before purchase order",
+      "lookup_order": 183,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice best format",
+      "lookup_order": 184,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice betekenis",
+      "lookup_order": 185,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice bill",
+      "lookup_order": 186,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice bill format",
+      "lookup_order": 187,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice billing type in sap",
+      "lookup_order": 188,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice blank form",
+      "lookup_order": 189,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice book",
+      "lookup_order": 190,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice business central",
+      "lookup_order": 191,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice can claim gst",
+      "lookup_order": 192,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice canva",
+      "lookup_order": 193,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice capital",
+      "lookup_order": 194,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice chinese",
+      "lookup_order": 195,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice contents",
+      "lookup_order": 196,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice contoh",
+      "lookup_order": 197,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice copy",
+      "lookup_order": 198,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice correct spelling",
+      "lookup_order": 199,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice create",
+      "lookup_order": 200,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice customs",
+      "lookup_order": 201,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice definition",
+      "lookup_order": 202,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice design",
+      "lookup_order": 203,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice details",
+      "lookup_order": 204,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice deutsch",
+      "lookup_order": 205,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice dhl",
+      "lookup_order": 206,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice difference invoice",
+      "lookup_order": 207,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice document",
+      "lookup_order": 208,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice download",
+      "lookup_order": 209,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice download in excel",
+      "lookup_order": 210,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice draft",
+      "lookup_order": 211,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice editable format",
+      "lookup_order": 212,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice ethiopia",
+      "lookup_order": 213,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice example",
+      "lookup_order": 214,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice example pdf",
+      "lookup_order": 215,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice excel",
+      "lookup_order": 216,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice excel format",
+      "lookup_order": 217,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice excel sheet",
+      "lookup_order": 218,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice excel template",
+      "lookup_order": 219,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice export",
+      "lookup_order": 220,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice export format",
+      "lookup_order": 221,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice in chinese",
+      "lookup_order": 222,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice meaning",
+      "lookup_order": 223,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice singapore",
+      "lookup_order": 224,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice template",
+      "lookup_order": 225,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice vs commercial invoice",
+      "lookup_order": 226,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice vs invoice",
+      "lookup_order": 227,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice vs quotation",
+      "lookup_order": 228,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "proforma invoice vs tax invoice",
+      "lookup_order": 229,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quotation generator ai",
+      "lookup_order": 230,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quotation generator app",
+      "lookup_order": 231,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote acceptance template",
+      "lookup_order": 232,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote analysis template",
+      "lookup_order": 233,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote background generator free",
+      "lookup_order": 234,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote banner generator",
+      "lookup_order": 235,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote book generator",
+      "lookup_order": 236,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote box generator",
+      "lookup_order": 237,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote bubble generator",
+      "lookup_order": 238,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote card generator",
+      "lookup_order": 239,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote cloud generator",
+      "lookup_order": 240,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote display generator",
+      "lookup_order": 241,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote document generator",
+      "lookup_order": 242,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote estimate generator",
+      "lookup_order": 243,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote explainer generator",
+      "lookup_order": 244,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote explanation generator",
+      "lookup_order": 245,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator",
+      "lookup_order": 246,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator aesthetic",
+      "lookup_order": 247,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator ai",
+      "lookup_order": 248,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator ai free",
+      "lookup_order": 249,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator ai image",
+      "lookup_order": 250,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator apa",
+      "lookup_order": 251,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator api",
+      "lookup_order": 252,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator api free",
+      "lookup_order": 253,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator app",
+      "lookup_order": 254,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator background",
+      "lookup_order": 255,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator black and white",
+      "lookup_order": 256,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator bot",
+      "lookup_order": 257,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator bot discord",
+      "lookup_order": 258,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator business",
+      "lookup_order": 259,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator canva",
+      "lookup_order": 260,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator characters",
+      "lookup_order": 261,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator com",
+      "lookup_order": 262,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator design",
+      "lookup_order": 263,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator discord",
+      "lookup_order": 264,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator einstein",
+      "lookup_order": 265,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator excel",
+      "lookup_order": 266,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator excel template",
+      "lookup_order": 267,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator for business",
+      "lookup_order": 268,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator for ocs",
+      "lookup_order": 269,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator free",
+      "lookup_order": 270,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator from text",
+      "lookup_order": 271,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator meme",
+      "lookup_order": 272,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator online",
+      "lookup_order": 273,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote generator with image",
+      "lookup_order": 274,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template adobe",
+      "lookup_order": 275,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template aesthetic",
+      "lookup_order": 276,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template australia",
+      "lookup_order": 277,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template australia free",
+      "lookup_order": 278,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template background",
+      "lookup_order": 279,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template business",
+      "lookup_order": 280,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template design",
+      "lookup_order": 281,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template discord",
+      "lookup_order": 282,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template docs",
+      "lookup_order": 283,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template download",
+      "lookup_order": 284,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template editable",
+      "lookup_order": 285,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template electrician",
+      "lookup_order": 286,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template examples",
+      "lookup_order": 287,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template excel",
+      "lookup_order": 288,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "quote template excel free",
+      "lookup_order": 289,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt auto generator",
+      "lookup_order": 290,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator",
+      "lookup_order": 291,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator aesthetic",
+      "lookup_order": 292,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator ai",
+      "lookup_order": 293,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator ai free",
+      "lookup_order": 294,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator apk",
+      "lookup_order": 295,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator app",
+      "lookup_order": 296,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator app free",
+      "lookup_order": 297,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator apple",
+      "lookup_order": 298,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator australia",
+      "lookup_order": 299,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator canva",
+      "lookup_order": 300,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator chrome hearts",
+      "lookup_order": 301,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator clothes",
+      "lookup_order": 302,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator code",
+      "lookup_order": 303,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator com",
+      "lookup_order": 304,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator custom",
+      "lookup_order": 305,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator cute",
+      "lookup_order": 306,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator designer",
+      "lookup_order": 307,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator device",
+      "lookup_order": 308,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator digital",
+      "lookup_order": 309,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator discord bot",
+      "lookup_order": 310,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator discord bot reddit",
+      "lookup_order": 311,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator download",
+      "lookup_order": 312,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator ebay",
+      "lookup_order": 313,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator edit",
+      "lookup_order": 314,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator email",
+      "lookup_order": 315,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator essentials",
+      "lookup_order": 316,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator europe",
+      "lookup_order": 317,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator excel",
+      "lookup_order": 318,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator expensefast",
+      "lookup_order": 319,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator expenses",
+      "lookup_order": 320,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator in naira",
+      "lookup_order": 321,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator lasu",
+      "lookup_order": 322,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator machine",
+      "lookup_order": 323,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator online",
+      "lookup_order": 324,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "receipt generator uk",
+      "lookup_order": 325,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "reminder payment due letter",
+      "lookup_order": 326,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "running estimate template army",
+      "lookup_order": 327,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "upcoming payment reminder email template",
+      "lookup_order": 328,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "what is a billing statement",
+      "lookup_order": 329,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    }
+  ],
+  "required_columns": [
+    "Keyword",
+    "Intent",
+    "Volume",
+    "Keyword Difficulty",
+    "CPC"
+  ],
+  "schema_version": "reddit-opportunity-radar.keyword-lookup-worklist/v1"
+}

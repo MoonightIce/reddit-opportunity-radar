@@ -1,0 +1,60 @@
+{
+  "adapter_versions": {
+    "keyword_source": "reddit-opportunity-radar.keyword-candidates/v1"
+  },
+  "artifacts": {
+    "keyword-candidates.json": {
+      "mime": "application/json",
+      "path": "keyword-candidates.json",
+      "sha256": "sha256:8e53072fc4eca709298b30f449e83db68587b871a9276504773a8437e79bb9d9",
+      "size": 127710
+    },
+    "lookup-worklist.json": {
+      "mime": "application/json",
+      "path": "lookup-worklist.json",
+      "sha256": "sha256:80f71e010bebaf9eaacc33b77ce20466a8fe7c674261f5b8302f7722f91022d0",
+      "size": 55870
+    }
+  },
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "candidates_digest": "sha256:1e2c6f0bf259846021a28de127f18528950f98e4dde74eec3576fd0b7025cff0",
+  "counts": {
+    "corroborated": 0,
+    "keywords_supplied": 358,
+    "sources": 8,
+    "unique_candidates": 329
+  },
+  "files": [
+    "keyword-candidates.json",
+    "lookup-worklist.json",
+    "manifest.json"
+  ],
+  "finished_at": "2026-09-17T14:46:51+08:00",
+  "generated_at": "2026-09-17T14:46:51+08:00",
+  "limitations": [
+    "offline merge only; no keyword was fetched or invented here",
+    "every candidate carries the sources it came from",
+    "corroboration orders the lookup queue and decides nothing"
+  ],
+  "manifest_digest": "sha256:57af9b387a2acfe21ece0a88029b35475834ebc66e2919fb7631c063cd89f315",
+  "output_artifacts": {
+    "keyword-candidates.json": {
+      "mime": "application/json",
+      "path": "keyword-candidates.json",
+      "sha256": "sha256:8e53072fc4eca709298b30f449e83db68587b871a9276504773a8437e79bb9d9",
+      "size": 127710
+    },
+    "lookup-worklist.json": {
+      "mime": "application/json",
+      "path": "lookup-worklist.json",
+      "sha256": "sha256:80f71e010bebaf9eaacc33b77ce20466a8fe7c674261f5b8302f7722f91022d0",
+      "size": 55870
+    }
+  },
+  "receipt_digest": "sha256:926f8dcd03af0e966e12a044df67daec990a099d096da3d963073763303e8b0a",
+  "schema_version": "reddit-opportunity-radar.keyword-candidates-manifest/v1",
+  "stage": "keyword_source",
+  "started_at": "2026-09-17T14:46:51+08:00",
+  "state": "waiting_for_metric_lookup",
+  "waiting_for": "metric_lookup"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": "reddit-opportunity-radar.serp-verification-template/v1",
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "ranking_digest": "sha256:b5c76e88ceeca01b8fe6c2d555ef3cee23774e117d32eeb9117820d9cdd41938",
+  "prior_stage_manifest_digest": "sha256:d9f1171fa2bfdc0e0bf142292f6bf0cf2314df8053dd423e6043cde8f8114f5e",
+  "checks": [
+    {
+      "field": "seasonality",
+      "pass": "stable",
+      "veto": "seasonal",
+      "vetoes_when": "搜索量只在一年中某个时段出现，不值得为此做站"
+    },
+    {
+      "field": "google_answers_directly",
+      "pass": "no",
+      "veto": "yes",
+      "vetoes_when": "谷歌在结果页直接给出答案或结果由视频占据，排上去也拿不到点击"
+    },
+    {
+      "field": "authority_pressure",
+      "pass": "clear",
+      "veto": "blocked",
+      "vetoes_when": "前 N 名高权重域名密度过高，纯 SEO 打不过"
+    },
+    {
+      "field": "common_phrasing",
+      "pass": "no_escalation",
+      "veto": "escalates",
+      "vetoes_when": "用户真正常用的说法难度暴涨，实际要做的是那个更难的词"
+    },
+    {
+      "field": "monetizable",
+      "pass": "yes",
+      "veto": "no",
+      "vetoes_when": "流量无法承接：既放不了广告也接不了支付"
+    }
+  ],
+  "instructions": [
+    "逐词实际打开谷歌搜索结果页与 Google Trends，不要凭印象判断。",
+    "authority_pressure：看前 N 名里高权重域名的密度，不是只看第一名是谁。",
+    "common_phrasing：查用户真正常用的说法，其 KD 可能远高于本词；拿不到 KD 时填 null 并给出 unavailable_reason。",
+    "每一项都必须给出 evidence，写下实际看到的东西。",
+    "任一项判为 veto，该关键词即被否决。",
+    "reviewer 如实署名；agent 观测就写 actor_type=agent，不要冒充人工。"
+  ],
+  "keywords": [
+    {
+      "keyword": "estimate template",
+      "rank": 1,
+      "kdroi": 618.7826086956521
+    }
+  ]
+}

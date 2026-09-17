@@ -1,0 +1,511 @@
+{
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "counts": {
+    "by_lever": {
+      "add_qualifier": 4,
+      "alternate_market": 7
+    },
+    "rejected": 15,
+    "with_lever": 7,
+    "without_lever": 8
+  },
+  "current_market": "US",
+  "family_digest": "sha256:bf2dc041104b672989f785ac6ceadee4d646dd17b53d71a354741d3ee47a619f",
+  "levers_digest": "sha256:db26ede115550882fdabedfdd278f7b7b67993f96b9aa3ec046f61999f4780db",
+  "notes": [
+    "本阶段只提出「该重查什么」，不估算、不外推、不生成任何指标。",
+    "换市场会同时改变量与难度，两者都必须在目标市场重新观测。",
+    "限定形式只取自已观测的词族子节点；没有子节点就不提这条杠杆。",
+    "重查结果应作为新批次，不得回填进已冻结的本批。"
+  ],
+  "proposals": [
+    {
+      "keyword": "invoice template",
+      "levers": [
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        },
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "限定形式取自已观测的词族子节点，未凭空生成。",
+          "check": "对候选限定形式逐个查 Volume / KD / CPC；限定后量可能掉，必须实测。",
+          "lever": "add_qualifier",
+          "qualified_forms_to_check": [
+            "invoice template adobe",
+            "invoice template ai",
+            "invoice template app",
+            "invoice template ato",
+            "invoice template australia",
+            "invoice template background",
+            "invoice template bank details",
+            "invoice template basic",
+            "invoice template bir",
+            "invoice template blank",
+            "invoice template blue",
+            "invoice template book",
+            "invoice template builder",
+            "invoice template business",
+            "invoice template canada",
+            "invoice template canva",
+            "invoice template construction",
+            "invoice template consulting",
+            "invoice template contract work",
+            "invoice template contractor",
+            "invoice template copy and paste",
+            "invoice template creator",
+            "invoice template design",
+            "invoice template dj",
+            "invoice template docs",
+            "invoice template document",
+            "invoice template docusign",
+            "invoice template docx",
+            "invoice template download",
+            "invoice template drive",
+            "invoice template easy",
+            "invoice template editable",
+            "invoice template etsy",
+            "invoice template examples",
+            "invoice template excel",
+            "invoice template for freelancers",
+            "invoice template free",
+            "invoice template google sheets",
+            "invoice template singapore",
+            "invoice template word"
+          ],
+          "rationale": "加限定词可大幅降难度而几乎不掉量：mothers day 需 123 个外链，mothers day 2023 只需 24，量仍 230 万。",
+          "source": "docs/keyword-selection-standard.md K 节《优化难度不高但搜索量不小的关键词》"
+        }
+      ],
+      "observed": {
+        "cpc": 4.41,
+        "keyword_difficulty": 73.0,
+        "volume": 90500.0
+      },
+      "rejected_for": [
+        "above_max_kd"
+      ]
+    },
+    {
+      "keyword": "quote generator",
+      "levers": [
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        },
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "限定形式取自已观测的词族子节点，未凭空生成。",
+          "check": "对候选限定形式逐个查 Volume / KD / CPC；限定后量可能掉，必须实测。",
+          "lever": "add_qualifier",
+          "qualified_forms_to_check": [
+            "quote banner generator",
+            "quote book generator",
+            "quote box generator",
+            "quote bubble generator",
+            "quote card generator",
+            "quote cloud generator",
+            "quote display generator",
+            "quote document generator",
+            "quote estimate generator",
+            "quote explainer generator",
+            "quote explanation generator",
+            "quote generator aesthetic",
+            "quote generator ai",
+            "quote generator apa",
+            "quote generator api",
+            "quote generator app",
+            "quote generator background",
+            "quote generator black and white",
+            "quote generator bot",
+            "quote generator business",
+            "quote generator canva",
+            "quote generator characters",
+            "quote generator com",
+            "quote generator design",
+            "quote generator discord",
+            "quote generator einstein",
+            "quote generator excel",
+            "quote generator for ocs",
+            "quote generator free",
+            "quote generator from text",
+            "quote generator meme",
+            "quote generator online",
+            "quote generator with image"
+          ],
+          "rationale": "加限定词可大幅降难度而几乎不掉量：mothers day 需 123 个外链，mothers day 2023 只需 24，量仍 230 万。",
+          "source": "docs/keyword-selection-standard.md K 节《优化难度不高但搜索量不小的关键词》"
+        }
+      ],
+      "observed": {
+        "cpc": 3.16,
+        "keyword_difficulty": 44.0,
+        "volume": 2900.0
+      },
+      "rejected_for": [
+        "above_max_kd"
+      ]
+    },
+    {
+      "keyword": "quote generator free",
+      "levers": [
+        {
+          "because": [
+            "above_max_kd",
+            "below_min_search_volume"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        },
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "限定形式取自已观测的词族子节点，未凭空生成。",
+          "check": "对候选限定形式逐个查 Volume / KD / CPC；限定后量可能掉，必须实测。",
+          "lever": "add_qualifier",
+          "qualified_forms_to_check": [
+            "quote background generator free",
+            "quote generator ai free",
+            "quote generator api free"
+          ],
+          "rationale": "加限定词可大幅降难度而几乎不掉量：mothers day 需 123 个外链，mothers day 2023 只需 24，量仍 230 万。",
+          "source": "docs/keyword-selection-standard.md K 节《优化难度不高但搜索量不小的关键词》"
+        }
+      ],
+      "observed": {
+        "cpc": 5.67,
+        "keyword_difficulty": 38.0,
+        "volume": 480.0
+      },
+      "rejected_for": [
+        "above_max_kd",
+        "below_min_search_volume"
+      ]
+    },
+    {
+      "keyword": "receipt generator",
+      "levers": [
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        },
+        {
+          "because": [
+            "above_max_kd"
+          ],
+          "caveat": "限定形式取自已观测的词族子节点，未凭空生成。",
+          "check": "对候选限定形式逐个查 Volume / KD / CPC；限定后量可能掉，必须实测。",
+          "lever": "add_qualifier",
+          "qualified_forms_to_check": [
+            "receipt auto generator",
+            "receipt generator aesthetic",
+            "receipt generator ai",
+            "receipt generator apk",
+            "receipt generator app",
+            "receipt generator apple",
+            "receipt generator australia",
+            "receipt generator canva",
+            "receipt generator chrome hearts",
+            "receipt generator clothes",
+            "receipt generator code",
+            "receipt generator com",
+            "receipt generator custom",
+            "receipt generator cute",
+            "receipt generator designer",
+            "receipt generator device",
+            "receipt generator digital",
+            "receipt generator discord bot",
+            "receipt generator download",
+            "receipt generator ebay",
+            "receipt generator edit",
+            "receipt generator email",
+            "receipt generator essentials",
+            "receipt generator europe",
+            "receipt generator excel",
+            "receipt generator expensefast",
+            "receipt generator expenses",
+            "receipt generator in naira",
+            "receipt generator lasu",
+            "receipt generator machine",
+            "receipt generator online",
+            "receipt generator uk"
+          ],
+          "rationale": "加限定词可大幅降难度而几乎不掉量：mothers day 需 123 个外链，mothers day 2023 只需 24，量仍 230 万。",
+          "source": "docs/keyword-selection-standard.md K 节《优化难度不高但搜索量不小的关键词》"
+        }
+      ],
+      "observed": {
+        "cpc": 2.72,
+        "keyword_difficulty": 53.0,
+        "volume": 4400.0
+      },
+      "rejected_for": [
+        "above_max_kd"
+      ]
+    },
+    {
+      "keyword": "billing statement generator",
+      "levers": [
+        {
+          "because": [
+            "below_min_search_volume"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        }
+      ],
+      "observed": {
+        "cpc": 10.42,
+        "keyword_difficulty": null,
+        "volume": 20.0
+      },
+      "rejected_for": [
+        "below_min_search_volume",
+        "kd_unavailable"
+      ]
+    },
+    {
+      "keyword": "invoice template singapore",
+      "levers": [
+        {
+          "because": [
+            "below_min_search_volume"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        }
+      ],
+      "observed": {
+        "cpc": 0.0,
+        "keyword_difficulty": null,
+        "volume": 10.0
+      },
+      "rejected_for": [
+        "below_min_cpc",
+        "below_min_search_volume",
+        "kd_unavailable"
+      ]
+    },
+    {
+      "keyword": "receipt generator online",
+      "levers": [
+        {
+          "because": [
+            "below_min_search_volume"
+          ],
+          "caveat": "换市场同时改变量与难度，两者都要重测；本清单只是文档点名过的市场，不是选址建议。",
+          "check": "在其它市场重查 Volume / KD / CPC，逐个市场单独判定。",
+          "lever": "alternate_market",
+          "markets_to_check": [
+            "IN",
+            "FR",
+            "JP",
+            "DE",
+            "GB"
+          ],
+          "rationale": "难度与搜索量都是「关键词 × 市场」的属性；同一 timestamp 在美国 98、印度 86、法国 47、日本 12。",
+          "source": "docs/keyword-selection-standard.md J 节《关键字优化难度分析工具》"
+        }
+      ],
+      "observed": {
+        "cpc": 3.95,
+        "keyword_difficulty": 25.0,
+        "volume": 320.0
+      },
+      "rejected_for": [
+        "below_min_search_volume"
+      ]
+    },
+    {
+      "keyword": "billing statement generator free",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "credit note generator",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "credit note generator free",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "estimate template free",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "payment reminder template",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "payment reminder template word",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "proforma invoice",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    },
+    {
+      "keyword": "proforma invoice meaning",
+      "levers": [],
+      "observed": {
+        "cpc": null,
+        "keyword_difficulty": null,
+        "volume": null
+      },
+      "rejected_for": [
+        "cpc_unavailable",
+        "kd_unavailable",
+        "volume_unavailable"
+      ]
+    }
+  ],
+  "proposed_at": "2026-09-17T14:52:33+08:00",
+  "ranking_digest": "sha256:b5c76e88ceeca01b8fe6c2d555ef3cee23774e117d32eeb9117820d9cdd41938",
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.keyword-levers/v1",
+  "stage": "keyword_levers"
+}

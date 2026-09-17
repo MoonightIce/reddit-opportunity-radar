@@ -1,0 +1,59 @@
+{
+  "adapter_versions": {
+    "keyword_planner": "reddit-opportunity-radar.keyword-plan/v1"
+  },
+  "artifacts": {
+    "keyword-plan.json": {
+      "mime": "application/json",
+      "path": "keyword-plan.json",
+      "sha256": "sha256:26b45ca3cb21fd5b9fb2a81a8b8a7cb10dc2fb32f4c88bdf878a610a9c4ea68f",
+      "size": 1465
+    },
+    "semrush-export-template.json": {
+      "mime": "application/json",
+      "path": "semrush-export-template.json",
+      "sha256": "sha256:3d10f380817d6058016d329f1a4c2f13e98eee397e1e0be42567239bd7b40211",
+      "size": 1272
+    }
+  },
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "counts": {
+    "bare_seeds": 1,
+    "domain_scoped": 0,
+    "seeds": 1
+  },
+  "files": [
+    "keyword-plan.json",
+    "manifest.json",
+    "semrush-export-template.json"
+  ],
+  "finished_at": "2026-09-17T14:51:48+08:00",
+  "generated_at": "2026-09-17T14:51:48+08:00",
+  "limitations": [
+    "offline plan compilation only; no network request was made",
+    "thresholds are frozen here and must not be changed after metrics arrive",
+    "seed list is a convenience inventory, not a whitelist"
+  ],
+  "manifest_digest": "sha256:514deca3c794984985fb09d945eb16c68e78b7d5ac83b219df57870865503d01",
+  "output_artifacts": {
+    "keyword-plan.json": {
+      "mime": "application/json",
+      "path": "keyword-plan.json",
+      "sha256": "sha256:26b45ca3cb21fd5b9fb2a81a8b8a7cb10dc2fb32f4c88bdf878a610a9c4ea68f",
+      "size": 1465
+    },
+    "semrush-export-template.json": {
+      "mime": "application/json",
+      "path": "semrush-export-template.json",
+      "sha256": "sha256:3d10f380817d6058016d329f1a4c2f13e98eee397e1e0be42567239bd7b40211",
+      "size": 1272
+    }
+  },
+  "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.keyword-plan-manifest/v1",
+  "stage": "keyword_plan",
+  "started_at": "2026-09-17T14:51:48+08:00",
+  "state": "waiting_for_semrush_export",
+  "waiting_for": "semrush_export"
+}

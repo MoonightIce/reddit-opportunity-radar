@@ -1,0 +1,5021 @@
+{
+  "author": {
+    "actor_id": "claude-code",
+    "actor_type": "agent"
+  },
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "candidates": [
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "are credit notes legal",
+      "lookup_order": 1,
+      "normalized": "are credit notes legal",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "autobody estimate template",
+      "lookup_order": 2,
+      "normalized": "autobody estimate template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "automated payment reminder template",
+      "lookup_order": 3,
+      "normalized": "automated payment reminder template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "automotive estimate template",
+      "lookup_order": 4,
+      "normalized": "automotive estimate template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "bill payment reminder template",
+      "lookup_order": 5,
+      "normalized": "bill payment reminder template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "bill reminder template",
+      "lookup_order": 6,
+      "normalized": "bill reminder template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "billing statement generator",
+      "lookup_order": 7,
+      "normalized": "billing statement generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "billing statement generator free",
+      "lookup_order": 8,
+      "normalized": "billing statement generator free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "billing statement messages examples",
+      "lookup_order": 9,
+      "normalized": "billing statement messages examples",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator chegg",
+      "lookup_order": 10,
+      "normalized": "citation generator chegg",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator chicago",
+      "lookup_order": 11,
+      "normalized": "citation generator chicago",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator chicago manual of style",
+      "lookup_order": 12,
+      "normalized": "citation generator chicago manual of style",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator chicago style",
+      "lookup_order": 13,
+      "normalized": "citation generator chicago style",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator cse",
+      "lookup_order": 14,
+      "normalized": "citation generator cse",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator definition",
+      "lookup_order": 15,
+      "normalized": "citation generator definition",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator document",
+      "lookup_order": 16,
+      "normalized": "citation generator document",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator documentary",
+      "lookup_order": 17,
+      "normalized": "citation generator documentary",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator doi",
+      "lookup_order": 18,
+      "normalized": "citation generator doi",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator download",
+      "lookup_order": 19,
+      "normalized": "citation generator download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator easybib",
+      "lookup_order": 20,
+      "normalized": "citation generator easybib",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator endnote",
+      "lookup_order": 21,
+      "normalized": "citation generator endnote",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator extension",
+      "lookup_order": 22,
+      "normalized": "citation generator extension",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "citation generator extension chrome",
+      "lookup_order": 23,
+      "normalized": "citation generator extension chrome",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit card billing statement generator",
+      "lookup_order": 24,
+      "normalized": "credit card billing statement generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit letter generator",
+      "lookup_order": 25,
+      "normalized": "credit letter generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit letter generator login",
+      "lookup_order": 26,
+      "normalized": "credit letter generator login",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit memo generator",
+      "lookup_order": 27,
+      "normalized": "credit memo generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit note generator",
+      "lookup_order": 28,
+      "normalized": "credit note generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit note generator free",
+      "lookup_order": 29,
+      "normalized": "credit note generator free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit note invoice generator",
+      "lookup_order": 30,
+      "normalized": "credit note invoice generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit note maker",
+      "lookup_order": 31,
+      "normalized": "credit note maker",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "credit note maker online",
+      "lookup_order": 32,
+      "normalized": "credit note maker online",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "daycare payment reminder template",
+      "lookup_order": 33,
+      "normalized": "daycare payment reminder template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "debit note generator",
+      "lookup_order": 34,
+      "normalized": "debit note generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "credit note generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "dyson invoice generator",
+      "lookup_order": 35,
+      "normalized": "dyson invoice generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate adjective form",
+      "lookup_order": 36,
+      "normalized": "estimate adjective form",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate bid template",
+      "lookup_order": 37,
+      "normalized": "estimate bid template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate bill template",
+      "lookup_order": 38,
+      "normalized": "estimate bill template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate bill template excel",
+      "lookup_order": 39,
+      "normalized": "estimate bill template excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate bill template word",
+      "lookup_order": 40,
+      "normalized": "estimate bill template word",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate book template",
+      "lookup_order": 41,
+      "normalized": "estimate book template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate breakdown template",
+      "lookup_order": 42,
+      "normalized": "estimate breakdown template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate budget template",
+      "lookup_order": 43,
+      "normalized": "estimate budget template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate checklist template",
+      "lookup_order": 44,
+      "normalized": "estimate checklist template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate comparison template",
+      "lookup_order": 45,
+      "normalized": "estimate comparison template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate construction template excel",
+      "lookup_order": 46,
+      "normalized": "estimate construction template excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate contract template",
+      "lookup_order": 47,
+      "normalized": "estimate contract template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate creation template",
+      "lookup_order": 48,
+      "normalized": "estimate creation template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate disclaimer template",
+      "lookup_order": 49,
+      "normalized": "estimate disclaimer template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate document template",
+      "lookup_order": 50,
+      "normalized": "estimate document template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate email template",
+      "lookup_order": 51,
+      "normalized": "estimate email template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate format excel",
+      "lookup_order": 52,
+      "normalized": "estimate format excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template",
+      "lookup_order": 53,
+      "normalized": "estimate template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template blank",
+      "lookup_order": 54,
+      "normalized": "estimate template blank",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template canva",
+      "lookup_order": 55,
+      "normalized": "estimate template canva",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template construction",
+      "lookup_order": 56,
+      "normalized": "estimate template construction",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template contractor",
+      "lookup_order": 57,
+      "normalized": "estimate template contractor",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template cost",
+      "lookup_order": 58,
+      "normalized": "estimate template cost",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template creator",
+      "lookup_order": 59,
+      "normalized": "estimate template creator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template design",
+      "lookup_order": 60,
+      "normalized": "estimate template design",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template docs",
+      "lookup_order": 61,
+      "normalized": "estimate template docs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template docx",
+      "lookup_order": 62,
+      "normalized": "estimate template docx",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template download",
+      "lookup_order": 63,
+      "normalized": "estimate template download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template excel",
+      "lookup_order": 64,
+      "normalized": "estimate template excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template excel free",
+      "lookup_order": 65,
+      "normalized": "estimate template excel free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template for construction",
+      "lookup_order": 66,
+      "normalized": "estimate template for construction",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template free",
+      "lookup_order": 67,
+      "normalized": "estimate template free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template free download pdf",
+      "lookup_order": 68,
+      "normalized": "estimate template free download pdf",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template free pdf",
+      "lookup_order": 69,
+      "normalized": "estimate template free pdf",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template google docs",
+      "lookup_order": 70,
+      "normalized": "estimate template google docs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template google sheets",
+      "lookup_order": 71,
+      "normalized": "estimate template google sheets",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template pdf",
+      "lookup_order": 72,
+      "normalized": "estimate template pdf",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimate template word",
+      "lookup_order": 73,
+      "normalized": "estimate template word",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "estimation template excel for software development",
+      "lookup_order": 74,
+      "normalized": "estimation template excel for software development",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "friendly reminder payment due template",
+      "lookup_order": 75,
+      "normalized": "friendly reminder payment due template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "how do i get my billing statement",
+      "lookup_order": 76,
+      "normalized": "how do i get my billing statement",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "how do you write a payment reminder",
+      "lookup_order": 77,
+      "normalized": "how do you write a payment reminder",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "how to send reminder for payment",
+      "lookup_order": 78,
+      "normalized": "how to send reminder for payment",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator app",
+      "lookup_order": 79,
+      "normalized": "invoice generator app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator com",
+      "lookup_order": 80,
+      "normalized": "invoice generator com",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator com login",
+      "lookup_order": 81,
+      "normalized": "invoice generator com login",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator dhl",
+      "lookup_order": 82,
+      "normalized": "invoice generator dhl",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator download",
+      "lookup_order": 83,
+      "normalized": "invoice generator download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator download for pc",
+      "lookup_order": 84,
+      "normalized": "invoice generator download for pc",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator excel",
+      "lookup_order": 85,
+      "normalized": "invoice generator excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator excel template",
+      "lookup_order": 86,
+      "normalized": "invoice generator excel template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice payment reminder email template",
+      "lookup_order": 87,
+      "normalized": "invoice payment reminder email template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice statement generator",
+      "lookup_order": 88,
+      "normalized": "invoice statement generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice statement generator free",
+      "lookup_order": 89,
+      "normalized": "invoice statement generator free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template",
+      "lookup_order": 90,
+      "normalized": "invoice template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template adobe",
+      "lookup_order": 91,
+      "normalized": "invoice template adobe",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template adobe illustrator",
+      "lookup_order": 92,
+      "normalized": "invoice template adobe illustrator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template ai",
+      "lookup_order": 93,
+      "normalized": "invoice template ai",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template app",
+      "lookup_order": 94,
+      "normalized": "invoice template app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template app free",
+      "lookup_order": 95,
+      "normalized": "invoice template app free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template ato",
+      "lookup_order": 96,
+      "normalized": "invoice template ato",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template australia",
+      "lookup_order": 97,
+      "normalized": "invoice template australia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template australia free",
+      "lookup_order": 98,
+      "normalized": "invoice template australia free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template australia no gst",
+      "lookup_order": 99,
+      "normalized": "invoice template australia no gst",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template australia word",
+      "lookup_order": 100,
+      "normalized": "invoice template australia word",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template background",
+      "lookup_order": 101,
+      "normalized": "invoice template background",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template bank details",
+      "lookup_order": 102,
+      "normalized": "invoice template bank details",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template basic",
+      "lookup_order": 103,
+      "normalized": "invoice template basic",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template bir",
+      "lookup_order": 104,
+      "normalized": "invoice template bir",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template blank",
+      "lookup_order": 105,
+      "normalized": "invoice template blank",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template blank pdf",
+      "lookup_order": 106,
+      "normalized": "invoice template blank pdf",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template blue",
+      "lookup_order": 107,
+      "normalized": "invoice template blue",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template book",
+      "lookup_order": 108,
+      "normalized": "invoice template book",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template builder",
+      "lookup_order": 109,
+      "normalized": "invoice template builder",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template business",
+      "lookup_order": 110,
+      "normalized": "invoice template business",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template canada",
+      "lookup_order": 111,
+      "normalized": "invoice template canada",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template canva",
+      "lookup_order": 112,
+      "normalized": "invoice template canva",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template canva free",
+      "lookup_order": 113,
+      "normalized": "invoice template canva free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template construction",
+      "lookup_order": 114,
+      "normalized": "invoice template construction",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template consulting",
+      "lookup_order": 115,
+      "normalized": "invoice template consulting",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template consulting services",
+      "lookup_order": 116,
+      "normalized": "invoice template consulting services",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template contract work",
+      "lookup_order": 117,
+      "normalized": "invoice template contract work",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template contractor",
+      "lookup_order": 118,
+      "normalized": "invoice template contractor",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template copy and paste",
+      "lookup_order": 119,
+      "normalized": "invoice template copy and paste",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template creator",
+      "lookup_order": 120,
+      "normalized": "invoice template creator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template design",
+      "lookup_order": 121,
+      "normalized": "invoice template design",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template dj",
+      "lookup_order": 122,
+      "normalized": "invoice template dj",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template docs",
+      "lookup_order": 123,
+      "normalized": "invoice template docs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template document",
+      "lookup_order": 124,
+      "normalized": "invoice template document",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template docusign",
+      "lookup_order": 125,
+      "normalized": "invoice template docusign",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template docx",
+      "lookup_order": 126,
+      "normalized": "invoice template docx",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template docx free download",
+      "lookup_order": 127,
+      "normalized": "invoice template docx free download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template download",
+      "lookup_order": 128,
+      "normalized": "invoice template download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template download free excel",
+      "lookup_order": 129,
+      "normalized": "invoice template download free excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template drive",
+      "lookup_order": 130,
+      "normalized": "invoice template drive",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template easy",
+      "lookup_order": 131,
+      "normalized": "invoice template easy",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template editable",
+      "lookup_order": 132,
+      "normalized": "invoice template editable",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template editable free",
+      "lookup_order": 133,
+      "normalized": "invoice template editable free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template etsy",
+      "lookup_order": 134,
+      "normalized": "invoice template etsy",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template examples",
+      "lookup_order": 135,
+      "normalized": "invoice template examples",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template excel",
+      "lookup_order": 136,
+      "normalized": "invoice template excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template excel free",
+      "lookup_order": 137,
+      "normalized": "invoice template excel free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template excel free download india",
+      "lookup_order": 138,
+      "normalized": "invoice template excel free download india",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template excel free download with gst",
+      "lookup_order": 139,
+      "normalized": "invoice template excel free download with gst",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template excel google sheets",
+      "lookup_order": 140,
+      "normalized": "invoice template excel google sheets",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template for freelancers",
+      "lookup_order": 141,
+      "normalized": "invoice template for freelancers",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template free",
+      "lookup_order": 142,
+      "normalized": "invoice template free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template google docs",
+      "lookup_order": 143,
+      "normalized": "invoice template google docs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template google sheets",
+      "lookup_order": 144,
+      "normalized": "invoice template google sheets",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template singapore",
+      "lookup_order": 145,
+      "normalized": "invoice template singapore",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice template word",
+      "lookup_order": 146,
+      "normalized": "invoice template word",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment due reminder email template",
+      "lookup_order": 147,
+      "normalized": "payment due reminder email template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment due reminder template",
+      "lookup_order": 148,
+      "normalized": "payment due reminder template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder ebay example",
+      "lookup_order": 149,
+      "normalized": "payment reminder ebay example",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder email format",
+      "lookup_order": 150,
+      "normalized": "payment reminder email format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder email template word",
+      "lookup_order": 151,
+      "normalized": "payment reminder email template word",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder examples",
+      "lookup_order": 152,
+      "normalized": "payment reminder examples",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder letter",
+      "lookup_order": 153,
+      "normalized": "payment reminder letter",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder letter before legal action",
+      "lookup_order": 154,
+      "normalized": "payment reminder letter before legal action",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder letter to client",
+      "lookup_order": 155,
+      "normalized": "payment reminder letter to client",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder letter to customer",
+      "lookup_order": 156,
+      "normalized": "payment reminder letter to customer",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder logo design template",
+      "lookup_order": 157,
+      "normalized": "payment reminder logo design template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder logo template free download",
+      "lookup_order": 158,
+      "normalized": "payment reminder logo template free download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder message example",
+      "lookup_order": 159,
+      "normalized": "payment reminder message example",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder sample",
+      "lookup_order": 160,
+      "normalized": "payment reminder sample",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder sample email",
+      "lookup_order": 161,
+      "normalized": "payment reminder sample email",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template",
+      "lookup_order": 162,
+      "normalized": "payment reminder template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template ebay",
+      "lookup_order": 163,
+      "normalized": "payment reminder template ebay",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template email",
+      "lookup_order": 164,
+      "normalized": "payment reminder template email",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template excel",
+      "lookup_order": 165,
+      "normalized": "payment reminder template excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template pdf",
+      "lookup_order": 166,
+      "normalized": "payment reminder template pdf",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template sms",
+      "lookup_order": 167,
+      "normalized": "payment reminder template sms",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder template word",
+      "lookup_order": 168,
+      "normalized": "payment reminder template word",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "payment reminder text message example",
+      "lookup_order": 169,
+      "normalized": "payment reminder text message example",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "polite payment reminder email template",
+      "lookup_order": 170,
+      "normalized": "polite payment reminder email template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice",
+      "lookup_order": 171,
+      "normalized": "proforma invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice adalah",
+      "lookup_order": 172,
+      "normalized": "proforma invoice adalah",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and commercial invoice",
+      "lookup_order": 173,
+      "normalized": "proforma invoice and commercial invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and commercial invoice difference",
+      "lookup_order": 174,
+      "normalized": "proforma invoice and commercial invoice difference",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and invoice",
+      "lookup_order": 175,
+      "normalized": "proforma invoice and invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and invoice difference",
+      "lookup_order": 176,
+      "normalized": "proforma invoice and invoice difference",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and quotation",
+      "lookup_order": 177,
+      "normalized": "proforma invoice and quotation",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and quotation are same",
+      "lookup_order": 178,
+      "normalized": "proforma invoice and quotation are same",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice and tax invoice difference",
+      "lookup_order": 179,
+      "normalized": "proforma invoice and tax invoice difference",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice app",
+      "lookup_order": 180,
+      "normalized": "proforma invoice app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice artinya",
+      "lookup_order": 181,
+      "normalized": "proforma invoice artinya",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice bank details",
+      "lookup_order": 182,
+      "normalized": "proforma invoice bank details",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice before purchase order",
+      "lookup_order": 183,
+      "normalized": "proforma invoice before purchase order",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice best format",
+      "lookup_order": 184,
+      "normalized": "proforma invoice best format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice betekenis",
+      "lookup_order": 185,
+      "normalized": "proforma invoice betekenis",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice bill",
+      "lookup_order": 186,
+      "normalized": "proforma invoice bill",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice bill format",
+      "lookup_order": 187,
+      "normalized": "proforma invoice bill format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice billing type in sap",
+      "lookup_order": 188,
+      "normalized": "proforma invoice billing type in sap",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice blank form",
+      "lookup_order": 189,
+      "normalized": "proforma invoice blank form",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice book",
+      "lookup_order": 190,
+      "normalized": "proforma invoice book",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice business central",
+      "lookup_order": 191,
+      "normalized": "proforma invoice business central",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice can claim gst",
+      "lookup_order": 192,
+      "normalized": "proforma invoice can claim gst",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice canva",
+      "lookup_order": 193,
+      "normalized": "proforma invoice canva",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice capital",
+      "lookup_order": 194,
+      "normalized": "proforma invoice capital",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice chinese",
+      "lookup_order": 195,
+      "normalized": "proforma invoice chinese",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice contents",
+      "lookup_order": 196,
+      "normalized": "proforma invoice contents",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice contoh",
+      "lookup_order": 197,
+      "normalized": "proforma invoice contoh",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice copy",
+      "lookup_order": 198,
+      "normalized": "proforma invoice copy",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice correct spelling",
+      "lookup_order": 199,
+      "normalized": "proforma invoice correct spelling",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice create",
+      "lookup_order": 200,
+      "normalized": "proforma invoice create",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice customs",
+      "lookup_order": 201,
+      "normalized": "proforma invoice customs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice definition",
+      "lookup_order": 202,
+      "normalized": "proforma invoice definition",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice design",
+      "lookup_order": 203,
+      "normalized": "proforma invoice design",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice details",
+      "lookup_order": 204,
+      "normalized": "proforma invoice details",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice deutsch",
+      "lookup_order": 205,
+      "normalized": "proforma invoice deutsch",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice dhl",
+      "lookup_order": 206,
+      "normalized": "proforma invoice dhl",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice difference invoice",
+      "lookup_order": 207,
+      "normalized": "proforma invoice difference invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice document",
+      "lookup_order": 208,
+      "normalized": "proforma invoice document",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice download",
+      "lookup_order": 209,
+      "normalized": "proforma invoice download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice download in excel",
+      "lookup_order": 210,
+      "normalized": "proforma invoice download in excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice draft",
+      "lookup_order": 211,
+      "normalized": "proforma invoice draft",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice editable format",
+      "lookup_order": 212,
+      "normalized": "proforma invoice editable format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice ethiopia",
+      "lookup_order": 213,
+      "normalized": "proforma invoice ethiopia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice example",
+      "lookup_order": 214,
+      "normalized": "proforma invoice example",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice example pdf",
+      "lookup_order": 215,
+      "normalized": "proforma invoice example pdf",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice excel",
+      "lookup_order": 216,
+      "normalized": "proforma invoice excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice excel format",
+      "lookup_order": 217,
+      "normalized": "proforma invoice excel format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice excel sheet",
+      "lookup_order": 218,
+      "normalized": "proforma invoice excel sheet",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice excel template",
+      "lookup_order": 219,
+      "normalized": "proforma invoice excel template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice export",
+      "lookup_order": 220,
+      "normalized": "proforma invoice export",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice export format",
+      "lookup_order": 221,
+      "normalized": "proforma invoice export format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice in chinese",
+      "lookup_order": 222,
+      "normalized": "proforma invoice in chinese",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice meaning",
+      "lookup_order": 223,
+      "normalized": "proforma invoice meaning",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice singapore",
+      "lookup_order": 224,
+      "normalized": "proforma invoice singapore",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice template",
+      "lookup_order": 225,
+      "normalized": "proforma invoice template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice vs commercial invoice",
+      "lookup_order": 226,
+      "normalized": "proforma invoice vs commercial invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice vs invoice",
+      "lookup_order": 227,
+      "normalized": "proforma invoice vs invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice vs quotation",
+      "lookup_order": 228,
+      "normalized": "proforma invoice vs quotation",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "proforma invoice vs tax invoice",
+      "lookup_order": 229,
+      "normalized": "proforma invoice vs tax invoice",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "proforma invoice（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quotation generator ai",
+      "lookup_order": 230,
+      "normalized": "quotation generator ai",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quotation generator app",
+      "lookup_order": 231,
+      "normalized": "quotation generator app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote acceptance template",
+      "lookup_order": 232,
+      "normalized": "quote acceptance template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote analysis template",
+      "lookup_order": 233,
+      "normalized": "quote analysis template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote background generator free",
+      "lookup_order": 234,
+      "normalized": "quote background generator free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote banner generator",
+      "lookup_order": 235,
+      "normalized": "quote banner generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote book generator",
+      "lookup_order": 236,
+      "normalized": "quote book generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote box generator",
+      "lookup_order": 237,
+      "normalized": "quote box generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote bubble generator",
+      "lookup_order": 238,
+      "normalized": "quote bubble generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote card generator",
+      "lookup_order": 239,
+      "normalized": "quote card generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote cloud generator",
+      "lookup_order": 240,
+      "normalized": "quote cloud generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote display generator",
+      "lookup_order": 241,
+      "normalized": "quote display generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote document generator",
+      "lookup_order": 242,
+      "normalized": "quote document generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote estimate generator",
+      "lookup_order": 243,
+      "normalized": "quote estimate generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote explainer generator",
+      "lookup_order": 244,
+      "normalized": "quote explainer generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote explanation generator",
+      "lookup_order": 245,
+      "normalized": "quote explanation generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator",
+      "lookup_order": 246,
+      "normalized": "quote generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator aesthetic",
+      "lookup_order": 247,
+      "normalized": "quote generator aesthetic",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator ai",
+      "lookup_order": 248,
+      "normalized": "quote generator ai",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator ai free",
+      "lookup_order": 249,
+      "normalized": "quote generator ai free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator ai image",
+      "lookup_order": 250,
+      "normalized": "quote generator ai image",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator apa",
+      "lookup_order": 251,
+      "normalized": "quote generator apa",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator api",
+      "lookup_order": 252,
+      "normalized": "quote generator api",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator api free",
+      "lookup_order": 253,
+      "normalized": "quote generator api free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator app",
+      "lookup_order": 254,
+      "normalized": "quote generator app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator background",
+      "lookup_order": 255,
+      "normalized": "quote generator background",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator black and white",
+      "lookup_order": 256,
+      "normalized": "quote generator black and white",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator bot",
+      "lookup_order": 257,
+      "normalized": "quote generator bot",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator bot discord",
+      "lookup_order": 258,
+      "normalized": "quote generator bot discord",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator business",
+      "lookup_order": 259,
+      "normalized": "quote generator business",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator canva",
+      "lookup_order": 260,
+      "normalized": "quote generator canva",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator characters",
+      "lookup_order": 261,
+      "normalized": "quote generator characters",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator com",
+      "lookup_order": 262,
+      "normalized": "quote generator com",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator design",
+      "lookup_order": 263,
+      "normalized": "quote generator design",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator discord",
+      "lookup_order": 264,
+      "normalized": "quote generator discord",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator einstein",
+      "lookup_order": 265,
+      "normalized": "quote generator einstein",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator excel",
+      "lookup_order": 266,
+      "normalized": "quote generator excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator excel template",
+      "lookup_order": 267,
+      "normalized": "quote generator excel template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator for business",
+      "lookup_order": 268,
+      "normalized": "quote generator for business",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator for ocs",
+      "lookup_order": 269,
+      "normalized": "quote generator for ocs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator free",
+      "lookup_order": 270,
+      "normalized": "quote generator free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator from text",
+      "lookup_order": 271,
+      "normalized": "quote generator from text",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator meme",
+      "lookup_order": 272,
+      "normalized": "quote generator meme",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator online",
+      "lookup_order": 273,
+      "normalized": "quote generator online",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote generator with image",
+      "lookup_order": 274,
+      "normalized": "quote generator with image",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "quote generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template adobe",
+      "lookup_order": 275,
+      "normalized": "quote template adobe",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template aesthetic",
+      "lookup_order": 276,
+      "normalized": "quote template aesthetic",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template australia",
+      "lookup_order": 277,
+      "normalized": "quote template australia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template australia free",
+      "lookup_order": 278,
+      "normalized": "quote template australia free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template background",
+      "lookup_order": 279,
+      "normalized": "quote template background",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template business",
+      "lookup_order": 280,
+      "normalized": "quote template business",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template design",
+      "lookup_order": 281,
+      "normalized": "quote template design",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template discord",
+      "lookup_order": 282,
+      "normalized": "quote template discord",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template docs",
+      "lookup_order": 283,
+      "normalized": "quote template docs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template download",
+      "lookup_order": 284,
+      "normalized": "quote template download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template editable",
+      "lookup_order": 285,
+      "normalized": "quote template editable",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template electrician",
+      "lookup_order": 286,
+      "normalized": "quote template electrician",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template examples",
+      "lookup_order": 287,
+      "normalized": "quote template examples",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template excel",
+      "lookup_order": 288,
+      "normalized": "quote template excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "quote template excel free",
+      "lookup_order": 289,
+      "normalized": "quote template excel free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt auto generator",
+      "lookup_order": 290,
+      "normalized": "receipt auto generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator",
+      "lookup_order": 291,
+      "normalized": "receipt generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator aesthetic",
+      "lookup_order": 292,
+      "normalized": "receipt generator aesthetic",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator ai",
+      "lookup_order": 293,
+      "normalized": "receipt generator ai",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator ai free",
+      "lookup_order": 294,
+      "normalized": "receipt generator ai free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator apk",
+      "lookup_order": 295,
+      "normalized": "receipt generator apk",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator app",
+      "lookup_order": 296,
+      "normalized": "receipt generator app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator app free",
+      "lookup_order": 297,
+      "normalized": "receipt generator app free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator apple",
+      "lookup_order": 298,
+      "normalized": "receipt generator apple",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator australia",
+      "lookup_order": 299,
+      "normalized": "receipt generator australia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator canva",
+      "lookup_order": 300,
+      "normalized": "receipt generator canva",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator chrome hearts",
+      "lookup_order": 301,
+      "normalized": "receipt generator chrome hearts",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator clothes",
+      "lookup_order": 302,
+      "normalized": "receipt generator clothes",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator code",
+      "lookup_order": 303,
+      "normalized": "receipt generator code",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator com",
+      "lookup_order": 304,
+      "normalized": "receipt generator com",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator custom",
+      "lookup_order": 305,
+      "normalized": "receipt generator custom",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator cute",
+      "lookup_order": 306,
+      "normalized": "receipt generator cute",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator designer",
+      "lookup_order": 307,
+      "normalized": "receipt generator designer",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator device",
+      "lookup_order": 308,
+      "normalized": "receipt generator device",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator digital",
+      "lookup_order": 309,
+      "normalized": "receipt generator digital",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator discord bot",
+      "lookup_order": 310,
+      "normalized": "receipt generator discord bot",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator discord bot reddit",
+      "lookup_order": 311,
+      "normalized": "receipt generator discord bot reddit",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator download",
+      "lookup_order": 312,
+      "normalized": "receipt generator download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator ebay",
+      "lookup_order": 313,
+      "normalized": "receipt generator ebay",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator edit",
+      "lookup_order": 314,
+      "normalized": "receipt generator edit",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator email",
+      "lookup_order": 315,
+      "normalized": "receipt generator email",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator essentials",
+      "lookup_order": 316,
+      "normalized": "receipt generator essentials",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator europe",
+      "lookup_order": 317,
+      "normalized": "receipt generator europe",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator excel",
+      "lookup_order": 318,
+      "normalized": "receipt generator excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator expensefast",
+      "lookup_order": 319,
+      "normalized": "receipt generator expensefast",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator expenses",
+      "lookup_order": 320,
+      "normalized": "receipt generator expenses",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator in naira",
+      "lookup_order": 321,
+      "normalized": "receipt generator in naira",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator lasu",
+      "lookup_order": 322,
+      "normalized": "receipt generator lasu",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator machine",
+      "lookup_order": 323,
+      "normalized": "receipt generator machine",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator online",
+      "lookup_order": 324,
+      "normalized": "receipt generator online",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "receipt generator uk",
+      "lookup_order": 325,
+      "normalized": "receipt generator uk",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "receipt generator（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "reminder payment due letter",
+      "lookup_order": 326,
+      "normalized": "reminder payment due letter",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "running estimate template army",
+      "lookup_order": 327,
+      "normalized": "running estimate template army",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "estimate template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "upcoming payment reminder email template",
+      "lookup_order": 328,
+      "normalized": "upcoming payment reminder email template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "payment reminder template（含 a-e 展开）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "what is a billing statement",
+      "lookup_order": 329,
+      "normalized": "what is a billing statement",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "billing statement generator（含 a-e 展开）"
+        }
+      ]
+    }
+  ],
+  "candidates_digest": "sha256:1e2c6f0bf259846021a28de127f18528950f98e4dde74eec3576fd0b7025cff0",
+  "collected_at": "2026-09-17T14:46:51+08:00",
+  "counts": {
+    "corroborated": 0,
+    "keywords_supplied": 358,
+    "sources": 8,
+    "unique_candidates": 329
+  },
+  "receipt_digest": "sha256:926f8dcd03af0e966e12a044df67daec990a099d096da3d963073763303e8b0a",
+  "schema_version": "reddit-opportunity-radar.keyword-candidates/v1",
+  "sources": [
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 57,
+      "keywords_supplied": 60,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "invoice template（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 45,
+      "keywords_supplied": 49,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "receipt generator（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 57,
+      "keywords_supplied": 60,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "quote generator（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 59,
+      "keywords_supplied": 60,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "estimate template（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 8,
+      "keywords_supplied": 11,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "billing statement generator（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 59,
+      "keywords_supplied": 60,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "proforma invoice（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 10,
+      "keywords_supplied": 10,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "credit note generator（含 a-e 展开）"
+    },
+    {
+      "collected_at": "2026-09-17T14:46:51+08:00",
+      "keywords_new": 34,
+      "keywords_supplied": 48,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "payment reminder template（含 a-e 展开）"
+    }
+  ],
+  "stage": "keyword_source"
+}

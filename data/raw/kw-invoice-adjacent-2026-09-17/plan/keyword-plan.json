@@ -1,0 +1,52 @@
+{
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "country": "US",
+  "counts": {
+    "bare_seeds": 1,
+    "domain_scoped": 0,
+    "seeds": 1
+  },
+  "device": "desktop",
+  "generated_at": "2026-09-17T14:51:48+08:00",
+  "locale": "en-US",
+  "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
+  "rules": {
+    "cpc_currency": "USD",
+    "exclude_patterns": [
+      "near me"
+    ],
+    "excluded_intents": [
+      "navigational"
+    ],
+    "max_kd": 29.0,
+    "min_cpc": 0.1,
+    "min_search_volume": 600,
+    "rank_by": "kdroi",
+    "rank_formula": "volume * cpc / kd",
+    "rules_rationale": "新域名，无既有权重，按 KD<29 取值（docs/keyword-selection-standard.md）",
+    "rules_source": "docs/keyword-selection-standard.md",
+    "shortlist_size": 20
+  },
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.keyword-plan/v1",
+  "seed_specs": [
+    {
+      "country": "US",
+      "currency": "USD",
+      "device": "desktop",
+      "domain_filter": null,
+      "expected_columns": [
+        "Keyword",
+        "Volume",
+        "Keyword Difficulty",
+        "CPC"
+      ],
+      "locale": "en-US",
+      "report": "keyword_variations",
+      "seed_id": "seed_6fb9620bea2aa30ef23b6708b88447210d67043824c63c1d7fe2ab1f1cea4233",
+      "seed_term": "invoice adjacent"
+    }
+  ],
+  "stage": "keyword_plan",
+  "state": "planned"
+}

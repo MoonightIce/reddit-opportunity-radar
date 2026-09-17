@@ -1,0 +1,53 @@
+{
+  "adapter_versions": {
+    "keyword_levers": "reddit-opportunity-radar.keyword-levers/v1"
+  },
+  "artifacts": {
+    "keyword-levers.json": {
+      "mime": "application/json",
+      "path": "keyword-levers.json",
+      "sha256": "sha256:965b086e2db0c1bac81304b31b27c9dc4d22c1fa762ab71336008ac318567724",
+      "size": 17633
+    }
+  },
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "counts": {
+    "by_lever": {
+      "add_qualifier": 4,
+      "alternate_market": 7
+    },
+    "rejected": 15,
+    "with_lever": 7,
+    "without_lever": 8
+  },
+  "current_market": "US",
+  "family_digest": "sha256:bf2dc041104b672989f785ac6ceadee4d646dd17b53d71a354741d3ee47a619f",
+  "files": [
+    "keyword-levers.json",
+    "manifest.json"
+  ],
+  "finished_at": "2026-09-17T14:52:33+08:00",
+  "generated_at": "2026-09-17T14:52:33+08:00",
+  "levers_digest": "sha256:db26ede115550882fdabedfdd278f7b7b67993f96b9aa3ec046f61999f4780db",
+  "limitations": [
+    "offline proposal only; no metric was fetched, estimated or extrapolated",
+    "a lever names what to re-check, never what the result will be",
+    "retries belong in a new batch; this batch's rules stay frozen"
+  ],
+  "manifest_digest": "sha256:cca8c08c402c1dd118c1ebdb6c89f7572da194a80d7e529644d3f8a89c7dcfe1",
+  "output_artifacts": {
+    "keyword-levers.json": {
+      "mime": "application/json",
+      "path": "keyword-levers.json",
+      "sha256": "sha256:965b086e2db0c1bac81304b31b27c9dc4d22c1fa762ab71336008ac318567724",
+      "size": 17633
+    }
+  },
+  "ranking_digest": "sha256:b5c76e88ceeca01b8fe6c2d555ef3cee23774e117d32eeb9117820d9cdd41938",
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.keyword-levers-manifest/v1",
+  "stage": "keyword_levers",
+  "started_at": "2026-09-17T14:52:33+08:00",
+  "state": "proposed",
+  "waiting_for": "lever_retry_batch"
+}

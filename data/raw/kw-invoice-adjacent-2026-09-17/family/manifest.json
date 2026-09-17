@@ -1,0 +1,50 @@
+{
+  "adapter_versions": {
+    "keyword_family": "reddit-opportunity-radar.keyword-family/v1"
+  },
+  "artifacts": {
+    "keyword-families.json": {
+      "mime": "application/json",
+      "path": "keyword-families.json",
+      "sha256": "sha256:5e53fa90f9bf2484efbe06b4e5ac2ebd51a07ffc5268e571e7d240214d6cf656",
+      "size": 369245
+    }
+  },
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "candidates_digest": "sha256:1e2c6f0bf259846021a28de127f18528950f98e4dde74eec3576fd0b7025cff0",
+  "counts": {
+    "entry_points": 266,
+    "families": 63,
+    "isolated": 43,
+    "keywords": 329,
+    "metrics_attached": 1,
+    "roots_with_children": 20
+  },
+  "family_digest": "sha256:bf2dc041104b672989f785ac6ceadee4d646dd17b53d71a354741d3ee47a619f",
+  "files": [
+    "keyword-families.json",
+    "manifest.json"
+  ],
+  "finished_at": "2026-09-17T14:52:33+08:00",
+  "generated_at": "2026-09-17T14:52:33+08:00",
+  "kinship_basis": "token_containment",
+  "limitations": [
+    "offline derivation only; no network request was made",
+    "kinship is token containment, not meaning",
+    "no score is computed; selection remains a human judgement"
+  ],
+  "manifest_digest": "sha256:2547b3d8bf4c755d3a994c6e5c653a33229b421b2011b1f4302988032f2a42b8",
+  "output_artifacts": {
+    "keyword-families.json": {
+      "mime": "application/json",
+      "path": "keyword-families.json",
+      "sha256": "sha256:5e53fa90f9bf2484efbe06b4e5ac2ebd51a07ffc5268e571e7d240214d6cf656",
+      "size": 369245
+    }
+  },
+  "schema_version": "reddit-opportunity-radar.keyword-family-manifest/v1",
+  "stage": "keyword_family",
+  "started_at": "2026-09-17T14:52:33+08:00",
+  "state": "built",
+  "waiting_for": null
+}

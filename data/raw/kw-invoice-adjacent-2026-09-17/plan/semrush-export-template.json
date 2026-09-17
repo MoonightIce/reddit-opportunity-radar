@@ -1,0 +1,30 @@
+{
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "instructions": [
+    "对每条 lookup 在 Semrush 中打开对应报表，确认 database/device 与本表一致。",
+    "筛选：Volume >= 600，KD <= 29.0，CPC >= 0.1 USD。",
+    "意图保留 ['commercial', 'informational', 'transactional']，排除 ['navigational']。",
+    "排除包含以下模式的词：['near me']。",
+    "导出 CSV 后交给 `keyword import`（S2）计算 kdroi 并排序。",
+    "本阶段不得填写任何指标数值；阈值已冻结，导出后不可回头调整。"
+  ],
+  "lookups": [
+    {
+      "database": "US",
+      "device": "desktop",
+      "export_as": "seed_6fb9620bea2aa30ef23b6708b88447210d67043824c63c1d7fe2ab1f1cea4233.csv",
+      "report": "keyword_variations",
+      "seed_id": "seed_6fb9620bea2aa30ef23b6708b88447210d67043824c63c1d7fe2ab1f1cea4233",
+      "semrush_query": "invoice adjacent"
+    }
+  ],
+  "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
+  "required_columns": [
+    "Keyword",
+    "Volume",
+    "Keyword Difficulty",
+    "CPC"
+  ],
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.semrush-export-template/v1"
+}

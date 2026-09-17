@@ -1,0 +1,22 @@
+{
+  "batch_id": "kw-invoice-adjacent-2026-09-17",
+  "keywords": [
+    {
+      "cpc": 5.93,
+      "cpc_currency": "USD",
+      "intents": [
+        "informational"
+      ],
+      "kdroi": 618.7826086956521,
+      "keyword": "estimate template",
+      "keyword_difficulty": 23.0,
+      "rank": 1,
+      "seed_id": "seed_6fb9620bea2aa30ef23b6708b88447210d67043824c63c1d7fe2ab1f1cea4233",
+      "volume": 2400.0
+    }
+  ],
+  "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
+  "ranking_digest": "sha256:b5c76e88ceeca01b8fe6c2d555ef3cee23774e117d32eeb9117820d9cdd41938",
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.keyword-ranking/v1"
+}
