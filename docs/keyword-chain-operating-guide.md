@@ -1,0 +1,123 @@
+# 找词链路操作指南（逐词节奏）
+
+链路六个阶段，全部离线：CLI 不联网、不取指标、不判断关键词含义。
+指标与人工判断通过 receipt 进入，每阶段原子发布到新目录并停在明确的 `waiting_for`。
+
+## 数据源决定（2026-09-17）
+
+**采用逐词节奏，不开付费订阅。**
+
+搜索量与 KD 在所有平台都锁在账号之后，实测：WordStream 地域封锁（403）、
+keywordtool.io 免费档不含量与 CPC、Google Trends 只有相对热度、
+ahrefs 免费查询只给 KD 且提交时注入验证码。**批量 KD 基本只有付费版有。**
+
+Semrush 免费档的 Keyword Overview 逐词查询可用（量、KD、CPC、意图齐全），
+Keyword Magic 的批量列表不可用（仅前 10 行、表头不可排序、无导出）。
+
+因此：一次处理十几个词，不追求几百行批量。慢，但零新增依赖、零成本。
+
+## 阶段与命令
+
+### S0 `keyword source` — 词从哪来
+
+```bash
+python3.11 -m src.reddit_radar.cli keyword source \
+  --receipt <source-receipt.json> --output-dir <batch>/source
+```
+
+四类词源：`competitor_organic` / `autocomplete` / `people_also_ask` / `manual`。
+去重时区分「印证」与「重复」：跨源出现提升 `lookup_order`，同源重复只计一次。
+
+免费词源：Google 自动补全公开接口
+`https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=us&q=<词>`
+（注意：按 IP 判定地域，本机解析到新加坡，`gl=us` 不覆盖，结果会混入本地词）。
+
+产出 `lookup-worklist.json`，按 `lookup_order` 排好的逐词查询队列。
+
+### S1 `keyword plan` — 先冻结阈值
+
+```bash
+python3.11 -m src.reddit_radar.cli keyword plan \
+  --batch-id <id> --output-dir <batch>/plan \
+  --seed "<种子词>" [--domain <领域>] [--all-seeds] \
+  --rules-rationale "<为什么用这套阈值>"
+```
+
+默认 `max_kd=29 / min_cpc=0.1 / min_search_volume=600`，意图只排除导航。
+`--rules-rationale` 是必填：阈值必须带理由，不能成为下一个查不出出处的魔数。
+
+### 中间步骤：逐词查指标（人工）
+
+按 `lookup-worklist.json` 的顺序，逐词打开
+`https://www.semrush.com/analytics/keywordoverview/?q=<词>&db=us`，
+抄 Volume / Keyword Difficulty / CPC / 意图，整理成 CSV：
+
+```csv
+Keyword,Intent,Volume,Keyword Difficulty,CPC
+```
+
+文件名必须是 `<seed_id>.csv`（seed_id 见 `plan/semrush-export-template.json`）。
+
+**查不到的指标留空或填 n/a，不要填 0。** 留空会被记为 `unavailable` 并判不通过；
+填 0 会让它通过 `max_kd<=29` 制造假通过。
+
+### S2 `keyword import` — 按冻结阈值筛选并排序
+
+```bash
+python3.11 -m src.reddit_radar.cli keyword import \
+  --run-dir <batch>/plan --export <batch>/exports --output-dir <batch>/rank
+```
+
+产出 `ranked-keywords.json`（按 kdroi 降序）、`shortlist.json`、
+`rejected-keywords.json`（每条带拒绝原因与观测值）。
+
+`kdroi = volume × cpc / kd`。任一指标缺失或 KD=0 时为 `None`，排序沉底。
+
+### S2b `keyword family` — 词族结构（可选）
+
+```bash
+python3.11 -m src.reddit_radar.cli keyword family \
+  --candidates <batch>/source [--ranking <batch>/rank] --output-dir <batch>/family
+```
+
+亲缘只由 token 包含决定，不推断语义。`is_isolated=true` 的词赢了也没地方去。
+不计算任何分数。
+
+### S2c `keyword levers` — 被拒词的重试方向（可选）
+
+```bash
+python3.11 -m src.reddit_radar.cli keyword levers \
+  --ranking <batch>/rank [--family <batch>/family] --market US --output-dir <batch>/levers
+```
+
+KD 被拒 → 换市场 + 加限定词；量被拒 → 仅换市场；
+CPC 被拒或指标缺失 → 无杠杆。只提出该重查什么，不预测结果。
+**重查结果开新批次，不回填已冻结的本批。**
+
+### S3 `keyword verify` — 五项人工否决
+
+```bash
+# 先出模板
+python3.11 -m src.reddit_radar.cli keyword verify \
+  --run-dir <batch>/rank --template <batch>/verify-template.json
+# 填完后导入
+python3.11 -m src.reddit_radar.cli keyword verify \
+  --run-dir <batch>/rank --receipt <填好的>.json --output-dir <batch>/verify
+```
+
+五项：季节性、谷歌直达、权威站压制、更常见说法 KD、变现门槛。任一否决即否决该词。
+receipt 必须精确覆盖 shortlist，每项必填 evidence（空白会被拒绝）。
+reviewer 如实署名，agent 观测就写 `actor_type=agent`。
+
+## 已知限制
+
+1. **批量不可行**，见上方数据源决定。一次十几个词。
+2. **自动补全发现的词大多测不了**。2026-09-17 实测：16 个长尾候选中 14 个
+   Semrush 完全无数据——低于其收录门槛。往长尾走得到的不是低 KD，是没有数据。
+3. **自动补全有地理偏移**，接口按 IP 判定，`gl=us` 不生效。
+
+## 参考批次
+
+- `data/raw/kw-calculator-2026-09-16` — 头部词全灭（10 词，KD 49–100）
+- `data/raw/kw-invoice-generator-2026-09-17` — 首条零成本完整链路；发票方向
+  CPC $4.41–10.75，明显高于 EV 方向的 $0.75–1.16
