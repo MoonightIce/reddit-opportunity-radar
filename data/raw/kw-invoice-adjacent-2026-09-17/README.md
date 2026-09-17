@@ -48,7 +48,32 @@ payment reminder），同样的商业价值，竞争度差异巨大。
 - 指标经由已登录 Chrome 读取页面 DOM 抽取，非 CSV 导出；16 词中 10 个 KD 不可用
   （低于 Semrush 收录门槛），如实记为 unavailable 而非填 0。
 
-## S3 结果：数值全过，被季节性否决
+## ⚠️ 2026-09-17 后续：本批的季节性否决现标为**存疑**
+
+下一批（`kw-biz-docs`）观测到 `purchase order template`、`proposal template`、
+`work order template` 三个**彼此无关**的词，与本批 `estimate template` 一样在
+**2026-07-12 同一周**下跌 44–56%：
+
+| 关键词 | 7/5 前均值 | 7/12 后均值 | 跌幅 |
+| --- | ---: | ---: | ---: |
+| estimate template | 77.7 | 35.5 | -54% |
+| purchase order template | 11.5 | 6.2 | -46% |
+| proposal template | 75.8 | 42.7 | -44% |
+| work order template | 13.6 | 6.0 | -56% |
+| timesheet template | 13.3 | 13.8 | **-4%（未跌）** |
+
+四个不相关的词同周同幅下跌，更像 Google Trends 的口径变化而非四次独立的需求塌陷。
+**若属数据假象，本批对 `estimate template` 的 seasonality 否决就不成立。**
+
+但 `timesheet template` 未跌，说明也不是干净的全局假象——现有证据无法区分。
+
+**对照实验未能完成**：Trends 在连续请求后持续渲染失败（限流），
+无法取得无关领域对照词的曲线。
+
+因此：**否决既不撤销也不确认，标记为存疑**，待对照实验补齐后再定。
+此发现已促成 S0b 加入强制对照词机制（commit ca05559）。
+
+## S3 结果（原记录）：数值全过，被季节性否决
 
 **`estimate template` 最终 vetoed。** 这是 S3 存在的全部理由。
 
