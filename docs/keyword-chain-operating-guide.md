@@ -1,6 +1,6 @@
 # 找词链路操作指南（逐词节奏）
 
-链路六个阶段，全部离线：CLI 不联网、不取指标、不判断关键词含义。
+链路七个阶段，全部离线：CLI 不联网、不取指标、不判断关键词含义。
 指标与人工判断通过 receipt 进入，每阶段原子发布到新目录并停在明确的 `waiting_for`。
 
 ## 数据源决定（2026-09-17）
@@ -33,6 +33,25 @@ python3.11 -m src.reddit_radar.cli keyword source \
 （注意：按 IP 判定地域，本机解析到新加坡，`gl=us` 不覆盖，结果会混入本地词）。
 
 产出 `lookup-worklist.json`，按 `lookup_order` 排好的逐词查询队列。
+
+### S0b `keyword screen` — 先用免费的 Trends 筛掉死词
+
+```bash
+python3.11 -m src.reddit_radar.cli keyword screen \
+  --candidates <batch>/source --receipt <trend-receipt.json> --output-dir <batch>/screen
+```
+
+**为什么在查指标之前做**：Trends 免费不限量，Semrush 逐词查才是瓶颈。
+2026-09-17 的 `estimate template` 花掉一次指标查询、过了 S2、进了 shortlist，
+最后被一条 30 秒就能免费查出的趋势塌陷否掉。先查免费的，那次查询本可以不发生。
+
+四种判定：`stable` / `declining` / `seasonal` 保留或丢弃，`insufficient_data` **保留**。
+
+**注意方向与 S3 相反。** S3 的 `unverified` 是「不给通过」——最终关卡默认拒绝；
+预筛的「读不出曲线」是「保留」——证据不足不构成丢弃理由。
+预筛只为省查询，绝不能成为好词消失的原因。未观测的候选原样保留。
+
+丢弃必须附实际读到的曲线证据。本阶段不是判定，S3 仍会做最终季节性判断。
 
 ### S1 `keyword plan` — 先冻结阈值
 

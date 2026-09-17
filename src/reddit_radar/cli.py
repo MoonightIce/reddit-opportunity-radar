@@ -30,6 +30,7 @@ from .market_gate_rules import (
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .keyword_import import KeywordImportError, import_semrush_exports
+from .trend_screen import TrendScreenError, screen_candidates, write_screen
 from .keyword_levers import KeywordLeverError, propose_levers, write_levers
 from .keyword_family import (
     KeywordFamilyError,
@@ -532,6 +533,27 @@ def keyword_levers(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def keyword_screen(args: argparse.Namespace) -> int:
+    try:
+        path = Path(args.candidates) / "keyword-candidates.json"
+        if not path.is_file():
+            raise TrendScreenError(f"candidates dir has no keyword-candidates.json: {args.candidates}")
+        candidates = json.loads(path.read_text("utf-8"))
+        screen = screen_candidates(candidates, Path(args.receipt))
+        manifest = write_screen(screen, Path(args.output_dir))
+    except TrendScreenError as exc:
+        print(f"keyword screen failed: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        f"Published trend screen {manifest['batch_id']} to {args.output_dir} "
+        f"({counts['observed']} observed, {counts['dropped']} dropped, "
+        f"{counts['kept']} kept incl. {counts['unobserved_kept']} unobserved)"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -866,6 +888,10 @@ def main() -> int:
     keyword_source_parser.add_argument("--receipt", required=True)
     keyword_source_parser.add_argument("--output-dir", required=True)
     keyword_family_parser = keyword_subparsers.add_parser("family")
+    keyword_screen_parser = keyword_subparsers.add_parser("screen")
+    keyword_screen_parser.add_argument("--candidates", required=True)
+    keyword_screen_parser.add_argument("--receipt", required=True)
+    keyword_screen_parser.add_argument("--output-dir", required=True)
     keyword_family_parser.add_argument("--candidates", required=True)
     keyword_family_parser.add_argument("--ranking", default=None)
     keyword_family_parser.add_argument("--output-dir", required=True)
@@ -971,6 +997,8 @@ def main() -> int:
             return keyword_verify(args)
         if args.keyword_command == "source":
             return keyword_source(args)
+        if args.keyword_command == "screen":
+            return keyword_screen(args)
         if args.keyword_command == "family":
             return keyword_family(args)
         if args.keyword_command == "levers":
