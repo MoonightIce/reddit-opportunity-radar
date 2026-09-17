@@ -30,6 +30,7 @@ from .market_gate_rules import (
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .keyword_import import KeywordImportError, import_semrush_exports
+from .keyword_levers import KeywordLeverError, propose_levers, write_levers
 from .keyword_family import (
     KeywordFamilyError,
     build_family_tree,
@@ -510,6 +511,27 @@ def keyword_family(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def keyword_levers(args: argparse.Namespace) -> int:
+    try:
+        levers = propose_levers(
+            Path(args.ranking),
+            family_dir=Path(args.family) if args.family else None,
+            current_market=args.market,
+        )
+        manifest = write_levers(levers, Path(args.output_dir))
+    except KeywordLeverError as exc:
+        print(f"keyword levers failed: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        f"Published lever proposals {manifest['batch_id']} to {args.output_dir} "
+        f"({counts['rejected']} rejected, {counts['with_lever']} with a lever, "
+        f"{counts['without_lever']} without)"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -847,6 +869,11 @@ def main() -> int:
     keyword_family_parser.add_argument("--candidates", required=True)
     keyword_family_parser.add_argument("--ranking", default=None)
     keyword_family_parser.add_argument("--output-dir", required=True)
+    keyword_levers_parser = keyword_subparsers.add_parser("levers")
+    keyword_levers_parser.add_argument("--ranking", required=True)
+    keyword_levers_parser.add_argument("--family", default=None)
+    keyword_levers_parser.add_argument("--market", default="US")
+    keyword_levers_parser.add_argument("--output-dir", required=True)
 
 
     reddit_parser = subparsers.add_parser("reddit-api-search")
@@ -946,6 +973,8 @@ def main() -> int:
             return keyword_source(args)
         if args.keyword_command == "family":
             return keyword_family(args)
+        if args.keyword_command == "levers":
+            return keyword_levers(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)

@@ -175,6 +175,7 @@ def import_semrush_exports(
 
     survivors: list[dict[str, Any]] = []
     rejected: dict[str, int] = {}
+    rejected_rows: list[dict[str, Any]] = []
     seen: set[str] = set()
     sources: list[dict[str, Any]] = []
     total_rows = 0
@@ -226,6 +227,19 @@ def import_semrush_exports(
             if reasons:
                 for reason in reasons:
                     rejected[reason] = rejected.get(reason, 0) + 1
+                # Keep the row, not just the tally: a lever can only be proposed
+                # for a keyword you can still name, and its metrics say which
+                # lever is even applicable.
+                rejected_rows.append({
+                    "keyword": keyword,
+                    "seed_id": seed_id,
+                    "volume": volume.value,
+                    "keyword_difficulty": kd.value,
+                    "cpc": cpc.value,
+                    "cpc_currency": rules["cpc_currency"],
+                    "intents": intents,
+                    "reasons": reasons,
+                })
                 continue
 
             survivors.append({
@@ -271,6 +285,7 @@ def import_semrush_exports(
             "uncomputable_kdroi": sum(1 for row in ranked if row["kdroi"] is None),
         },
         "rejected_by_reason": dict(sorted(rejected.items())),
+        "rejected_keywords": sorted(rejected_rows, key=lambda row: row["keyword"]),
         "ranked_keywords": ranked,
     }
     ranking["ranking_digest"] = _digest(
@@ -290,6 +305,15 @@ def _publish(
         artifacts: dict[str, Any] = {}
         payloads = (
             ("ranked-keywords.json", dict(ranking)),
+            ("rejected-keywords.json", {
+                "schema_version": SCHEMA_VERSION,
+                "batch_id": ranking["batch_id"],
+                "plan_digest": ranking["plan_digest"],
+                "rules_digest": ranking["rules_digest"],
+                "ranking_digest": ranking["ranking_digest"],
+                "rejected_by_reason": dict(ranking["rejected_by_reason"]),
+                "keywords": list(ranking["rejected_keywords"]),
+            }),
             ("shortlist.json", {
                 "schema_version": SCHEMA_VERSION,
                 "batch_id": ranking["batch_id"],
