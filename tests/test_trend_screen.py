@@ -32,7 +32,9 @@ def _candidates(words, batch="t-01"):
 def _receipt(tmp: Path, items, batch="t-01", **over) -> Path:
     payload = {"schema_version": RECEIPT_SCHEMA_VERSION, "batch_id": batch,
                "provider": "google-trends", "geo": "US", "window": "today 12-m",
-               "author": AGENT, "items": items}
+               "author": AGENT,
+               "controls": over.pop("controls", [_item("coffee maker", "stable", "对照：全年平稳")]),
+               "items": items}
     payload.update(over)
     path = tmp / "trend.json"
     path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
@@ -180,3 +182,60 @@ class CliTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ControlTest(unittest.TestCase):
+    """2026-09-17: five unrelated template terms fell together in one week."""
+
+    def test_a_control_is_required(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(TrendScreenError) as ctx:
+                screen_candidates(_candidates(["a b"]),
+                                  _receipt(Path(tmp), [_item("a b", "stable")], controls=[]))
+            self.assertIn("control", str(ctx.exception))
+
+    def test_control_must_be_outside_the_candidate_pool(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(TrendScreenError) as ctx:
+                screen_candidates(
+                    _candidates(["a b"]),
+                    _receipt(Path(tmp), [_item("a b", "stable")],
+                             controls=[_item("a b", "stable")]))
+            self.assertIn("external", str(ctx.exception))
+
+    def test_a_falling_control_suspends_all_dropping(self) -> None:
+        """If the yardstick moved, a 'decline' may be the data source."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = screen_candidates(
+                _candidates(["a b", "c d"]),
+                _receipt(Path(tmp),
+                         [_item("a b", "declining", "7/12 后腰斩"),
+                          _item("c d", "stable", "平稳")],
+                         controls=[_item("coffee maker", "declining", "对照词同周也跌")]))
+            self.assertFalse(out["controls_held"])
+            self.assertEqual(out["counts"]["dropped"], 0)
+            self.assertEqual(out["counts"]["withheld_by_control"], 1)
+            self.assertEqual(sorted(out["kept_keywords"]), ["a b", "c d"])
+            # the reading is retained, just not acted on
+            self.assertEqual(out["withheld_drops"][0]["keyword"], "a b")
+            self.assertIn("7/12", out["withheld_drops"][0]["evidence"])
+
+    def test_an_unreadable_control_also_suspends_dropping(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = screen_candidates(
+                _candidates(["a b"]),
+                _receipt(Path(tmp), [_item("a b", "declining", "看似下滑")],
+                         controls=[_item("coffee maker", "insufficient_data", "对照曲线读不出")]))
+            self.assertFalse(out["controls_held"])
+            self.assertEqual(out["counts"]["dropped"], 0)
+
+    def test_holding_controls_allow_dropping(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out = screen_candidates(
+                _candidates(["a b"]),
+                _receipt(Path(tmp), [_item("a b", "declining", "持续下滑")],
+                         controls=[_item("coffee maker", "stable", "平稳"),
+                                   _item("pizza", "stable", "平稳")]))
+            self.assertTrue(out["controls_held"])
+            self.assertEqual(out["counts"]["dropped"], 1)
+            self.assertEqual(out["counts"]["withheld_by_control"], 0)

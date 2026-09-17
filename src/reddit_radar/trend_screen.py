@@ -8,6 +8,13 @@ bottleneck. Checking the free thing first would have saved that entirely.
 This screen is economic, not authoritative. S3 still renders the binding
 seasonality verdict later, with whatever context it has by then.
 
+**A screen without a control cannot be trusted.** On 2026-09-17 five unrelated
+template keywords all fell 44-56% starting the same week, 2026-07-12. Read one
+curve at a time each looked like a demand collapse; read together the
+simultaneity says the data source moved, not the demand. So every screen must
+observe control keywords whose interest is expected to hold, and if a control
+falls too, the screen drops nothing and says why.
+
 **The caution runs the opposite way from S3.** There, a check that cannot be
 established withholds clearance — the final gate defaults to deny. Here, a
 curve that cannot be read *keeps* the keyword, because dropping on absent
@@ -47,6 +54,10 @@ VERDICTS: dict[str, tuple[bool, str]] = {
 DROPPING_VERDICTS = tuple(v for v, (keep, _) in VERDICTS.items() if not keep)
 
 
+#: A control that does not hold invalidates the batch's trend reading.
+CONTROL_HOLDS = ("stable",)
+
+
 class TrendScreenError(ValueError):
     """Raised when a trend observation cannot justify what it decides."""
 
@@ -84,7 +95,8 @@ def screen_candidates(
 
     receipt_bytes = Path(receipt_path).read_bytes()
     receipt = json.loads(receipt_bytes.decode("utf-8"))
-    expected = {"schema_version", "batch_id", "provider", "geo", "window", "author", "items"}
+    expected = {"schema_version", "batch_id", "provider", "geo", "window", "author",
+                "controls", "items"}
     if not isinstance(receipt, Mapping) or set(receipt) != expected:
         raise TrendScreenError(f"receipt keys must be exactly {sorted(expected)}")
     if receipt["schema_version"] != RECEIPT_SCHEMA_VERSION:
@@ -92,6 +104,30 @@ def screen_candidates(
     if receipt["batch_id"] != candidates["batch_id"]:
         raise TrendScreenError("receipt batch_id does not match the candidate set")
     author = _actor(receipt["author"], "receipt.author")
+
+    raw_controls = receipt["controls"]
+    if not isinstance(raw_controls, Sequence) or isinstance(raw_controls, str) or not raw_controls:
+        raise TrendScreenError(
+            "receipt.controls must name at least one control keyword; a screen without "
+            "a control cannot tell a real decline from a moved data source"
+        )
+    controls: list[dict[str, Any]] = []
+    for index, entry in enumerate(raw_controls, start=1):
+        label = f"receipt.controls[{index}]"
+        if not isinstance(entry, Mapping) or set(entry) != {"keyword", "verdict", "evidence"}:
+            raise TrendScreenError(f"{label} must be {{keyword, verdict, evidence}}")
+        keyword = _text(entry["keyword"], f"{label}.keyword", limit=120)
+        if keyword in pool:
+            raise TrendScreenError(
+                f"{label}.keyword {keyword!r} is in the candidate set; a control must be external"
+            )
+        verdict = _text(entry["verdict"], f"{label}.verdict", limit=40)
+        if verdict not in VERDICTS:
+            raise TrendScreenError(f"{label}.verdict must be one of {sorted(VERDICTS)}")
+        controls.append({"keyword": keyword, "verdict": verdict,
+                         "evidence": _text(entry["evidence"], f"{label}.evidence"),
+                         "held": verdict in CONTROL_HOLDS})
+    controls_held = all(c["held"] for c in controls)
 
     items = receipt["items"]
     if not isinstance(items, Sequence) or isinstance(items, str) or not items:
@@ -121,7 +157,7 @@ def screen_candidates(
             "reason": VERDICTS[verdict][1],
         }
 
-    kept, dropped, unobserved = [], [], []
+    kept, dropped, unobserved, withheld = [], [], [], []
     for row in candidates["candidates"]:
         keyword = row["keyword"]
         seen = observations.get(keyword)
@@ -129,6 +165,11 @@ def screen_candidates(
             unobserved.append(keyword)     # never screened, never dropped
             kept.append(keyword)
         elif seen["kept"]:
+            kept.append(keyword)
+        elif not controls_held:
+            # The control moved too, so this "decline" may be the data source.
+            # Record the reading, keep the keyword.
+            withheld.append(seen)
             kept.append(keyword)
         else:
             dropped.append(seen)
@@ -151,22 +192,27 @@ def screen_candidates(
         "window": _text(receipt["window"], "receipt.window", limit=40),
         "author": author,
         "screened_at": timestamp,
+        "controls": controls,
+        "controls_held": controls_held,
         "counts": {
             "candidates": len(pool),
             "observed": len(observations),
             "kept": len(kept),
             "dropped": len(dropped),
+            "withheld_by_control": len(withheld),
             "unobserved_kept": len(unobserved),
         },
         "dropped_by_verdict": dict(sorted(drop_counts.items())),
         "kept_keywords": kept,
         "dropped_keywords": dropped,
+        "withheld_drops": withheld,
         "observations": [observations[k] for k in sorted(observations)],
         "notes": [
             "本阶段是省查询的预筛，不是判定；最终季节性判定仍由 S3 作出。",
             "读不出曲线一律保留——证据不足不构成丢弃理由，方向与 S3 的 unverified 相反。",
             "未观测的候选原样保留，不因未被筛到而消失。",
             "每个被丢弃的词都附实际读到的曲线证据。",
+            "对照词未保持稳定时，整批趋势读数不可信，本阶段不丢弃任何词。",
         ],
     }
     result["screen_digest"] = _digest({k: v for k, v in result.items() if k != "screen_digest"})
@@ -219,6 +265,7 @@ def write_screen(screen: Mapping[str, Any], output_dir: Path) -> dict[str, Any]:
             "geo": screen["geo"],
             "window": screen["window"],
             "counts": dict(screen["counts"]),
+            "controls_held": screen["controls_held"],
             "dropped_by_verdict": dict(screen["dropped_by_verdict"]),
             "adapter_versions": {"trend_screen": SCHEMA_VERSION},
             "output_artifacts": artifacts,
@@ -228,6 +275,7 @@ def write_screen(screen: Mapping[str, Any], output_dir: Path) -> dict[str, Any]:
                 "offline screening only; the reviewer reads the curve",
                 "an unreadable curve keeps the keyword; only observed decline drops it",
                 "screening saves lookups and does not replace S3's seasonality verdict",
+                "a control that does not hold suspends all dropping for the batch",
             ],
         }
         manifest["manifest_digest"] = _digest(manifest)
