@@ -45,7 +45,20 @@ python3.11 -m src.reddit_radar.cli keyword screen \
 2026-09-17 的 `estimate template` 花掉一次指标查询、过了 S2、进了 shortlist，
 最后被一条 30 秒就能免费查出的趋势塌陷否掉。先查免费的，那次查询本可以不发生。
 
-四种判定：`stable` / `declining` / `seasonal` 保留或丢弃，`insufficient_data` **保留**。
+四种判定：`stable` 保留，`declining` / `seasonal` 丢弃，`insufficient_data` **保留**。
+
+#### 对照词是必填的，而且必须在候选池之外
+
+receipt 里必须给至少一个对照词——与本批领域无关、预期热度平稳的词（如 `coffee maker`）。
+
+**任一对照词也下跌或读不出 → 整批不丢弃任何词**，读数保留在 `withheld_drops` 里不丢失。
+
+理由是实测出来的：2026-09-17 观测到 `estimate template`、`purchase order template`、
+`proposal template`、`work order template` 四个彼此无关的词在**同一周（2026-07-12）**
+下跌 44–56%。单看一条曲线每条都像需求塌陷，放在一起才看出是数据源动了。
+没有对照，预筛会为了省一次查询而系统性误杀好词——那正好反转了它存在的意义。
+
+对照词不能取自候选池：候选不能给自己作证。（这条规则上线第一次运行就拦下了一次真实误用。）
 
 **注意方向与 S3 相反。** S3 的 `unverified` 是「不给通过」——最终关卡默认拒绝；
 预筛的「读不出曲线」是「保留」——证据不足不构成丢弃理由。
