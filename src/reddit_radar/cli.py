@@ -30,6 +30,12 @@ from .market_gate_rules import (
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .keyword_import import KeywordImportError, import_semrush_exports
+from .keyword_family import (
+    KeywordFamilyError,
+    build_family_tree,
+    load_metrics,
+    write_family_tree,
+)
 from .keyword_source import (
     KeywordSourceError,
     collect_candidates,
@@ -482,6 +488,28 @@ def keyword_source(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def keyword_family(args: argparse.Namespace) -> int:
+    try:
+        path = Path(args.candidates) / "keyword-candidates.json"
+        if not path.is_file():
+            raise KeywordFamilyError(f"candidates dir has no keyword-candidates.json: {args.candidates}")
+        candidates = json.loads(path.read_text("utf-8"))
+        metrics = load_metrics(Path(args.ranking)) if args.ranking else None
+        tree = build_family_tree(candidates, metrics=metrics)
+        manifest = write_family_tree(tree, Path(args.output_dir))
+    except KeywordFamilyError as exc:
+        print(f"keyword family failed: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        f"Published keyword families {manifest['batch_id']} to {args.output_dir} "
+        f"({counts['keywords']} keywords in {counts['families']} families, "
+        f"{counts['entry_points']} entry points, {counts['isolated']} isolated)"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -815,6 +843,10 @@ def main() -> int:
     keyword_source_parser = keyword_subparsers.add_parser("source")
     keyword_source_parser.add_argument("--receipt", required=True)
     keyword_source_parser.add_argument("--output-dir", required=True)
+    keyword_family_parser = keyword_subparsers.add_parser("family")
+    keyword_family_parser.add_argument("--candidates", required=True)
+    keyword_family_parser.add_argument("--ranking", default=None)
+    keyword_family_parser.add_argument("--output-dir", required=True)
 
 
     reddit_parser = subparsers.add_parser("reddit-api-search")
@@ -912,6 +944,8 @@ def main() -> int:
             return keyword_verify(args)
         if args.keyword_command == "source":
             return keyword_source(args)
+        if args.keyword_command == "family":
+            return keyword_family(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)
