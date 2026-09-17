@@ -10,6 +10,11 @@ looking at a real SERP or Trends curve rather than by arithmetic:
 * the phrasing people actually use carrying a far higher difficulty;
 * traffic that cannot be monetised at all.
 
+A check can also fail to happen. "We looked and it disqualifies" and "we never
+established it" lead to the same outcome for the keyword — it is not cleared —
+but they are different facts with different remedies, so `unverified` is its
+own verdict and never reads as a pass.
+
 The CLI never decides any of these. It publishes a template, validates that
 a reviewer covered every shortlisted keyword with stated evidence, and then
 computes the verdict mechanically. Any veto vetoes the keyword.
@@ -39,6 +44,8 @@ MANIFEST_SCHEMA_VERSION = "reddit-opportunity-radar.serp-verification-manifest/v
 TEMPLATE_SCHEMA_VERSION = "reddit-opportunity-radar.serp-verification-template/v1"
 
 # Each check: (field, passing verdict, vetoing verdict, why it vetoes)
+UNVERIFIED = "unverified"
+
 VETOES: tuple[tuple[str, str, str, str], ...] = (
     ("seasonality", "stable", "seasonal",
      "搜索量只在一年中某个时段出现，不值得为此做站"),
@@ -142,8 +149,12 @@ def _verdict(entry: Mapping[str, Any], field: str, ok: str, bad: str, keyword: s
     if not isinstance(block, Mapping) or set(block) - {"verdict", "evidence", "detail"} or "verdict" not in block:
         raise SerpVerificationError(f"{label} must be {{verdict, evidence[, detail]}}")
     verdict = _text(block.get("verdict"), f"{label}.verdict", limit=40)
-    if verdict not in (ok, bad):
-        raise SerpVerificationError(f"{label}.verdict must be {ok!r} or {bad!r}, got {verdict!r}")
+    if verdict not in (ok, bad, UNVERIFIED):
+        raise SerpVerificationError(
+            f"{label}.verdict must be {ok!r}, {bad!r} or {UNVERIFIED!r}, got {verdict!r}"
+        )
+    # An unverified check must say why it could not be established; without that
+    # it is indistinguishable from nobody bothering.
     evidence = _text(block.get("evidence"), f"{label}.evidence")
     if field == "common_phrasing" and "detail" in block:
         detail = block["detail"]
@@ -190,6 +201,7 @@ def import_serp_verification(
     seen: list[str] = []
     results: list[dict[str, Any]] = []
     veto_counts: dict[str, int] = {}
+    unverified_counts: dict[str, int] = {}
 
     for index, entry in enumerate(items, start=1):
         if not isinstance(entry, Mapping):
@@ -207,6 +219,7 @@ def import_serp_verification(
         seen.append(keyword)
 
         vetoes: list[dict[str, str]] = []
+        unverified: list[dict[str, str]] = []
         checks: dict[str, Any] = {}
         for field, ok, bad, why in VETOES:
             verdict, evidence = _verdict(entry, field, ok, bad, keyword)
@@ -214,7 +227,17 @@ def import_serp_verification(
             if verdict == bad:
                 vetoes.append({"check": field, "reason": why})
                 veto_counts[field] = veto_counts.get(field, 0) + 1
+            elif verdict == UNVERIFIED:
+                unverified.append({"check": field, "reason": "未能核验，不得计为通过"})
+                unverified_counts[field] = unverified_counts.get(field, 0) + 1
 
+        # A veto is decisive; an unverified check only withholds clearance.
+        if vetoes:
+            verdict_label = "vetoed"
+        elif unverified:
+            verdict_label = "incomplete"
+        else:
+            verdict_label = "cleared"
         results.append({
             "keyword": keyword,
             "reviewer": _actor(entry["reviewer"], f"receipt.items[{index}].reviewer"),
@@ -224,7 +247,8 @@ def import_serp_verification(
             "device": _text(entry["device"], f"receipt.items[{index}].device", limit=16),
             "checks": checks,
             "vetoes": vetoes,
-            "verdict": "vetoed" if vetoes else "cleared",
+            "unverified": unverified,
+            "verdict": verdict_label,
         })
 
     if sorted(seen) != sorted(expected_words):
@@ -235,6 +259,7 @@ def import_serp_verification(
         )
 
     cleared = [row for row in results if row["verdict"] == "cleared"]
+    incomplete = [row for row in results if row["verdict"] == "incomplete"]
     timestamp = verified_at or _dt.datetime.now(_dt.timezone.utc).astimezone().replace(
         microsecond=0
     ).isoformat()
@@ -253,9 +278,11 @@ def import_serp_verification(
         "counts": {
             "shortlisted": len(expected_words),
             "cleared": len(cleared),
-            "vetoed": len(results) - len(cleared),
+            "vetoed": sum(1 for row in results if row["verdict"] == "vetoed"),
+            "incomplete": len(incomplete),
         },
         "vetoed_by_check": dict(sorted(veto_counts.items())),
+        "unverified_by_check": dict(sorted(unverified_counts.items())),
         "results": results,
     }
     verification["verification_digest"] = _digest(
@@ -306,6 +333,7 @@ def _publish(
             "verification_digest": verification["verification_digest"],
             "counts": dict(verification["counts"]),
             "vetoed_by_check": dict(verification["vetoed_by_check"]),
+            "unverified_by_check": dict(verification["unverified_by_check"]),
             "adapter_versions": {"serp_verification": SCHEMA_VERSION},
             "output_artifacts": artifacts,
             "artifacts": artifacts,
@@ -314,6 +342,7 @@ def _publish(
                 "offline validation only; the reviewer performs the observation",
                 "the CLI computes verdicts but judges nothing itself",
                 "any single veto vetoes the keyword",
+                "an unverified check withholds clearance and never counts as a pass",
             ],
         }
         manifest["manifest_digest"] = _digest(manifest)

@@ -30,8 +30,8 @@
         "evidence": "前10名中高权重域名4个：Canva、QuickBooks(Intuit)、Pinterest、Wave；同时 Docelf、Togal.AI、Skynova 等小站亦在首页，说明并未被权威站封死。判 clear 属 agent 判断，商业上是否打得过建议人工复核。"
       },
       "common_phrasing": {
-        "verdict": "no_escalation",
-        "evidence": "Trends 相关上升查询与 SERP「People also search for」给出的高频变体均为本词的子形式（estimate template pdf / word / excel、loan estimate template、work estimate template、pressure washing estimate template），未见同义但更常用的另一种说法。注意：未查询这些变体的 KD，本判定仅基于出现形态。",
+        "verdict": "unverified",
+        "evidence": "未核验。Trends 相关上升查询与 SERP「People also search for」给出的高频变体均为本词子形式（estimate template pdf/word/excel、loan/work/pressure washing estimate template），未见同义而更常用的另一种说法；但**未查询任何替代说法的 KD**，因此无法确认是否存在难度更高的常用表达。该词已因季节性被否，未再为其驱动浏览器取数。",
         "detail": {
           "kd": {
             "value": null,

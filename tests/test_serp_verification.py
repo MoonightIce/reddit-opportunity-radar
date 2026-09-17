@@ -226,3 +226,71 @@ class CliTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnverifiedTest(unittest.TestCase):
+    """"Could not establish" is not "passed", and not the same fact as a veto."""
+
+    def test_unverified_withholds_clearance(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            c = _Chain(Path(tmp))
+            items = c.all_items(**{"mortgage calculator": {"seasonality": "unverified"}})
+            manifest = c.run(c.receipt(items))
+            self.assertEqual(manifest["counts"]["cleared"], 1)
+            self.assertEqual(manifest["counts"]["incomplete"], 1)
+            self.assertEqual(manifest["counts"]["vetoed"], 0)
+            self.assertEqual(manifest["unverified_by_check"], {"seasonality": 1})
+
+    def test_incomplete_keyword_is_not_in_the_cleared_list(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            c = _Chain(Path(tmp))
+            items = c.all_items(**{"mortgage calculator": {"monetizable": "unverified"}})
+            c.run(c.receipt(items))
+            cleared = json.loads(
+                (Path(tmp) / "verify" / "cleared-keywords.json").read_text("utf-8"))
+            self.assertNotIn("mortgage calculator", cleared["keywords"])
+
+    def test_a_veto_outranks_an_unverified_check(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            c = _Chain(Path(tmp))
+            items = c.all_items(**{"mortgage calculator": {
+                "seasonality": "seasonal", "monetizable": "unverified"}})
+            manifest = c.run(c.receipt(items))
+            self.assertEqual(manifest["counts"]["vetoed"], 1)
+            self.assertEqual(manifest["counts"]["incomplete"], 0)
+            verification = json.loads(
+                (Path(tmp) / "verify" / "serp-verification.json").read_text("utf-8"))
+            row = next(r for r in verification["results"]
+                       if r["keyword"] == "mortgage calculator")
+            self.assertEqual(row["verdict"], "vetoed")
+            # both facts survive in the record
+            self.assertEqual([v["check"] for v in row["vetoes"]], ["seasonality"])
+            self.assertEqual([u["check"] for u in row["unverified"]], ["monetizable"])
+
+    def test_unverified_and_vetoed_are_counted_separately(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            c = _Chain(Path(tmp))
+            items = c.all_items(**{
+                "mortgage calculator": {"seasonality": "seasonal"},
+                "paycheck calculator": {"seasonality": "unverified"}})
+            manifest = c.run(c.receipt(items))
+            self.assertEqual(manifest["vetoed_by_check"], {"seasonality": 1})
+            self.assertEqual(manifest["unverified_by_check"], {"seasonality": 1})
+
+    def test_unverified_still_needs_evidence(self) -> None:
+        """Otherwise it is indistinguishable from nobody looking."""
+        with tempfile.TemporaryDirectory() as tmp:
+            c = _Chain(Path(tmp))
+            items = c.all_items()
+            items[0]["seasonality"] = {"verdict": "unverified", "evidence": "  "}
+            with self.assertRaises(SerpVerificationError):
+                c.run(c.receipt(items))
+
+    def test_unknown_verdict_still_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            c = _Chain(Path(tmp))
+            items = c.all_items()
+            items[0]["seasonality"]["verdict"] = "probably fine"
+            with self.assertRaises(SerpVerificationError) as ctx:
+                c.run(c.receipt(items))
+            self.assertIn("unverified", str(ctx.exception))

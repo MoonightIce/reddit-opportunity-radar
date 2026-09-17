@@ -58,7 +58,7 @@ payment reminder），同样的商业价值，竞争度差异巨大。
 | google_answers_directly | ✅ | 常规蓝链，无直答框，非视频主导 |
 | authority_pressure | ✅ | 前10名4个大站（Canva / QuickBooks / Pinterest / Wave），
 但 Docelf、Togal.AI、Skynova 等小站同在首页，未被封死 |
-| common_phrasing | ✅ | 高频变体均为本词子形式，无同义而更常用的另一种说法 |
+| common_phrasing | ⚠️ 未核验 | 高频变体均为本词子形式；但未查任何替代说法的 KD |
 | monetizable | ✅ | 首页全是付费 SaaS；CPC $5.93 |
 
 ### 趋势在崩，而 Semrush 的量看不出来
@@ -84,9 +84,11 @@ Semrush 报的 2,400 是滞后的历史均值，反映不了 7 月之后的塌�
 
 1. **未查替代说法的 KD。** `common_phrasing` 仅依据出现形态判定，
    `detail.kd` 记为 `unavailable` 并写明原因（该词已被否，不再为它驱动浏览器取数）。
-2. **schema 缺「未核验」状态。** 五项否决只有通过/否决两值。本次靠「已被其它项否决」
-   绕开，但若某项确实无法核验且是唯一悬念，会重演指标缺失时那种「二选一」困境。
-   与 `market_evidence` 曾有的缺口同类，尚未修复。
+2. **schema 缺「未核验」状态 —— 已修复。** 原先五项否决只有通过/否决两值，
+   `common_phrasing` 被迫填成 `no_escalation`。现已加入 `unverified` 第三态：
+   须给出未能核验的理由、一律不计为通过、与 `vetoed` 分开计数。
+   本批 receipt 已按实情改判，最终记录为「因 seasonality 否决，且 common_phrasing 未核验」——
+   两个事实并存，不再互相掩盖。
 3. **未见 Sponsored 块，但 CPC 为 $5.93。** 两者略相左，如实记为存疑，未强行解释。
 
 ## 本批的真正产出

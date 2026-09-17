@@ -6,13 +6,14 @@
   "batch_id": "kw-invoice-adjacent-2026-09-17",
   "counts": {
     "cleared": 0,
+    "incomplete": 0,
     "shortlisted": 1,
     "vetoed": 1
   },
   "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
   "prior_stage_manifest_digest": "sha256:d9f1171fa2bfdc0e0bf142292f6bf0cf2314df8053dd423e6043cde8f8114f5e",
   "ranking_digest": "sha256:b5c76e88ceeca01b8fe6c2d555ef3cee23774e117d32eeb9117820d9cdd41938",
-  "receipt_digest": "sha256:cd60961f7dcc55a560964693ad58ced9ce8754b30f839534238e384b3f741846",
+  "receipt_digest": "sha256:b1cc1de9769c63559ca729394748055d49705f330d68dfef6c8108ed696b5332",
   "results": [
     {
       "checks": {
@@ -22,9 +23,9 @@
           "verdict": "clear"
         },
         "common_phrasing": {
-          "evidence": "Trends 相关上升查询与 SERP「People also search for」给出的高频变体均为本词的子形式（estimate template pdf / word / excel、loan estimate template、work estimate template、pressure washing estimate template），未见同义但更常用的另一种说法。注意：未查询这些变体的 KD，本判定仅基于出现形态。",
-          "passed": true,
-          "verdict": "no_escalation"
+          "evidence": "未核验。Trends 相关上升查询与 SERP「People also search for」给出的高频变体均为本词子形式（estimate template pdf/word/excel、loan/work/pressure washing estimate template），未见同义而更常用的另一种说法；但**未查询任何替代说法的 KD**，因此无法确认是否存在难度更高的常用表达。该词已因季节性被否，未再为其驱动浏览器取数。",
+          "passed": false,
+          "verdict": "unverified"
         },
         "google_answers_directly": {
           "evidence": "结果页为常规蓝链，无直答框、无精选摘要、非视频主导。People-also-ask 存在但不替代点击。未见 Sponsored 块（与 CPC $5.93 略相左，记录存疑）。",
@@ -51,6 +52,12 @@
         "actor_id": "claude-code",
         "actor_type": "agent"
       },
+      "unverified": [
+        {
+          "check": "common_phrasing",
+          "reason": "未能核验，不得计为通过"
+        }
+      ],
       "verdict": "vetoed",
       "vetoes": [
         {
@@ -63,8 +70,11 @@
   "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
   "schema_version": "reddit-opportunity-radar.serp-verification/v1",
   "stage": "serp_verification",
-  "verification_digest": "sha256:57f0c3e7a2d41fe378bd9fd95d9ae9afcfdd54acdc73fa015953c5a3ef980271",
-  "verified_at": "2026-09-17T19:12:37+08:00",
+  "unverified_by_check": {
+    "common_phrasing": 1
+  },
+  "verification_digest": "sha256:db6f5b49777160b8bb5cd57dbab61cd7f90a376bbdfc783111d6e32e5201d55a",
+  "verified_at": "2026-09-17T19:18:18+08:00",
   "vetoed_by_check": {
     "seasonality": 1
   }

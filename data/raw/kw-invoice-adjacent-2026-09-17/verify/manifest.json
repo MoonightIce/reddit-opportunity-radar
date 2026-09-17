@@ -6,19 +6,20 @@
     "cleared-keywords.json": {
       "mime": "application/json",
       "path": "cleared-keywords.json",
-      "sha256": "sha256:48fe6c5f1609cd8920d1bebff975d18f403b65cbea9b1a4da893aeaaba3f8757",
+      "sha256": "sha256:a579c9310aa05e922be888770edc7f32dda0dbeae2a97edaa35036df623ed606",
       "size": 333
     },
     "serp-verification.json": {
       "mime": "application/json",
       "path": "serp-verification.json",
-      "sha256": "sha256:222657da86860fd906a8737135b720e80c4eb03e4c39b997f7479203f5bafa01",
-      "size": 3414
+      "sha256": "sha256:659ddb0ba7b287ae2c5002d501799922ba31e72999b33e1b86a4c45bca9e70db",
+      "size": 3697
     }
   },
   "batch_id": "kw-invoice-adjacent-2026-09-17",
   "counts": {
     "cleared": 0,
+    "incomplete": 0,
     "shortlisted": 1,
     "vetoed": 1
   },
@@ -27,26 +28,27 @@
     "manifest.json",
     "serp-verification.json"
   ],
-  "finished_at": "2026-09-17T19:12:37+08:00",
-  "generated_at": "2026-09-17T19:12:37+08:00",
+  "finished_at": "2026-09-17T19:18:18+08:00",
+  "generated_at": "2026-09-17T19:18:18+08:00",
   "limitations": [
     "offline validation only; the reviewer performs the observation",
     "the CLI computes verdicts but judges nothing itself",
-    "any single veto vetoes the keyword"
+    "any single veto vetoes the keyword",
+    "an unverified check withholds clearance and never counts as a pass"
   ],
-  "manifest_digest": "sha256:40756f906e4ff0b29811ce82c863fcde6a1e748925f6ebdb5550594b41dae21b",
+  "manifest_digest": "sha256:a30a2e6d2087e8d8239e6868bed3471631d9941c5a59df0eda3f20c4924fe9cc",
   "output_artifacts": {
     "cleared-keywords.json": {
       "mime": "application/json",
       "path": "cleared-keywords.json",
-      "sha256": "sha256:48fe6c5f1609cd8920d1bebff975d18f403b65cbea9b1a4da893aeaaba3f8757",
+      "sha256": "sha256:a579c9310aa05e922be888770edc7f32dda0dbeae2a97edaa35036df623ed606",
       "size": 333
     },
     "serp-verification.json": {
       "mime": "application/json",
       "path": "serp-verification.json",
-      "sha256": "sha256:222657da86860fd906a8737135b720e80c4eb03e4c39b997f7479203f5bafa01",
-      "size": 3414
+      "sha256": "sha256:659ddb0ba7b287ae2c5002d501799922ba31e72999b33e1b86a4c45bca9e70db",
+      "size": 3697
     }
   },
   "plan_digest": "sha256:37aeced10ad9c9b39ca74198c14da38a16b100f61d1f186a2a27c21b1c643b41",
@@ -55,9 +57,12 @@
   "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
   "schema_version": "reddit-opportunity-radar.serp-verification-manifest/v1",
   "stage": "serp_verification",
-  "started_at": "2026-09-17T19:12:37+08:00",
+  "started_at": "2026-09-17T19:18:18+08:00",
   "state": "verified",
-  "verification_digest": "sha256:57f0c3e7a2d41fe378bd9fd95d9ae9afcfdd54acdc73fa015953c5a3ef980271",
+  "unverified_by_check": {
+    "common_phrasing": 1
+  },
+  "verification_digest": "sha256:db6f5b49777160b8bb5cd57dbab61cd7f90a376bbdfc783111d6e32e5201d55a",
   "vetoed_by_check": {
     "seasonality": 1
   },
