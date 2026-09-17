@@ -1,0 +1,725 @@
+{
+  "batch_id": "kw-invoice-generator-2026-09-17",
+  "candidates_digest": "sha256:57d094f36f3f6c14493e2f870944a12a2d1e19dff60dfc9e41798aa8a3ab0711",
+  "instructions": [
+    "逐词查 Volume / Keyword Difficulty / CPC，按 lookup_order 从上往下。",
+    "Semrush 免费档的 Keyword Overview 可逐词查询，不需要导出权限。",
+    "查不到的指标留空或填 n/a，导入时会记为 unavailable 并判不通过，不要填 0。",
+    "把结果整理成 CSV（Keyword / Intent / Volume / Keyword Difficulty / CPC）后交给 keyword import。",
+    "source_count > 1 表示多个独立来源都排这个词，优先查；这只是排队顺序，不是判据。"
+  ],
+  "lookups": [
+    {
+      "keyword": "invoice generator ai",
+      "lookup_order": 1,
+      "source_count": 4,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator app",
+      "lookup_order": 2,
+      "source_count": 4,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free",
+      "lookup_order": 3,
+      "source_count": 4,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free download",
+      "lookup_order": 4,
+      "source_count": 4,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator online",
+      "lookup_order": 5,
+      "source_count": 3,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator online free",
+      "lookup_order": 6,
+      "source_count": 3,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator",
+      "lookup_order": 7,
+      "source_count": 2,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator by invoiced",
+      "lookup_order": 8,
+      "source_count": 2,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator singapore",
+      "lookup_order": 9,
+      "source_count": 2,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator uk",
+      "lookup_order": 10,
+      "source_count": 2,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator wise",
+      "lookup_order": 11,
+      "source_count": 2,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "dyson invoice generator",
+      "lookup_order": 12,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator adobe",
+      "lookup_order": 13,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator ai free",
+      "lookup_order": 14,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator ai tool",
+      "lookup_order": 15,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator api",
+      "lookup_order": 16,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator apk",
+      "lookup_order": 17,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator app free",
+      "lookup_order": 18,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator australia",
+      "lookup_order": 19,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator australia free",
+      "lookup_order": 20,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator bangla",
+      "lookup_order": 21,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator bd",
+      "lookup_order": 22,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator best",
+      "lookup_order": 23,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator bill",
+      "lookup_order": 24,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator bloom",
+      "lookup_order": 25,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator brisk",
+      "lookup_order": 26,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator by invoice simple",
+      "lookup_order": 27,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator by shopify",
+      "lookup_order": 28,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator by zoho",
+      "lookup_order": 29,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator canada",
+      "lookup_order": 30,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator canva",
+      "lookup_order": 31,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator cebu pacific",
+      "lookup_order": 32,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator change currency",
+      "lookup_order": 33,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator codecanyon",
+      "lookup_order": 34,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator com",
+      "lookup_order": 35,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator com /#/ 4",
+      "lookup_order": 36,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator com free",
+      "lookup_order": 37,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator com login",
+      "lookup_order": 38,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator conta",
+      "lookup_order": 39,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator dashboard",
+      "lookup_order": 40,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator design",
+      "lookup_order": 41,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator dhl",
+      "lookup_order": 42,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator dhl express",
+      "lookup_order": 43,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator docker",
+      "lookup_order": 44,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator download",
+      "lookup_order": 45,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator download for pc",
+      "lookup_order": 46,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator download free",
+      "lookup_order": 47,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator dubai",
+      "lookup_order": 48,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator easy",
+      "lookup_order": 49,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator english",
+      "lookup_order": 50,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator eu",
+      "lookup_order": 51,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator euro",
+      "lookup_order": 52,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator example",
+      "lookup_order": 53,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator excel",
+      "lookup_order": 54,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator excel automation",
+      "lookup_order": 55,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator excel template",
+      "lookup_order": 56,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator exe",
+      "lookup_order": 57,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator extension",
+      "lookup_order": 58,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator for freelancers",
+      "lookup_order": 59,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator for small business",
+      "lookup_order": 60,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator format",
+      "lookup_order": 61,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free app",
+      "lookup_order": 62,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free australia",
+      "lookup_order": 63,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free malaysia",
+      "lookup_order": 64,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free no sign up",
+      "lookup_order": 65,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator free online",
+      "lookup_order": 66,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator gbp",
+      "lookup_order": 67,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator germany",
+      "lookup_order": 68,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator github",
+      "lookup_order": 69,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator google",
+      "lookup_order": 70,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator google docs",
+      "lookup_order": 71,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator google sheets",
+      "lookup_order": 72,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator gratis",
+      "lookup_order": 73,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator gst",
+      "lookup_order": 74,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator gst free",
+      "lookup_order": 75,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator hindi",
+      "lookup_order": 76,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator hindi meaning",
+      "lookup_order": 77,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator history",
+      "lookup_order": 78,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator home",
+      "lookup_order": 79,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator hotel",
+      "lookup_order": 80,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator hourly",
+      "lookup_order": 81,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator hourly rate",
+      "lookup_order": 82,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator html css javascript",
+      "lookup_order": 83,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator html template",
+      "lookup_order": 84,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator reddit",
+      "lookup_order": 85,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator template",
+      "lookup_order": 86,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator zoho",
+      "lookup_order": 87,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    },
+    {
+      "keyword": "invoice generator.html",
+      "lookup_order": 88,
+      "source_count": 1,
+      "source_kinds": [
+        "autocomplete"
+      ]
+    }
+  ],
+  "required_columns": [
+    "Keyword",
+    "Intent",
+    "Volume",
+    "Keyword Difficulty",
+    "CPC"
+  ],
+  "schema_version": "reddit-opportunity-radar.keyword-lookup-worklist/v1"
+}

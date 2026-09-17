@@ -1,0 +1,1458 @@
+{
+  "author": {
+    "actor_id": "claude-code",
+    "actor_type": "agent"
+  },
+  "batch_id": "kw-invoice-generator-2026-09-17",
+  "candidates": [
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator ai",
+      "lookup_order": 1,
+      "normalized": "invoice generator ai",
+      "source_count": 4,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator app",
+      "lookup_order": 2,
+      "normalized": "invoice generator app",
+      "source_count": 4,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free",
+      "lookup_order": 3,
+      "normalized": "invoice generator free",
+      "source_count": 4,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free download",
+      "lookup_order": 4,
+      "normalized": "invoice generator free download",
+      "source_count": 4,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator online",
+      "lookup_order": 5,
+      "normalized": "invoice generator online",
+      "source_count": 3,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator online free",
+      "lookup_order": 6,
+      "normalized": "invoice generator online free",
+      "source_count": 3,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator",
+      "lookup_order": 7,
+      "normalized": "invoice generator",
+      "source_count": 2,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator by invoiced",
+      "lookup_order": 8,
+      "normalized": "invoice generator by invoiced",
+      "source_count": 2,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator singapore",
+      "lookup_order": 9,
+      "normalized": "invoice generator singapore",
+      "source_count": 2,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator uk",
+      "lookup_order": 10,
+      "normalized": "invoice generator uk",
+      "source_count": 2,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator wise",
+      "lookup_order": 11,
+      "normalized": "invoice generator wise",
+      "source_count": 2,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置首）"
+        },
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（generator 前）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "dyson invoice generator",
+      "lookup_order": 12,
+      "normalized": "dyson invoice generator",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator adobe",
+      "lookup_order": 13,
+      "normalized": "invoice generator adobe",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator ai free",
+      "lookup_order": 14,
+      "normalized": "invoice generator ai free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator ai tool",
+      "lookup_order": 15,
+      "normalized": "invoice generator ai tool",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator api",
+      "lookup_order": 16,
+      "normalized": "invoice generator api",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator apk",
+      "lookup_order": 17,
+      "normalized": "invoice generator apk",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator app free",
+      "lookup_order": 18,
+      "normalized": "invoice generator app free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator australia",
+      "lookup_order": 19,
+      "normalized": "invoice generator australia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator australia free",
+      "lookup_order": 20,
+      "normalized": "invoice generator australia free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator bangla",
+      "lookup_order": 21,
+      "normalized": "invoice generator bangla",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator bd",
+      "lookup_order": 22,
+      "normalized": "invoice generator bd",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator best",
+      "lookup_order": 23,
+      "normalized": "invoice generator best",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator bill",
+      "lookup_order": 24,
+      "normalized": "invoice generator bill",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator bloom",
+      "lookup_order": 25,
+      "normalized": "invoice generator bloom",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator brisk",
+      "lookup_order": 26,
+      "normalized": "invoice generator brisk",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator by invoice simple",
+      "lookup_order": 27,
+      "normalized": "invoice generator by invoice simple",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator by shopify",
+      "lookup_order": 28,
+      "normalized": "invoice generator by shopify",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator by zoho",
+      "lookup_order": 29,
+      "normalized": "invoice generator by zoho",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator canada",
+      "lookup_order": 30,
+      "normalized": "invoice generator canada",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator canva",
+      "lookup_order": 31,
+      "normalized": "invoice generator canva",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator cebu pacific",
+      "lookup_order": 32,
+      "normalized": "invoice generator cebu pacific",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator change currency",
+      "lookup_order": 33,
+      "normalized": "invoice generator change currency",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator codecanyon",
+      "lookup_order": 34,
+      "normalized": "invoice generator codecanyon",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator com",
+      "lookup_order": 35,
+      "normalized": "invoice generator com",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator com /#/ 4",
+      "lookup_order": 36,
+      "normalized": "invoice generator com /#/ 4",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator com free",
+      "lookup_order": 37,
+      "normalized": "invoice generator com free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator com login",
+      "lookup_order": 38,
+      "normalized": "invoice generator com login",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator conta",
+      "lookup_order": 39,
+      "normalized": "invoice generator conta",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator dashboard",
+      "lookup_order": 40,
+      "normalized": "invoice generator dashboard",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator design",
+      "lookup_order": 41,
+      "normalized": "invoice generator design",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator dhl",
+      "lookup_order": 42,
+      "normalized": "invoice generator dhl",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator dhl express",
+      "lookup_order": 43,
+      "normalized": "invoice generator dhl express",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator docker",
+      "lookup_order": 44,
+      "normalized": "invoice generator docker",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator download",
+      "lookup_order": 45,
+      "normalized": "invoice generator download",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator download for pc",
+      "lookup_order": 46,
+      "normalized": "invoice generator download for pc",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator download free",
+      "lookup_order": 47,
+      "normalized": "invoice generator download free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator dubai",
+      "lookup_order": 48,
+      "normalized": "invoice generator dubai",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator easy",
+      "lookup_order": 49,
+      "normalized": "invoice generator easy",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator english",
+      "lookup_order": 50,
+      "normalized": "invoice generator english",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator eu",
+      "lookup_order": 51,
+      "normalized": "invoice generator eu",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator euro",
+      "lookup_order": 52,
+      "normalized": "invoice generator euro",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator example",
+      "lookup_order": 53,
+      "normalized": "invoice generator example",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator excel",
+      "lookup_order": 54,
+      "normalized": "invoice generator excel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator excel automation",
+      "lookup_order": 55,
+      "normalized": "invoice generator excel automation",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator excel template",
+      "lookup_order": 56,
+      "normalized": "invoice generator excel template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator exe",
+      "lookup_order": 57,
+      "normalized": "invoice generator exe",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator extension",
+      "lookup_order": 58,
+      "normalized": "invoice generator extension",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator for freelancers",
+      "lookup_order": 59,
+      "normalized": "invoice generator for freelancers",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator for small business",
+      "lookup_order": 60,
+      "normalized": "invoice generator for small business",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator format",
+      "lookup_order": 61,
+      "normalized": "invoice generator format",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free app",
+      "lookup_order": 62,
+      "normalized": "invoice generator free app",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free australia",
+      "lookup_order": 63,
+      "normalized": "invoice generator free australia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free malaysia",
+      "lookup_order": 64,
+      "normalized": "invoice generator free malaysia",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free no sign up",
+      "lookup_order": 65,
+      "normalized": "invoice generator free no sign up",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator free online",
+      "lookup_order": 66,
+      "normalized": "invoice generator free online",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator gbp",
+      "lookup_order": 67,
+      "normalized": "invoice generator gbp",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator germany",
+      "lookup_order": 68,
+      "normalized": "invoice generator germany",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator github",
+      "lookup_order": 69,
+      "normalized": "invoice generator github",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator google",
+      "lookup_order": 70,
+      "normalized": "invoice generator google",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator google docs",
+      "lookup_order": 71,
+      "normalized": "invoice generator google docs",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator google sheets",
+      "lookup_order": 72,
+      "normalized": "invoice generator google sheets",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator gratis",
+      "lookup_order": 73,
+      "normalized": "invoice generator gratis",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator gst",
+      "lookup_order": 74,
+      "normalized": "invoice generator gst",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator gst free",
+      "lookup_order": 75,
+      "normalized": "invoice generator gst free",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator hindi",
+      "lookup_order": 76,
+      "normalized": "invoice generator hindi",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator hindi meaning",
+      "lookup_order": 77,
+      "normalized": "invoice generator hindi meaning",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator history",
+      "lookup_order": 78,
+      "normalized": "invoice generator history",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator home",
+      "lookup_order": 79,
+      "normalized": "invoice generator home",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator hotel",
+      "lookup_order": 80,
+      "normalized": "invoice generator hotel",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator hourly",
+      "lookup_order": 81,
+      "normalized": "invoice generator hourly",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator hourly rate",
+      "lookup_order": 82,
+      "normalized": "invoice generator hourly rate",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator html css javascript",
+      "lookup_order": 83,
+      "normalized": "invoice generator html css javascript",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator html template",
+      "lookup_order": 84,
+      "normalized": "invoice generator html template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator reddit",
+      "lookup_order": 85,
+      "normalized": "invoice generator reddit",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator template",
+      "lookup_order": 86,
+      "normalized": "invoice generator template",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator zoho",
+      "lookup_order": 87,
+      "normalized": "invoice generator zoho",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（光标置末）"
+        }
+      ]
+    },
+    {
+      "distinct_source_kinds": [
+        "autocomplete"
+      ],
+      "keyword": "invoice generator.html",
+      "lookup_order": 88,
+      "normalized": "invoice generator.html",
+      "source_count": 1,
+      "sources": [
+        {
+          "source_kind": "autocomplete",
+          "source_ref": "invoice generator（字母展开 a-h）"
+        }
+      ]
+    }
+  ],
+  "candidates_digest": "sha256:57d094f36f3f6c14493e2f870944a12a2d1e19dff60dfc9e41798aa8a3ab0711",
+  "collected_at": "2026-09-17T10:35:18+08:00",
+  "counts": {
+    "corroborated": 11,
+    "keywords_supplied": 110,
+    "sources": 4,
+    "unique_candidates": 88
+  },
+  "receipt_digest": "sha256:d8d6bd82fee11808014fc35f1b1b927336f10529f2d7d68da7561706e4f01a29",
+  "schema_version": "reddit-opportunity-radar.keyword-candidates/v1",
+  "sources": [
+    {
+      "collected_at": "2026-09-17T10:35:17+08:00",
+      "keywords_new": 10,
+      "keywords_supplied": 10,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "invoice generator（光标置末）"
+    },
+    {
+      "collected_at": "2026-09-17T10:35:17+08:00",
+      "keywords_new": 4,
+      "keywords_supplied": 10,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "invoice generator（光标置首）"
+    },
+    {
+      "collected_at": "2026-09-17T10:35:17+08:00",
+      "keywords_new": 0,
+      "keywords_supplied": 10,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "invoice generator（generator 前）"
+    },
+    {
+      "collected_at": "2026-09-17T10:35:17+08:00",
+      "keywords_new": 74,
+      "keywords_supplied": 80,
+      "provider": "google-suggest",
+      "source_kind": "autocomplete",
+      "source_ref": "invoice generator（字母展开 a-h）"
+    }
+  ],
+  "stage": "keyword_source"
+}

@@ -1,0 +1,72 @@
+{
+  "adapter_versions": {
+    "keyword_import": "reddit-opportunity-radar.keyword-ranking/v1"
+  },
+  "artifacts": {
+    "ranked-keywords.json": {
+      "mime": "application/json",
+      "path": "ranked-keywords.json",
+      "sha256": "sha256:8823854df122b1d488f6bec1687bb3b7f83f3e6f6bb338768185c2455829a003",
+      "size": 1335
+    },
+    "shortlist.json": {
+      "mime": "application/json",
+      "path": "shortlist.json",
+      "sha256": "sha256:cc41c36d1d93a6e4d184be7b75c1dd660a3eb77d2e7894e0ff0d743c792da6af",
+      "size": 417
+    }
+  },
+  "batch_id": "kw-invoice-generator-2026-09-17",
+  "counts": {
+    "duplicates_dropped": 0,
+    "rows_read": 11,
+    "shortlisted": 0,
+    "survivors": 0,
+    "uncomputable_kdroi": 0
+  },
+  "files": [
+    "manifest.json",
+    "ranked-keywords.json",
+    "shortlist.json"
+  ],
+  "finished_at": "2026-09-17T10:43:57+08:00",
+  "generated_at": "2026-09-17T10:43:57+08:00",
+  "limitations": [
+    "offline import only; no network request was made",
+    "thresholds were frozen in the plan stage and are applied, never recomputed",
+    "ranking is independent of any pass/fail gate",
+    "an unavailable metric fails its threshold and is never read as zero"
+  ],
+  "manifest_digest": "sha256:131312bdcdf68185e33928ff3c4441a4b92dfccf6abdb1787f54813d5f101ae9",
+  "output_artifacts": {
+    "ranked-keywords.json": {
+      "mime": "application/json",
+      "path": "ranked-keywords.json",
+      "sha256": "sha256:8823854df122b1d488f6bec1687bb3b7f83f3e6f6bb338768185c2455829a003",
+      "size": 1335
+    },
+    "shortlist.json": {
+      "mime": "application/json",
+      "path": "shortlist.json",
+      "sha256": "sha256:cc41c36d1d93a6e4d184be7b75c1dd660a3eb77d2e7894e0ff0d743c792da6af",
+      "size": 417
+    }
+  },
+  "plan_digest": "sha256:f7afb4990cb6d7a956fc5b45d82043d307c0d3cfce36f232711315000d1a2b3c",
+  "prior_stage_manifest_digest": "sha256:acfdf8bf193bb2ba3d93b08aea6073e7ca2f9382ccface06d41da38d831f2c97",
+  "ranking_digest": "sha256:ef941ece8227bd01f99061e70d0e5b80320006d197eb29bb27d69e0b9b721e7c",
+  "rejected_by_reason": {
+    "above_max_kd": 7,
+    "below_min_cpc": 1,
+    "below_min_search_volume": 5,
+    "cpc_unavailable": 2,
+    "kd_unavailable": 4,
+    "volume_unavailable": 2
+  },
+  "rules_digest": "sha256:5f288f89902af9ad08f0fb40ddeb52f44263d7285f6ed1651cb7b9a5e14191bd",
+  "schema_version": "reddit-opportunity-radar.keyword-ranking-manifest/v1",
+  "stage": "keyword_ranking",
+  "started_at": "2026-09-17T10:43:57+08:00",
+  "state": "waiting_for_serp_verification",
+  "waiting_for": "serp_verification"
+}
