@@ -30,6 +30,11 @@ from .market_gate_rules import (
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .keyword_import import KeywordImportError, import_semrush_exports
+from .keyword_source import (
+    KeywordSourceError,
+    collect_candidates,
+    write_keyword_candidates,
+)
 from .serp_verification import (
     SerpVerificationError,
     build_verification_template,
@@ -460,6 +465,23 @@ def keyword_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+
+def keyword_source(args: argparse.Namespace) -> int:
+    try:
+        candidates = collect_candidates(Path(args.receipt))
+        manifest = write_keyword_candidates(candidates, Path(args.output_dir))
+    except KeywordSourceError as exc:
+        print(f"keyword source failed: {exc}", file=sys.stderr)
+        return 2
+    counts = manifest["counts"]
+    print(
+        f"Published keyword candidates {manifest['batch_id']} to {args.output_dir} "
+        f"({counts['sources']} sources, {counts['keywords_supplied']} supplied, "
+        f"{counts['unique_candidates']} unique, {counts['corroborated']} corroborated)"
+    )
+    return 0
+
+
 def discover_accept(args: argparse.Namespace) -> int:
     try:
         result = accept_discovery(Path(args.run_dir))
@@ -790,6 +812,9 @@ def main() -> int:
     keyword_verify_parser.add_argument("--template", default=None)
     keyword_verify_parser.add_argument("--receipt", default=None)
     keyword_verify_parser.add_argument("--output-dir", default=None)
+    keyword_source_parser = keyword_subparsers.add_parser("source")
+    keyword_source_parser.add_argument("--receipt", required=True)
+    keyword_source_parser.add_argument("--output-dir", required=True)
 
 
     reddit_parser = subparsers.add_parser("reddit-api-search")
@@ -885,6 +910,8 @@ def main() -> int:
             return keyword_import(args)
         if args.keyword_command == "verify":
             return keyword_verify(args)
+        if args.keyword_command == "source":
+            return keyword_source(args)
     elif args.command == "reddit-api-search":
         try:
             reddit_api_search(args)
