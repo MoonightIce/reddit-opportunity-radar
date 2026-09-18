@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "stage": "direction-screen",
+  "batch_id": "direction-screen-2026-09-18",
+  "screened_at": "2026-09-18T06:15:09.141569+00:00",
+  "author": {
+    "actor_type": "agent",
+    "actor_id": "claude-code"
+  },
+  "provider": "google-trends",
+  "method": "trends widget API, one term per query, exact weekly values",
+  "geo": "US",
+  "range": "2024-09-01 2026-09-13",
+  "window_weeks": 3,
+  "question": "Is the online-tool decline a Google-wide artefact or category-specific?",
+  "answer": "category-specific",
+  "summary": {
+    "non_tool_control": {
+      "n": 7,
+      "median_yoy_2024_2025_pct": 9,
+      "median_yoy_2025_2026_pct": 16,
+      "n_declining_2025_2026": 0
+    },
+    "online_tool": {
+      "n": 15,
+      "median_yoy_2024_2025_pct": -7,
+      "median_yoy_2025_2026_pct": -27,
+      "n_declining_2025_2026": 13
+    },
+    "ai_brand": {
+      "n": 4,
+      "median_yoy_2024_2025_pct": 148.5,
+      "median_yoy_2025_2026_pct": -16.5,
+      "n_declining_2025_2026": 3
+    },
+    "business_document": {
+      "n": 5,
+      "median_yoy_2024_2025_pct": 40,
+      "median_yoy_2025_2026_pct": -50,
+      "n_declining_2025_2026": 5
+    }
+  },
+  "observations": [
+    {
+      "keyword": "coffee maker",
+      "group": "non_tool_control",
+      "sep_2024": 23.0,
+      "sep_2025": 25.0,
+      "sep_2026": 29.0,
+      "yoy_2024_2025_pct": 9,
+      "yoy_2025_2026_pct": 16,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "chicken recipe",
+      "group": "non_tool_control",
+      "sep_2024": 56.0,
+      "sep_2025": 61.3,
+      "sep_2026": 67.3,
+      "yoy_2024_2025_pct": 10,
+      "yoy_2025_2026_pct": 10,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "running shoes",
+      "group": "non_tool_control",
+      "sep_2024": 16.0,
+      "sep_2025": 16.7,
+      "sep_2026": 26.0,
+      "yoy_2024_2025_pct": 4,
+      "yoy_2025_2026_pct": 56,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "dentist near me",
+      "group": "non_tool_control",
+      "sep_2024": 42.3,
+      "sep_2025": 76.7,
+      "sep_2026": 79.3,
+      "yoy_2024_2025_pct": 81,
+      "yoy_2025_2026_pct": 3,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "air fryer",
+      "group": "non_tool_control",
+      "sep_2024": 54.3,
+      "sep_2025": 54.3,
+      "sep_2026": 62.7,
+      "yoy_2024_2025_pct": 0,
+      "yoy_2025_2026_pct": 15,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "movie showtimes",
+      "group": "non_tool_control",
+      "sep_2024": 27.0,
+      "sep_2025": 30.3,
+      "sep_2026": 39.0,
+      "yoy_2024_2025_pct": 12,
+      "yoy_2025_2026_pct": 29,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "flight tickets",
+      "group": "non_tool_control",
+      "sep_2024": 49.7,
+      "sep_2025": 54.3,
+      "sep_2026": 67.0,
+      "yoy_2024_2025_pct": 9,
+      "yoy_2025_2026_pct": 23,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "pdf converter",
+      "group": "online_tool",
+      "sep_2024": 72.0,
+      "sep_2025": 78.0,
+      "sep_2026": 56.7,
+      "yoy_2024_2025_pct": 8,
+      "yoy_2025_2026_pct": -27,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "unit converter",
+      "group": "online_tool",
+      "sep_2024": 65.3,
+      "sep_2025": 55.0,
+      "sep_2026": 72.0,
+      "yoy_2024_2025_pct": -16,
+      "yoy_2025_2026_pct": 31,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "word counter",
+      "group": "online_tool",
+      "sep_2024": 93.7,
+      "sep_2025": 80.0,
+      "sep_2026": 71.3,
+      "yoy_2024_2025_pct": -15,
+      "yoy_2025_2026_pct": -11,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "qr code generator",
+      "group": "online_tool",
+      "sep_2024": 93.7,
+      "sep_2025": 92.7,
+      "sep_2026": 62.3,
+      "yoy_2024_2025_pct": -1,
+      "yoy_2025_2026_pct": -33,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "image resizer",
+      "group": "online_tool",
+      "sep_2024": 76.3,
+      "sep_2025": 86.3,
+      "sep_2026": 64.7,
+      "yoy_2024_2025_pct": 13,
+      "yoy_2025_2026_pct": -25,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "invoice template",
+      "group": "online_tool",
+      "sep_2024": 67.7,
+      "sep_2025": 72.0,
+      "sep_2026": 47.7,
+      "yoy_2024_2025_pct": 6,
+      "yoy_2025_2026_pct": -34,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "macro calculator",
+      "group": "online_tool",
+      "sep_2024": 46.7,
+      "sep_2025": 35.0,
+      "sep_2026": 28.0,
+      "yoy_2024_2025_pct": -25,
+      "yoy_2025_2026_pct": -20,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "currency converter",
+      "group": "online_tool",
+      "sep_2024": 78.3,
+      "sep_2025": 67.0,
+      "sep_2026": 46.3,
+      "yoy_2024_2025_pct": -14,
+      "yoy_2025_2026_pct": -31,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "mortgage calculator",
+      "group": "online_tool",
+      "sep_2024": 88.3,
+      "sep_2025": 62.3,
+      "sep_2026": 38.0,
+      "yoy_2024_2025_pct": -29,
+      "yoy_2025_2026_pct": -39,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "bmi calculator",
+      "group": "online_tool",
+      "sep_2024": 91.3,
+      "sep_2025": 72.3,
+      "sep_2026": 63.0,
+      "yoy_2024_2025_pct": -21,
+      "yoy_2025_2026_pct": -13,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "percentage calculator",
+      "group": "online_tool",
+      "sep_2024": 84.7,
+      "sep_2025": 67.7,
+      "sep_2026": 41.7,
+      "yoy_2024_2025_pct": -20,
+      "yoy_2025_2026_pct": -38,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "password generator",
+      "group": "online_tool",
+      "sep_2024": 60.0,
+      "sep_2025": 60.0,
+      "sep_2026": 76.0,
+      "yoy_2024_2025_pct": 0,
+      "yoy_2025_2026_pct": 27,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "background remover",
+      "group": "online_tool",
+      "sep_2024": 74.7,
+      "sep_2025": 85.0,
+      "sep_2026": 52.3,
+      "yoy_2024_2025_pct": 14,
+      "yoy_2025_2026_pct": -38,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "merge pdf",
+      "group": "online_tool",
+      "sep_2024": 66.3,
+      "sep_2025": 70.3,
+      "sep_2026": 55.3,
+      "yoy_2024_2025_pct": 6,
+      "yoy_2025_2026_pct": -21,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "resume builder",
+      "group": "online_tool",
+      "sep_2024": 86.7,
+      "sep_2025": 81.0,
+      "sep_2026": 55.0,
+      "yoy_2024_2025_pct": -7,
+      "yoy_2025_2026_pct": -32,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "chatgpt",
+      "group": "ai_brand",
+      "sep_2024": 34.3,
+      "sep_2025": 96.0,
+      "sep_2026": 77.3,
+      "yoy_2024_2025_pct": 180,
+      "yoy_2025_2026_pct": -19,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "ai detector",
+      "group": "ai_brand",
+      "sep_2024": 33.7,
+      "sep_2025": 67.3,
+      "sep_2026": 57.7,
+      "yoy_2024_2025_pct": 100,
+      "yoy_2025_2026_pct": -14,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "claude ai",
+      "group": "ai_brand",
+      "sep_2024": 6.0,
+      "sep_2025": 13.0,
+      "sep_2026": 43.7,
+      "yoy_2024_2025_pct": 117,
+      "yoy_2025_2026_pct": 236,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "perplexity ai",
+      "group": "ai_brand",
+      "sep_2024": 10.0,
+      "sep_2025": 79.0,
+      "sep_2026": 9.0,
+      "yoy_2024_2025_pct": 690,
+      "yoy_2025_2026_pct": -89,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "proposal template",
+      "group": "business_document",
+      "sep_2024": 68.0,
+      "sep_2025": 72.0,
+      "sep_2026": 36.0,
+      "yoy_2024_2025_pct": 6,
+      "yoy_2025_2026_pct": -50,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "purchase order template",
+      "group": "business_document",
+      "sep_2024": 50.3,
+      "sep_2025": 72.7,
+      "sep_2026": 33.7,
+      "yoy_2024_2025_pct": 44,
+      "yoy_2025_2026_pct": -54,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "work order template",
+      "group": "business_document",
+      "sep_2024": 45.7,
+      "sep_2025": 76.0,
+      "sep_2026": 28.0,
+      "yoy_2024_2025_pct": 66,
+      "yoy_2025_2026_pct": -63,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "timesheet template",
+      "group": "business_document",
+      "sep_2024": 79.7,
+      "sep_2025": 79.3,
+      "sep_2026": 46.3,
+      "yoy_2024_2025_pct": 0,
+      "yoy_2025_2026_pct": -42,
+      "peak": 100,
+      "weekly_points": 107
+    },
+    {
+      "keyword": "estimate template",
+      "group": "business_document",
+      "sep_2024": 33.3,
+      "sep_2025": 46.7,
+      "sep_2026": 26.0,
+      "yoy_2024_2025_pct": 40,
+      "yoy_2025_2026_pct": -44,
+      "peak": 100,
+      "weekly_points": 107
+    }
+  ],
+  "caveats": [
+    "Trends reports relative interest, not absolute volume. A percentage here is a change in share of search, not in searches.",
+    "Each term is normalised to its own peak; levels are NOT comparable between terms. Only the percentage changes are.",
+    "unit converter and password generator both reversed direction between the two years. Two exceptions with no established shared property — not a theory, an observation.",
+    "Cause is not established. AI substitution is the obvious guess and is not evidenced here."
+  ],
+  "receipt_digest": "sha256:03361f768c52c0b9d5c5798fa027f2df42fe9c843622ad2711363b1267a35bd3"
+}

@@ -10,10 +10,19 @@ seasonality verdict later, with whatever context it has by then.
 
 **A screen without a control cannot be trusted.** On 2026-09-17 five unrelated
 template keywords all fell 44-56% starting the same week, 2026-07-12. Read one
-curve at a time each looked like a demand collapse; read together the
-simultaneity says the data source moved, not the demand. So every screen must
-observe control keywords whose interest is expected to hold, and if a control
-falls too, the screen drops nothing and says why.
+curve at a time each looked like a demand collapse; read together, the
+simultaneity could equally mean the data source moved rather than the demand.
+A control settled it — `coffee maker` rose 16% over the same window, so the
+fall was real. The suspicion was wrong; the mechanism it produced is kept,
+because nothing in the curves themselves could have told the two apart. So
+every screen must observe control keywords whose interest is expected to hold,
+and if a control falls too, the screen drops nothing and says why.
+
+Scope of a control: it licenses reading *these* curves, not the direction they
+belong to. On 2026-09-18 a direction-level screen found the whole online-tool
+category down 27% year over year while seven non-tool controls all rose. A
+keyword-level control cannot surface that; see `trend_api` and
+`data/raw/direction-screen-2026-09-18/`.
 
 **The caution runs the opposite way from S3.** There, a check that cannot be
 established withholds clearance — the final gate defaults to deny. Here, a
