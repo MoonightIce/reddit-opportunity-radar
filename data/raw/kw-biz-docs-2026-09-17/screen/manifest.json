@@ -1,0 +1,70 @@
+{
+  "adapter_versions": {
+    "trend_screen": "reddit-opportunity-radar.trend-screen/v1"
+  },
+  "artifacts": {
+    "screened-candidates.json": {
+      "mime": "application/json",
+      "path": "screened-candidates.json",
+      "sha256": "sha256:dec9d0187a0ea0037ec20d6103e3de1ab5b0fa229cfa91d40eb323dfd681ada4",
+      "size": 16930
+    },
+    "trend-screen.json": {
+      "mime": "application/json",
+      "path": "trend-screen.json",
+      "sha256": "sha256:064095469bb18bd1496c5026c7141aeaa740525f06e9872f340fa756bd0d7e55",
+      "size": 21378
+    }
+  },
+  "batch_id": "kw-biz-docs-2026-09-17",
+  "candidates_digest": "sha256:3eebaed4b55881cf32475a71341d09821f63c9fdec5108e7bc8458da5066cc48",
+  "controls_held": true,
+  "counts": {
+    "candidates": 436,
+    "dropped": 4,
+    "kept": 432,
+    "observed": 4,
+    "unobserved_kept": 432,
+    "withheld_by_control": 0
+  },
+  "dropped_by_verdict": {
+    "declining": 4
+  },
+  "files": [
+    "manifest.json",
+    "screened-candidates.json",
+    "trend-screen.json"
+  ],
+  "finished_at": "2026-09-18T10:04:52+08:00",
+  "generated_at": "2026-09-18T10:04:52+08:00",
+  "geo": "US",
+  "limitations": [
+    "offline screening only; the reviewer reads the curve",
+    "an unreadable curve keeps the keyword; only observed decline drops it",
+    "screening saves lookups and does not replace S3's seasonality verdict",
+    "a control that does not hold suspends all dropping for the batch"
+  ],
+  "manifest_digest": "sha256:1d8da94036f64891310c50666f8803a84b729fea96049e0570f0cede6b8b00a0",
+  "output_artifacts": {
+    "screened-candidates.json": {
+      "mime": "application/json",
+      "path": "screened-candidates.json",
+      "sha256": "sha256:dec9d0187a0ea0037ec20d6103e3de1ab5b0fa229cfa91d40eb323dfd681ada4",
+      "size": 16930
+    },
+    "trend-screen.json": {
+      "mime": "application/json",
+      "path": "trend-screen.json",
+      "sha256": "sha256:064095469bb18bd1496c5026c7141aeaa740525f06e9872f340fa756bd0d7e55",
+      "size": 21378
+    }
+  },
+  "provider": "google-trends",
+  "schema_version": "reddit-opportunity-radar.trend-screen-manifest/v1",
+  "screen_digest": "sha256:90b7468c2d76a9937e6c69e3b6eeb5007b5b8da85ea99aa7631775a2731f9b11",
+  "stage": "trend_screen",
+  "started_at": "2026-09-18T10:04:52+08:00",
+  "state": "screened",
+  "waiting_for": "metric_lookup",
+  "window": "today 12-m"
+}
