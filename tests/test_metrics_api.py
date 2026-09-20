@@ -1,0 +1,196 @@
+"""Fetch volume and CPC from DataForSEO without letting a gap become a zero."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.reddit_radar.keyword_import import import_semrush_exports  # noqa: E402
+from src.reddit_radar.keyword_plan import build_keyword_plan, write_keyword_plan  # noqa: E402
+from src.reddit_radar.metric_export import write_canonical_csv  # noqa: E402
+from src.reddit_radar.metrics_api import (  # noqa: E402
+    MAX_KEYWORDS_PER_REQUEST,
+    MetricsApiConfigError,
+    MetricsApiError,
+    fetch_search_volume,
+    require_credentials,
+    rows_from_results,
+)
+
+
+def item(keyword, volume=1000, cpc=1.50, competition="LOW", competition_index=12, **extra):
+    payload = {
+        "keyword": keyword, "search_volume": volume, "cpc": cpc,
+        "competition": competition, "competition_index": competition_index,
+        "low_top_of_page_bid": 0.80, "high_top_of_page_bid": 2.40,
+    }
+    payload.update(extra)
+    return payload
+
+
+def response(items, cost=0.0102):
+    return {
+        "status_code": 20000, "cost": cost,
+        "tasks": [{"status_code": 20000, "cost": cost, "result": list(items)}],
+    }
+
+
+class Recorder:
+    """Stands in for the network so batching and cost can be asserted."""
+
+    def __init__(self, responses):
+        self.responses = list(responses)
+        self.payloads = []
+        self.slept = []
+
+    def post(self, payload):
+        self.payloads.append(payload)
+        return self.responses[len(self.payloads) - 1]
+
+    def sleep(self, seconds):
+        self.slept.append(seconds)
+
+    def fetch(self, keywords, **kwargs):
+        return fetch_search_volume(
+            keywords, login="x", password="y",
+            poster=self.post, sleeper=self.sleep, **kwargs)
+
+
+class CredentialsTest(unittest.TestCase):
+    def test_missing_credentials_name_both_variables(self):
+        with self.assertRaises(MetricsApiConfigError) as caught:
+            require_credentials({})
+        message = str(caught.exception)
+        self.assertIn("DATAFORSEO_LOGIN", message)
+        self.assertIn("DATAFORSEO_PASSWORD", message)
+
+    def test_credentials_are_read_from_the_environment(self):
+        login, password = require_credentials(
+            {"DATAFORSEO_LOGIN": " me@example.com ", "DATAFORSEO_PASSWORD": " secret "})
+        self.assertEqual((login, password), ("me@example.com", "secret"))
+
+
+class BatchingTest(unittest.TestCase):
+    def test_deduplicates_before_spending_a_request(self):
+        rec = Recorder([response([item("mortgage calculator")])])
+        result = rec.fetch(["mortgage calculator", "Mortgage Calculator", " "])
+        self.assertEqual(rec.payloads[0][0]["keywords"], ["mortgage calculator"])
+        self.assertEqual(result["requested"], ["mortgage calculator"])
+
+    def test_splits_at_the_endpoint_limit_and_waits_between_requests(self):
+        keywords = [f"kw{n}" for n in range(MAX_KEYWORDS_PER_REQUEST + 5)]
+        rec = Recorder([
+            response([item(k) for k in keywords[:MAX_KEYWORDS_PER_REQUEST]]),
+            response([item(k) for k in keywords[MAX_KEYWORDS_PER_REQUEST:]]),
+        ])
+        result = rec.fetch(keywords)
+        self.assertEqual(len(rec.payloads), 2)
+        self.assertEqual(len(rec.payloads[0][0]["keywords"]), MAX_KEYWORDS_PER_REQUEST)
+        self.assertEqual(len(rec.payloads[1][0]["keywords"]), 5)
+        self.assertEqual(len(rec.slept), 1)  # only between, never before the first
+        self.assertEqual(result["requests_made"], 2)
+
+    def test_reports_the_cost_the_provider_charged(self):
+        rec = Recorder([response([item("a")], cost=0.0102)])
+        self.assertEqual(rec.fetch(["a"])["cost_usd"], 0.0102)
+
+    def test_a_failed_task_raises_rather_than_returning_no_rows(self):
+        """An error must not read downstream as 'these keywords have no data'."""
+        rec = Recorder([{
+            "status_code": 20000, "cost": 0,
+            "tasks": [{"status_code": 40501, "status_message": "invalid field", "result": None}],
+        }])
+        with self.assertRaises(MetricsApiError) as caught:
+            rec.fetch(["a"])
+        self.assertIn("40501", str(caught.exception))
+
+    def test_a_failed_response_raises(self):
+        rec = Recorder([{"status_code": 40200, "status_message": "payment required", "tasks": []}])
+        with self.assertRaises(MetricsApiError):
+            rec.fetch(["a"])
+
+
+class HonestyTest(unittest.TestCase):
+    """The same three refusals as the Keyword Planner path."""
+
+    def test_competition_index_is_never_mapped_to_kd(self):
+        rows, _ = rows_from_results(
+            ["mortgage calculator"],
+            {"mortgage calculator": item("mortgage calculator", competition_index=94,
+                                         competition="HIGH")},
+        )
+        self.assertEqual(rows[0]["Keyword Difficulty"], "")
+        self.assertEqual(rows[0]["Competition"], "HIGH")
+
+    def test_a_null_volume_becomes_a_gap_not_a_zero(self):
+        """Zero would fail `>= min_search_volume` as 'too small', not 'unknown'."""
+        rows, no_data = rows_from_results(
+            ["obscure term"], {"obscure term": item("obscure term", volume=None)})
+        self.assertEqual(rows[0]["Volume"], "")
+        self.assertNotEqual(rows[0]["Volume"], "0")
+        self.assertEqual(no_data, ["obscure term"])
+
+    def test_a_keyword_the_provider_omitted_still_gets_a_row(self):
+        rows, no_data = rows_from_results(["asked but absent"], {})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["Keyword"], "asked but absent")
+        self.assertEqual(rows[0]["Volume"], "")
+        self.assertEqual(no_data, ["asked but absent"])
+
+    def test_cpc_falls_back_to_the_low_top_of_page_bid(self):
+        rows, _ = rows_from_results(
+            ["x"], {"x": item("x", cpc=None, low_top_of_page_bid=0.80)})
+        self.assertEqual(rows[0]["CPC"], "0.80")
+
+    def test_kd_sidecar_is_carried_through(self):
+        rows, _ = rows_from_results(
+            ["x"], {"x": item("x")}, kd_lookup={"x": 17})
+        self.assertEqual(rows[0]["Keyword Difficulty"], "17")
+
+
+class SeamTest(unittest.TestCase):
+    """Fetched rows must be indistinguishable from converted ones, to S2."""
+
+    RULES = {
+        "max_kd": 29, "min_cpc": 0.1, "cpc_currency": "USD", "min_search_volume": 600,
+        "excluded_intents": ["navigational"], "exclude_patterns": ["near me"],
+        "rank_by": "kdroi", "shortlist_size": 20,
+        "rules_source": "docs/keyword-selection-standard.md", "rules_rationale": "test",
+    }
+
+    def test_import_consumes_a_fetched_csv(self):
+        with tempfile.TemporaryDirectory() as raw:
+            tmp = Path(raw)
+            plan = build_keyword_plan(
+                batch_id="df-01", seeds=[{"seed_term": "Calculator"}], rules=self.RULES)
+            plan_dir = tmp / "plan"
+            write_keyword_plan(plan, plan_dir)
+            seed_id = plan["seed_specs"][0]["seed_id"]
+
+            requested = ["mortgage calculator", "paycheck calculator", "no volume term"]
+            results = {
+                "mortgage calculator": item("mortgage calculator", volume=6600, cpc=1.71),
+                "paycheck calculator": item("paycheck calculator", volume=5400, cpc=2.64),
+                "no volume term": item("no volume term", volume=None, cpc=None,
+                                       low_top_of_page_bid=None),
+            }
+            rows, no_data = rows_from_results(
+                requested, results,
+                kd_lookup={"mortgage calculator": 14, "paycheck calculator": 18},
+                intent="Commercial")
+            write_canonical_csv(rows, tmp / "fetched" / f"{seed_id}.csv")
+            manifest = import_semrush_exports(
+                plan_dir, [tmp / "fetched" / f"{seed_id}.csv"], tmp / "rank")
+
+        self.assertEqual(no_data, ["no volume term"])
+        self.assertEqual(manifest["counts"]["rows_read"], 3)
+        self.assertEqual(manifest["counts"]["survivors"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -3,18 +3,41 @@
 链路七个阶段，全部离线：CLI 不联网、不取指标、不判断关键词含义。
 指标与人工判断通过 receipt 进入，每阶段原子发布到新目录并停在明确的 `waiting_for`。
 
-## 数据源决定（2026-09-17）
+## 数据源决定（2026-09-20 修订）
 
-**采用逐词节奏，不开付费订阅。**
+**用 Google Keyword Planner 批量拿量与出价，零成本。KD 单独补。**
 
-搜索量与 KD 在所有平台都锁在账号之后，实测：WordStream 地域封锁（403）、
-keywordtool.io 免费档不含量与 CPC、Google Trends 只有相对热度、
-ahrefs 免费查询只给 KD 且提交时注入验证码。**批量 KD 基本只有付费版有。**
+### 修订了什么，以及为什么
 
-Semrush 免费档的 Keyword Overview 逐词查询可用（量、KD、CPC、意图齐全），
-Keyword Magic 的批量列表不可用（仅前 10 行、表头不可排序、无导出）。
+2026-09-17 的结论是「搜索量与 KD 在所有平台都锁在账号之后，因此逐词处理十几个」。
+**那个结论的取样是错的**：当时测的五条路——WordStream、keywordtool.io、ahrefs、
+Semrush、Ubersuggest——**全是消费级网页 UI**，当然全是付费墙和验证码。没人试过批量入口。
 
-因此：一次处理十几个词，不追求几百行批量。慢，但零新增依赖、零成本。
+Keyword Planner 免费、无每日上限、**一次接受整批关键词上传**，导出含
+`Avg. monthly searches` 与 `Top of page bid`。瓶颈从来不是价格，是没往网页 UI 之外看。
+
+（付费 API 也比想象便宜：DataForSEO 注册不要信用卡、送 $1，但既然 Keyword Planner
+免费且够用，先不引入外部依赖。）
+
+### 拿到精确搜索量
+
+不投广告时 Keyword Planner 只给区间（`1K - 10K`），而 1,300 和 9,400 落在同一格，
+对 kdroi 排序无用。两个办法拿精确值：
+
+- **Forecast 视图，把最高 CPC 出价设成 $99**，读 Impressions 列，可导 CSV。零花费。
+- 账户有任何活跃投放，历史指标即显示精确值。
+
+### KD 仍然拿不到，而这改变了流程顺序
+
+Keyword Planner 没有自然排名难度。它的 `Competition (indexed value)` 是 0–100，
+长得和 KD 一模一样，**衡量的却是广告竞价竞争**——转换器**拒绝**做这个映射，
+理由见 `src/reddit_radar/keyword_planner.py` 的模块文档。
+
+于是稀缺资源反过来了：**量与 CPC 现在免费且批量，KD 成了要省着用的那个。**
+转换器因此产出一份按 `volume × cpc` 排序的 KD 待查清单——把有限的 KD 查询
+（Semrush 免费档 10 次/天，或 SERP 权威压制读数）花在商业价值最高的词上。
+
+对比旧流程：过去每个候选词都要花一次 Semrush 查询才能同时拿到三个指标。
 
 ## 阶段与命令
 
@@ -92,6 +115,61 @@ Keyword,Intent,Volume,Keyword Difficulty,CPC
 
 **查不到的指标留空或填 n/a，不要填 0。** 留空会被记为 `unavailable` 并判不通过；
 填 0 会让它通过 `max_kd<=29` 制造假通过。
+
+### S1b 取指标 — 两条路，产出同一份 CSV
+
+两个数据源写的是同一个格式（`src/reddit_radar/metric_export.py` 的 `CANONICAL_FIELDS`），
+S2 分辨不出来源，也就无从被来源影响。
+
+#### S1b-A `keyword fetch-metrics` — DataForSEO，全自动
+
+```bash
+export DATAFORSEO_LOGIN="<dashboard 里的 login>"
+export DATAFORSEO_PASSWORD="<dashboard 里的 password>"
+
+python3 -m src.reddit_radar.cli keyword fetch-metrics \\
+  --keywords <候选词.txt 或 S0 的 screened-candidates.json> \\
+  --seed-id <plan 里的 seed_id> --output-dir <batch>/fetched \\
+  [--kd <kd.csv>] [--location-code 2840] [--dry-run]
+```
+
+**先跑 `--dry-run`**：它只报要发几个请求，不花钱不联网。
+
+费用是**按请求计的，一次最多 1000 个词，与词数无关**。所以 436 个词打成一个请求
+就是一次的钱——把清单砍到 200 个省不下任何东西，反而少拿数据。
+
+凭据只走环境变量，不进文件、不进参数，免得落进 shell 历史或提交物。
+注册不要信用卡，送 $1 额度。
+
+接口的 `competition_index` 是 0–100 的广告竞价竞争度，**不映射到 KD**，理由同下。
+`search_volume` 为 null 的词留空而**不是写 0**——写 0 会以「量太小」的名义
+通过 `>= min_search_volume` 的判定，把「不知道」悄悄变成「不够格」。
+
+#### S1b-B `keyword convert-planner` — Keyword Planner 导出，手工一次
+
+```bash
+python3 -m src.reddit_radar.cli keyword convert-planner \
+  --input <keyword-planner-export.csv> --seed-id <plan 里的 seed_id> \
+  --output-dir <batch>/converted [--kd <kd.csv>] [--bid low|high] [--intent Commercial]
+```
+
+产出 `<seed_id>.csv`（S2 直接可读）和 `<seed_id>-conversion.json`（转换报告）。
+
+处理掉的格式坑：导出实际是 **UTF-16**、**制表符分隔**（尽管扩展名是 .csv）、
+**首行是标题行**而非表头。
+
+三条拒绝，每条都是「导出里没有的数字」：
+
+| 情况 | 做法 | 不做什么 |
+| --- | --- | --- |
+| 无 KD 列 | 留空，S2 记为显式缺口 | 不拿 `Competition (indexed value)` 冒充 |
+| 区间量 `1K - 10K` | 记为不可用，区间存进 `Volume Range` | 不取中位数 |
+| `Top of page bid` | 映射到 CPC | 但报告里写明它是出价不是实付点击成本 |
+
+`--kd` 接一个 `keyword,kd` 的 CSV，来源不限——Semrush 免费档，或
+`docs/keyword-selection-standard.md` J 节定义的 SERP 权威压制读数。
+不给 `--kd` 也能跑：S2 会把每行以 `kd_unavailable` 拒掉，**量与 CPC 照样落盘**，
+然后照 KD 待查清单去补。
 
 ### S2 `keyword import` — 按冻结阈值筛选并排序
 

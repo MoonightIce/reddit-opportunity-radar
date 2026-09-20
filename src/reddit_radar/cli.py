@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import datetime as _dt
 import json
 import sys
 from dataclasses import asdict
@@ -30,6 +31,20 @@ from .market_gate_rules import (
 )
 from .market_evidence import MarketEvidenceError, continue_market_evidence
 from .keyword_import import KeywordImportError, import_semrush_exports
+from .keyword_planner import (
+    KeywordPlannerError,
+    convert_planner_export,
+    load_kd_sidecar,
+)
+from .metric_export import build_kd_worklist, write_canonical_csv
+from .metrics_api import (
+    MAX_KEYWORDS_PER_REQUEST,
+    MetricsApiConfigError,
+    MetricsApiError,
+    fetch_search_volume,
+    require_credentials,
+    rows_from_results,
+)
 from .trend_screen import TrendScreenError, screen_candidates, write_screen
 from .keyword_levers import KeywordLeverError, propose_levers, write_levers
 from .keyword_family import (
@@ -444,6 +459,150 @@ def keyword_import(args: argparse.Namespace) -> int:
     )
     return 0
 
+
+
+def _read_keyword_list(path: Path) -> list[str]:
+    """Accept a plain list, a JSON array, or an S0 screened-candidates file."""
+    text = path.read_text("utf-8")
+    if path.suffix.lower() == ".json" or text.lstrip().startswith(("[", "{")):
+        payload = json.loads(text)
+        if isinstance(payload, dict):
+            payload = (
+                payload.get("candidates")
+                or payload.get("keywords")
+                or payload.get("screened_candidates")
+                or []
+            )
+        out = []
+        for entry in payload:
+            term = entry if isinstance(entry, str) else (
+                entry.get("keyword") or entry.get("term") or "")
+            if term.strip():
+                out.append(term.strip())
+        return out
+    return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def keyword_fetch_metrics(args: argparse.Namespace) -> int:
+    try:
+        keywords = _read_keyword_list(Path(args.keywords))
+    except (OSError, ValueError) as exc:
+        print(f"keyword fetch-metrics failed: cannot read keywords: {exc}", file=sys.stderr)
+        return 2
+    if not keywords:
+        print("keyword fetch-metrics failed: no keywords found", file=sys.stderr)
+        return 2
+
+    unique = len({k.casefold() for k in keywords})
+    requests_needed = -(-unique // MAX_KEYWORDS_PER_REQUEST)
+    if args.dry_run:
+        print(
+            f"{len(keywords)} keywords read, {unique} unique -> {requests_needed} "
+            f"request(s) at up to {MAX_KEYWORDS_PER_REQUEST} keywords each.\n"
+            f"Cost is flat per request, so nothing is saved by trimming the list "
+            f"below {MAX_KEYWORDS_PER_REQUEST}."
+        )
+        return 0
+
+    try:
+        login, password = require_credentials()
+        fetched = fetch_search_volume(
+            keywords, login=login, password=password,
+            location_code=args.location_code, language_code=args.language_code,
+        )
+    except MetricsApiConfigError as exc:
+        print(f"keyword fetch-metrics failed: {exc}", file=sys.stderr)
+        return 2
+    except MetricsApiError as exc:
+        print(f"keyword fetch-metrics failed: {exc}", file=sys.stderr)
+        return 2
+
+    kd_lookup = {}
+    if args.kd:
+        try:
+            kd_lookup = load_kd_sidecar(Path(args.kd))
+        except KeywordPlannerError as exc:
+            print(f"keyword fetch-metrics failed: {exc}", file=sys.stderr)
+            return 2
+
+    rows, no_data = rows_from_results(
+        fetched["requested"], fetched["results"],
+        kd_lookup=kd_lookup, intent=args.intent or "",
+    )
+    out_dir = Path(args.output_dir)
+    target = write_canonical_csv(rows, out_dir / f"{args.seed_id}.csv")
+    worklist = build_kd_worklist(rows)
+    report = {
+        "schema_version": "reddit-opportunity-radar.metrics-fetch/v1",
+        "fetched_at": _dt.datetime.now(_dt.timezone.utc)
+        .replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+        "seed_id": args.seed_id,
+        "source": {
+            "provider": "dataforseo_google_ads_search_volume",
+            "location_code": fetched["location_code"],
+            "language_code": fetched["language_code"],
+            "requests_made": fetched["requests_made"],
+            "cost_usd": fetched["cost_usd"],
+        },
+        "counts": {
+            "requested": len(fetched["requested"]),
+            "rows_written": len(rows),
+            "volume_present": sum(1 for row in rows if row["Volume"]),
+            "no_volume_reported": len(no_data),
+            "kd_supplied": sum(1 for row in rows if row["Keyword Difficulty"]),
+            "kd_missing": sum(1 for row in rows if not row["Keyword Difficulty"]),
+        },
+        "measurement_notes": {
+            "kd": "DataForSEO's competition_index is ad-auction competition and is "
+                  "deliberately NOT mapped to KD.",
+            "no_volume": "Keywords Google reported no volume for are left empty, not "
+                         "zero; S2 records them as unavailable.",
+        },
+        "no_volume_reported": no_data,
+        "kd_worklist": worklist,
+    }
+    (out_dir / f"{args.seed_id}-fetch.json").write_text(
+        json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    counts = report["counts"]
+    print(
+        f"Fetched {counts['requested']} keywords in {fetched['requests_made']} request(s) "
+        f"for ${fetched['cost_usd']:.4f} -> {target}\n"
+        f"  {counts['volume_present']} with volume, {counts['no_volume_reported']} with none "
+        f"reported, {counts['kd_missing']} still needing KD"
+    )
+    return 0
+
+
+def keyword_convert_planner(args: argparse.Namespace) -> int:
+    try:
+        report = convert_planner_export(
+            Path(args.input), Path(args.output_dir),
+            seed_id=args.seed_id,
+            kd_path=Path(args.kd) if args.kd else None,
+            bid=args.bid,
+            intent=args.intent,
+        )
+    except KeywordPlannerError as exc:
+        print(f"keyword convert-planner failed: {exc}", file=sys.stderr)
+        return 2
+    counts = report["counts"]
+    print(
+        f"Converted {counts['rows_written']} rows to {args.output_dir}/{report['output']['csv']} "
+        f"({counts['volume_exact']} exact volumes, {counts['volume_ranged']} ranged, "
+        f"{counts['cpc_present']} with a bid, {counts['kd_missing']} still needing KD)"
+    )
+    if counts["volume_ranged"]:
+        print(
+            f"  {counts['volume_ranged']} volumes are ranges, recorded as unavailable. "
+            f"Use Forecast with a $99 max CPC bid for exact figures.",
+            file=sys.stderr,
+        )
+    if report["kd_worklist"]:
+        top = report["kd_worklist"][:3]
+        preview = ", ".join(f"{item['keyword']!r}" for item in top)
+        print(f"  KD worklist ordered by volume x cpc; look up first: {preview}")
+    return 0
 
 
 def keyword_verify(args: argparse.Namespace) -> int:
@@ -879,6 +1038,22 @@ def main() -> int:
     keyword_import_parser.add_argument("--run-dir", required=True)
     keyword_import_parser.add_argument("--export", action="append", required=True)
     keyword_import_parser.add_argument("--output-dir", required=True)
+    keyword_planner_parser = keyword_subparsers.add_parser("convert-planner")
+    keyword_planner_parser.add_argument("--input", required=True)
+    keyword_planner_parser.add_argument("--seed-id", required=True)
+    keyword_planner_parser.add_argument("--output-dir", required=True)
+    keyword_planner_parser.add_argument("--kd", default=None)
+    keyword_planner_parser.add_argument("--bid", choices=("low", "high"), default="low")
+    keyword_planner_parser.add_argument("--intent", default=None)
+    keyword_metrics_parser = keyword_subparsers.add_parser("fetch-metrics")
+    keyword_metrics_parser.add_argument("--keywords", required=True)
+    keyword_metrics_parser.add_argument("--seed-id", required=True)
+    keyword_metrics_parser.add_argument("--output-dir", required=True)
+    keyword_metrics_parser.add_argument("--kd", default=None)
+    keyword_metrics_parser.add_argument("--intent", default=None)
+    keyword_metrics_parser.add_argument("--location-code", type=int, default=2840)
+    keyword_metrics_parser.add_argument("--language-code", default="en")
+    keyword_metrics_parser.add_argument("--dry-run", action="store_true")
     keyword_verify_parser = keyword_subparsers.add_parser("verify")
     keyword_verify_parser.add_argument("--run-dir", required=True)
     keyword_verify_parser.add_argument("--template", default=None)
@@ -993,6 +1168,10 @@ def main() -> int:
             return keyword_plan(args)
         if args.keyword_command == "import":
             return keyword_import(args)
+        if args.keyword_command == "fetch-metrics":
+            return keyword_fetch_metrics(args)
+        if args.keyword_command == "convert-planner":
+            return keyword_convert_planner(args)
         if args.keyword_command == "verify":
             return keyword_verify(args)
         if args.keyword_command == "source":
