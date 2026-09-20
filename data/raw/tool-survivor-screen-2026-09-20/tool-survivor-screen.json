@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "stage": "tool-survivor-screen",
+  "batch_id": "tool-survivor-screen-2026-09-20",
+  "screened_at": "2026-09-20T09:44:42.921314+00:00",
+  "author": {
+    "actor_type": "agent",
+    "actor_id": "claude-code"
+  },
+  "provider": "google-trends",
+  "method": "trends widget API, one term per query, exact weekly values",
+  "geo": "US",
+  "range": "2024-09-01 2026-09-13",
+  "window_weeks": 3,
+  "question": "上一批发现工具品类整体衰退，但有两个逆势词。什么属性把活下来的工具和死掉的分开？",
+  "hypothesis_tested": "工具死于 LLM 能替代其产出；活于 LLM 不能被信任去产出。分组按产出的可替代性切。",
+  "answer": "假设证伪。四个预测扛住的组里三个在跌。真正分开的轴不是 LLM 能否产出，而是答案是否实时变化。",
+  "summary": {
+    "A_llm_substitutable": {
+      "meaning": "输出是 LLM 擅长生成的文档或文案",
+      "n": 5,
+      "median_yoy_2024_2025_pct": -48,
+      "median_yoy_2025_2026_pct": -45,
+      "n_declining_2025_2026": 5
+    },
+    "B1_secrets": {
+      "meaning": "输出是密钥或随机值",
+      "n": 3,
+      "median_yoy_2024_2025_pct": -17,
+      "median_yoy_2025_2026_pct": -10,
+      "n_declining_2025_2026": 2
+    },
+    "B2_exact": {
+      "meaning": "输出是需要精确的计算结果",
+      "n": 3,
+      "median_yoy_2024_2025_pct": -31,
+      "median_yoy_2025_2026_pct": -15,
+      "n_declining_2025_2026": 2
+    },
+    "B3_live_data": {
+      "meaning": "答案会实时变化",
+      "n": 3,
+      "median_yoy_2024_2025_pct": 62,
+      "median_yoy_2025_2026_pct": 36,
+      "n_declining_2025_2026": 0
+    },
+    "B4_file_ops": {
+      "meaning": "输出是一个文件",
+      "n": 3,
+      "median_yoy_2024_2025_pct": -4,
+      "median_yoy_2025_2026_pct": -7,
+      "n_declining_2025_2026": 2
+    },
+    "C_control": {
+      "meaning": "非工具类消费意图对照",
+      "n": 3,
+      "median_yoy_2024_2025_pct": 24,
+      "median_yoy_2025_2026_pct": 16,
+      "n_declining_2025_2026": 0
+    }
+  },
+  "observations": [
+    {
+      "keyword": "cover letter template",
+      "group": "A_llm_substitutable",
+      "group_meaning": "输出是 LLM 擅长生成的文档或文案",
+      "yoy_2024_2025_pct": -41,
+      "yoy_2025_2026_pct": -45,
+      "level_2025": 88.7,
+      "level_2026": 49.0,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "resume template",
+      "group": "A_llm_substitutable",
+      "group_meaning": "输出是 LLM 擅长生成的文档或文案",
+      "yoy_2024_2025_pct": -28,
+      "yoy_2025_2026_pct": -39,
+      "level_2025": 98.7,
+      "level_2026": 60.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "paraphrasing tool",
+      "group": "A_llm_substitutable",
+      "group_meaning": "输出是 LLM 擅长生成的文档或文案",
+      "yoy_2024_2025_pct": -68,
+      "yoy_2025_2026_pct": -38,
+      "level_2025": 46.0,
+      "level_2026": 28.7,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "grammar checker",
+      "group": "A_llm_substitutable",
+      "group_meaning": "输出是 LLM 擅长生成的文档或文案",
+      "yoy_2024_2025_pct": -62,
+      "yoy_2025_2026_pct": -51,
+      "level_2025": 70.0,
+      "level_2026": 34.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "business plan template",
+      "group": "A_llm_substitutable",
+      "group_meaning": "输出是 LLM 擅长生成的文档或文案",
+      "yoy_2024_2025_pct": -48,
+      "yoy_2025_2026_pct": -59,
+      "level_2025": 72.3,
+      "level_2026": 29.7,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "password generator",
+      "group": "B1_secrets",
+      "group_meaning": "输出是密钥或随机值",
+      "yoy_2024_2025_pct": 31,
+      "yoy_2025_2026_pct": 31,
+      "level_2025": 54.0,
+      "level_2026": 71.0,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "random number generator",
+      "group": "B1_secrets",
+      "group_meaning": "输出是密钥或随机值",
+      "yoy_2024_2025_pct": -17,
+      "yoy_2025_2026_pct": -10,
+      "level_2025": 48.3,
+      "level_2026": 43.7,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "qr code generator",
+      "group": "B1_secrets",
+      "group_meaning": "输出是密钥或随机值",
+      "yoy_2024_2025_pct": -35,
+      "yoy_2025_2026_pct": -35,
+      "level_2025": 93.0,
+      "level_2026": 60.7,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "unit converter",
+      "group": "B2_exact",
+      "group_meaning": "输出是需要精确的计算结果",
+      "yoy_2024_2025_pct": 11,
+      "yoy_2025_2026_pct": 36,
+      "level_2025": 54.0,
+      "level_2026": 73.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "percentage calculator",
+      "group": "B2_exact",
+      "group_meaning": "输出是需要精确的计算结果",
+      "yoy_2024_2025_pct": -51,
+      "yoy_2025_2026_pct": -39,
+      "level_2025": 68.0,
+      "level_2026": 41.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "bmi calculator",
+      "group": "B2_exact",
+      "group_meaning": "输出是需要精确的计算结果",
+      "yoy_2024_2025_pct": -31,
+      "yoy_2025_2026_pct": -15,
+      "level_2025": 72.7,
+      "level_2026": 61.7,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "flight status",
+      "group": "B3_live_data",
+      "group_meaning": "答案会实时变化",
+      "yoy_2024_2025_pct": 30,
+      "yoy_2025_2026_pct": 24,
+      "level_2025": 45.3,
+      "level_2026": 56.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "exchange rate",
+      "group": "B3_live_data",
+      "group_meaning": "答案会实时变化",
+      "yoy_2024_2025_pct": 62,
+      "yoy_2025_2026_pct": 36,
+      "level_2025": 8.3,
+      "level_2026": 11.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "gas prices",
+      "group": "B3_live_data",
+      "group_meaning": "答案会实时变化",
+      "yoy_2024_2025_pct": 171,
+      "yoy_2025_2026_pct": 235,
+      "level_2025": 11.3,
+      "level_2026": 38.0,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "pdf to word",
+      "group": "B4_file_ops",
+      "group_meaning": "输出是一个文件",
+      "yoy_2024_2025_pct": -4,
+      "yoy_2025_2026_pct": -7,
+      "level_2025": 62.7,
+      "level_2026": 58.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "image compressor",
+      "group": "B4_file_ops",
+      "group_meaning": "输出是一个文件",
+      "yoy_2024_2025_pct": 49,
+      "yoy_2025_2026_pct": 12,
+      "level_2025": 50.0,
+      "level_2026": 56.0,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "video converter",
+      "group": "B4_file_ops",
+      "group_meaning": "输出是一个文件",
+      "yoy_2024_2025_pct": -16,
+      "yoy_2025_2026_pct": -13,
+      "level_2025": 54.3,
+      "level_2026": 47.0,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "coffee maker",
+      "group": "C_control",
+      "group_meaning": "非工具类消费意图对照",
+      "yoy_2024_2025_pct": 24,
+      "yoy_2025_2026_pct": 15,
+      "level_2025": 23.7,
+      "level_2026": 27.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "air fryer",
+      "group": "C_control",
+      "group_meaning": "非工具类消费意图对照",
+      "yoy_2024_2025_pct": 16,
+      "yoy_2025_2026_pct": 16,
+      "level_2025": 52.7,
+      "level_2026": 61.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    },
+    {
+      "keyword": "running shoes",
+      "group": "C_control",
+      "group_meaning": "非工具类消费意图对照",
+      "yoy_2024_2025_pct": 58,
+      "yoy_2025_2026_pct": 55,
+      "level_2025": 16.3,
+      "level_2026": 25.3,
+      "peak": 100,
+      "windows_2025_2026": [
+        "Aug 31, 2025..Sep 14, 2025",
+        "Aug 30, 2026..Sep 13, 2026"
+      ],
+      "weekly_points": null
+    }
+  ],
+  "caveats": [
+    "Trends reports relative interest, not absolute volume. A percentage here is a change in share of search, not in searches.",
+    "Each term is normalised to its own peak; levels are NOT comparable between terms. Only the percentage changes are.",
+    "n=3 per group. Enough to falsify the hypothesis, not enough to become a screening rule. B3 is being expanded in a follow-up batch.",
+    "gas prices (+171% then +235%) is plausibly an oil-price event, not a structural trend. Dropping it, B3 still shows 0/2 declining across both windows.",
+    "unit converter and password generator remain unexplained. The hypothesis predicted their whole groups would hold; the groups did not. Two exceptions, still no established shared property.",
+    "weekly_points were NOT retained by this run's probe, unlike direction-screen-2026-09-18. The runner script is committed alongside, but Trends re-normalises a series as new weeks arrive, so a re-run will not reproduce these figures digit for digit.",
+    "Pipeline validated against a published figure before the run: coffee maker read +15% here against +16% in direction-screen-2026-09-18."
+  ],
+  "receipt_digest": "sha256:bc76fc6c04c749923c7149cd2733d2294df830609e563760e40053eef8d25911"
+}
