@@ -367,8 +367,8 @@
     "n=3 per group. Enough to falsify the hypothesis, not enough to become a screening rule. B3 is being expanded in a follow-up batch.",
     "gas prices (+171% then +235%) is plausibly an oil-price event, not a structural trend. Dropping it, B3 still shows 0/2 declining across both windows.",
     "unit converter and password generator remain unexplained. The hypothesis predicted their whole groups would hold; the groups did not. Two exceptions, still no established shared property.",
-    "weekly_points were NOT retained by this run's probe, unlike direction-screen-2026-09-18. The runner script is committed alongside, but Trends re-normalises a series as new weeks arrive, so a re-run will not reproduce these figures digit for digit.",
+    "weekly_points were NOT retained by this run's probe. CORRECTED 2026-09-20: an earlier wording here claimed direction-screen-2026-09-18 did retain them and this batch did not. That is wrong — the earlier batch stores weekly_points as an integer week count (107), not a series. Neither batch kept the series. consumer-intent-screen-2026-09-20 does, in series_weekly_values.",
     "Pipeline validated against a published figure before the run: coffee maker read +15% here against +16% in direction-screen-2026-09-18."
   ],
-  "receipt_digest": "sha256:bc76fc6c04c749923c7149cd2733d2294df830609e563760e40053eef8d25911"
+  "receipt_digest": "sha256:3c217a0ba05f774609817acdcd3f6b66c10a4cb45fca09f216cb5db82f2416bb"
 }
