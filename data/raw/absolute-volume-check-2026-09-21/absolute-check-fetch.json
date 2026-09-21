@@ -1,0 +1,1442 @@
+{
+  "schema_version": "reddit-opportunity-radar.metrics-fetch/v1",
+  "fetched_at": "2026-09-21T15:09:13Z",
+  "seed_id": "absolute-check",
+  "source": {
+    "provider": "dataforseo_google_ads_search_volume",
+    "location_code": 2840,
+    "language_code": "en",
+    "requests_made": 1,
+    "cost_usd": 0.09,
+    "date_from": "2024-08-01"
+  },
+  "counts": {
+    "requested": 10,
+    "rows_written": 10,
+    "volume_present": 10,
+    "no_volume_reported": 0,
+    "kd_supplied": 0,
+    "kd_missing": 10
+  },
+  "measurement_notes": {
+    "kd": "DataForSEO's competition_index is ad-auction competition and is deliberately NOT mapped to KD.",
+    "no_volume": "Keywords Google reported no volume for are left empty, not zero; S2 records them as unavailable."
+  },
+  "no_volume_reported": [],
+  "monthly_searches": {
+    "coffee maker": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 165000
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 135000
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 135000
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 135000
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 135000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 201000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 165000
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 301000
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 301000
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 165000
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 165000
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 165000
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 135000
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 165000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 135000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 165000
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 165000
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 246000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 301000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 246000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 165000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 165000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 165000
+      }
+    ],
+    "best coffee maker": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 33100
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 27100
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 27100
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 33100
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 33100
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 40500
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 40500
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 40500
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 90500
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 90500
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 49500
+      }
+    ],
+    "running shoes": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 301000
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 246000
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 201000
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 246000
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 246000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 301000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 246000
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 246000
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 246000
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 301000
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 368000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 246000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 246000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 301000
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 246000
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 368000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 450000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 368000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 246000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 301000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 368000
+      }
+    ],
+    "best running shoes": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 60500
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 49500
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 49500
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 60500
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 60500
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 60500
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 40500
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 74000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 74000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 90500
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 90500
+      }
+    ],
+    "invoice template": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 90500
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 90500
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 90500
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 90500
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 110000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 110000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 90500
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 90500
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 90500
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 90500
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 110000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 135000
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 301000
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 135000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 135000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 135000
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 110000
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 110000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 110000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 110000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 135000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 135000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 135000
+      }
+    ],
+    "resume template": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 368000
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 301000
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 368000
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 450000
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 450000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 450000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 450000
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 368000
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 368000
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 550000
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 450000
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 550000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 368000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 368000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 450000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 450000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 450000
+      }
+    ],
+    "unit converter": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 201000
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 165000
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 246000
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 550000
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 110000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 74000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 49500
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 74000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 49500
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 60500
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 49500
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 49500
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 60500
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 74000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 74000
+      }
+    ],
+    "password generator": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 301000
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 301000
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 368000
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 673000
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 246000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 201000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 165000
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 246000
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 201000
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 246000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 201000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 201000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 201000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 201000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 246000
+      }
+    ],
+    "how to unclog a drain": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 4400
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 3600
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 2900
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 2900
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 3600
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 9900
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 6600
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 6600
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 6600
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 9900
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 22200
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 3600
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 3600
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 4400
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 4400
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 60500
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 4400
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 5400
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 4400
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 5400
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 5400
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 5400
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 4400
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 4400
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 4400
+      }
+    ],
+    "dentist near me": [
+      {
+        "year": 2026,
+        "month": 8,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2026,
+        "month": 7,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2026,
+        "month": 6,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2026,
+        "month": 5,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2026,
+        "month": 4,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2026,
+        "month": 3,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2026,
+        "month": 2,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2026,
+        "month": 1,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2025,
+        "month": 12,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 11,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 10,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 9,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 8,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 7,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 6,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 5,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2025,
+        "month": 4,
+        "search_volume": 2740000
+      },
+      {
+        "year": 2025,
+        "month": 3,
+        "search_volume": 2740000
+      },
+      {
+        "year": 2025,
+        "month": 2,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2025,
+        "month": 1,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2024,
+        "month": 12,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2024,
+        "month": 11,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2024,
+        "month": 10,
+        "search_volume": 2240000
+      },
+      {
+        "year": 2024,
+        "month": 9,
+        "search_volume": 1830000
+      },
+      {
+        "year": 2024,
+        "month": 8,
+        "search_volume": 2240000
+      }
+    ]
+  },
+  "absolute_year_over_year": {
+    "coffee maker": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 165000,
+      "later_volume": 165000,
+      "pct_change": 0
+    },
+    "best coffee maker": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 40500,
+      "later_volume": 33100,
+      "pct_change": -18
+    },
+    "running shoes": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 550000,
+      "later_volume": 301000,
+      "pct_change": -45
+    },
+    "best running shoes": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 60500,
+      "later_volume": 60500,
+      "pct_change": 0
+    },
+    "invoice template": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 550000,
+      "later_volume": 90500,
+      "pct_change": -84
+    },
+    "resume template": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 450000,
+      "later_volume": 368000,
+      "pct_change": -18
+    },
+    "unit converter": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 60500,
+      "later_volume": 201000,
+      "pct_change": 232
+    },
+    "password generator": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 201000,
+      "later_volume": 301000,
+      "pct_change": 50
+    },
+    "how to unclog a drain": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 3600,
+      "later_volume": 4400,
+      "pct_change": 22
+    },
+    "dentist near me": {
+      "earlier": "2025-08",
+      "later": "2026-08",
+      "earlier_volume": 1830000,
+      "later_volume": 2240000,
+      "pct_change": 22
+    }
+  },
+  "kd_worklist": [
+    {
+      "keyword": "dentist near me",
+      "volume": 1830000,
+      "cpc": 13.92,
+      "commercial_value": 25473600.0,
+      "lookup_order": 1
+    },
+    {
+      "keyword": "resume template",
+      "volume": 450000,
+      "cpc": 8.04,
+      "commercial_value": 3618000.0,
+      "lookup_order": 2
+    },
+    {
+      "keyword": "invoice template",
+      "volume": 90500,
+      "cpc": 12.63,
+      "commercial_value": 1143015.0,
+      "lookup_order": 3
+    },
+    {
+      "keyword": "running shoes",
+      "volume": 301000,
+      "cpc": 1.09,
+      "commercial_value": 328090.0,
+      "lookup_order": 4
+    },
+    {
+      "keyword": "coffee maker",
+      "volume": 201000,
+      "cpc": 0.79,
+      "commercial_value": 158790.0,
+      "lookup_order": 5
+    },
+    {
+      "keyword": "password generator",
+      "volume": 301000,
+      "cpc": 0.47,
+      "commercial_value": 141470.0,
+      "lookup_order": 6
+    },
+    {
+      "keyword": "best running shoes",
+      "volume": 60500,
+      "cpc": 1.23,
+      "commercial_value": 74415.0,
+      "lookup_order": 7
+    },
+    {
+      "keyword": "unit converter",
+      "volume": 135000,
+      "cpc": 0.46,
+      "commercial_value": 62100.0,
+      "lookup_order": 8
+    },
+    {
+      "keyword": "best coffee maker",
+      "volume": 40500,
+      "cpc": 1.04,
+      "commercial_value": 42120.0,
+      "lookup_order": 9
+    },
+    {
+      "keyword": "how to unclog a drain",
+      "volume": 6600,
+      "cpc": 2.67,
+      "commercial_value": 17622.0,
+      "lookup_order": 10
+    }
+  ]
+}

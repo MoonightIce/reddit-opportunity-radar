@@ -18,8 +18,10 @@ from src.reddit_radar.metrics_api import (  # noqa: E402
     MetricsApiConfigError,
     MetricsApiError,
     fetch_search_volume,
+    monthly_series,
     require_credentials,
     rows_from_results,
+    year_over_year,
 )
 
 
@@ -194,3 +196,53 @@ class SeamTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AbsoluteVolumeTest(unittest.TestCase):
+    """The monthly array is the point: Trends gives share, this gives searches."""
+
+    def months(self, pairs):
+        return [{"year": y, "month": m, "search_volume": v} for y, m, v in pairs]
+
+    def test_year_over_year_compares_the_same_month(self):
+        got = year_over_year(self.months([
+            (2025, 9, 100_000), (2025, 10, 90_000),
+            (2026, 8, 130_000), (2026, 9, 120_000),
+        ]))
+        self.assertEqual(got["earlier"], "2025-09")
+        self.assertEqual(got["later"], "2026-09")
+        self.assertEqual(got["pct_change"], 20)
+
+    def test_returns_none_when_the_series_does_not_reach_back_a_year(self):
+        """Never compare whatever two points happen to exist."""
+        self.assertIsNone(year_over_year(self.months([
+            (2026, 7, 100), (2026, 8, 120), (2026, 9, 140)])))
+
+    def test_ignores_months_with_no_volume(self):
+        self.assertIsNone(year_over_year([
+            {"year": 2025, "month": 9, "search_volume": None},
+            {"year": 2026, "month": 9, "search_volume": 500},
+        ]))
+
+    def test_monthly_series_is_carried_out_of_the_response(self):
+        series = monthly_series({"coffee maker": item(
+            "coffee maker", monthly_searches=self.months([
+                (2025, 9, 246_000), (2026, 9, 201_000)]))})
+        self.assertEqual(len(series["coffee maker"]), 2)
+        self.assertEqual(series["coffee maker"][0]["search_volume"], 246_000)
+
+    def test_a_term_with_no_monthly_array_yields_an_empty_series(self):
+        self.assertEqual(monthly_series({"x": item("x")})["x"], [])
+
+
+class DateRangeTest(unittest.TestCase):
+    def test_date_from_is_passed_through_when_given(self):
+        rec = Recorder([response([item("a")])])
+        rec.fetch(["a"], date_from="2024-09-01")
+        self.assertEqual(rec.payloads[0][0]["date_from"], "2024-09-01")
+
+    def test_date_from_is_omitted_when_not_given(self):
+        """A 12-month default window has no same-month pair; asking is explicit."""
+        rec = Recorder([response([item("a")])])
+        rec.fetch(["a"])
+        self.assertNotIn("date_from", rec.payloads[0][0])

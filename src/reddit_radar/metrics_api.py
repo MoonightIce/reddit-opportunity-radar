@@ -128,10 +128,17 @@ def fetch_search_volume(
     password: str,
     location_code: int = DEFAULT_LOCATION_CODE,
     language_code: str = DEFAULT_LANGUAGE_CODE,
+    date_from: str | None = None,
     poster=None,
     sleeper=time.sleep,
 ) -> dict[str, Any]:
     """Look up every keyword, batching to the endpoint's 1000-per-request limit.
+
+    `date_from` ("yyyy-mm-dd") widens the monthly history. Without it the API
+    returns 12 months, whose newest and oldest months differ — so no month has
+    a partner exactly a year earlier and no year-over-year can be computed.
+    Roughly two years is the smallest window that puts both ends on the same
+    calendar month, the same constraint `trend_api` documents for Trends.
 
     `poster` and `sleeper` are injected so the batching, the gap handling and
     the cost accounting can be tested without reaching the network.
@@ -157,11 +164,14 @@ def fetch_search_volume(
     for position, batch in enumerate(batches):
         if position:
             sleeper(MIN_SECONDS_BETWEEN_REQUESTS)
-        body = post([{
+        task: dict[str, Any] = {
             "keywords": batch,
             "location_code": location_code,
             "language_code": language_code,
-        }])
+        }
+        if date_from:
+            task["date_from"] = date_from
+        body = post([task])
         requests_made += 1
         total_cost += float(body.get("cost") or 0.0)
         tasks = body.get("tasks") or []
@@ -185,6 +195,59 @@ def fetch_search_volume(
         "requests_made": requests_made,
         "location_code": location_code,
         "language_code": language_code,
+        "date_from": date_from,
+    }
+
+
+def monthly_series(results: dict[str, dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """Pull out `monthly_searches`, which is the only absolute-volume history here.
+
+    A single averaged `search_volume` cannot answer whether demand moved; it is
+    one number. The monthly array carries `{year, month, search_volume}` per
+    month, so a real year-over-year comparison can be computed in searches
+    rather than in Google Trends' share of search. Dropping it, as an earlier
+    version of this module did, threw away the reason for making the call.
+    """
+    out: dict[str, list[dict[str, Any]]] = {}
+    for folded, item in results.items():
+        months = item.get("monthly_searches") or []
+        out[folded] = [
+            {"year": m.get("year"), "month": m.get("month"),
+             "search_volume": m.get("search_volume")}
+            for m in months
+            if m.get("year") and m.get("month")
+        ]
+    return out
+
+
+def year_over_year(months: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Compare the newest month against the same month a year earlier.
+
+    Returns None when the series does not reach back a full year, rather than
+    comparing whatever two points happen to exist — the same rule `trend_api.yoy`
+    follows, for the same reason.
+    """
+    usable = [m for m in months if m.get("search_volume") is not None]
+    if len(usable) < 2:
+        return None
+    usable.sort(key=lambda m: (m["year"], m["month"]))
+    latest = usable[-1]
+    prior = next(
+        (m for m in usable
+         if m["year"] == latest["year"] - 1 and m["month"] == latest["month"]),
+        None,
+    )
+    if prior is None or not prior["search_volume"]:
+        return None
+    return {
+        "earlier": f'{prior["year"]}-{prior["month"]:02d}',
+        "later": f'{latest["year"]}-{latest["month"]:02d}',
+        "earlier_volume": prior["search_volume"],
+        "later_volume": latest["search_volume"],
+        "pct_change": round(
+            (latest["search_volume"] - prior["search_volume"])
+            / prior["search_volume"] * 100
+        ),
     }
 
 

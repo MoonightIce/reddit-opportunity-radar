@@ -98,3 +98,21 @@ Google Ads 能给。`63dacb7` 加的 `keyword fetch-metrics` 和 `keyword conver
 - 2 个词（`urgent care near me`、`gym near me`）触发 Trends 429 未读到，记为未读而非零，G4 因此 n=3
 - 锚点：`dentist near me` 本批 +1% 对已发布 +3%；`air fryer` +17% 对 +16%；
   `running shoes` +66% 对 +55%——**11pp 漂移**，可能是两天的窗口移动，记下
+---
+
+## 2026-09-21 复核更正
+
+`absolute-volume-check-2026-09-21` 用 Google Ads **绝对搜索量**复核了本批的词。
+本批（及全部 Trends 批次）的百分比是**占比**，不是次数，两者大幅不一致：
+十个词的中位数 Trends +31% 对绝对量 -12%，上涨词数 7/10 对 3/10。
+
+**本批中受影响最重的结论：**
+
+- `running shoes` 本批记 +66%，绝对量是 **-52%**（反转 118pp）
+- `how to unclog a drain` 本批记 +283%，绝对量是 **-12%**（误差 295pp），
+  「how-to 在爆发」是纯假象
+- **「受控对比不受口径影响」这个说法不成立**：绝对量里两个配对翻了一个，
+  `best running shoes` 反而跑赢 `running shoes` 40pp。本批把它称为唯一免疫的结论，
+  **该结论不能再被引用**
+
+以本批与绝对量批次对照阅读，不要单独引用本批的百分比。

@@ -42,8 +42,10 @@ from .metrics_api import (
     MetricsApiConfigError,
     MetricsApiError,
     fetch_search_volume,
+    monthly_series,
     require_credentials,
     rows_from_results,
+    year_over_year,
 )
 from .trend_screen import TrendScreenError, screen_candidates, write_screen
 from .keyword_levers import KeywordLeverError, propose_levers, write_levers
@@ -509,6 +511,7 @@ def keyword_fetch_metrics(args: argparse.Namespace) -> int:
         fetched = fetch_search_volume(
             keywords, login=login, password=password,
             location_code=args.location_code, language_code=args.language_code,
+            date_from=args.date_from,
         )
     except MetricsApiConfigError as exc:
         print(f"keyword fetch-metrics failed: {exc}", file=sys.stderr)
@@ -529,6 +532,14 @@ def keyword_fetch_metrics(args: argparse.Namespace) -> int:
         fetched["requested"], fetched["results"],
         kd_lookup=kd_lookup, intent=args.intent or "",
     )
+    # Absolute monthly history is the whole reason to prefer this over Trends:
+    # Trends reports share of search and cannot say whether demand itself moved.
+    months = monthly_series(fetched["results"])
+    absolute_yoy = {}
+    for term in fetched["requested"]:
+        measured = year_over_year(months.get(term.casefold(), []))
+        if measured:
+            absolute_yoy[term] = measured
     out_dir = Path(args.output_dir)
     target = write_canonical_csv(rows, out_dir / f"{args.seed_id}.csv")
     worklist = build_kd_worklist(rows)
@@ -543,6 +554,7 @@ def keyword_fetch_metrics(args: argparse.Namespace) -> int:
             "language_code": fetched["language_code"],
             "requests_made": fetched["requests_made"],
             "cost_usd": fetched["cost_usd"],
+            "date_from": fetched.get("date_from"),
         },
         "counts": {
             "requested": len(fetched["requested"]),
@@ -559,6 +571,8 @@ def keyword_fetch_metrics(args: argparse.Namespace) -> int:
                          "zero; S2 records them as unavailable.",
         },
         "no_volume_reported": no_data,
+        "monthly_searches": months,
+        "absolute_year_over_year": absolute_yoy,
         "kd_worklist": worklist,
     }
     (out_dir / f"{args.seed_id}-fetch.json").write_text(
@@ -571,6 +585,13 @@ def keyword_fetch_metrics(args: argparse.Namespace) -> int:
         f"  {counts['volume_present']} with volume, {counts['no_volume_reported']} with none "
         f"reported, {counts['kd_missing']} still needing KD"
     )
+    if absolute_yoy:
+        print(f"\n  absolute year-over-year, in searches (not Trends share):")
+        for term, m in sorted(absolute_yoy.items(), key=lambda kv: -kv[1]["pct_change"]):
+            print(f"    {term:<32} {m['earlier']} {m['earlier_volume']:>9,} -> "
+                  f"{m['later']} {m['later_volume']:>9,}   {m['pct_change']:+d}%")
+    else:
+        print("\n  no monthly history returned; absolute year-over-year not computable")
     return 0
 
 
@@ -1053,6 +1074,8 @@ def main() -> int:
     keyword_metrics_parser.add_argument("--intent", default=None)
     keyword_metrics_parser.add_argument("--location-code", type=int, default=2840)
     keyword_metrics_parser.add_argument("--language-code", default="en")
+    keyword_metrics_parser.add_argument("--date-from", default=None,
+        help="yyyy-mm-dd; widens monthly history so a year-over-year pair exists")
     keyword_metrics_parser.add_argument("--dry-run", action="store_true")
     keyword_verify_parser = keyword_subparsers.add_parser("verify")
     keyword_verify_parser.add_argument("--run-dir", required=True)
