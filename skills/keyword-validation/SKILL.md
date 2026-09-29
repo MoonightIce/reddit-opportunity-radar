@@ -1,6 +1,6 @@
 ---
 name: keyword-validation
-description: "Screen and validate a candidate keyword against the 哥飞 and 刘小排 methods plus this project's own measured corrections — the three traps, the fill-in-the-blank demand test, which difficulty source to trust, and the checks that must be done by eye rather than in batch."
+description: "Screen and validate a candidate keyword against 哥飞's method, 刘小排's verified writing, and this project's own measured corrections — the three traps, the fill-in-the-blank demand test, which difficulty source to trust, and the checks that must be done by eye rather than in batch."
 ---
 
 # 找词与验证
@@ -13,9 +13,9 @@ description: "Screen and validate a candidate keyword against the 哥飞 and 刘
 - **哥飞**：`references/gefei-method.md`。一手来源在用户 Obsidian 库
   `Sources/Person/geek/SEO/养网站防老/`，本仓库 `docs/keyword-selection-standard.md`
   已提取其中第 1、1.5、2 步。**其余大部分从未进入本仓库。**
-- **刘小排**：`references/liuxiaopai-method.md`。**全部为二手转述**
-  （专访、知乎、博客园整理），未取得其本人原文，措辞可能失真。
-  哥飞的方法论上游即为他。
+- **刘小排**：`references/liuxiaopai-method.md`。已读其本人三篇原文，
+  **但他不是找新词的老师**——他写海外站增长时原话是「我完全不懂 SEO」。
+  下面引用的填空题、「手电筒」、5% 成功率**在他原文里都找不到**，只有二手转述，标为未核实。
 
 `references/sources.md`：两人的 X / 公众号 / GitHub、BuilderPulse 新词源、一手实战样本。
 
@@ -26,13 +26,16 @@ description: "Screen and validate a candidate keyword against the 哥飞 and 刘
 
 ## 顺序：先填空，再看数
 
-**刘小排的填空题优先于一切指标。** 任何候选词，先填满这句：
+**先回答「谁、在什么场景、为什么付钱」，再看任何指标。** 任何候选词，先填满这句
+（这句广泛归于刘小排，但他本人原文里查不到，按未核实处理）：
 
 > `__ 人`，在 `__ 场景`下，愿意花 `__ 钱`，解决 `__ 问题`？
 
 四个空里有一个填不出来，就不要往下走。特别是「愿意花钱」——
 
 > 「你做了一个手电筒或者天气软件，不管再精美，也很难帮你做到商业上的成功。」
+>
+> （同样广泛归于刘小排、原文查不到，按未核实处理。）
 
 2026-09 那轮筛掉的十七个方向里，单位换算器、扬声器检测、摄像头检测、线径计算器
 **全部是「手电筒」类**——填不出「愿意花多少钱」，却在指标上耗了三天。
@@ -117,8 +120,9 @@ python3 -m src.reddit_radar.cli keyword competitor-scan --domain <站> --section
 
 ## 验证：不是查搜索量，是买真实转化
 
-刘小排的做法是**投少量精准 Google 关键词广告**，看真实转化率。
+**投少量精准 Google 关键词广告**，看真实转化率。
 转化低说明产品价值或定价有问题；高了再扩 SEO 和投放。
+（这一做法广泛归于刘小排，但他本人原文里查不到，按未核实处理。）
 
 **搜索量只说明有人搜，不说明有人会用、会留、会付钱。**
 
@@ -126,8 +130,8 @@ python3 -m src.reddit_radar.cli keyword competitor-scan --domain <站> --section
 
 ## 最后一条，也是最容易忽略的
 
-> 产品成功本质是**概率问题**。同场另一位从业者自述成功率 **5%**。
-> 「大胆地放弃，快速验证，现在做产品的成本已经低到几乎可以忽略。」
+> 产品成功本质是**概率问题**，多做、快放弃。
+> （这一条与 5% 的数字广泛归于刘小排，但他本人原文里查不到，按未核实处理。）
 
 **这套筛选是用来降低单次成本、加快淘汰速度的，不是用来把一次选择打磨到确定。**
 
