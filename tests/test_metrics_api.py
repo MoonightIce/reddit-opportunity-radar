@@ -17,6 +17,7 @@ from src.reddit_radar.metrics_api import (  # noqa: E402
     MAX_KEYWORDS_PER_REQUEST,
     MetricsApiConfigError,
     MetricsApiError,
+    fetch_keyword_difficulty,
     fetch_search_volume,
     monthly_series,
     require_credentials,
@@ -246,3 +247,41 @@ class DateRangeTest(unittest.TestCase):
         rec = Recorder([response([item("a")])])
         rec.fetch(["a"])
         self.assertNotIn("date_from", rec.payloads[0][0])
+
+
+class DifficultyShapeTest(unittest.TestCase):
+    """Labs nests keywords under result[].items; reading result[] gives nothing."""
+
+    def labs(self, items):
+        return {"status_code": 20000, "cost": 0.012, "tasks": [
+            {"status_code": 20000, "result": [{"items": items}]}]}
+
+    def test_reads_the_nested_items_array(self):
+        seen = []
+        got = fetch_keyword_difficulty(
+            ["password generator", "unit converter"], login="x", password="y",
+            poster=lambda p: (seen.append(p), self.labs([
+                {"keyword": "password generator", "keyword_difficulty": 55},
+                {"keyword": "unit converter", "keyword_difficulty": 24}]))[1])
+        self.assertEqual(got["difficulty"]["password generator"], 55)
+        self.assertEqual(got["difficulty"]["unit converter"], 24)
+
+    def test_a_missing_difficulty_stays_null_never_zero(self):
+        """0 would sail through a max_kd check as the easiest word there is."""
+        got = fetch_keyword_difficulty(
+            ["obscure"], login="x", password="y",
+            poster=lambda p: self.labs([{"keyword": "obscure", "keyword_difficulty": None}]))
+        self.assertIsNone(got["difficulty"]["obscure"])
+
+    def test_a_returned_zero_is_treated_as_missing_not_as_the_easiest_word(self):
+        """The endpoint cannot distinguish a real 0 from no data, and 0 passes
+        max_kd<=29 as the easiest keyword that could exist."""
+        got = fetch_keyword_difficulty(
+            ["perler beads", "perler bead pattern maker"], login="x", password="y",
+            poster=lambda p: self.labs([
+                {"keyword": "perler beads", "keyword_difficulty": 0},
+                {"keyword": "perler bead pattern maker", "keyword_difficulty": 31}]))
+        self.assertIsNone(got["difficulty"]["perler beads"])
+        self.assertEqual(got["difficulty"]["perler bead pattern maker"], 31)
+        # Reinterpreted, not discarded.
+        self.assertEqual(got["zeros_treated_as_missing"], ["perler beads"])

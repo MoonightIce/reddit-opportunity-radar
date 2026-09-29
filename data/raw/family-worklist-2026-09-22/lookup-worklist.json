@@ -1,0 +1,5096 @@
+{
+ "batch_id": "family-worklist-2026-09-22",
+ "source": "google autocomplete frame expansion",
+ "families": {
+  "replacement_timing": {
+   "frames": [
+    "how often should i replace my",
+    "when should i replace my"
+   ],
+   "n": 435
+  },
+  "standard_dimensions": {
+   "frames": [
+    "what is the standard size of a"
+   ],
+   "n": 248
+  },
+  "passenger_capacity": {
+   "frames": [
+    "how many fit in a"
+   ],
+   "n": 39
+  }
+ },
+ "ymyl_excluded": [
+  "blood pressure",
+  "nebulizer",
+  "medication",
+  "insulin",
+  "cpap",
+  "hearing aid",
+  "contact lens",
+  "retainer",
+  "birth control",
+  "condom",
+  "tampon",
+  "diabetes"
+ ],
+ "n_total": 722,
+ "keywords": [
+  {
+   "keyword": "how many fit in a black cab",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a canoe",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a chevy suburban",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a cybercab",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a cybertruck",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a ford explorer",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a funeral car",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a funeral limo",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a honda pilot",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a hummer",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a hummer limo",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a kayak",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a kia carnival",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a limo",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a lyft xl",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a maxi taxi",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a mercedes sprinter",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a meter",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a mini bus",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a minivan",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a minnie van",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a nissan pathfinder",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a nissan rogue",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a party bus",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a school bus",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a sprinter van",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a stretch limo",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a suburban",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a tahoe",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a uber x",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a uber xl",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a van",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a wagoneer",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a waymo",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a xl uber",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a zoox",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in a zoox car",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in an uber xl",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how many fit in one meter",
+   "family": "passenger_capacity",
+   "frames": [
+    "how many fit in a"
+   ]
+  },
+  {
+   "keyword": "how often should coils be replaced",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my audi q5 oil",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my jeans",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my jolie shower filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my jug water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my quad oil",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my quilt",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my quilt cover",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my quip toothbrush head",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my quooker filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my quooker tap filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my sourdough starter jar",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my underwear",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my xiaomi air purifier filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my xlim pod",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my xp pen nib",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my zero turn oil",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my zevo bug trap",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i change my zevo filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my ac filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my african net sponge",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my aio",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my air filter in my car",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my air filter in my house",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my air fryer",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my air purifier filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my airpods",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my apple pencil tip",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my bath towels",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my beauty blender",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my bike chain",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my bike helmet",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my brake fluid",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my brake pads",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my brakes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my bras",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my brita filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my cabin air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my cabin air filter in my car",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my car air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my car battery",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my car tires",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my cats litter box",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my cell phone",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my coolant",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my dentures",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my derma roller",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my dish sponge",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my dishwasher",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my diva cup",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my dogs bed",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my driver",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my dryer balls",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my dryer vent hose",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my duvet",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my electric razor",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my electric toothbrush",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my electric toothbrush head",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my engine air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my engine filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my ethernet cable",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my external hard drive",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my eyeglasses",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my eyelash curler",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my eyelash curler pad",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my fire extinguisher",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my firestick",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my fish tank filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my fishing line",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my flex disc",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my fridge",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my fridge water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my fuel filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my furnace air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my furnace filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my garbage disposal",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my garmin watch",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my gauze after wisdom teeth removal",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my gillette razor blade",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my glasses",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my glucose meter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my golf clubs",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my golf glove",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my guitar strings",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my gym shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hair straightener",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hairbrush",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my helmet",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hoka shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my home air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hot tub filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hot water heater",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hvac air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my hvac filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my ignition coils",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my inhaler spacer",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my insoles",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my internet router",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my ipad",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my iphone",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my iphone battery",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my irons",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my iud",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my jolie filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my k&n air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my kettle",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my keurig",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my keurig machine",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my key fob battery",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my keyboard",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my kindle",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my kitchen knives",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my kitchen sponge",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my knife sharpener",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my laptop",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my laptop thermal paste",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my lawn mower blade",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my levoit air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my levoit air purifier filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my life jacket",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my lifestraw filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my litter box",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my loofah",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my loop earplugs",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my macbook",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my makeup brushes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my mascara",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my mask filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my mask filter https //weartheshield.com/",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my mattress",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my menstrual cup",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my modem",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my modem and router",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my motorcycle helmet",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my n30i cushion",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my nalgene bottle",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my nasal pillows",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my nectar mattress",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my nespresso machine",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my nexplanon",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my night guard",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my night mouth guard",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my ninja air fryer",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my nipple shield",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my office chair",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my oil",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my oil filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my one blade razor",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my oral b toothbrush head",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my orthotics",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my oven",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my owala",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my owala water bottle",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my pc",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my pcv valve",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my phone",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my phone battery",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my phone case",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my pickleball paddle",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my pillows",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my pool filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my psu",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my pump parts",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my quilt",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my razor",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my razor blades",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my razor head",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my refrigerator water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my roof",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my rotors",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my router",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my running shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my scrub daddy",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my serpentine belt",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my sheets",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my shower liner",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my smoke detector",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my socks",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my spark plugs",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my spectra pump parts",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my sponge",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my thermal paste",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my tires",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my toilet brush",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my tongue scraper",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my toothbrush",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my toothbrush head",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my towels",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my transmission fluid",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my tv",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my tyres",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my underwear",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my underwear female",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my uv nail lamp",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my vacuum",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my vacuum cleaner",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my vacuum filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my vape battery",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my vape coil",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my vape pod",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my verizon router",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my violin strings",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my walking shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my washing machine",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my water bottle",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my water heater",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my wedges",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my wedges in golf",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my wifi router",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my windshield wipers",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my wiper blades",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xbox",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xbox controller",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xfinity cable box",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xfinity gateway",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xfinity modem",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xfinity router",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my xwfe ge water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my yoga mat",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zero water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zero water pitcher",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zevo",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zevo cartridge",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zevo trap",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zippo wick",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should i replace my zoeller sump pump",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should j change my oil",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the air filter in your car",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the battery in your car",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the cabin air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the engine air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the furnace filter",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the litter box",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the serpentine belt",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "how often should you replace the transmission fluid",
+   "family": "replacement_timing",
+   "frames": [
+    "how often should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i change my job",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my ac unit",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my african net sponge",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my aio",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my aio cooler",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my airpods",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my alternator",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my apple pencil tip",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my apple watch",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my apple watch battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my battery iphone",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my bike chain",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my bike helmet",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my bike tires",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my brake calipers",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my brake fluid",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my brake pads",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my brake rotors",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my brakes",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my cabin air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my car",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my car air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my car battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my car tires",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my clutch",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my computer",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my coolant",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my culligan zero water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my dehumidifier",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my derma roller",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my differential fluid",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my dishwasher",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my diva cup",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my driver",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my drone blades",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my drum brakes",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my dryer",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my dryer balls",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my earbuds",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my edger blade",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my elastics",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my electric kettle",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my electric razor",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my electric toothbrush",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my engine air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my epilator",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my ethernet cable",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my external hard drive",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fire extinguisher",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my firestick",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fishing line",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fridge",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fridge freezer",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my front brake pads",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fuel filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fuel injectors",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my fuel pump",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my furnace",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my garage door",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my garbage disposal",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my glasses",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my golf clubs",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my golf glove",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my gpu",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my gpu thermal paste",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my graphics card",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my guitar strings",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my gutters",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my hair brush",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my hair straightener",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my harmonic balancer",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my head gasket",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my headphones",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my helmet",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my hokas",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my hot water heater",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my hot water tank",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my hvac system",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my ignition coils",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my ipad",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my ipad battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone 11",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone 12",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone 13",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone 13 battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone 14",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my iphone battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my k&n air filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my katadyn water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my kettle",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my keurig",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my keyboard",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my kidde smoke and carbon monoxide alarm",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my kindle",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my kneaded eraser",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my kyleena iud",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my laptop",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my laptop battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my laptop thermal paste",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my lawn mower blade",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my leaf springs",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my levoit air purifier filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my libre 3 sensor",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my license plate",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my liquid cooler",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my loofah",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my macbook",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my macbook battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my macbook pro",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my mattress",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my menstrual cup",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my microwave",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my modem",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my motorcycle chain",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my motorcycle helmet",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my motorcycle tires",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my nalgene bottle",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my nectar mattress",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my nespresso machine",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my nexplanon",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my night guard",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my non stick pan",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my o2 sensors",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my office chair",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my oil",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my oil filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my one blade razor",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my oral b electric toothbrush",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my oura ring",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my oven",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my owala",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my passport",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my pc",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my pcv valve",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my pen nib",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my phone",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my phone battery",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my pickleball paddle",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my pillow",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my power supply",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my psu",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my radiator",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my razor",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my refrigerator",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my roof",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my roof shingles",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my rotors",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my rotors on my car",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my router",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my running shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my screen protector",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my serpentine belt",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my shocks and struts",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my smoke detectors",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my spare tire",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my spark plugs",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my ssd",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my struts",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my sump pump",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my thermal paste",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my timing belt",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my timing chain",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my tires",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my tires on my car",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my toothbrush",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my toothbrush after strep",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my transmission fluid",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my tv",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my tyres",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my underwear",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my vacuum",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my vacuum cleaner",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my vape pod",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my vvt solenoid",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my vw polo timing belt",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my walking shoes",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my washing machine",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my water heater",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my water pump",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my weber grill grates",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my window ac unit",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my windows",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my windshield",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my windshield wipers",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my wiper blades",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my xbox series x thermal paste",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my yoga mat",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my zero water filter",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my zevo",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my zevo trap",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i replace my zippo wick",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "when should i upgrade my iphone xr",
+   "family": "replacement_timing",
+   "frames": [
+    "when should i replace my"
+   ]
+  },
+  {
+   "keyword": "what is the full size of an acoustic guitar",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the size of a standard brick wall zone",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard brick size in zimbabwe",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard length of a 2 x 4",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard length of a twin xl mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size for a zoom background",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a 2 car garage",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a 2 x 4",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a a4 paper",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a acoustic guitar",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a american flag",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a baby blanket",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a backpack",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a bandana",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a basketball",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a bath towel",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a bathtub",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a bedroom",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a bookmark",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a brick",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a business card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a card table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a carry on",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a carry on bag",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a carry on luggage",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a carry on suitcase",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a ceiling fan",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a chess board",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a cinder block",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a composition notebook",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a couch",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a credit card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a crib mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a dining table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a dinner plate",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a diploma",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a dishwasher",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a door frame",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a door opening",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a double bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a double garage",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a double garage door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a double mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a dutch oven",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a electric stove",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a entry door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a envelope",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a euro pallet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a euro pillow",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a euro sham",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a european pallet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a european pillow",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a exterior door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a eyebrow piercing",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a flag",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a flyer",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a folding table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a football",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a football pitch",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a fridge",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a fridge freezer",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a front door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a full bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a full mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a garage",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a garage door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a garden hose",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a gate",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a gift card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a glass",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a glass of wine",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a goal post",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a greeting card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a guitar",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a half bath",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hand towel",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hanger",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hardcover book",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a headstone",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hospital bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hospital bed mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hot tub",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a hotel room",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a house window",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a id",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a id card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a index card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a instagram post",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a interior door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a invitation card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a ironing board",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jacuzzi",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jacuzzi tub",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jail cell",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jalousie window",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jam jar",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jansport backpack",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jelly roll pan",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jigger",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a jigsaw puzzle",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a journal",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a king mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a king size bed frame",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a king size comforter",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a king size quilt",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a kitchen",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a kitchen cabinet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a kitchen island",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a kitchen sink",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a kitchen trash can",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a kitchen window",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a laptop",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a large pizza",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a large suitcase",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a letter envelope",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a license plate",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a living room",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a loaf pan",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a logo",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a long bond paper",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a loveseat",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a magazine",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a mahjong mat",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a mahjong tile",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a mailbox",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a mason jar",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a master bedroom",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a medicine cabinet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a microwave",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a milk crate",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a mini fridge",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a name tag",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a napkin",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a newspaper",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a newspaper page",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a nightstand",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a nipple piercing",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a nose piercing",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a nose ring",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a notebook",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a novel",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a office table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a one car garage",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a one car garage door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a oven",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a pallet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a parking space",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a passport photo",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a photo",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a pickleball court",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a piece of paper",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a pillow",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a pool table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a postcard",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a poster",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a quartz slab",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen bed frame",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen bedspread",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen box spring",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen comforter",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen flat sheet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen pillow",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a queen size quilt",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a receipt",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a record",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a record album cover",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a rectangle table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a red brick",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a refrigerator",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a refrigerator cubic feet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a resume",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a room",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a round table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a sheet of paper",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a sheet of plywood",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a shower",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a shower curtain",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a single bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a sliding glass door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a soccer ball",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a soccer field",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a solar panel",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a stove",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a table tennis table",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a tennis court",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a throw blanket",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a tile",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a toilet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a trading card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a tub",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a tub and shower",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a twin bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a twin mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a twin xl",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a twin xl bed",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a twin xl mattress",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a two car garage",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a upvc door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a us flag",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a uterus",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a vanity",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a vent cover",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a verandah",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a vinyl",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a vinyl album cover",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a vinyl record",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a vinyl record cover",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a volleyball",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a volleyball court",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a volleyball net",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a walk in shower",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a washer and dryer",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a washer or dryer",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a washing machine",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a wedding invitation",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a wheelchair",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a wheelie bin",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a window",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a window in a house",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a wine bottle",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a wood pallet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a yard sign",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a yoga ball",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a yoga block",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a yoga mat",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a yorkie",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a youtube banner",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a youtube cover image",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a youtube thumbnail image",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a youtube video",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a yugioh card",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a zine",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of a zippo lighter",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of an a frame",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of an a4",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of an envelope",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of an interior door",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of an x ray room",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of x banner",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of xl",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of xrm 125 rear shock",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of z purlins",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of zinc roofing sheet",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard size of zip ties",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  },
+  {
+   "keyword": "what is the standard zipper size",
+   "family": "standard_dimensions",
+   "frames": [
+    "what is the standard size of a"
+   ]
+  }
+ ]
+}

@@ -36,6 +36,13 @@ from .keyword_planner import (
     convert_planner_export,
     load_kd_sidecar,
 )
+from .competitor_scan import (
+    CompetitorScanError,
+    page_inventory,
+    ranked_keywords,
+    sitemap_urls,
+    slug_keywords,
+)
 from .metric_export import build_kd_worklist, write_canonical_csv
 from .metrics_api import (
     MAX_KEYWORDS_PER_REQUEST,
@@ -483,6 +490,52 @@ def _read_keyword_list(path: Path) -> list[str]:
                 out.append(term.strip())
         return out
     return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def keyword_competitor_scan(args: argparse.Namespace) -> int:
+    """Read a working site's inventory rather than inventing candidates."""
+    try:
+        urls = sitemap_urls(args.domain)
+    except CompetitorScanError as exc:
+        print(f"keyword competitor-scan failed: {exc}", file=sys.stderr)
+        return 2
+    inv = page_inventory(urls)
+    print(f"{args.domain}: {inv['urls_total']} URL, {inv['urls_kept']} 非地域镜像")
+    print(f"  层级分布 {inv['depths']}")
+    print("  主要分区:")
+    for name, count in list(inv["sections"].items())[:10]:
+        print(f"    /{name:<26} {count:>6}")
+
+    report = {"domain": args.domain, "inventory": inv}
+    if args.section:
+        kws = slug_keywords(urls, args.section)
+        report["slug_keywords"] = kws
+        print(f"\n  /{args.section}/ 的 {len(kws)} 个 slug 关键词（这是它*瞄准*的词）")
+        for k in kws[:15]:
+            print(f"    {k}")
+
+    if args.ranked:
+        try:
+            login, password = require_credentials()
+            got = ranked_keywords(args.domain, login=login, password=password,
+                                  limit=args.limit, max_rank=args.max_rank)
+        except (MetricsApiConfigError, CompetitorScanError) as exc:
+            print(f"keyword competitor-scan failed: {exc}", file=sys.stderr)
+            return 2
+        report["ranked"] = got
+        print(f"\n  实际排名: 前 {args.max_rank} 名共 {got['total_ranked']:,} 个词, "
+              f"取了 {got['returned']} 个, 花费 ${got['cost_usd']:.4f}")
+        print(f"  {'排名':>4}{'月量':>10}{'CPC':>7}  关键词")
+        for row in got["keywords"][:20]:
+            print(f"    #{row['rank']:<3}{(row['search_volume'] or 0):>9,}"
+                  f"{(row['cpc'] or 0):>7.2f}  {(row['keyword'] or '')[:44]}")
+
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+        print(f"\n  写入 {out}")
+    return 0
 
 
 def keyword_fetch_metrics(args: argparse.Namespace) -> int:
@@ -1077,6 +1130,15 @@ def main() -> int:
     keyword_metrics_parser.add_argument("--date-from", default=None,
         help="yyyy-mm-dd; widens monthly history so a year-over-year pair exists")
     keyword_metrics_parser.add_argument("--dry-run", action="store_true")
+    keyword_scan_parser = keyword_subparsers.add_parser("competitor-scan")
+    keyword_scan_parser.add_argument("--domain", required=True)
+    keyword_scan_parser.add_argument("--section", default=None,
+        help="e.g. tools — dump that section's slug keywords")
+    keyword_scan_parser.add_argument("--ranked", action="store_true",
+        help="also fetch what the domain actually ranks for (costs money)")
+    keyword_scan_parser.add_argument("--limit", type=int, default=100)
+    keyword_scan_parser.add_argument("--max-rank", type=int, default=10)
+    keyword_scan_parser.add_argument("--output", default=None)
     keyword_verify_parser = keyword_subparsers.add_parser("verify")
     keyword_verify_parser.add_argument("--run-dir", required=True)
     keyword_verify_parser.add_argument("--template", default=None)
@@ -1191,6 +1253,8 @@ def main() -> int:
             return keyword_plan(args)
         if args.keyword_command == "import":
             return keyword_import(args)
+        if args.keyword_command == "competitor-scan":
+            return keyword_competitor_scan(args)
         if args.keyword_command == "fetch-metrics":
             return keyword_fetch_metrics(args)
         if args.keyword_command == "convert-planner":

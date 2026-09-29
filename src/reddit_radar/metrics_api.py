@@ -86,10 +86,11 @@ def require_credentials(environ: dict[str, str] | None = None) -> tuple[str, str
     return login, password
 
 
-def _post(payload: list[dict[str, Any]], login: str, password: str, timeout: int = 60) -> dict[str, Any]:
+def _post(payload: list[dict[str, Any]], login: str, password: str, timeout: int = 60,
+          endpoint: str = ENDPOINT) -> dict[str, Any]:
     token = base64.b64encode(f"{login}:{password}".encode()).decode()
     request = urllib.request.Request(
-        ENDPOINT,
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "Authorization": f"Basic {token}",
@@ -293,3 +294,84 @@ def rows_from_results(
             intent=intent,
         ))
     return rows, no_data
+
+
+LABS_KD_ENDPOINT = ("https://api.dataforseo.com/v3/dataforseo_labs/google/"
+                    "bulk_keyword_difficulty/live")
+#: The Labs difficulty endpoint's own ceiling.
+MAX_KD_PER_REQUEST = 1000
+
+
+def fetch_keyword_difficulty(
+    keywords: list[str],
+    *,
+    login: str,
+    password: str,
+    location_code: int = DEFAULT_LOCATION_CODE,
+    language_code: str = DEFAULT_LANGUAGE_CODE,
+    poster=None,
+) -> dict[str, Any]:
+    """Fetch organic Keyword Difficulty, which the Google Ads endpoint has not got.
+
+    KD is the one metric the ad auction cannot see: `competition_index` measures
+    how many advertisers bid, while KD measures how hard the organic incumbents
+    are to displace. This project's standard puts KD's real source at
+    authority-site suppression, so it has to come from a backlink-aware provider
+    rather than from Google Ads.
+
+    **A returned 0 is treated as missing, not as a measurement.** The endpoint
+    emits `keyword_difficulty: 0` with no flag distinguishing a genuine zero
+    from an absent one — verified 2026-09-22 against the raw payload, which
+    carries no other field. And 0 is the most dangerous possible default here:
+    it sails through a `max_kd <= 29` check as the easiest word in existence,
+    manufacturing exactly the false positive `metric_value.py` was written to
+    prevent.
+
+    The evidence that 0 means "no data" is in the data itself: `perler beads`
+    (90,500/mo, nine competing pattern tools on page one) returns 0 while the
+    narrower `perler bead pattern maker` returns 31. The broader, more
+    contested term cannot be the easier one.
+
+    The raw zeros are not discarded — they are named in `zeros_treated_as_missing`
+    so the reinterpretation stays visible and reversible.
+    """
+    cleaned, seen = [], set()
+    for kw in keywords:
+        term = kw.strip()
+        if term and term.casefold() not in seen:
+            seen.add(term.casefold())
+            cleaned.append(term)
+    if not cleaned:
+        raise MetricsApiError("no keywords to look up")
+
+    post = poster or (lambda payload: _post(payload, login, password,
+                                            endpoint=LABS_KD_ENDPOINT))
+    out: dict[str, float | None] = {}
+    zeros: list[str] = []
+    cost = 0.0
+    for batch in _chunks(cleaned, MAX_KD_PER_REQUEST):
+        body = post([{"keywords": batch, "location_code": location_code,
+                      "language_code": language_code}])
+        cost += float(body.get("cost") or 0.0)
+        for task in body.get("tasks") or []:
+            if task.get("status_code") != 20000:
+                raise MetricsApiError(
+                    f"DataForSEO task {task.get('status_code')}: "
+                    f"{task.get('status_message', 'no message')}")
+            # Labs nests the keywords one level deeper than the Ads endpoint:
+            # result is a single container carrying an `items` array, not the
+            # keyword rows themselves. Reading `result` directly yields nothing
+            # and silently produces an empty KD column.
+            for container in task.get("result") or []:
+                for item in container.get("items") or []:
+                    term = str(item.get("keyword", "")).strip()
+                    if not term:
+                        continue
+                    value = item.get("keyword_difficulty")
+                    if value == 0:
+                        zeros.append(term)
+                        out[term.casefold()] = None
+                    else:
+                        out[term.casefold()] = value
+    return {"difficulty": out, "zeros_treated_as_missing": sorted(zeros),
+            "cost_usd": round(cost, 6)}

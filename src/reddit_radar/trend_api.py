@@ -161,3 +161,82 @@ def yoy(
         # A zero baseline has no meaningful ratio; say so instead of dividing.
         "pct_change": None if mean_before == 0 else round((mean_after - mean_before) / mean_before * 100),
     }
+
+def fetch_rising_queries(
+    term: str,
+    *,
+    geo: str = "US",
+    time_range: str = DEFAULT_RANGE,
+    timeout: int = 30,
+    attempts: int = DEFAULT_ATTEMPTS,
+) -> list[dict[str, Any]]:
+    """Return Google's own RISING related queries for a term.
+
+    This is the one part of Trends that answers "what is new" rather than "how
+    has this moved". Google computes the growth itself and flags anything above
+    5000% as `Breakout`, which is a list of emerging things rather than a
+    ranking of established ones.
+
+    It is worth having precisely because the rest of this project's screening
+    keeps landing on saturated ground: fifteen directions checked, fifteen
+    already held by five to ten incumbents, several by firms whose business is
+    enumerating every calculator that can exist. Such a firm cannot enumerate a
+    thing that did not exist last quarter.
+
+    The value is a percentage, or the string `Breakout`. A breakout is not a
+    number and is not converted into one — it means growth beyond the scale,
+    and inventing a figure for it would be the same error as writing 0 for a
+    metric the provider did not report.
+    """
+    opener = _opener()
+
+    def get(url: str) -> str:
+        last: Exception | None = None
+        for attempt in range(attempts):
+            try:
+                with opener.open(url, timeout=timeout) as response:
+                    return response.read().decode("utf-8")
+            except urllib.error.HTTPError as exc:
+                last = exc
+                if exc.code != 429:
+                    raise
+                if attempt < attempts - 1:
+                    time.sleep(8 * (attempt + 1))
+        raise TrendRateLimited(f"429 after {attempts} attempts: {last}")
+
+    get(f"{BASE}/?geo={urllib.parse.quote(geo)}")
+
+    request = {
+        "comparisonItem": [{"keyword": term, "geo": geo, "time": time_range}],
+        "category": 0,
+        "property": "",
+    }
+    quoted = urllib.parse.quote(json.dumps(request, separators=(",", ":")))
+    explore = _payload(get(f"{BASE}/api/explore?hl=en-US&tz=0&req={quoted}"))
+
+    widgets = [w for w in explore.get("widgets", [])
+               if w.get("id", "").startswith("RELATED_QUERIES")]
+    if not widgets:
+        raise TrendApiError(f"no related-queries widget for {term!r}")
+    widget = widgets[0]
+
+    req = urllib.parse.quote(json.dumps(widget["request"], separators=(",", ":")))
+    token = urllib.parse.quote(widget["token"])
+    data = _payload(get(
+        f"{BASE}/api/widgetdata/relatedsearches?hl=en-US&tz=0&req={req}&token={token}"))
+
+    ranked = data.get("default", {}).get("rankedList", [])
+    # rankedList[0] is TOP (established), rankedList[1] is RISING (emerging).
+    if len(ranked) < 2:
+        return []
+    out = []
+    for entry in ranked[1].get("rankedKeyword", []):
+        raw = entry.get("formattedValue", "")
+        out.append({
+            "query": entry.get("query", ""),
+            "growth": raw,
+            "breakout": raw.strip().lower() == "breakout",
+            # None rather than a fabricated number when Google says Breakout.
+            "growth_pct": entry.get("value") if not raw.strip().lower() == "breakout" else None,
+        })
+    return out
