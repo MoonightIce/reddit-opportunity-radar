@@ -5,14 +5,18 @@
 | | 哥飞 | 刘小排 |
 | --- | --- | --- |
 | X | [@gefei55](https://x.com/gefei55)（6.2 万关注，3,469 帖） | [@bourneliu66](https://x.com/bourneliu66)（3.2 万关注，423 帖） |
-| 公众号 | 「哥飞」，500+ 篇，全文在用户 Obsidian 库 `Sources/Person/geek/SEO/养网站防老/` | **未查到名称** |
+| 公众号 | 「哥飞」。用户 Obsidian 库 `Sources/Person/geek/SEO/养网站防老/` 只收了 54 篇（22 篇有正文），**《找新词》不在其中** | 「刘小排r」（从他 X 帖里的 46 个公众号链接找到） |
 | GitHub | [qiayue](https://github.com/qiayue)（博客 qiuyumi.com） | [liuxiaopai-ai](https://github.com/liuxiaopai-ai) |
-| 社群 | [Web.Cafe](https://new.web.cafe/) | 深海圈（付费课程） |
+| 社群 | [Web.Cafe](https://new.web.cafe/)，月度新词新站比赛复盘大多要登录 | 深海圈（付费课程） |
 | 其它 | 即刻 2 万+ | 播客《十字路口》；产品 raphael.app / anyvoice.net / fast3d.io |
 | 近期方向 | 内容型 AI 工具站、SEO 友好的 AI 原生 CMS | AI 产品，公开构建 |
 
 **读法**：两人 X 均可经用户 Chrome（CDP 9223，已登录 X）直接读取时间线。
 哥飞的时间线大量转发社群成员的实战复盘——那是新词打法最直接的一手样本。
+
+## 新词方法
+
+见 `new-words.md`，出处全部列在那份文件末尾。
 
 ## 新词信号：BuilderPulse（刘小排出品）
 

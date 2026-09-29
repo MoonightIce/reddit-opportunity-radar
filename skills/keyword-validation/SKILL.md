@@ -1,6 +1,6 @@
 ---
 name: keyword-validation
-description: "Screen and validate a candidate keyword against 哥飞's method, 刘小排's verified writing, and this project's own measured corrections — the three traps, the fill-in-the-blank demand test, which difficulty source to trust, and the checks that must be done by eye rather than in batch."
+description: "Screen and validate a candidate keyword against 哥飞's method, 刘小排's verified writing, and this project's own measured corrections — first deciding whether it is a new word (no volume or KD yet, judged by page one and rise speed) or an old one (the three traps, the fill-in-the-blank demand test, which difficulty source to trust, and the checks that must be done by eye rather than in batch)."
 ---
 
 # 找词与验证
@@ -19,8 +19,23 @@ description: "Screen and validate a candidate keyword against 哥飞's method, �
 
 `references/sources.md`：两人的 X / 公众号 / GitHub、BuilderPulse 新词源、一手实战样本。
 
+`references/new-words.md`：找新词的整套做法，出自哥飞 2023–2026 的文章、
+2026-07 深圳交流会八位嘉宾的分享和月度新词比赛复盘。
+
 外加 `references/measured-corrections.md`：本项目 2026-09 实测推翻的若干条，
 包括仓库自己冻结的阈值取错了出处。
+
+---
+
+## 先分清：新词还是老词
+
+哥飞给新手的两条路：**抓新词，见效快**；或者**抓竞争不大的老词，花时间做得比别人好**。
+
+**本文件下面的全部规则（填空、kdroi、KD 21–49、三个陷阱）都是老词的规则。**
+新词没有搜索量历史、没有 KD，按这些规则会被全部筛掉。
+
+新词走 `references/new-words.md`：从哪找、怎么判断、多快上线、上线后流量怎么掉、红线。
+2026-09 那十七个方向全是老词；而 2026-08 月度新词比赛前五（域名注册都不满六周）UV 在 31 万到 140 万之间。
 
 ---
 
