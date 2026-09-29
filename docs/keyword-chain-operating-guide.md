@@ -233,6 +233,34 @@ KD 被拒 → 换市场 + 加限定词；量被拒 → 仅换市场；
 CPC 被拒或指标缺失 → 无杠杆。只提出该重查什么，不预测结果。
 **重查结果开新批次，不回填已冻结的本批。**
 
+### S3a `keyword serp-scan` — 读真实页面一，带流量和建站年份
+
+```bash
+python3 -m src.reddit_radar.cli keyword serp-scan \
+  --query "<词>" [--port 9223] [--geo us] [--results 20] [--output <batch>/serp.json]
+```
+
+走**你自己的 Chrome**（需已带 `--remote-debugging-port` 启动），
+借装在上面的 AITDK 扩展给每条结果标注**月访问量 + 域名注册年份**。
+**在后台标签页打开，不抢焦点。**
+
+**它修的是两个已记录的缺陷：**
+
+1. **agent 自己读 SERP 看不见工具站。** 沙箱里读 google.com 曾判定
+   `nacs adapter compatibility chart`「页面一没有工具」，实际有个 102 车型的查询器。
+   而且沙箱 IP 落新加坡，`gl=us` 不生效，读到的是 google.com.hk。走你的 Chrome 两个问题都没了。
+2. **KD 在这个场景是坏的。** 三次实证：`standard bathtub size` KD 3 / 页面一全是卖浴缸的；
+   `headphone test` KD 3 / 页面一最老域名 1997 年；`video to gif` KD 26 / 页面一站着
+   Adobe 和 Canva，月访问中位 3143 万。
+   **KD 量外链强度，看不见域名年龄和站点体量——而那才是这类 SERP 的真实压制。**
+
+输出附 `suppression` 摘要：最老域名、2015 年前注册的数量、月访问中位数与最大值。
+
+**不做的事**：不驱动扩展的侧边栏和 popup（那两个要点工具栏按钮，CDP 碰不到），
+不碰扩展私有 API 里那个混淆密钥。只用自动注入的 SERP 标注。
+
+读不出来会**抛错**，绝不记成「页面一没有对手」——那正是本模块要终结的那个错误。
+
 ### S3 `keyword verify` — 五项人工否决
 
 ```bash

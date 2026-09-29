@@ -44,6 +44,7 @@ from .competitor_scan import (
     slug_keywords,
 )
 from .metric_export import build_kd_worklist, write_canonical_csv
+from .serp_scan import SerpScanError, scan as serp_scan_query, suppression
 from .metrics_api import (
     MAX_KEYWORDS_PER_REQUEST,
     MetricsApiConfigError,
@@ -490,6 +491,36 @@ def _read_keyword_list(path: Path) -> list[str]:
                 out.append(term.strip())
         return out
     return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def keyword_serp_scan(args: argparse.Namespace) -> int:
+    """Read page one through the user's Chrome, annotated with traffic and age."""
+    try:
+        result = serp_scan_query(args.query, port=args.port, geo=args.geo,
+                                 results=args.results, settle_seconds=args.settle)
+    except SerpScanError as exc:
+        print(f"keyword serp-scan failed: {exc}", file=sys.stderr)
+        return 2
+    counts = result["counts"]
+    print(f"{args.query!r} ({args.geo}): {counts['results']} 条, "
+          f"{counts['annotated']} 条带流量数据")
+    print(f"  {'#':>3}  {'月访问':>10}  {'建站':<11} 域名")
+    for row in result["results"]:
+        visits = "—" if row["monthly_visits"] is None else f"{row['monthly_visits']:,}"
+        print(f"  {row['position']:>3}  {visits:>10}  "
+              f"{row['domain_created'] or '—':<11} {row['host'][:38]}")
+    s = suppression(result)
+    result["suppression"] = s
+    print(f"\n  压制概况: 最老域名 {s['oldest_domain']}, "
+          f"{s['registered_before_2015']} 个 2015 年前注册, "
+          f"月访问中位 {s['median_monthly_visits'] or '—'}")
+    print("  注意: KD 看不见域名年龄和站点规模，这两列才是这类 SERP 的真实难度。")
+    if args.output:
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+        print(f"  写入 {out}")
+    return 0
 
 
 def keyword_competitor_scan(args: argparse.Namespace) -> int:
@@ -1139,6 +1170,15 @@ def main() -> int:
     keyword_scan_parser.add_argument("--limit", type=int, default=100)
     keyword_scan_parser.add_argument("--max-rank", type=int, default=10)
     keyword_scan_parser.add_argument("--output", default=None)
+    keyword_serp_parser = keyword_subparsers.add_parser("serp-scan")
+    keyword_serp_parser.add_argument("--query", required=True)
+    keyword_serp_parser.add_argument("--port", type=int, default=9223,
+        help="Chrome 的 --remote-debugging-port")
+    keyword_serp_parser.add_argument("--geo", default="us")
+    keyword_serp_parser.add_argument("--results", type=int, default=20)
+    keyword_serp_parser.add_argument("--settle", type=float, default=11.0,
+        help="等扩展回填数据的秒数")
+    keyword_serp_parser.add_argument("--output", default=None)
     keyword_verify_parser = keyword_subparsers.add_parser("verify")
     keyword_verify_parser.add_argument("--run-dir", required=True)
     keyword_verify_parser.add_argument("--template", default=None)
@@ -1253,6 +1293,8 @@ def main() -> int:
             return keyword_plan(args)
         if args.keyword_command == "import":
             return keyword_import(args)
+        if args.keyword_command == "serp-scan":
+            return keyword_serp_scan(args)
         if args.keyword_command == "competitor-scan":
             return keyword_competitor_scan(args)
         if args.keyword_command == "fetch-metrics":
