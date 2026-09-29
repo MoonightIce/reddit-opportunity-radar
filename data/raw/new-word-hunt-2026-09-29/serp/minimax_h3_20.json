@@ -1,0 +1,116 @@
+{
+  "query": "minimax h3",
+  "serp_url": "https://www.google.com/search?q=minimax+h3&gl=us&hl=en&num=30",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "MiniMaxAI/MiniMax-H3",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "host": "huggingface.co",
+      "annotation": "AITDKMonthly Visits: 31.19MAvg. Visit Duration: 00:05:13Domain Created: 2016-07-18",
+      "monthly_visits": 31190000,
+      "avg_visit_duration": "00:05:13",
+      "domain_created": "2016-07-18"
+    },
+    {
+      "position": 2,
+      "title": "MiniMax H3: An Open Model Breaking the Boundaries ...",
+      "url": "https://www.minimax.io/blog/minimax-h3",
+      "host": "www.minimax.io",
+      "annotation": "AITDKMonthly Visits: 6.6MAvg. Visit Duration: 00:04:47Domain Created: 2021-03-27",
+      "monthly_visits": 6600000,
+      "avg_visit_duration": "00:04:47",
+      "domain_created": "2021-03-27"
+    },
+    {
+      "position": 3,
+      "title": "MiniMax H3 - Create 2K AI Videos from Text & References",
+      "url": "https://minimax-h3.com/",
+      "host": "minimax-h3.com",
+      "annotation": "AITDKMonthly Visits: 1.92KAvg. Visit Duration: 00:00:33Domain Created: 2026-07-30",
+      "monthly_visits": 1920,
+      "avg_visit_duration": "00:00:33",
+      "domain_created": "2026-07-30"
+    },
+    {
+      "position": 4,
+      "title": "AI Mode replied:",
+      "url": "https://www.minimax.io/blog/minimax-h3",
+      "host": "www.minimax.io",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "MiniMax-H3",
+      "url": "https://github.com/MiniMax-AI/MiniMax-H3/tree/main",
+      "host": "github.com",
+      "annotation": "AITDKMonthly Visits: 649.32MAvg. Visit Duration: 00:06:24Domain Created: 2007-10-09",
+      "monthly_visits": 649320000,
+      "avg_visit_duration": "00:06:24",
+      "domain_created": "2007-10-09"
+    },
+    {
+      "position": 6,
+      "title": "MiniMax H3 - Open-Weights General-Purpose Multimodal ...",
+      "url": "https://fal.ai/minimax-h3",
+      "host": "fal.ai",
+      "annotation": "AITDKMonthly Visits: 2.68MAvg. Visit Duration: 00:05:22Domain Created: 2020-11-13",
+      "monthly_visits": 2680000,
+      "avg_visit_duration": "00:05:22",
+      "domain_created": "2020-11-13"
+    },
+    {
+      "position": 7,
+      "title": "MiniMax H3 — Hailuo 3 AI Video Generator, Text & Image to ...",
+      "url": "https://minimax3.com/",
+      "host": "minimax3.com",
+      "annotation": "AITDKMonthly Visits: 1.16KAvg. Visit Duration: 00:00:00Domain Created: 2026-07-30",
+      "monthly_visits": 1160,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-07-30"
+    },
+    {
+      "position": 8,
+      "title": "MiniMax H3 - AI Model Library | Build on Vast.ai",
+      "url": "https://vast.ai/model/minimax-h3?srsltid=AU7gw4UiNXKEp8p_aIs1SemfKWtFjdiJGKN8loXwX-PorSwVuUfPcfmi",
+      "host": "vast.ai",
+      "annotation": "AITDKMonthly Visits: 1.19MAvg. Visit Duration: 00:05:41Domain Created: 2017-12-16",
+      "monthly_visits": 1190000,
+      "avg_visit_duration": "00:05:41",
+      "domain_created": "2017-12-16"
+    },
+    {
+      "position": 9,
+      "title": "MiniMax H3 on Comfy: Open-Weight Video Model",
+      "url": "https://comfy.org/minimax-h3/",
+      "host": "comfy.org",
+      "annotation": "AITDKMonthly Visits: 4.22MAvg. Visit Duration: 00:03:47Domain Created: 2003-04-09",
+      "monthly_visits": 4220000,
+      "avg_visit_duration": "00:03:47",
+      "domain_created": "2003-04-09"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 8,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 2680000,
+    "max_monthly_visits": 649320000,
+    "domains_dated": 8,
+    "registered_before_2015": 2,
+    "oldest_domain": "2003-04-09"
+  }
+}

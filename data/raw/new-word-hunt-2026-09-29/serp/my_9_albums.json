@@ -1,0 +1,116 @@
+{
+  "query": "my 9 albums",
+  "serp_url": "https://www.google.com/search?q=my+9+albums&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "my9albums — Pick the 9 albums that made you",
+      "url": "https://www.my9albums.com/",
+      "host": "www.my9albums.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-27",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-27"
+    },
+    {
+      "position": 2,
+      "title": "Myka 9",
+      "url": "https://open.spotify.com/artist/07tB6knv7c0JsSbkfV5iZd",
+      "host": "open.spotify.com",
+      "annotation": "AITDKMonthly Visits: 470.33MAvg. Visit Duration: 00:05:32Domain Created: 2006-04-23",
+      "monthly_visits": 470330000,
+      "avg_visit_duration": "00:05:32",
+      "domain_created": "2006-04-23"
+    },
+    {
+      "position": 3,
+      "title": "MY 9 ALBUMS (@my9albums)",
+      "url": "https://www.instagram.com/my9albums/",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "Myka 9 Albums and Discography",
+      "url": "https://genius.com/artists/Myka-9/albums",
+      "host": "genius.com",
+      "annotation": "AITDKMonthly Visits: 209.84MAvg. Visit Duration: 00:02:15Domain Created: 1994-08-05",
+      "monthly_visits": 209840000,
+      "avg_visit_duration": "00:02:15",
+      "domain_created": "1994-08-05"
+    },
+    {
+      "position": 5,
+      "title": "Myka 9 Albums, Songs - Discography",
+      "url": "https://www.albumoftheyear.org/artist/23538-myka-9/",
+      "host": "www.albumoftheyear.org",
+      "annotation": "AITDKMonthly Visits: 11.92MAvg. Visit Duration: 00:06:42Domain Created: 2008-10-27",
+      "monthly_visits": 11920000,
+      "avg_visit_duration": "00:06:42",
+      "domain_created": "2008-10-27"
+    },
+    {
+      "position": 6,
+      "title": "Myka 9",
+      "url": "https://tidal.com/artist/4851571",
+      "host": "tidal.com",
+      "annotation": "AITDKMonthly Visits: 6.34MAvg. Visit Duration: 00:03:32Domain Created: 1995-06-08",
+      "monthly_visits": 6340000,
+      "avg_visit_duration": "00:03:32",
+      "domain_created": "1995-06-08"
+    },
+    {
+      "position": 7,
+      "title": "Mikah 9 Discography: Vinyl, CDs, & More",
+      "url": "https://www.discogs.com/artist/20773-Mikah-9?srsltid=AU7gw4Xgjh5UGlNY_FordYeNFsjcXP37mo_KSsTXceGDoCtJZSzulZqc",
+      "host": "www.discogs.com",
+      "annotation": "AITDKMonthly Visits: 45.65MAvg. Visit Duration: 00:08:56Domain Created: 2000-08-30",
+      "monthly_visits": 45650000,
+      "avg_visit_duration": "00:08:56",
+      "domain_created": "2000-08-30"
+    },
+    {
+      "position": 8,
+      "title": "MYKA 9 / M9 ENTERTAINMENT",
+      "url": "http://www.myka9.com/",
+      "host": "www.myka9.com",
+      "annotation": "AITDKMonthly Visits: 2.99KAvg. Visit Duration: 00:00:52Domain Created: 2005-06-07",
+      "monthly_visits": 2990,
+      "avg_visit_duration": "00:00:52",
+      "domain_created": "2005-06-07"
+    },
+    {
+      "position": 9,
+      "title": "Myka 9",
+      "url": "https://en.wikipedia.org/wiki/Myka_9",
+      "host": "en.wikipedia.org",
+      "annotation": "AITDKMonthly Visits: 875.88MAvg. Visit Duration: 00:04:38Domain Created: 2001-01-13",
+      "monthly_visits": 875880000,
+      "avg_visit_duration": "00:04:38",
+      "domain_created": "2001-01-13"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 8,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 11920000,
+    "max_monthly_visits": 875880000,
+    "domains_dated": 8,
+    "registered_before_2015": 7,
+    "oldest_domain": "1994-08-05"
+  }
+}

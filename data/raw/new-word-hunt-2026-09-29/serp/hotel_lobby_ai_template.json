@@ -1,0 +1,96 @@
+{
+  "query": "hotel lobby ai template",
+  "serp_url": "https://www.google.com/search?q=hotel+lobby+ai+template&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode replied:",
+      "url": "https://www.kapwing.com/explore/hotel-lobby-ai-trend",
+      "host": "www.kapwing.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Hotel Lobby AI Video Generator – Upload 2 Photos, Get ...",
+      "url": "https://www.lightxeditor.com/ai-video/image-to-video/hotel-lobby-ai-video/",
+      "host": "www.lightxeditor.com",
+      "annotation": "AITDKMonthly Visits: 435.99KAvg. Visit Duration: 00:01:13Domain Created: 2021-10-04",
+      "monthly_visits": 435990,
+      "avg_visit_duration": "00:01:13",
+      "domain_created": "2021-10-04"
+    },
+    {
+      "position": 3,
+      "title": "Free Hotel Lobby AI Filter and Video Template",
+      "url": "https://dreamina.capcut.com/ai-video/hotel-lobby-ai-filter",
+      "host": "dreamina.capcut.com",
+      "annotation": "AITDKMonthly Visits: 7.04MAvg. Visit Duration: 00:04:36Domain Created: 1997-03-29",
+      "monthly_visits": 7040000,
+      "avg_visit_duration": "00:04:36",
+      "domain_created": "1997-03-29"
+    },
+    {
+      "position": 4,
+      "title": "Migos Hotel Lobby AI Trend",
+      "url": "https://www.kapwing.com/explore/hotel-lobby-ai-trend",
+      "host": "www.kapwing.com",
+      "annotation": "AITDKMonthly Visits: 4.66MAvg. Visit Duration: 00:03:07Domain Created: 2014-09-26",
+      "monthly_visits": 4660000,
+      "avg_visit_duration": "00:03:07",
+      "domain_created": "2014-09-26"
+    },
+    {
+      "position": 5,
+      "title": "Hotel Lobby Character Swap",
+      "url": "https://mitte.ai/app/hotel-lobby-character-swap",
+      "host": "mitte.ai",
+      "annotation": "AITDKMonthly Visits: 40.42KAvg. Visit Duration: 00:00:54Domain Created: 2024-06-24",
+      "monthly_visits": 40420,
+      "avg_visit_duration": "00:00:54",
+      "domain_created": "2024-06-24"
+    },
+    {
+      "position": 6,
+      "title": "Migos Hotel Lobby AI Video Generator",
+      "url": "https://www.aireel.net/ai-effects/hotel-lobby-ai",
+      "host": "www.aireel.net",
+      "annotation": "AITDKMonthly Visits: 1.05MAvg. Visit Duration: 00:02:24Domain Created: 2025-07-15",
+      "monthly_visits": 1050000,
+      "avg_visit_duration": "00:02:24",
+      "domain_created": "2025-07-15"
+    },
+    {
+      "position": 7,
+      "title": "How to do the Hotel Lobby AI trend from TikTok that puts ...",
+      "url": "https://thetab.com/2026/09/25/how-to-do-the-hotel-lobby-ai-trend-from-tiktok-that-puts-people-into-quavo-and-takeoff-video",
+      "host": "thetab.com",
+      "annotation": "AITDKMonthly Visits: 4.46MAvg. Visit Duration: 00:00:45Domain Created: 2001-02-22",
+      "monthly_visits": 4460000,
+      "avg_visit_duration": "00:00:45",
+      "domain_created": "2001-02-22"
+    }
+  ],
+  "counts": {
+    "results": 7,
+    "annotated": 6,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 7,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 1050000,
+    "max_monthly_visits": 7040000,
+    "domains_dated": 6,
+    "registered_before_2015": 3,
+    "oldest_domain": "1997-03-29"
+  }
+}

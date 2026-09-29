@@ -1,0 +1,96 @@
+{
+  "query": "kling 4.0",
+  "serp_url": "https://www.google.com/search?q=kling+4.0&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Meet All-New Kling 4.0!",
+      "url": "https://kling.ai/release-note/release-notes/Kling_4?type=dialog",
+      "host": "kling.ai",
+      "annotation": "AITDKMonthly Visits: 11.7MAvg. Visit Duration: 00:05:43Domain Created: 2022-06-05",
+      "monthly_visits": 11700000,
+      "avg_visit_duration": "00:05:43",
+      "domain_created": "2022-06-05"
+    },
+    {
+      "position": 2,
+      "title": "Kling AI on X",
+      "url": "https://x.com/Kling_ai/status/2104596718067257458",
+      "host": "x.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "Kling AI: Next-Gen AI Video & Image Generator",
+      "url": "https://kling.ai/",
+      "host": "kling.ai",
+      "annotation": "AITDKMonthly Visits: 11.7MAvg. Visit Duration: 00:05:43Domain Created: 2022-06-05",
+      "monthly_visits": 11700000,
+      "avg_visit_duration": "00:05:43",
+      "domain_created": "2022-06-05"
+    },
+    {
+      "position": 4,
+      "title": "Kling 4.0 AI Video Generator — Create Your Next Scene",
+      "url": "https://kling3.io/kling-4",
+      "host": "kling3.io",
+      "annotation": "AITDKMonthly Visits: 189.41KAvg. Visit Duration: 00:01:34Domain Created: 2025-12-05",
+      "monthly_visits": 189410,
+      "avg_visit_duration": "00:01:34",
+      "domain_created": "2025-12-05"
+    },
+    {
+      "position": 5,
+      "title": "Kling 4.0 – Make 30-Second AI Videos in 4K",
+      "url": "https://openart.ai/ai-model/kling-4/",
+      "host": "openart.ai",
+      "annotation": "AITDKMonthly Visits: 8.86MAvg. Visit Duration: 00:05:27Domain Created: 2022-08-13",
+      "monthly_visits": 8860000,
+      "avg_visit_duration": "00:05:27",
+      "domain_created": "2022-08-13"
+    },
+    {
+      "position": 6,
+      "title": "Kling 4.0 | Kuaishou's next flagship AI video model",
+      "url": "https://morphic.com/resources/models/kling-4",
+      "host": "morphic.com",
+      "annotation": "AITDKMonthly Visits: 1.11MAvg. Visit Duration: 00:01:20Domain Created: 2001-02-23",
+      "monthly_visits": 1110000,
+      "avg_visit_duration": "00:01:20",
+      "domain_created": "2001-02-23"
+    },
+    {
+      "position": 7,
+      "title": "Kling 4.0 AI Video Generator — 30s 4K Video with Audio",
+      "url": "https://www.klingmotion.com/kling-4",
+      "host": "www.klingmotion.com",
+      "annotation": "AITDKMonthly Visits: 25.45KAvg. Visit Duration: 00:00:30Domain Created: 2025-12-23",
+      "monthly_visits": 25450,
+      "avg_visit_duration": "00:00:30",
+      "domain_created": "2025-12-23"
+    }
+  ],
+  "counts": {
+    "results": 7,
+    "annotated": 6,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 7,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 1110000,
+    "max_monthly_visits": 11700000,
+    "domains_dated": 6,
+    "registered_before_2015": 1,
+    "oldest_domain": "2001-02-23"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "query": "ai rap video generator",
+  "serp_url": "https://www.google.com/search?q=ai+rap+video+generator&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Rap Video Generator | Turn Text into Rap Music ...",
+      "url": "https://www.revid.ai/tools/ai-rap-video-generator",
+      "host": "www.revid.ai",
+      "annotation": "AITDKMonthly Visits: 486.12KAvg. Visit Duration: 00:01:58Domain Created: 2024-04-15",
+      "monthly_visits": 486120,
+      "avg_visit_duration": "00:01:58",
+      "domain_created": "2024-04-15"
+    },
+    {
+      "position": 2,
+      "title": "AI Music Video Maker - Rap AI - Apps on ...",
+      "url": "https://play.google.com/store/apps/details?id=com.mobobi.rapai&hl=en_US",
+      "host": "play.google.com",
+      "annotation": "AITDKMonthly Visits: 1.2BAvg. Visit Duration: 00:02:03Domain Created: 1997-09-15",
+      "monthly_visits": 1200000000,
+      "avg_visit_duration": "00:02:03",
+      "domain_created": "1997-09-15"
+    },
+    {
+      "position": 3,
+      "title": "freebeat AI Music Video Generator | Dance Video | Lyrics Video",
+      "url": "https://freebeat.ai/",
+      "host": "freebeat.ai",
+      "annotation": "AITDKMonthly Visits: 887.08KAvg. Visit Duration: 00:03:35Domain Created: 2024-03-29",
+      "monthly_visits": 887080,
+      "avg_visit_duration": "00:03:35",
+      "domain_created": "2024-03-29"
+    },
+    {
+      "position": 4,
+      "title": "AI Music Video Generator for Full Songs",
+      "url": "https://www.neuralframes.com/ai-music-video-generator",
+      "host": "www.neuralframes.com",
+      "annotation": "AITDKMonthly Visits: 390.87KAvg. Visit Duration: 00:02:28Domain Created: 2022-12-06",
+      "monthly_visits": 390870,
+      "avg_visit_duration": "00:02:28",
+      "domain_created": "2022-12-06"
+    },
+    {
+      "position": 5,
+      "title": "Solmi — AI Music Video Generator: Turn Any Song into a Video",
+      "url": "https://solmi.ai/",
+      "host": "solmi.ai",
+      "annotation": "AITDKMonthly Visits: 219.83KAvg. Visit Duration: 00:02:31Domain Created: 2025-12-30",
+      "monthly_visits": 219830,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2025-12-30"
+    },
+    {
+      "position": 6,
+      "title": "AI Music Video Maker - Rap AI - App Store",
+      "url": "https://apps.apple.com/us/app/ai-music-video-maker-rap-ai/id6736348641",
+      "host": "apps.apple.com",
+      "annotation": "AITDKMonthly Visits: 146.06MAvg. Visit Duration: 00:00:50Domain Created: 1987-02-19",
+      "monthly_visits": 146060000,
+      "avg_visit_duration": "00:00:50",
+      "domain_created": "1987-02-19"
+    },
+    {
+      "position": 7,
+      "title": "AI Music Video Generator for Rap ＆ AI Lipsync | AIRapGen.com",
+      "url": "https://www.airapgen.com/ai-music-video-generator/en",
+      "host": "www.airapgen.com",
+      "annotation": "AITDKMonthly Visits: 51.09KAvg. Visit Duration: 00:00:27Domain Created: 2025-08-26",
+      "monthly_visits": 51090,
+      "avg_visit_duration": "00:00:27",
+      "domain_created": "2025-08-26"
+    },
+    {
+      "position": 8,
+      "title": "Free AI Music Video Generator",
+      "url": "https://invideo.io/make/music-video-maker/",
+      "host": "invideo.io",
+      "annotation": "AITDKMonthly Visits: 6.49MAvg. Visit Duration: 00:02:31Domain Created: 2017-05-17",
+      "monthly_visits": 6490000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2017-05-17"
+    },
+    {
+      "position": 9,
+      "title": "Rap God: AI Rap Music Video Effect",
+      "url": "https://higgsfield.ai/apps/rapgod",
+      "host": "higgsfield.ai",
+      "annotation": "AITDKMonthly Visits: 32.14MAvg. Visit Duration: 00:09:48Domain Created: 2023-06-07",
+      "monthly_visits": 32140000,
+      "avg_visit_duration": "00:09:48",
+      "domain_created": "2023-06-07"
+    },
+    {
+      "position": 10,
+      "title": "AI Rap Video Generator | Create Hip-Hop Music Videos",
+      "url": "https://aituber.app/tools/ai-rap-video-generator/",
+      "host": "aituber.app",
+      "annotation": "AITDKMonthly Visits: 95.21KAvg. Visit Duration: 00:00:36Domain Created: 2025-11-18",
+      "monthly_visits": 95210,
+      "avg_visit_duration": "00:00:36",
+      "domain_created": "2025-11-18"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 10,
+    "unannotated": 0
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 10,
+    "median_monthly_visits": 486120,
+    "max_monthly_visits": 1200000000,
+    "domains_dated": 10,
+    "registered_before_2015": 2,
+    "oldest_domain": "1987-02-19"
+  }
+}

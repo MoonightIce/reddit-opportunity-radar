@@ -1,0 +1,96 @@
+{
+  "query": "control resonant guide",
+  "serp_url": "https://www.google.com/search?q=control+resonant+guide&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Walkthrough - Control Resonant Guide",
+      "url": "https://www.ign.com/wikis/control-resonant/Walkthrough",
+      "host": "www.ign.com",
+      "annotation": "AITDKMonthly Visits: 85.11MAvg. Visit Duration: 00:02:09Domain Created: 1998-07-25",
+      "monthly_visits": 85110000,
+      "avg_visit_duration": "00:02:09",
+      "domain_created": "1998-07-25"
+    },
+    {
+      "position": 2,
+      "title": "Control Resonant abilities & skills guide: How to unlock ...",
+      "url": "https://store.epicgames.com/news/control-resonant-abilities-skills-guide?lang=en-US",
+      "host": "store.epicgames.com",
+      "annotation": "AITDKMonthly Visits: 27.19MAvg. Visit Duration: 00:01:22Domain Created: 1995-01-10",
+      "monthly_visits": 27190000,
+      "avg_visit_duration": "00:01:22",
+      "domain_created": "1995-01-10"
+    },
+    {
+      "position": 3,
+      "title": "Control Resonant Walkthrough - All Quests",
+      "url": "https://www.powerpyx.com/control-resonant-walkthrough-all-quests/",
+      "host": "www.powerpyx.com",
+      "annotation": "AITDKMonthly Visits: 2.91MAvg. Visit Duration: 00:03:11Domain Created: 2010-07-04",
+      "monthly_visits": 2910000,
+      "avg_visit_duration": "00:03:11",
+      "domain_created": "2010-07-04"
+    },
+    {
+      "position": 4,
+      "title": "Control Resonant (Guide)",
+      "url": "https://www.youtube.com/playlist?list=PLUPttrCJKhrQ",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "CONTROL Resonant Boss Guide",
+      "url": "https://www.g2a.com/news/features/guide/control-resonant-boss-guide-all-resonants-locations-rewards-and-best-order/",
+      "host": "www.g2a.com",
+      "annotation": "AITDKMonthly Visits: 18.62MAvg. Visit Duration: 00:02:38Domain Created: 2001-12-09",
+      "monthly_visits": 18620000,
+      "avg_visit_duration": "00:02:38",
+      "domain_created": "2001-12-09"
+    },
+    {
+      "position": 6,
+      "title": "Control Resonant 100% Part 1 : Downtown Walkthrough & Guide",
+      "url": "https://www.youtube.com/watch?v=HeV6eunEhvA",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Control Resonant Guide",
+      "url": "https://www.ign.com/wikis/control-resonant",
+      "host": "www.ign.com",
+      "annotation": "AITDKMonthly Visits: 85.11MAvg. Visit Duration: 00:02:09Domain Created: 1998-07-25",
+      "monthly_visits": 85110000,
+      "avg_visit_duration": "00:02:09",
+      "domain_created": "1998-07-25"
+    }
+  ],
+  "counts": {
+    "results": 7,
+    "annotated": 5,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 7,
+    "with_traffic_data": 5,
+    "median_monthly_visits": 27190000,
+    "max_monthly_visits": 85110000,
+    "domains_dated": 5,
+    "registered_before_2015": 5,
+    "oldest_domain": "1995-01-10"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "query": "how to make the hotel lobby ai video",
+  "serp_url": "https://www.google.com/search?q=how+to+make+the+hotel+lobby+ai+video&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Here is how i created the viral Hotel Lobby Video recipe for ...",
+      "url": "https://www.complex.com/music/a/markelibert/quavo-takeoff-hotel-lobby-ai-trend-tiktok",
+      "host": "www.complex.com",
+      "annotation": "AITDKMonthly Visits: 114.35KAvg. Visit Duration: 00:01:54Domain Created: 2024-01-24",
+      "monthly_visits": 114350,
+      "avg_visit_duration": "00:01:54",
+      "domain_created": "2024-01-24"
+    },
+    {
+      "position": 2,
+      "title": "Here is how i created the viral Hotel Lobby Video recipe for ...",
+      "url": "https://www.reddit.com/r/aiagents/comments/1wnryeh/here_is_how_i_created_the_viral_hotel_lobby_video/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "How to Make the Viral Hotel Lobby AI Video (Full Tutorials)",
+      "url": "https://www.youtube.com/watch?v=DchDUK1zP_k",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "Here's how to make the viral Hotel Lobby trend",
+      "url": "https://www.instagram.com/reel/Ddy_46PjftQ/",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "how to make Hotel Lobby AI video",
+      "url": "https://www.tiktok.com/@lemonglow83/video/7689816855485107487",
+      "host": "www.tiktok.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "Create Hotel Lobby AI Rap Videos with Higgsfield Genjutsu",
+      "url": "https://www.linkedin.com/posts/nateherkelman_these-hotel-lobby-ai-rap-videos-are-taking-activity-7508161185939267584-tD6H",
+      "host": "www.linkedin.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Hotel Lobby AI Video: Trend Guide & Swap Workflow",
+      "url": "https://www.videotok.app/hotel-lobby-ai-video",
+      "host": "www.videotok.app",
+      "annotation": "AITDKMonthly Visits: 114.35KAvg. Visit Duration: 00:01:54Domain Created: 2024-01-24",
+      "monthly_visits": 114350,
+      "avg_visit_duration": "00:01:54",
+      "domain_created": "2024-01-24"
+    },
+    {
+      "position": 8,
+      "title": "Migos Hotel Lobby AI Trend",
+      "url": "https://www.kapwing.com/explore/hotel-lobby-ai-trend",
+      "host": "www.kapwing.com",
+      "annotation": "AITDKMonthly Visits: 4.66MAvg. Visit Duration: 00:03:07Domain Created: 2014-09-26",
+      "monthly_visits": 4660000,
+      "avg_visit_duration": "00:03:07",
+      "domain_created": "2014-09-26"
+    },
+    {
+      "position": 9,
+      "title": "Hotel Lobby AI Video Generator – Upload 2 Photos, Get ...",
+      "url": "https://www.lightxeditor.com/ai-video/image-to-video/hotel-lobby-ai-video/",
+      "host": "www.lightxeditor.com",
+      "annotation": "AITDKMonthly Visits: 435.99KAvg. Visit Duration: 00:01:13Domain Created: 2021-10-04",
+      "monthly_visits": 435990,
+      "avg_visit_duration": "00:01:13",
+      "domain_created": "2021-10-04"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 4,
+    "unannotated": 5
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 4,
+    "median_monthly_visits": 114350,
+    "max_monthly_visits": 4660000,
+    "domains_dated": 4,
+    "registered_before_2015": 1,
+    "oldest_domain": "2014-09-26"
+  }
+}

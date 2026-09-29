@@ -1,0 +1,420 @@
+{
+ "results": {
+  "qwen image": {
+   "keyword": "qwen image",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  },
+  "higgsfield": {
+   "keyword": "higgsfield",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": "MEDIUM",
+   "competition_index": 40,
+   "search_volume": 135000,
+   "low_top_of_page_bid": 1.03,
+   "high_top_of_page_bid": 5.96,
+   "cpc": 3.72,
+   "monthly_searches": [
+    {
+     "year": 2026,
+     "month": 8,
+     "search_volume": 246000
+    },
+    {
+     "year": 2026,
+     "month": 7,
+     "search_volume": 246000
+    },
+    {
+     "year": 2026,
+     "month": 6,
+     "search_volume": 201000
+    },
+    {
+     "year": 2026,
+     "month": 5,
+     "search_volume": 165000
+    },
+    {
+     "year": 2026,
+     "month": 4,
+     "search_volume": 135000
+    },
+    {
+     "year": 2026,
+     "month": 3,
+     "search_volume": 135000
+    },
+    {
+     "year": 2026,
+     "month": 2,
+     "search_volume": 165000
+    },
+    {
+     "year": 2026,
+     "month": 1,
+     "search_volume": 135000
+    },
+    {
+     "year": 2025,
+     "month": 12,
+     "search_volume": 74000
+    },
+    {
+     "year": 2025,
+     "month": 11,
+     "search_volume": 60500
+    },
+    {
+     "year": 2025,
+     "month": 10,
+     "search_volume": 60500
+    },
+    {
+     "year": 2025,
+     "month": 9,
+     "search_volume": 40500
+    }
+   ]
+  },
+  "seedance 2.5": {
+   "keyword": "seedance 2.5",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  },
+  "minimax h3": {
+   "keyword": "minimax h3",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  },
+  "dressmaker game": {
+   "keyword": "dressmaker game",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": "LOW",
+   "competition_index": 0,
+   "search_volume": 1600,
+   "low_top_of_page_bid": 0.02,
+   "high_top_of_page_bid": 0.04,
+   "cpc": 1.09,
+   "monthly_searches": [
+    {
+     "year": 2026,
+     "month": 8,
+     "search_volume": 2400
+    },
+    {
+     "year": 2026,
+     "month": 7,
+     "search_volume": 1600
+    },
+    {
+     "year": 2026,
+     "month": 6,
+     "search_volume": 4400
+    },
+    {
+     "year": 2026,
+     "month": 5,
+     "search_volume": 320
+    },
+    {
+     "year": 2026,
+     "month": 4,
+     "search_volume": 320
+    },
+    {
+     "year": 2026,
+     "month": 3,
+     "search_volume": 590
+    },
+    {
+     "year": 2026,
+     "month": 2,
+     "search_volume": 590
+    },
+    {
+     "year": 2026,
+     "month": 1,
+     "search_volume": 480
+    },
+    {
+     "year": 2025,
+     "month": 12,
+     "search_volume": 720
+    },
+    {
+     "year": 2025,
+     "month": 11,
+     "search_volume": 720
+    },
+    {
+     "year": 2025,
+     "month": 10,
+     "search_volume": 2400
+    },
+    {
+     "year": 2025,
+     "month": 9,
+     "search_volume": 2900
+    }
+   ]
+  },
+  "hotel lobby ai video": {
+   "keyword": "hotel lobby ai video",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  },
+  "qwen image 2.1": {
+   "keyword": "qwen image 2.1",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  },
+  "kling 4.0": {
+   "keyword": "kling 4.0",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  },
+  "summrs ai": {
+   "keyword": "summrs ai",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": "LOW",
+   "competition_index": 2,
+   "search_volume": 720,
+   "low_top_of_page_bid": 1.62,
+   "high_top_of_page_bid": 6.73,
+   "cpc": 8.87,
+   "monthly_searches": [
+    {
+     "year": 2026,
+     "month": 8,
+     "search_volume": 320
+    },
+    {
+     "year": 2026,
+     "month": 7,
+     "search_volume": 480
+    },
+    {
+     "year": 2026,
+     "month": 6,
+     "search_volume": 1300
+    },
+    {
+     "year": 2026,
+     "month": 5,
+     "search_volume": 2400
+    },
+    {
+     "year": 2026,
+     "month": 4,
+     "search_volume": 1600
+    },
+    {
+     "year": 2026,
+     "month": 3,
+     "search_volume": 2400
+    },
+    {
+     "year": 2026,
+     "month": 2,
+     "search_volume": 170
+    },
+    {
+     "year": 2026,
+     "month": 1,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 12,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 11,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 10,
+     "search_volume": 0
+    },
+    {
+     "year": 2025,
+     "month": 9,
+     "search_volume": 10
+    }
+   ]
+  },
+  "dressmaker wiki": {
+   "keyword": "dressmaker wiki",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": "LOW",
+   "competition_index": 0,
+   "search_volume": 10,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": [
+    {
+     "year": 2026,
+     "month": 8,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 7,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 6,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 5,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 4,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 3,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 2,
+     "search_volume": 10
+    },
+    {
+     "year": 2026,
+     "month": 1,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 12,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 11,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 10,
+     "search_volume": 10
+    },
+    {
+     "year": 2025,
+     "month": 9,
+     "search_volume": 10
+    }
+   ]
+  },
+  "qwen image edit": {
+   "keyword": "qwen image edit",
+   "spell": null,
+   "location_code": 2840,
+   "language_code": "en",
+   "search_partners": false,
+   "competition": null,
+   "competition_index": null,
+   "search_volume": null,
+   "low_top_of_page_bid": null,
+   "high_top_of_page_bid": null,
+   "cpc": null,
+   "monthly_searches": null
+  }
+ },
+ "requested": [
+  "qwen image",
+  "higgsfield",
+  "seedance 2.5",
+  "minimax h3",
+  "dressmaker game",
+  "hotel lobby ai video",
+  "qwen image 2.1",
+  "kling 4.0",
+  "summrs ai",
+  "dressmaker wiki",
+  "qwen image edit"
+ ],
+ "cost_usd": 0.09,
+ "requests_made": 1,
+ "location_code": 2840,
+ "language_code": "en",
+ "date_from": "2025-09-01"
+}

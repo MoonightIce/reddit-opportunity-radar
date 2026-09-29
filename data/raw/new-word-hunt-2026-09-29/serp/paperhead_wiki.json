@@ -1,0 +1,126 @@
+{
+  "query": "paperhead wiki",
+  "serp_url": "https://www.google.com/search?q=paperhead+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Paperhead - NamuWiki",
+      "url": "https://en.namu.wiki/w/%ED%8E%98%EC%9D%B4%ED%8D%BC%ED%97%A4%EB%93%9C",
+      "host": "en.namu.wiki",
+      "annotation": "AITDKMonthly Visits: 3.99MAvg. Visit Duration: 00:01:19Domain Created: 2015-04-11",
+      "monthly_visits": 3990000,
+      "avg_visit_duration": "00:01:19",
+      "domain_created": "2015-04-11"
+    },
+    {
+      "position": 2,
+      "title": "PAPERHEAD (@PAPERHEAD_GAME) / ...",
+      "url": "https://x.com/PAPERHEAD_GAME",
+      "host": "x.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "Paperhead (Video Game)",
+      "url": "https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/Paperhead",
+      "host": "tvtropes.org",
+      "annotation": "AITDKMonthly Visits: 18.96MAvg. Visit Duration: 00:09:22Domain Created: 2005-04-01",
+      "monthly_visits": 18960000,
+      "avg_visit_duration": "00:09:22",
+      "domain_created": "2005-04-01"
+    },
+    {
+      "position": 4,
+      "title": "AI Mode reply for paperhead wiki",
+      "url": "https://www.hypetraindigital.com/games/paperhead",
+      "host": "www.hypetraindigital.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "Mr. Paperhead | Chaos Boss Fighting Simulator Wiki",
+      "url": "https://chaos-boss-fighting-simulator.fandom.com/wiki/Mr._Paperhead",
+      "host": "chaos-boss-fighting-simulator.fandom.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 1996-10-11",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 6,
+      "title": "PAPERHEAD EP0",
+      "url": "https://steamcommunity.com/app/3008200",
+      "host": "steamcommunity.com",
+      "annotation": "AITDKMonthly Visits: 195.94MAvg. Visit Duration: 00:03:17Domain Created: 2006-05-28",
+      "monthly_visits": 195940000,
+      "avg_visit_duration": "00:03:17",
+      "domain_created": "2006-05-28"
+    },
+    {
+      "position": 7,
+      "title": "PAPERHEAD on Steam",
+      "url": "https://store.steampowered.com/app/2680280/PAPERHEAD/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 8,
+      "title": "Paperhead Assistant - Pixel Gun 3D Wiki",
+      "url": "https://pg3d.wiki.gg/wiki/Paperhead_Assistant",
+      "host": "pg3d.wiki.gg",
+      "annotation": "AITDKMonthly Visits: 28.9KAvg. Visit Duration: 00:03:38Domain Created: N/A",
+      "monthly_visits": 28900,
+      "avg_visit_duration": "00:03:38",
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "PAPERHEAD",
+      "url": "https://www.hypetraindigital.com/games/paperhead",
+      "host": "www.hypetraindigital.com",
+      "annotation": "AITDKMonthly Visits: 35.51KAvg. Visit Duration: 00:01:16Domain Created: 2016-07-06",
+      "monthly_visits": 35510,
+      "avg_visit_duration": "00:01:16",
+      "domain_created": "2016-07-06"
+    },
+    {
+      "position": 10,
+      "title": "Paperhead EP.0",
+      "url": "https://in.ign.com/paperhead-ep0",
+      "host": "in.ign.com",
+      "annotation": "AITDKMonthly Visits: 797.38KAvg. Visit Duration: 00:00:25Domain Created: 1998-07-25",
+      "monthly_visits": 797380,
+      "avg_visit_duration": "00:00:25",
+      "domain_created": "1998-07-25"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 8,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 797380,
+    "max_monthly_visits": 275570000,
+    "domains_dated": 7,
+    "registered_before_2015": 5,
+    "oldest_domain": "1996-10-11"
+  }
+}

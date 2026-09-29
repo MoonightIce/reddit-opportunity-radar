@@ -1,0 +1,116 @@
+{
+  "query": "probably stolen wiki",
+  "serp_url": "https://www.google.com/search?q=probably+stolen+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Probably Stolen Game Wiki — Items, NPCs & Systems",
+      "url": "https://probablystolenwiki.com/wiki",
+      "host": "probablystolenwiki.com",
+      "annotation": "AITDKMonthly Visits: 29.01KAvg. Visit Duration: 00:01:23Domain Created: 2026-08-10",
+      "monthly_visits": 29010,
+      "avg_visit_duration": "00:01:23",
+      "domain_created": "2026-08-10"
+    },
+    {
+      "position": 2,
+      "title": "I made an unofficial Probably Stolen wiki — feedback ...",
+      "url": "https://www.reddit.com/r/ProbablyStolen/comments/1wjfmq9/i_made_an_unofficial_probably_stolen_wiki/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "I made an unofficial Probably Stolen wiki",
+      "url": "https://steamcommunity.com/app/4348910/discussions/0/562541966849775407/",
+      "host": "steamcommunity.com",
+      "annotation": "AITDKMonthly Visits: 195.94MAvg. Visit Duration: 00:03:17Domain Created: 2006-05-28",
+      "monthly_visits": 195940000,
+      "avg_visit_duration": "00:03:17",
+      "domain_created": "2006-05-28"
+    },
+    {
+      "position": 4,
+      "title": "Probably Stolen Wiki — Items, NPCs & Playtest Guides",
+      "url": "https://probablystolenwiki.com/",
+      "host": "probablystolenwiki.com",
+      "annotation": "AITDKMonthly Visits: 29.01KAvg. Visit Duration: 00:01:23Domain Created: 2026-08-10",
+      "monthly_visits": 29010,
+      "avg_visit_duration": "00:01:23",
+      "domain_created": "2026-08-10"
+    },
+    {
+      "position": 5,
+      "title": "Probably Stolen Wiki: Guides & Item Data | GameWikiStation",
+      "url": "https://probablystolen.gamewikistation.com/",
+      "host": "probablystolen.gamewikistation.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-12",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-12"
+    },
+    {
+      "position": 6,
+      "title": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+      "url": "https://store.steampowered.com/app/4348910/Probably_Stolen__Cyberpunk_Shopkeeper_Sim/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 7,
+      "title": "AI Mode replied:",
+      "url": "https://probablystolenwiki.com/wiki",
+      "host": "probablystolenwiki.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Probably Stolen Wiki — Release Date & Guides",
+      "url": "https://probablystolenwiki.online/",
+      "host": "probablystolenwiki.online",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: N/A",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "Probably Stolen",
+      "url": "https://www.gematsu.com/games/probably-stolen",
+      "host": "www.gematsu.com",
+      "annotation": "AITDKMonthly Visits: 1.53MAvg. Visit Duration: 00:01:50Domain Created: 2005-03-27",
+      "monthly_visits": 1530000,
+      "avg_visit_duration": "00:01:50",
+      "domain_created": "2005-03-27"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 7,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 7,
+    "median_monthly_visits": 29010,
+    "max_monthly_visits": 275570000,
+    "domains_dated": 6,
+    "registered_before_2015": 3,
+    "oldest_domain": "2000-08-09"
+  }
+}

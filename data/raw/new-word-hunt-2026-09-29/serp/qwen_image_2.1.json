@@ -1,0 +1,106 @@
+{
+  "query": "qwen image 2.1",
+  "serp_url": "https://www.google.com/search?q=qwen+image+2.1&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Qwen-Image-2.1: Compact, Efficient, and Unified ...",
+      "url": "https://qwen.ai/blog?id=qwen-image-2.1",
+      "host": "qwen.ai",
+      "annotation": "AITDKMonthly Visits: 38.42MAvg. Visit Duration: 00:05:21Domain Created: 2023-08-27",
+      "monthly_visits": 38420000,
+      "avg_visit_duration": "00:05:21",
+      "domain_created": "2023-08-27"
+    },
+    {
+      "position": 2,
+      "title": "Qwen/Qwen-Image-2.1",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "host": "huggingface.co",
+      "annotation": "AITDKMonthly Visits: 31.19MAvg. Visit Duration: 00:05:13Domain Created: 2016-07-18",
+      "monthly_visits": 31190000,
+      "avg_visit_duration": "00:05:13",
+      "domain_created": "2016-07-18"
+    },
+    {
+      "position": 3,
+      "title": "QwenLM/Qwen-Image-2.1: Qwen's most powerful open- ...",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1",
+      "host": "github.com",
+      "annotation": "AITDKMonthly Visits: 649.32MAvg. Visit Duration: 00:06:24Domain Created: 2007-10-09",
+      "monthly_visits": 649320000,
+      "avg_visit_duration": "00:06:24",
+      "domain_created": "2007-10-09"
+    },
+    {
+      "position": 4,
+      "title": "Qwen-Image 2.1 on Comfy: Open-Weight Image Generation ...",
+      "url": "https://comfy.org/qwen-image-2.1/",
+      "host": "comfy.org",
+      "annotation": "AITDKMonthly Visits: 4.22MAvg. Visit Duration: 00:03:47Domain Created: 2003-04-09",
+      "monthly_visits": 4220000,
+      "avg_visit_duration": "00:03:47",
+      "domain_created": "2003-04-09"
+    },
+    {
+      "position": 5,
+      "title": "Qwen Image 2.1",
+      "url": "https://news.ycombinator.com/item?id=49775499",
+      "host": "news.ycombinator.com",
+      "annotation": "AITDKMonthly Visits: 37.47MAvg. Visit Duration: 00:02:56Domain Created: 2005-03-20",
+      "monthly_visits": 37470000,
+      "avg_visit_duration": "00:02:56",
+      "domain_created": "2005-03-20"
+    },
+    {
+      "position": 6,
+      "title": "Qwen-Image-2.1 released! : r/LocalLLaMA",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1wlgrft/qwenimage21_released/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Qwen",
+      "url": "https://qwen.ai/",
+      "host": "qwen.ai",
+      "annotation": "AITDKMonthly Visits: 38.42MAvg. Visit Duration: 00:05:21Domain Created: 2023-08-27",
+      "monthly_visits": 38420000,
+      "avg_visit_duration": "00:05:21",
+      "domain_created": "2023-08-27"
+    },
+    {
+      "position": 8,
+      "title": "Qwen-Image-2.1: Top 1 Open Weight Image Model ...",
+      "url": "https://xhinker.medium.com/qwen-image-2-1-top-1-open-weight-image-model-everything-i-know-about-it-658766968770",
+      "host": "xhinker.medium.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 8,
+    "annotated": 6,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 8,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 37470000,
+    "max_monthly_visits": 649320000,
+    "domains_dated": 6,
+    "registered_before_2015": 3,
+    "oldest_domain": "2003-04-09"
+  }
+}

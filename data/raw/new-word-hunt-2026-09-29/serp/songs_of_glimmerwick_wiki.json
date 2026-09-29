@@ -1,0 +1,126 @@
+{
+  "query": "songs of glimmerwick wiki",
+  "serp_url": "https://www.google.com/search?q=songs+of+glimmerwick+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode reply for songs of glimmerwick wiki",
+      "url": "https://store.steampowered.com/app/1706510/Songs_of_Glimmerwick/",
+      "host": "store.steampowered.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Songs of Glimmerwick Guide — Spells, songs & garden guides",
+      "url": "http://songsofglimmerwick.wiki/",
+      "host": "songsofglimmerwick.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-28",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-28"
+    },
+    {
+      "position": 3,
+      "title": "Songs of Glimmerwick Wiki",
+      "url": "https://songsofglimmerwick.shop/",
+      "host": "songsofglimmerwick.shop",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: N/A",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "Songs of Glimmerwick Wiki — Demo, Spells & Steam Deck ...",
+      "url": "https://glimmerwick.wiki/",
+      "host": "glimmerwick.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-26",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-26"
+    },
+    {
+      "position": 5,
+      "title": "Songs of Glimmerwick",
+      "url": "https://eastshade.com/songs-of-glimmerwick/",
+      "host": "eastshade.com",
+      "annotation": "AITDKMonthly Visits: 12.6KAvg. Visit Duration: 00:00:21Domain Created: 2014-02-28",
+      "monthly_visits": 12600,
+      "avg_visit_duration": "00:00:21",
+      "domain_created": "2014-02-28"
+    },
+    {
+      "position": 6,
+      "title": "Songs of Glimmerwick on Steam",
+      "url": "https://store.steampowered.com/app/1706510/Songs_of_Glimmerwick/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 7,
+      "title": "Songs of Glimmerwick (Video Game 2026) | Fantasy",
+      "url": "https://www.imdb.com/title/tt41590414/",
+      "host": "www.imdb.com",
+      "annotation": "AITDKMonthly Visits: 664.26MAvg. Visit Duration: 00:02:38Domain Created: 1996-01-05",
+      "monthly_visits": 664260000,
+      "avg_visit_duration": "00:02:38",
+      "domain_created": "1996-01-05"
+    },
+    {
+      "position": 8,
+      "title": "Eastshade Studios Reveals Songs of Glimmerwick ... - IGN",
+      "url": "https://www.ign.com/articles/eastshade-studios-reveals-songs-of-glimmerwick-rpg-musical-magic-school",
+      "host": "www.ign.com",
+      "annotation": "AITDKMonthly Visits: 85.11MAvg. Visit Duration: 00:02:09Domain Created: 1998-07-25",
+      "monthly_visits": 85110000,
+      "avg_visit_duration": "00:02:09",
+      "domain_created": "1998-07-25"
+    },
+    {
+      "position": 9,
+      "title": "Songs of Glimmerwick - Official Release Date Trailer",
+      "url": "https://www.youtube.com/watch?v=noADTCAiY-o",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 10,
+      "title": "Things to Know First | Songs of Glimmerwick Guide",
+      "url": "https://songsofglimmerwick.wiki/beginner-tips/",
+      "host": "songsofglimmerwick.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-28",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-28"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 8,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 0,
+    "max_monthly_visits": 664260000,
+    "domains_dated": 7,
+    "registered_before_2015": 4,
+    "oldest_domain": "1996-01-05"
+  }
+}

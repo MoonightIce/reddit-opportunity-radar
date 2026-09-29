@@ -1,0 +1,116 @@
+{
+  "query": "purble place 3d",
+  "serp_url": "https://www.google.com/search?q=purble+place+3d&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Purble Place 3D on Steam",
+      "url": "https://store.steampowered.com/app/2764530/Purble_Place_3D/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 2,
+      "title": "Purble Place 3d by Glaseeze - Games",
+      "url": "https://glaseeze.itch.io/purble-place-3d",
+      "host": "glaseeze.itch.io",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2011-10-27",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2011-10-27"
+    },
+    {
+      "position": 3,
+      "title": "Purble Place 3D",
+      "url": "https://purbleplace-online.com/purble-place-3d/",
+      "host": "purbleplace-online.com",
+      "annotation": "AITDKMonthly Visits: 101.44KAvg. Visit Duration: 00:00:43Domain Created: 2025-12-06",
+      "monthly_visits": 101440,
+      "avg_visit_duration": "00:00:43",
+      "domain_created": "2025-12-06"
+    },
+    {
+      "position": 4,
+      "title": "wait you are not as beautiful as the day I lost you why are ...",
+      "url": "https://www.reddit.com/r/Steam/comments/1wso4pq/you_are_wait_you_are_not_as_beautiful_as_the_day/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "Purble Place 3D (2026)",
+      "url": "https://www.mobygames.com/game/254464/purble-place-3d/",
+      "host": "www.mobygames.com",
+      "annotation": "AITDKMonthly Visits: 1.85MAvg. Visit Duration: 00:03:07Domain Created: 1999-01-30",
+      "monthly_visits": 1850000,
+      "avg_visit_duration": "00:03:07",
+      "domain_created": "1999-01-30"
+    },
+    {
+      "position": 6,
+      "title": "Guides - Purble Place 3D",
+      "url": "https://steamcommunity.com/app/2764530/guides/",
+      "host": "steamcommunity.com",
+      "annotation": "AITDKMonthly Visits: 195.94MAvg. Visit Duration: 00:03:17Domain Created: 2006-05-28",
+      "monthly_visits": 195940000,
+      "avg_visit_duration": "00:03:17",
+      "domain_created": "2006-05-28"
+    },
+    {
+      "position": 7,
+      "title": "Purble Place (original) - Apps on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.noonecares.purbleplace&hl=en_US",
+      "host": "play.google.com",
+      "annotation": "AITDKMonthly Visits: 1.2BAvg. Visit Duration: 00:02:03Domain Created: 1997-09-15",
+      "monthly_visits": 1200000000,
+      "avg_visit_duration": "00:02:03",
+      "domain_created": "1997-09-15"
+    },
+    {
+      "position": 8,
+      "title": "Purble Place 3D Steam Stats & Charts - Raijin.gg",
+      "url": "https://raijin.gg/app/2764530/Purble_Place_3D",
+      "host": "raijin.gg",
+      "annotation": "AITDKMonthly Visits: 158.35KAvg. Visit Duration: 00:00:39Domain Created: N/A",
+      "monthly_visits": 158350,
+      "avg_visit_duration": "00:00:39",
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "Purble Place 3D",
+      "url": "https://www.pcgamingwiki.com/wiki/Purble_Place_3D",
+      "host": "www.pcgamingwiki.com",
+      "annotation": "AITDKMonthly Visits: 1.85MAvg. Visit Duration: 00:01:48Domain Created: 2012-02-09",
+      "monthly_visits": 1850000,
+      "avg_visit_duration": "00:01:48",
+      "domain_created": "2012-02-09"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 8,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 1850000,
+    "max_monthly_visits": 1200000000,
+    "domains_dated": 7,
+    "registered_before_2015": 6,
+    "oldest_domain": "1997-09-15"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "query": "kling 4.0 flash",
+  "serp_url": "https://www.google.com/search?q=kling+4.0+flash&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Meet All-New Kling 4.0!",
+      "url": "https://kling.ai/release-note/release-notes/Kling_4?type=dialog",
+      "host": "kling.ai",
+      "annotation": "AITDKMonthly Visits: 11.7MAvg. Visit Duration: 00:05:43Domain Created: 2022-06-05",
+      "monthly_visits": 11700000,
+      "avg_visit_duration": "00:05:43",
+      "domain_created": "2022-06-05"
+    },
+    {
+      "position": 2,
+      "title": "Kling AI on X",
+      "url": "https://x.com/Kling_ai/status/2104596718067257458",
+      "host": "x.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "Kling 4.0 Flash from Kuaishou | Fast 720p AI Video",
+      "url": "https://morphic.com/resources/models/kling-4-flash",
+      "host": "morphic.com",
+      "annotation": "AITDKMonthly Visits: 1.11MAvg. Visit Duration: 00:01:20Domain Created: 2001-02-23",
+      "monthly_visits": 1110000,
+      "avg_visit_duration": "00:01:20",
+      "domain_created": "2001-02-23"
+    },
+    {
+      "position": 4,
+      "title": "Kling AI: Next-Gen AI Video & Image Generator",
+      "url": "https://kling.ai/",
+      "host": "kling.ai",
+      "annotation": "AITDKMonthly Visits: 11.7MAvg. Visit Duration: 00:05:43Domain Created: 2022-06-05",
+      "monthly_visits": 11700000,
+      "avg_visit_duration": "00:05:43",
+      "domain_created": "2022-06-05"
+    },
+    {
+      "position": 5,
+      "title": "Kling 4.0 AI Video Generator — Create Your Next Scene",
+      "url": "https://kling3.io/kling-4",
+      "host": "kling3.io",
+      "annotation": "AITDKMonthly Visits: 189.41KAvg. Visit Duration: 00:01:34Domain Created: 2025-12-05",
+      "monthly_visits": 189410,
+      "avg_visit_duration": "00:01:34",
+      "domain_created": "2025-12-05"
+    },
+    {
+      "position": 6,
+      "title": "Kling 4.0 is coming this October. Kling 4.0 Flash is live now ...",
+      "url": "https://www.reddit.com/r/KlingAI_Community/comments/1wshvnb/kling_40_is_coming_this_october_kling_40_flash_is/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Kling 4.0 AI Video: Native 30s, 4K HDR | Coming Soon on ...",
+      "url": "https://www.topview.ai/kling-4-0",
+      "host": "www.topview.ai",
+      "annotation": "AITDKMonthly Visits: 1.57MAvg. Visit Duration: 00:06:51Domain Created: 2023-08-12",
+      "monthly_visits": 1570000,
+      "avg_visit_duration": "00:06:51",
+      "domain_created": "2023-08-12"
+    },
+    {
+      "position": 8,
+      "title": "Kuaishou's Kling Ships Kling 4.0 Flash to Annual ...",
+      "url": "https://aiweekly.co/alerts/kuaishous-kling-ships-kling-40-flash-to-annual-subscribers-30-second-4khdr-ai",
+      "host": "aiweekly.co",
+      "annotation": "AITDKMonthly Visits: 228.53KAvg. Visit Duration: 00:00:32Domain Created: 2015-05-12",
+      "monthly_visits": 228530,
+      "avg_visit_duration": "00:00:32",
+      "domain_created": "2015-05-12"
+    }
+  ],
+  "counts": {
+    "results": 8,
+    "annotated": 6,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 8,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 1110000,
+    "max_monthly_visits": 11700000,
+    "domains_dated": 6,
+    "registered_before_2015": 1,
+    "oldest_domain": "2001-02-23"
+  }
+}

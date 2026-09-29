@@ -1,0 +1,1030 @@
+{
+ "settlement": [
+  {
+   "query": "amazon ftc prime settlement update",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "amazon prime settlement automatic refunds",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "progressive class action colorado settlement",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "doordash nyc worker pay settlement",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "doordash nyc delivery worker settlement",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "doordash settlement",
+   "growth": "+2,750%",
+   "breakout": false,
+   "growth_pct": 2750
+  },
+  {
+   "query": "iphone settlement claim",
+   "growth": "+2,000%",
+   "breakout": false,
+   "growth_pct": 2000
+  },
+  {
+   "query": "iphone 16 settlement",
+   "growth": "+1,650%",
+   "breakout": false,
+   "growth_pct": 1650
+  },
+  {
+   "query": "smartphone settlement",
+   "growth": "+1,550%",
+   "breakout": false,
+   "growth_pct": 1550
+  },
+  {
+   "query": "smartphone ai settlement",
+   "growth": "+1,500%",
+   "breakout": false,
+   "growth_pct": 1500
+  },
+  {
+   "query": "apple settlement claim",
+   "growth": "+1,450%",
+   "breakout": false,
+   "growth_pct": 1450
+  },
+  {
+   "query": "apple iphone settlement",
+   "growth": "+1,350%",
+   "breakout": false,
+   "growth_pct": 1350
+  },
+  {
+   "query": "apple settlement claim 2026",
+   "growth": "+1,300%",
+   "breakout": false,
+   "growth_pct": 1300
+  },
+  {
+   "query": "amazon prime ftc settlement refunds",
+   "growth": "+1,150%",
+   "breakout": false,
+   "growth_pct": 1150
+  },
+  {
+   "query": "apple ai settlement",
+   "growth": "+1,100%",
+   "breakout": false,
+   "growth_pct": 1100
+  },
+  {
+   "query": "apple settlement",
+   "growth": "+800%",
+   "breakout": false,
+   "growth_pct": 800
+  },
+  {
+   "query": "apple siri settlement",
+   "growth": "+800%",
+   "breakout": false,
+   "growth_pct": 800
+  },
+  {
+   "query": "iphone settlement",
+   "growth": "+750%",
+   "breakout": false,
+   "growth_pct": 750
+  },
+  {
+   "query": "cvs digital privacy settlement",
+   "growth": "+450%",
+   "breakout": false,
+   "growth_pct": 450
+  },
+  {
+   "query": "cvs settlement",
+   "growth": "+400%",
+   "breakout": false,
+   "growth_pct": 400
+  },
+  {
+   "query": "settlement finder",
+   "growth": "+140%",
+   "breakout": false,
+   "growth_pct": 140
+  },
+  {
+   "query": "oracle data privacy settlement",
+   "growth": "+80%",
+   "breakout": false,
+   "growth_pct": 80
+  }
+ ],
+ "recall": [
+  {
+   "query": "fda chlorthalidone dissolution testing recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "uninspected beef pork goat recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "beef pork goat recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "walmart pasta listeria recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "vitruvias therapeutics thyroid tablet recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "chlorthalidone recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "vitruvias therapeutics thyroid recall fda",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "beef pork goat meat recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "star meat delivery meat recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "star meat delivery recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "chlorthalidone tablets fda recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "chlorthalidone",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "star meat delivery inc recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "star meat recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "chlorthalidone 25mg bottle recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "inventia healthcare chlorthalidone recall fda",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "chlorthalidone tablets 25mg recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "newdery power bank recall cpsc",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "toyota grand highlander lexus rx recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "a&d foods meat recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "walmart bettergoods pasta listeria recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "lonzo ball",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "volkswagen steering rack recall atlas tiguan",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "walmart pasta recall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "paywall",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  }
+ ],
+ "lawsuit": [
+  {
+   "query": "crocs five below lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "student loan forgiveness credit reporting lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "nintendo james williams lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "outkast ovrkast trademark lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "department of education credit reporting lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "dolly parton estate bryan seaver lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "gabrielle henry miss universe lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "apple taction patent infringement lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "finastra customer data lawsuit payout",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "tyra banks netflix defamation lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "nintendo lawsuit james williams default judgement",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "cornell 7 lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "nintendo lawsuit james archbox williams",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "synchrony bank experian credit lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "nintendo switch piracy lawsuit default judgement",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "party in a lawsuit crossword clue",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "ollie's hearing requirement hiring lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "nintendo copyright lawsuit reddit moderator",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "ch robinson tql rico lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "kris mayes botanic tonics lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "party in lawsuit crossword clue",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "john litterer vail resorts lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "mamdani administration rent freeze lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "john litterer epic pass lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "publix e coli berries lawsuit",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  }
+ ],
+ "checker": [
+  {
+   "query": "meta tag checker regalseo",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "seo agency regalseo",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "regalseo",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "seo company regalseo",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "sportsmag io",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "sportsmag.io",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "domain checker",
+   "growth": "+450%",
+   "breakout": false,
+   "growth_pct": 450
+  },
+  {
+   "query": "checker neyland",
+   "growth": "+150%",
+   "breakout": false,
+   "growth_pct": 150
+  },
+  {
+   "query": "dicks gift card balance checker",
+   "growth": "+130%",
+   "breakout": false,
+   "growth_pct": 130
+  },
+  {
+   "query": "checker neyland 2026",
+   "growth": "+100%",
+   "breakout": false,
+   "growth_pct": 100
+  }
+ ],
+ "tracker": [
+  {
+   "query": "hurricane nolo tracker",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "hurricane nolo",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "tax software comparison",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "standing desk review",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "diy home renovation",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "moving company quotes",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "protein powder review",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "home security camera",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "smart home devices",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "meal delivery service",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "camping gear essentials",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "hurricane polo tracker",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "hurricane polo",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "online banking review",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "electric bike review",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "48 hours tracker dakota black",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "yoga for beginners",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "coworking space near me",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "language learning app",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "organic skincare products",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "baby stroller review",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "pet insurance cost",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "podcast equipment setup",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "best headphones wireless",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "noreaster tracker",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  }
+ ],
+ "map": [
+  {
+   "query": "hurricane polo map",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "eversource outage map",
+   "growth": "+2,400%",
+   "breakout": false,
+   "growth_pct": 2400
+  },
+  {
+   "query": "psegli outage map",
+   "growth": "+2,350%",
+   "breakout": false,
+   "growth_pct": 2350
+  },
+  {
+   "query": "pseg outage map",
+   "growth": "+2,300%",
+   "breakout": false,
+   "growth_pct": 2300
+  },
+  {
+   "query": "pse outage map",
+   "growth": "+1,650%",
+   "breakout": false,
+   "growth_pct": 1650
+  },
+  {
+   "query": "jcpl outage map",
+   "growth": "+1,450%",
+   "breakout": false,
+   "growth_pct": 1450
+  },
+  {
+   "query": "central hudson outage map",
+   "growth": "+1,350%",
+   "breakout": false,
+   "growth_pct": 1350
+  },
+  {
+   "query": "ri energy outage map",
+   "growth": "+1,150%",
+   "breakout": false,
+   "growth_pct": 1150
+  },
+  {
+   "query": "national grid outage map",
+   "growth": "+800%",
+   "breakout": false,
+   "growth_pct": 800
+  },
+  {
+   "query": "sparrow map",
+   "growth": "+500%",
+   "breakout": false,
+   "growth_pct": 500
+  },
+  {
+   "query": "hurricane map",
+   "growth": "+400%",
+   "breakout": false,
+   "growth_pct": 400
+  },
+  {
+   "query": "ucr map",
+   "growth": "+300%",
+   "breakout": false,
+   "growth_pct": 300
+  },
+  {
+   "query": "outage map",
+   "growth": "+90%",
+   "breakout": false,
+   "growth_pct": 90
+  },
+  {
+   "query": "dragonwilds map",
+   "growth": "+90%",
+   "breakout": false,
+   "growth_pct": 90
+  },
+  {
+   "query": "power outage map",
+   "growth": "+80%",
+   "breakout": false,
+   "growth_pct": 80
+  },
+  {
+   "query": "fall foliage map 2026",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "fall foliage map",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "gta 6 map",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "nfl coverage map",
+   "growth": "+40%",
+   "breakout": false,
+   "growth_pct": 40
+  },
+  {
+   "query": "us states map",
+   "growth": "+40%",
+   "breakout": false,
+   "growth_pct": 40
+  }
+ ],
+ "calculator": [
+  {
+   "query": "life path calculator",
+   "growth": "+110%",
+   "breakout": false,
+   "growth_pct": 110
+  },
+  {
+   "query": "coast fire calculator",
+   "growth": "+70%",
+   "breakout": false,
+   "growth_pct": 70
+  },
+  {
+   "query": "trade calculator fantasy",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "fantasy calculator",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "trade calculator",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "dynasty trade calculator",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "redraft trade calculator",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  }
+ ],
+ "eligibility": [
+  {
+   "query": "cvs class action settlement eligibility",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "ihsaa homeschool sports eligibility rules",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "tax relief eligibility council",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "andrew lyman transfer eligibility",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "explain eligibility rules and how to apply for unemployment benefits",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "healthcare exchange 500 dollar rebate eligibility",
+   "growth": "+2,750%",
+   "breakout": false,
+   "growth_pct": 2750
+  },
+  {
+   "query": "ohsaa andrew lyman eligibility ruling",
+   "growth": "+2,650%",
+   "breakout": false,
+   "growth_pct": 2650
+  },
+  {
+   "query": "tax relief eligibility",
+   "growth": "+500%",
+   "breakout": false,
+   "growth_pct": 500
+  },
+  {
+   "query": "what steps should students take to maximize their financial aid eligibility on the fafsa?",
+   "growth": "+400%",
+   "breakout": false,
+   "growth_pct": 400
+  },
+  {
+   "query": "arch manning eligibility",
+   "growth": "+250%",
+   "breakout": false,
+   "growth_pct": 250
+  },
+  {
+   "query": "trey kaufman-renn ncaa eligibility lawsuit",
+   "growth": "+170%",
+   "breakout": false,
+   "growth_pct": 170
+  },
+  {
+   "query": "food stamp eligibility calculator 2026",
+   "growth": "+160%",
+   "breakout": false,
+   "growth_pct": 160
+  },
+  {
+   "query": "fafsa income eligibility calculator",
+   "growth": "+120%",
+   "breakout": false,
+   "growth_pct": 120
+  },
+  {
+   "query": "fafsa eligibility",
+   "growth": "+80%",
+   "breakout": false,
+   "growth_pct": 80
+  },
+  {
+   "query": "food stamps eligibility",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  }
+ ],
+ "how to": [
+  {
+   "query": "how to register to vote in the us midterms",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "how to get rid of ai overview",
+   "growth": "+140%",
+   "breakout": false,
+   "growth_pct": 140
+  },
+  {
+   "query": "how to watch monday night football",
+   "growth": "+140%",
+   "breakout": false,
+   "growth_pct": 140
+  },
+  {
+   "query": "how to cancel youtube tv",
+   "growth": "+120%",
+   "breakout": false,
+   "growth_pct": 120
+  },
+  {
+   "query": "how to bake a cake",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "how to make sushi",
+   "growth": "+40%",
+   "breakout": false,
+   "growth_pct": 40
+  }
+ ],
+ "template": [
+  {
+   "query": "my 9 games template",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "my 9 games",
+   "growth": "Breakout",
+   "breakout": true,
+   "growth_pct": null
+  },
+  {
+   "query": "hotel lobby ai template",
+   "growth": "+3,200%",
+   "breakout": false,
+   "growth_pct": 3200
+  },
+  {
+   "query": "roblox shirt template",
+   "growth": "+80%",
+   "breakout": false,
+   "growth_pct": 80
+  },
+  {
+   "query": "pumpkin template",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "discord bio template",
+   "growth": "+60%",
+   "breakout": false,
+   "growth_pct": 60
+  },
+  {
+   "query": "discord server template",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "pumpkin template printable",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "ghost template",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "netherite upgrade template",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "discord intro template",
+   "growth": "+50%",
+   "breakout": false,
+   "growth_pct": 50
+  },
+  {
+   "query": "harvard resume template",
+   "growth": "+40%",
+   "breakout": false,
+   "growth_pct": 40
+  },
+  {
+   "query": "capcut template",
+   "growth": "+40%",
+   "breakout": false,
+   "growth_pct": 40
+  }
+ ]
+}

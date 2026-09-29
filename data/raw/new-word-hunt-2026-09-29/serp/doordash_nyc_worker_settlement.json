@@ -1,0 +1,116 @@
+{
+  "query": "doordash nyc worker settlement",
+  "serp_url": "https://www.google.com/search?q=doordash+nyc+worker+settlement&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode reply for doordash nyc worker settlement",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-wins-record--131-5-million-from-doordash-for-deliv",
+      "host": "www.nyc.gov",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Mayor Mamdani Wins Record $131.5 Million From ...",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/09/mayor-mamdani-wins-record--131-5-million-from-doordash-for-deliv",
+      "host": "www.nyc.gov",
+      "annotation": "AITDKMonthly Visits: 23.82MAvg. Visit Duration: 00:05:11Domain Created: N/A",
+      "monthly_visits": 23820000,
+      "avg_visit_duration": "00:05:11",
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "Making It Right: Our Settlement with the City of New York",
+      "url": "https://about.doordash.com/en-us/news/dcwp",
+      "host": "about.doordash.com",
+      "annotation": "AITDKMonthly Visits: 308.31KAvg. Visit Duration: 00:01:00Domain Created: 2013-06-18",
+      "monthly_visits": 308310,
+      "avg_visit_duration": "00:01:00",
+      "domain_created": "2013-06-18"
+    },
+    {
+      "position": 4,
+      "title": "DoorDash to provide nearly $115 million ...",
+      "url": "https://www.reddit.com/r/Anticonsumption/comments/1wsesvw/doordash_to_provide_nearly_115_million_to_264000/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "DoorDash to pay $131.5M after underpaying NYC delivery ...",
+      "url": "https://abc7ny.com/post/doordash-pay-1315m-underpaying-nyc-delivery-workers/19857512/",
+      "host": "abc7ny.com",
+      "annotation": "AITDKMonthly Visits: 9.63MAvg. Visit Duration: 00:01:05Domain Created: 1999-02-12",
+      "monthly_visits": 9630000,
+      "avg_visit_duration": "00:01:05",
+      "domain_created": "1999-02-12"
+    },
+    {
+      "position": 6,
+      "title": "NYC Settlement With DoorDash - DCWP",
+      "url": "https://www.nyc.gov/site/dca/workers/workersrights/doordash-delivery-workers.page",
+      "host": "www.nyc.gov",
+      "annotation": "AITDKMonthly Visits: 23.82MAvg. Visit Duration: 00:05:11Domain Created: N/A",
+      "monthly_visits": 23820000,
+      "avg_visit_duration": "00:05:11",
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Zohran Mamdani: “DoorDash had underpaid more than 260K ...",
+      "url": "https://www.reddit.com/r/tesdcares/comments/1wniozo/zohran_mamdani_doordash_had_underpaid_more_than/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "the largest worker settlement in NYC history — to make sure ...",
+      "url": "https://www.instagram.com/reel/DdzCxK_yN2z/",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "DoorDash to pay $131M for underpaying NYC delivery ...",
+      "url": "https://www.reddit.com/r/newyorkcity/comments/1wnes20/doordash_to_pay_131m_for_underpaying_nyc_delivery/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 4,
+    "unannotated": 5
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 4,
+    "median_monthly_visits": 9630000,
+    "max_monthly_visits": 23820000,
+    "domains_dated": 2,
+    "registered_before_2015": 2,
+    "oldest_domain": "1999-02-12"
+  }
+}

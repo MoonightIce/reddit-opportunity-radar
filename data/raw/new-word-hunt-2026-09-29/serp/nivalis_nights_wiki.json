@@ -1,0 +1,126 @@
+{
+  "query": "nivalis nights wiki",
+  "serp_url": "https://www.google.com/search?q=nivalis+nights+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode reply for nivalis nights wiki",
+      "url": "https://www.youtube.com/watch?v=kLa1l5Jx6kY",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Nivalis Nights Wiki: Comprehensive Game Guides ...",
+      "url": "https://nivalis.wiki/",
+      "host": "nivalis.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-02",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-02"
+    },
+    {
+      "position": 3,
+      "title": "Nivalis Nights Wiki: Guides, Characters, Quests & Release Info",
+      "url": "https://nivalisnights.wiki/",
+      "host": "nivalisnights.wiki",
+      "annotation": "AITDKMonthly Visits: 1.28KAvg. Visit Duration: 00:00:00Domain Created: 2026-07-03",
+      "monthly_visits": 1280,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-07-03"
+    },
+    {
+      "position": 4,
+      "title": "Nivalis Nights Wiki",
+      "url": "https://nivalisnightswiki.vercel.app/",
+      "host": "nivalisnightswiki.vercel.app",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2020-01-28",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2020-01-28"
+    },
+    {
+      "position": 5,
+      "title": "Nivalis Nights Wiki — Guides, Businesses & Recipes",
+      "url": "https://nivalisnightswiki.com/",
+      "host": "nivalisnightswiki.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-03",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-03"
+    },
+    {
+      "position": 6,
+      "title": "Nivalis Nights Wiki - Release Date, Business & Romance Guide",
+      "url": "http://nivalisnights-wiki.wiki/",
+      "host": "nivalisnights-wiki.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-28",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-28"
+    },
+    {
+      "position": 7,
+      "title": "Nivalis Nights Wiki – Recipes, Fishing, Businesses & Guides",
+      "url": "http://nivalisnightswiki.net/",
+      "host": "nivalisnightswiki.net",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-25",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-25"
+    },
+    {
+      "position": 8,
+      "title": "Nivalis | Nivalis Wiki",
+      "url": "https://nivalisgame.fandom.com/wiki/Nivalis",
+      "host": "nivalisgame.fandom.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 1996-10-11",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 9,
+      "title": "Nivalis Nights Wiki: Release Date, Price, Platforms and Guides",
+      "url": "https://nivalis-nights-game.wiki/",
+      "host": "nivalis-nights-game.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-28",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-28"
+    },
+    {
+      "position": 10,
+      "title": "Nivalis Nights - Official 'A Day In The Life' Trailer",
+      "url": "https://www.youtube.com/watch?v=7uaJ4DXdWek",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 8,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 0,
+    "max_monthly_visits": 1280,
+    "domains_dated": 8,
+    "registered_before_2015": 1,
+    "oldest_domain": "1996-10-11"
+  }
+}

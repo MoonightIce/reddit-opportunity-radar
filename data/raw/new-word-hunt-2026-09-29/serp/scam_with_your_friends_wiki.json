@@ -1,0 +1,126 @@
+{
+  "query": "scam with your friends wiki",
+  "serp_url": "https://www.google.com/search?q=scam+with+your+friends+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode reply for scam with your friends wiki",
+      "url": "https://store.steampowered.com/app/4954910/Scam_With_Your_Friends/",
+      "host": "store.steampowered.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Scam With Your Friends Wiki & Guide | Mods, Personalities ...",
+      "url": "http://scamwithyourfriends.wiki/",
+      "host": "scamwithyourfriends.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-26",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-26"
+    },
+    {
+      "position": 3,
+      "title": "Terms of Service - Scam With Your Friends Wiki",
+      "url": "https://scam-with-your-friends.wiki/terms-of-service/",
+      "host": "scam-with-your-friends.wiki",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-28",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-28"
+    },
+    {
+      "position": 4,
+      "title": "Scam With Your Friends",
+      "url": "https://store.steampowered.com/app/4954910/Scam_With_Your_Friends/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 5,
+      "title": "Scam with Your Friends game release on November 5, 2026",
+      "url": "https://www.facebook.com/priyankagaming222/posts/scam-with-your-friends-is-an-upcoming-co-op-comedy-and-simulation-game-where-you/1445001891063924/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "SCAM WITH YOUR FRIENDS - Official Gameplay Trailer",
+      "url": "https://www.youtube.com/watch?v=e4BhBUryVFY",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Making Scam calls to save your best friend tycoon",
+      "url": "https://badass-experiences-timeline.fandom.com/wiki/Making_Scam_calls_to_save_your_best_friend_tycoon",
+      "host": "badass-experiences-timeline.fandom.com",
+      "annotation": "AITDKMonthly Visits: 1KAvg. Visit Duration: 00:00:00Domain Created: 1996-10-11",
+      "monthly_visits": 1000,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 8,
+      "title": "Scamming Innocent People With My Friends ...",
+      "url": "https://www.youtube.com/watch?v=R92koVQGxK4",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "Game Scams/Gallery | Blue Train with Friends Wiki - Fandom",
+      "url": "https://blue-train-with-friends-official.fandom.com/wiki/Game_Scams/Gallery",
+      "host": "blue-train-with-friends-official.fandom.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 1996-10-11",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 10,
+      "title": "[US] Friend of 3-4 years lied and involved me in triangle ...",
+      "url": "https://www.reddit.com/r/Scams/comments/1wpzhp8/us_friend_of_34_years_lied_and_involved_me_in/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 5,
+    "unannotated": 5
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 5,
+    "median_monthly_visits": 0,
+    "max_monthly_visits": 275570000,
+    "domains_dated": 5,
+    "registered_before_2015": 3,
+    "oldest_domain": "1996-10-11"
+  }
+}

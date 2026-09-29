@@ -1,0 +1,126 @@
+{
+  "query": "wardogs wiki",
+  "serp_url": "https://www.google.com/search?q=wardogs+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "WARDOGS Wiki",
+      "url": "https://wardogs.wiki/Main_Page",
+      "host": "wardogs.wiki",
+      "annotation": "AITDKMonthly Visits: 7.23KAvg. Visit Duration: 00:00:25Domain Created: 2026-08-08",
+      "monthly_visits": 7230,
+      "avg_visit_duration": "00:00:25",
+      "domain_created": "2026-08-08"
+    },
+    {
+      "position": 2,
+      "title": "Game Mechanics | WARDOGS Wiki | Fandom",
+      "url": "https://wardogs.fandom.com/wiki/Game_Mechanics",
+      "host": "wardogs.fandom.com",
+      "annotation": "AITDKMonthly Visits: 2.14KAvg. Visit Duration: 00:00:02Domain Created: 1996-10-11",
+      "monthly_visits": 2140,
+      "avg_visit_duration": "00:00:02",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 3,
+      "title": "Wardogs",
+      "url": "https://en.wikipedia.org/wiki/Wardogs",
+      "host": "en.wikipedia.org",
+      "annotation": "AITDKMonthly Visits: 875.88MAvg. Visit Duration: 00:04:38Domain Created: 2001-01-13",
+      "monthly_visits": 875880000,
+      "avg_visit_duration": "00:04:38",
+      "domain_created": "2001-01-13"
+    },
+    {
+      "position": 4,
+      "title": "Wardogs guides | Wardogs Wiki",
+      "url": "https://www.dexerto.com/wikis/wardogs/",
+      "host": "www.dexerto.com",
+      "annotation": "AITDKMonthly Visits: 5.34MAvg. Visit Duration: 00:00:43Domain Created: 2015-03-18",
+      "monthly_visits": 5340000,
+      "avg_visit_duration": "00:00:43",
+      "domain_created": "2015-03-18"
+    },
+    {
+      "position": 5,
+      "title": "I built a WARDOGS stats wiki - 603 records and calculators",
+      "url": "https://www.reddit.com/r/OfficialWARDOGS/comments/1w6wcr1/i_built_a_wardogs_stats_wiki_603_records_and/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "WARDOGS Wiki: Launch Guides and Community Server Guides",
+      "url": "https://supercraft.host/wiki/wardogs/",
+      "host": "supercraft.host",
+      "annotation": "AITDKMonthly Visits: 357.34KAvg. Visit Duration: 00:00:48Domain Created: 2021-01-01",
+      "monthly_visits": 357340,
+      "avg_visit_duration": "00:00:48",
+      "domain_created": "2021-01-01"
+    },
+    {
+      "position": 7,
+      "title": "WARDOGS",
+      "url": "https://me.ign.com/en/wardogs/247977/wardogs",
+      "host": "me.ign.com",
+      "annotation": "AITDKMonthly Visits: 509.98KAvg. Visit Duration: 00:00:58Domain Created: 1998-07-25",
+      "monthly_visits": 509980,
+      "avg_visit_duration": "00:00:58",
+      "domain_created": "1998-07-25"
+    },
+    {
+      "position": 8,
+      "title": "WARDOGS Wiki | Fandom",
+      "url": "https://wardogs.fandom.com/wiki/WARDOGS_Wiki",
+      "host": "wardogs.fandom.com",
+      "annotation": "AITDKMonthly Visits: 2.14KAvg. Visit Duration: 00:00:02Domain Created: 1996-10-11",
+      "monthly_visits": 2140,
+      "avg_visit_duration": "00:00:02",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 9,
+      "title": "WARDOGS",
+      "url": "https://www.team17.com/games/wardogs",
+      "host": "www.team17.com",
+      "annotation": "AITDKMonthly Visits: 310.92KAvg. Visit Duration: 00:00:36Domain Created: 1995-06-16",
+      "monthly_visits": 310920,
+      "avg_visit_duration": "00:00:36",
+      "domain_created": "1995-06-16"
+    },
+    {
+      "position": 10,
+      "title": "Wardogs",
+      "url": "https://bulkhead.com/games/wardogs/",
+      "host": "bulkhead.com",
+      "annotation": "AITDKMonthly Visits: 159.22KAvg. Visit Duration: 00:00:34Domain Created: 2006-12-14",
+      "monthly_visits": 159220,
+      "avg_visit_duration": "00:00:34",
+      "domain_created": "2006-12-14"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 9,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 9,
+    "median_monthly_visits": 310920,
+    "max_monthly_visits": 875880000,
+    "domains_dated": 9,
+    "registered_before_2015": 6,
+    "oldest_domain": "1995-06-16"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "query": "cvs class action settlement",
+  "serp_url": "https://www.google.com/search?q=cvs+class+action+settlement&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode replied:",
+      "url": "https://www.cvsdigitalprivacysettlement.com/",
+      "host": "www.cvsdigitalprivacysettlement.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "CVS Digital Privacy Settlement - Home",
+      "url": "https://www.cvsdigitalprivacysettlement.com/",
+      "host": "www.cvsdigitalprivacysettlement.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-08-07",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-08-07"
+    },
+    {
+      "position": 3,
+      "title": "CVS customers may be eligible for money from settlement",
+      "url": "https://www.usatoday.com/story/money/personal-finance/income/2026/09/23/cvs-settlement-claims/91905207007/",
+      "host": "www.usatoday.com",
+      "annotation": "AITDKMonthly Visits: 86.7MAvg. Visit Duration: 00:03:23Domain Created: 1994-04-29",
+      "monthly_visits": 86700000,
+      "avg_visit_duration": "00:03:23",
+      "domain_created": "1994-04-29"
+    },
+    {
+      "position": 4,
+      "title": "CVS Pharmacy Eye drops Settlement",
+      "url": "https://cvseyedropsettlement.com/",
+      "host": "cvseyedropsettlement.com",
+      "annotation": "AITDKMonthly Visits: 3.3KAvg. Visit Duration: 00:01:12Domain Created: 2025-05-01",
+      "monthly_visits": 3300,
+      "avg_visit_duration": "00:01:12",
+      "domain_created": "2025-05-01"
+    },
+    {
+      "position": 5,
+      "title": "CVS Health; Criteo Agree to Pay $20.5 Million to Resolve ...",
+      "url": "https://www.hipaajournal.com/cvs-health-criteo-american-wellness-corp-data-breach-settlements/",
+      "host": "www.hipaajournal.com",
+      "annotation": "AITDKMonthly Visits: 196.81KAvg. Visit Duration: 00:01:14Domain Created: 2014-10-30",
+      "monthly_visits": 196810,
+      "avg_visit_duration": "00:01:14",
+      "domain_created": "2014-10-30"
+    },
+    {
+      "position": 6,
+      "title": "Claim Form Login - CVS Digital Privacy Settlement",
+      "url": "https://www.cvsdigitalprivacysettlement.com/form/claim",
+      "host": "www.cvsdigitalprivacysettlement.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-08-07",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-08-07"
+    },
+    {
+      "position": 7,
+      "title": "CVS Health Corporation",
+      "url": "https://www.classaction.org/news/category/cvs-health-corporation",
+      "host": "www.classaction.org",
+      "annotation": "AITDKMonthly Visits: 1.59MAvg. Visit Duration: 00:02:45Domain Created: 2000-03-09",
+      "monthly_visits": 1590000,
+      "avg_visit_duration": "00:02:45",
+      "domain_created": "2000-03-09"
+    },
+    {
+      "position": 8,
+      "title": "CVS agrees to $20.5M class action settlement",
+      "url": "https://www.fox9.com/news/cvs-agrees-20-5m-class-action-settlement-heres-who-qualifies-payment",
+      "host": "www.fox9.com",
+      "annotation": "AITDKMonthly Visits: 2.59MAvg. Visit Duration: 00:00:56Domain Created: 2002-05-01",
+      "monthly_visits": 2590000,
+      "avg_visit_duration": "00:00:56",
+      "domain_created": "2002-05-01"
+    }
+  ],
+  "counts": {
+    "results": 8,
+    "annotated": 7,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 8,
+    "with_traffic_data": 7,
+    "median_monthly_visits": 196810,
+    "max_monthly_visits": 86700000,
+    "domains_dated": 7,
+    "registered_before_2015": 4,
+    "oldest_domain": "1994-04-29"
+  }
+}

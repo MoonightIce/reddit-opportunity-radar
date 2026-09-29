@@ -1,0 +1,116 @@
+{
+  "query": "hotel lobby ai video",
+  "serp_url": "https://www.google.com/search?q=hotel+lobby+ai+video&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode replied:",
+      "url": "https://mitte.ai/app/hotel-lobby-character-swap",
+      "host": "mitte.ai",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Here is how i created the viral Hotel Lobby Video recipe for ...",
+      "url": "https://www.reddit.com/r/aiagents/comments/1wnryeh/here_is_how_i_created_the_viral_hotel_lobby_video/",
+      "host": "www.reddit.com",
+      "annotation": "AITDKMonthly Visits: 435.99KAvg. Visit Duration: 00:01:13Domain Created: 2021-10-04",
+      "monthly_visits": 435990,
+      "avg_visit_duration": "00:01:13",
+      "domain_created": "2021-10-04"
+    },
+    {
+      "position": 3,
+      "title": "Hotel Lobby AI Video Generator – Upload 2 Photos, Get ...",
+      "url": "https://www.lightxeditor.com/ai-video/image-to-video/hotel-lobby-ai-video/",
+      "host": "www.lightxeditor.com",
+      "annotation": "AITDKMonthly Visits: 435.99KAvg. Visit Duration: 00:01:13Domain Created: 2021-10-04",
+      "monthly_visits": 435990,
+      "avg_visit_duration": "00:01:13",
+      "domain_created": "2021-10-04"
+    },
+    {
+      "position": 4,
+      "title": "Hotel Lobby Character Swap",
+      "url": "https://mitte.ai/app/hotel-lobby-character-swap",
+      "host": "mitte.ai",
+      "annotation": "AITDKMonthly Visits: 40.42KAvg. Visit Duration: 00:00:54Domain Created: 2024-06-24",
+      "monthly_visits": 40420,
+      "avg_visit_duration": "00:00:54",
+      "domain_created": "2024-06-24"
+    },
+    {
+      "position": 5,
+      "title": "How to Make the Viral Hotel Lobby AI Video (Full Tutorials)",
+      "url": "https://www.youtube.com/watch?v=DchDUK1zP_k",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "Free Hotel Lobby AI Filter and Video Template",
+      "url": "https://dreamina.capcut.com/ai-video/hotel-lobby-ai-filter",
+      "host": "dreamina.capcut.com",
+      "annotation": "AITDKMonthly Visits: 7.04MAvg. Visit Duration: 00:04:36Domain Created: 1997-03-29",
+      "monthly_visits": 7040000,
+      "avg_visit_duration": "00:04:36",
+      "domain_created": "1997-03-29"
+    },
+    {
+      "position": 7,
+      "title": "Here's how to make the viral Hotel Lobby trend",
+      "url": "https://www.instagram.com/reel/Ddy_46PjftQ/",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Hotel Lobby AI Video: Trend Guide & Swap Workflow",
+      "url": "https://www.videotok.app/hotel-lobby-ai-video",
+      "host": "www.videotok.app",
+      "annotation": "AITDKMonthly Visits: 114.35KAvg. Visit Duration: 00:01:54Domain Created: 2024-01-24",
+      "monthly_visits": 114350,
+      "avg_visit_duration": "00:01:54",
+      "domain_created": "2024-01-24"
+    },
+    {
+      "position": 9,
+      "title": "Full Guide to the Hotel Lobby AI Video",
+      "url": "https://www.tiktok.com/@ava545871/video/7687855208977698061",
+      "host": "www.tiktok.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 5,
+    "unannotated": 4
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 5,
+    "median_monthly_visits": 435990,
+    "max_monthly_visits": 7040000,
+    "domains_dated": 5,
+    "registered_before_2015": 1,
+    "oldest_domain": "1997-03-29"
+  }
+}

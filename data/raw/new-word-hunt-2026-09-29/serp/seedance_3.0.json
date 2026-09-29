@@ -1,0 +1,126 @@
+{
+  "query": "seedance 3.0",
+  "serp_url": "https://www.google.com/search?q=seedance+3.0&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode reply for seedance 3.0",
+      "url": "https://seed.bytedance.com/en/models",
+      "host": "seed.bytedance.com",
+      "annotation": "AITDKMonthly Visits: 7.44KAvg. Visit Duration: 00:00:17Domain Created: 2026-02-10",
+      "monthly_visits": 7440,
+      "avg_visit_duration": "00:00:17",
+      "domain_created": "2026-02-10"
+    },
+    {
+      "position": 2,
+      "title": "Seedance 3.0 AI Video Generator | Cinematic Multi-Shot ...",
+      "url": "https://seedance30.com/",
+      "host": "seedance30.com",
+      "annotation": "AITDKMonthly Visits: 7.44KAvg. Visit Duration: 00:00:17Domain Created: 2026-02-10",
+      "monthly_visits": 7440,
+      "avg_visit_duration": "00:00:17",
+      "domain_created": "2026-02-10"
+    },
+    {
+      "position": 3,
+      "title": "Seedance 3.0 AI Video Generator on SeedVideo",
+      "url": "https://seedvideo.io/",
+      "host": "seedvideo.io",
+      "annotation": "AITDKMonthly Visits: 4.31KAvg. Visit Duration: 00:00:00Domain Created: 2026-04-20",
+      "monthly_visits": 4310,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-04-20"
+    },
+    {
+      "position": 4,
+      "title": "Seedance 3.0 AI Video Generator - Create Free AI Videos ...",
+      "url": "https://seeddance3.org/",
+      "host": "seeddance3.org",
+      "annotation": "AITDKMonthly Visits: 1.97KAvg. Visit Duration: 00:00:00Domain Created: 2026-02-22",
+      "monthly_visits": 1970,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-02-22"
+    },
+    {
+      "position": 5,
+      "title": "[SEEDANCE 3.0] This is impossible. Read this sh*t.",
+      "url": "https://www.reddit.com/r/AIHubSpace/comments/1r51fwo/seedance_30_this_is_impossible_read_this_sht_read/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "Seedance 3.0 AI Video Generator | Free Text to Video",
+      "url": "https://seedance3ai.io/",
+      "host": "seedance3ai.io",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-02-14",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-02-14"
+    },
+    {
+      "position": 7,
+      "title": "No Watermark - Seedance 3.0 Free: AI Video Generator",
+      "url": "https://www.seeddance.io/models/seedance-3-0",
+      "host": "www.seeddance.io",
+      "annotation": "AITDKMonthly Visits: 48.27KAvg. Visit Duration: 00:00:47Domain Created: 2026-02-10",
+      "monthly_visits": 48270,
+      "avg_visit_duration": "00:00:47",
+      "domain_created": "2026-02-10"
+    },
+    {
+      "position": 8,
+      "title": "Seedance 3.0 AI Video Generator | Multimodal Video",
+      "url": "https://seedance3.cloud/",
+      "host": "seedance3.cloud",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-03-31",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-03-31"
+    },
+    {
+      "position": 9,
+      "title": "Seedance",
+      "url": "https://seed.bytedance.com/en/seedance",
+      "host": "seed.bytedance.com",
+      "annotation": "AITDKMonthly Visits: 1.19MAvg. Visit Duration: 00:01:33Domain Created: 2011-11-16",
+      "monthly_visits": 1190000,
+      "avg_visit_duration": "00:01:33",
+      "domain_created": "2011-11-16"
+    },
+    {
+      "position": 10,
+      "title": "Seedance 3.0 - #1 AI Video Generator | Free AI Video Maker ...",
+      "url": "https://seedance3ai.video/",
+      "host": "seedance3ai.video",
+      "annotation": "AITDKMonthly Visits: 1.25KAvg. Visit Duration: 00:00:00Domain Created: N/A",
+      "monthly_visits": 1250,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 9,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 9,
+    "median_monthly_visits": 4310,
+    "max_monthly_visits": 1190000,
+    "domains_dated": 8,
+    "registered_before_2015": 1,
+    "oldest_domain": "2011-11-16"
+  }
+}

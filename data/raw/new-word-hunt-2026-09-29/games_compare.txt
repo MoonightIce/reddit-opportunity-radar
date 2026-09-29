@@ -1,0 +1,8 @@
+['dressmaker game', 'how to fish game', 'big walk game', 'toem 2', 'nivalis nights']
+   {'dressmaker game': {'avg7d': 37.2, 'last24h': 42.4}, 'how to fish game': {'avg7d': 12.2, 'last24h': 16.0}, 'big walk game': {'avg7d': 2.9, 'last24h': 2.2}, 'toem 2': {'avg7d': 0.1, 'last24h': 0.8}, 'nivalis nights': {'avg7d': 1.1, 'last24h': 5.7}}
+['dressmaker game', 'purble place 3d', 'mogged game', 'scam with your friends', 'songs of glimmerwick']
+   {'dressmaker game': {'avg7d': 37.1, 'last24h': 41.8}, 'purble place 3d': {'avg7d': 0.0, 'last24h': 0.0}, 'mogged game': {'avg7d': 0.0, 'last24h': 0.0}, 'scam with your friends': {'avg7d': 5.4, 'last24h': 5.8}, 'songs of glimmerwick': {'avg7d': 0.0, 'last24h': 0.0}}
+['dressmaker game', 'needle in a haystack game', 'okko the exiled', 'control resonant', 'runescape dragonwilds']
+   {'dressmaker game': {'avg7d': 3.1, 'last24h': 3.6}, 'needle in a haystack game': {'avg7d': 0.5, 'last24h': 0.3}, 'okko the exiled': {'avg7d': 0.0, 'last24h': 0.0}, 'control resonant': {'avg7d': 39.2, 'last24h': 37.5}, 'runescape dragonwilds': {'avg7d': 28.6, 'last24h': 23.5}}
+['dressmaker game', 'wardogs game', 'active matter game', 'probably stolen game', 'paperhead game']
+   {'dressmaker game': {'avg7d': 37.2, 'last24h': 42.3}, 'wardogs game': {'avg7d': 42.5, 'last24h': 31.6}, 'active matter game': {'avg7d': 4.0, 'last24h': 5.0}, 'probably stolen game': {'avg7d': 0.0, 'last24h': 0.1}, 'paperhead game': {'avg7d': 0.0, 'last24h': 0.0}}

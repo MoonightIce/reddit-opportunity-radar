@@ -1,0 +1,106 @@
+{
+  "query": "wardogs guide",
+  "serp_url": "https://www.google.com/search?q=wardogs+guide&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Essential Tips for Beginners - WARDOGS Guide",
+      "url": "https://www.youtube.com/watch?v=PhEEmmoqmws",
+      "host": "www.youtube.com",
+      "annotation": "AITDKMonthly Visits: 85.11MAvg. Visit Duration: 00:02:09Domain Created: 1998-07-25",
+      "monthly_visits": 85110000,
+      "avg_visit_duration": "00:02:09",
+      "domain_created": "1998-07-25"
+    },
+    {
+      "position": 2,
+      "title": "Essential Tips for Beginners - WARDOGS Guide",
+      "url": "https://www.ign.com/wikis/wardogs/Essential_Tips_for_Beginners",
+      "host": "www.ign.com",
+      "annotation": "AITDKMonthly Visits: 85.11MAvg. Visit Duration: 00:02:09Domain Created: 1998-07-25",
+      "monthly_visits": 85110000,
+      "avg_visit_duration": "00:02:09",
+      "domain_created": "1998-07-25"
+    },
+    {
+      "position": 3,
+      "title": "The SSS Guide: How to play Wardogs as a Stingy ...",
+      "url": "https://www.reddit.com/r/WarDogs/comments/1weq8m7/the_sss_guide_how_to_play_wardogs_as_a_stingy/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "WARDOGS Guide for Beginners",
+      "url": "https://overgear.com/guides/wardogs/starter-guide/?srsltid=AU7gw4Xk-fqVYwweR6kniETZLv1ylpY-6el6lyIHYQCV66Rd4JfzRFWf",
+      "host": "overgear.com",
+      "annotation": "AITDKMonthly Visits: 834.09KAvg. Visit Duration: 00:02:27Domain Created: 2012-04-20",
+      "monthly_visits": 834090,
+      "avg_visit_duration": "00:02:27",
+      "domain_created": "2012-04-20"
+    },
+    {
+      "position": 5,
+      "title": "WARDOGS Beginner Guide: 12 Essential Tips to Survive, ...",
+      "url": "https://www.g2a.com/news/features/guide/wardogs-beginner-guide-essential-tips/",
+      "host": "www.g2a.com",
+      "annotation": "AITDKMonthly Visits: 18.62MAvg. Visit Duration: 00:02:38Domain Created: 2001-12-09",
+      "monthly_visits": 18620000,
+      "avg_visit_duration": "00:02:38",
+      "domain_created": "2001-12-09"
+    },
+    {
+      "position": 6,
+      "title": "10 beginner tips to not suck at Wardogs",
+      "url": "https://www.pcgamer.com/games/fps/10-beginner-tips-to-not-suck-at-wardogs/",
+      "host": "www.pcgamer.com",
+      "annotation": "AITDKMonthly Visits: 11.93MAvg. Visit Duration: 00:01:10Domain Created: 1995-02-21",
+      "monthly_visits": 11930000,
+      "avg_visit_duration": "00:01:10",
+      "domain_created": "1995-02-21"
+    },
+    {
+      "position": 7,
+      "title": "WARDOGS Guides, Tips and Analysis",
+      "url": "https://wardogshub.gg/blog/",
+      "host": "wardogshub.gg",
+      "annotation": "AITDKMonthly Visits: 82.49KAvg. Visit Duration: 00:01:42Domain Created: N/A",
+      "monthly_visits": 82490,
+      "avg_visit_duration": "00:01:42",
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "WARDOGS Beginner's Guide",
+      "url": "https://skycoach.gg/blog/wardogs/articles/wardogs-beginners-guide",
+      "host": "skycoach.gg",
+      "annotation": "AITDKMonthly Visits: 2.18MAvg. Visit Duration: 00:03:19Domain Created: N/A",
+      "monthly_visits": 2180000,
+      "avg_visit_duration": "00:03:19",
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 8,
+    "annotated": 7,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 8,
+    "with_traffic_data": 7,
+    "median_monthly_visits": 11930000,
+    "max_monthly_visits": 85110000,
+    "domains_dated": 5,
+    "registered_before_2015": 5,
+    "oldest_domain": "1995-02-21"
+  }
+}

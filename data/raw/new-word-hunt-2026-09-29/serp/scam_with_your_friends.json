@@ -1,0 +1,86 @@
+{
+  "query": "scam with your friends",
+  "serp_url": "https://www.google.com/search?q=scam+with+your+friends&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Scam With Your Friends",
+      "url": "https://store.steampowered.com/app/4954910/Scam_With_Your_Friends/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 2,
+      "title": "New Viral Scam With Your Friends Game seems Racist",
+      "url": "https://www.reddit.com/r/SocialistGaming/comments/1wqio7r/new_viral_scam_with_your_friends_game_seems_racist/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "Scam With Your Friends",
+      "url": "https://discord.com/game/scam-with-your-friends-1553255112502149211",
+      "host": "discord.com",
+      "annotation": "AITDKMonthly Visits: 665.58MAvg. Visit Duration: 00:10:59Domain Created: 2000-11-06",
+      "monthly_visits": 665580000,
+      "avg_visit_duration": "00:10:59",
+      "domain_created": "2000-11-06"
+    },
+    {
+      "position": 4,
+      "title": "Scam with Your Friends game release on November 5, 2026",
+      "url": "https://www.facebook.com/priyankagaming222/posts/scam-with-your-friends-is-an-upcoming-co-op-comedy-and-simulation-game-where-you/1445001891063924/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "Scam With Your Friends",
+      "url": "https://steamcommunity.com/app/4954910",
+      "host": "steamcommunity.com",
+      "annotation": "AITDKMonthly Visits: 195.94MAvg. Visit Duration: 00:03:17Domain Created: 2006-05-28",
+      "monthly_visits": 195940000,
+      "avg_visit_duration": "00:03:17",
+      "domain_created": "2006-05-28"
+    },
+    {
+      "position": 6,
+      "title": "Scam With Your Friends",
+      "url": "https://steamdb.info/app/4954910/",
+      "host": "steamdb.info",
+      "annotation": "AITDKMonthly Visits: 24.79MAvg. Visit Duration: 00:02:21Domain Created: 2013-02-05",
+      "monthly_visits": 24790000,
+      "avg_visit_duration": "00:02:21",
+      "domain_created": "2013-02-05"
+    }
+  ],
+  "counts": {
+    "results": 6,
+    "annotated": 4,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 6,
+    "with_traffic_data": 4,
+    "median_monthly_visits": 195940000,
+    "max_monthly_visits": 665580000,
+    "domains_dated": 4,
+    "registered_before_2015": 4,
+    "oldest_domain": "2000-08-09"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "query": "dressmaker wiki",
+  "serp_url": "https://www.google.com/search?q=dressmaker+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "The Dressmaker (2015 film)",
+      "url": "https://en.wikipedia.org/wiki/The_Dressmaker_(2015_film)",
+      "host": "en.wikipedia.org",
+      "annotation": "AITDKMonthly Visits: 875.88MAvg. Visit Duration: 00:04:38Domain Created: 2001-01-13",
+      "monthly_visits": 875880000,
+      "avg_visit_duration": "00:04:38",
+      "domain_created": "2001-01-13"
+    },
+    {
+      "position": 2,
+      "title": "The Dressmaker | Moviepedia - Fandom",
+      "url": "https://movies.fandom.com/wiki/The_Dressmaker",
+      "host": "movies.fandom.com",
+      "annotation": "AITDKMonthly Visits: 585.24KAvg. Visit Duration: 00:03:21Domain Created: 1996-10-11",
+      "monthly_visits": 585240,
+      "avg_visit_duration": "00:03:21",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 3,
+      "title": "Dressmaker",
+      "url": "https://en.wikipedia.org/wiki/Dressmaker",
+      "host": "en.wikipedia.org",
+      "annotation": "AITDKMonthly Visits: 875.88MAvg. Visit Duration: 00:04:38Domain Created: 2001-01-13",
+      "monthly_visits": 875880000,
+      "avg_visit_duration": "00:04:38",
+      "domain_created": "2001-01-13"
+    },
+    {
+      "position": 4,
+      "title": "Dressmaker Wiki: fabrics, patterns and commissions of the ...",
+      "url": "https://dressmakerwiki.com/",
+      "host": "dressmakerwiki.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-22",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-22"
+    },
+    {
+      "position": 5,
+      "title": "Dressmaker Wiki | Fandom",
+      "url": "https://dressmaker.fandom.com/",
+      "host": "dressmaker.fandom.com",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 1996-10-11",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 6,
+      "title": "dressmaker",
+      "url": "https://en.wiktionary.org/wiki/dressmaker",
+      "host": "en.wiktionary.org",
+      "annotation": "AITDKMonthly Visits: 10.74MAvg. Visit Duration: 00:04:04Domain Created: 2002-12-14",
+      "monthly_visits": 10740000,
+      "avg_visit_duration": "00:04:04",
+      "domain_created": "2002-12-14"
+    },
+    {
+      "position": 7,
+      "title": "Is there an official wiki for the game? : r/Dressmaker",
+      "url": "https://www.reddit.com/r/Dressmaker/comments/1wrsinv/is_there_an_official_wiki_for_the_game/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Dressmaker (video game)",
+      "url": "https://en.wikipedia.org/wiki/Dressmaker_(video_game)",
+      "host": "en.wikipedia.org",
+      "annotation": "AITDKMonthly Visits: 875.88MAvg. Visit Duration: 00:04:38Domain Created: 2001-01-13",
+      "monthly_visits": 875880000,
+      "avg_visit_duration": "00:04:38",
+      "domain_created": "2001-01-13"
+    },
+    {
+      "position": 9,
+      "title": "The Dressmaker",
+      "url": "https://www.wikidata.org/wiki/Q18389586",
+      "host": "www.wikidata.org",
+      "annotation": "AITDKMonthly Visits: 4.33MAvg. Visit Duration: 00:01:43Domain Created: 2004-09-16",
+      "monthly_visits": 4330000,
+      "avg_visit_duration": "00:01:43",
+      "domain_created": "2004-09-16"
+    },
+    {
+      "position": 10,
+      "title": "The Dressmaker (2015 film)",
+      "url": "https://en.wikiquote.org/wiki/The_Dressmaker_(2015_film)",
+      "host": "en.wikiquote.org",
+      "annotation": "AITDKMonthly Visits: 990.5KAvg. Visit Duration: 00:01:24Domain Created: 2003-07-10",
+      "monthly_visits": 990500,
+      "avg_visit_duration": "00:01:24",
+      "domain_created": "2003-07-10"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 9,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 9,
+    "median_monthly_visits": 4330000,
+    "max_monthly_visits": 875880000,
+    "domains_dated": 9,
+    "registered_before_2015": 8,
+    "oldest_domain": "1996-10-11"
+  }
+}

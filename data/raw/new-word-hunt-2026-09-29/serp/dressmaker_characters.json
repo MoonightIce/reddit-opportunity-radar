@@ -1,0 +1,116 @@
+{
+  "query": "dressmaker characters",
+  "serp_url": "https://www.google.com/search?q=dressmaker+characters&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "All Dressmaker characters and their requests",
+      "url": "https://www.sportskeeda.com/esports/all-dressmaker-characters-requests",
+      "host": "www.sportskeeda.com",
+      "annotation": "AITDKMonthly Visits: 9.47MAvg. Visit Duration: 00:01:19Domain Created: 2009-08-17",
+      "monthly_visits": 9470000,
+      "avg_visit_duration": "00:01:19",
+      "domain_created": "2009-08-17"
+    },
+    {
+      "position": 2,
+      "title": "The Dressmaker Character Analysis",
+      "url": "https://www.litcharts.com/lit/the-dressmaker/characters",
+      "host": "www.litcharts.com",
+      "annotation": "AITDKMonthly Visits: 3.58MAvg. Visit Duration: 00:04:05Domain Created: 2007-03-10",
+      "monthly_visits": 3580000,
+      "avg_visit_duration": "00:04:05",
+      "domain_created": "2007-03-10"
+    },
+    {
+      "position": 3,
+      "title": "Dressmaker characters: the ten clients and their commissions",
+      "url": "https://dressmakerwiki.site/characters",
+      "host": "dressmakerwiki.site",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-24",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-24"
+    },
+    {
+      "position": 4,
+      "title": "Dressmaker Characters: All Customers & Measurements",
+      "url": "https://tposegaming.com/dressmaker-characters/",
+      "host": "tposegaming.com",
+      "annotation": "AITDKMonthly Visits: 437.06KAvg. Visit Duration: 00:01:17Domain Created: 2025-05-01",
+      "monthly_visits": 437060,
+      "avg_visit_duration": "00:01:17",
+      "domain_created": "2025-05-01"
+    },
+    {
+      "position": 5,
+      "title": "The Dressmaker (2015) - Full cast & crew",
+      "url": "https://www.imdb.com/title/tt2910904/fullcredits/",
+      "host": "www.imdb.com",
+      "annotation": "AITDKMonthly Visits: 664.26MAvg. Visit Duration: 00:02:38Domain Created: 1996-01-05",
+      "monthly_visits": 664260000,
+      "avg_visit_duration": "00:02:38",
+      "domain_created": "1996-01-05"
+    },
+    {
+      "position": 6,
+      "title": "dressmaker characters Flashcards",
+      "url": "https://quizlet.com/au/607947338/dressmaker-characters-flash-cards/",
+      "host": "quizlet.com",
+      "annotation": "AITDKMonthly Visits: 42.13MAvg. Visit Duration: 00:06:01Domain Created: 2004-07-15",
+      "monthly_visits": 42130000,
+      "avg_visit_duration": "00:06:01",
+      "domain_created": "2004-07-15"
+    },
+    {
+      "position": 7,
+      "title": "Every first Dressmaker for each character in ...",
+      "url": "https://www.facebook.com/groups/cozygamer/posts/1826793625237277/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Some commisssions for the different characters.",
+      "url": "https://www.reddit.com/r/Dressmaker/comments/1wowmfp/some_commisssions_for_the_different_characters/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "The Dressmaker (2015 film)",
+      "url": "https://en.wikipedia.org/wiki/The_Dressmaker_(2015_film)",
+      "host": "en.wikipedia.org",
+      "annotation": "AITDKMonthly Visits: 875.88MAvg. Visit Duration: 00:04:38Domain Created: 2001-01-13",
+      "monthly_visits": 875880000,
+      "avg_visit_duration": "00:04:38",
+      "domain_created": "2001-01-13"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 7,
+    "unannotated": 2
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 7,
+    "median_monthly_visits": 9470000,
+    "max_monthly_visits": 875880000,
+    "domains_dated": 7,
+    "registered_before_2015": 5,
+    "oldest_domain": "1996-01-05"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "query": "muse spark 1.4",
+  "serp_url": "https://www.google.com/search?q=muse+spark+1.4&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode replied:",
+      "url": "https://opencode.ai/data/meta/muse-spark-1-4-contributor",
+      "host": "opencode.ai",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "muse-spark-1.4-contributor Usage, Cost & Rank",
+      "url": "https://opencode.ai/data/meta/muse-spark-1-4-contributor",
+      "host": "opencode.ai",
+      "annotation": "AITDKMonthly Visits: 16.75MAvg. Visit Duration: 00:05:21Domain Created: 2022-12-07",
+      "monthly_visits": 16750000,
+      "avg_visit_duration": "00:05:21",
+      "domain_created": "2022-12-07"
+    },
+    {
+      "position": 3,
+      "title": "What!!! Muse Spark 1.4 Contributor is already here?",
+      "url": "https://www.reddit.com/r/opencodeCLI/comments/1wopbtv/what_muse_spark_14_contributor_is_already_here/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "Introducing Muse Spark: Scaling Towards Personal ... - Meta AI",
+      "url": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+      "host": "ai.meta.com",
+      "annotation": "AITDKMonthly Visits: 1.35MAvg. Visit Duration: 00:01:18Domain Created: 1991-01-21",
+      "monthly_visits": 1350000,
+      "avg_visit_duration": "00:01:18",
+      "domain_created": "1991-01-21"
+    },
+    {
+      "position": 5,
+      "title": "Muse Spark 1.4 release expected soon based on ...",
+      "url": "https://www.facebook.com/groups/1348711550214520/posts/1648167710268901/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "Muse Spark 1.4+ (Meta) release date - Manifold Markets",
+      "url": "https://manifold.markets/Bayesian/muse-spark-14-meta-release-date",
+      "host": "manifold.markets",
+      "annotation": "AITDKMonthly Visits: 351.78KAvg. Visit Duration: 00:03:14Domain Created: 2022-01-04",
+      "monthly_visits": 351780,
+      "avg_visit_duration": "00:03:14",
+      "domain_created": "2022-01-04"
+    },
+    {
+      "position": 7,
+      "title": "Post",
+      "url": "https://x.com/kimmonismus/status/2103228052344021308",
+      "host": "x.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Muse Spark 1.3 - Meta AI",
+      "url": "https://dev.meta.ai/models/muse-spark",
+      "host": "dev.meta.ai",
+      "annotation": "AITDKMonthly Visits: 665.15KAvg. Visit Duration: 00:03:18Domain Created: 2017-12-16",
+      "monthly_visits": 665150,
+      "avg_visit_duration": "00:03:18",
+      "domain_created": "2017-12-16"
+    },
+    {
+      "position": 9,
+      "title": "Muse Spark 1.3 Contributor vs muse-spark-1.4-contributor",
+      "url": "https://opencode.ai/data/compare/meta/muse-spark-1-3-contributor/meta/muse-spark-1-4-contributor",
+      "host": "opencode.ai",
+      "annotation": "AITDKMonthly Visits: 16.75MAvg. Visit Duration: 00:05:21Domain Created: 2022-12-07",
+      "monthly_visits": 16750000,
+      "avg_visit_duration": "00:05:21",
+      "domain_created": "2022-12-07"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 5,
+    "unannotated": 4
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 5,
+    "median_monthly_visits": 1350000,
+    "max_monthly_visits": 16750000,
+    "domains_dated": 5,
+    "registered_before_2015": 1,
+    "oldest_domain": "1991-01-21"
+  }
+}

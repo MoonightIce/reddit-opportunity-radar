@@ -1,0 +1,126 @@
+{
+  "query": "probably stolen cyberpunk shopkeeper",
+  "serp_url": "https://www.google.com/search?q=probably+stolen+cyberpunk+shopkeeper&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+      "url": "https://store.steampowered.com/app/4348910/Probably_Stolen__Cyberpunk_Shopkeeper_Sim/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 2,
+      "title": "PROBABLY STOLEN (FULL DEMO) GAMEPLAY - Cyberpunk ...",
+      "url": "https://www.youtube.com/watch?v=nXOmUT__jvg",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "AI Mode reply for probably stolen cyberpunk shopkeeper",
+      "url": "https://store.steampowered.com/app/4348910/Probably_Stolen__Cyberpunk_Shopkeeper_Sim/",
+      "host": "store.steampowered.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "Release date announcement trailer [Cyberpunk shopkeeper sim]",
+      "url": "https://www.reddit.com/r/TwoBestFriendsPlay/comments/1wseyui/probably_stolen_release_date_announcement_trailer/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "Probably Stolen",
+      "url": "https://steamcommunity.com/app/4348910",
+      "host": "steamcommunity.com",
+      "annotation": "AITDKMonthly Visits: 195.94MAvg. Visit Duration: 00:03:17Domain Created: 2006-05-28",
+      "monthly_visits": 195940000,
+      "avg_visit_duration": "00:03:17",
+      "domain_created": "2006-05-28"
+    },
+    {
+      "position": 6,
+      "title": "Probably Stolen Demo",
+      "url": "https://store.steampowered.com/app/4349200/Probably_Stolen_Demo/",
+      "host": "store.steampowered.com",
+      "annotation": "AITDKMonthly Visits: 275.57MAvg. Visit Duration: 00:02:31Domain Created: 2000-08-09",
+      "monthly_visits": 275570000,
+      "avg_visit_duration": "00:02:31",
+      "domain_created": "2000-08-09"
+    },
+    {
+      "position": 7,
+      "title": "Probably Stolen: Cyberpunk Pawnshop Simulator",
+      "url": "https://x.com/Probably_Stolen",
+      "host": "x.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Probably Stolen - Cyberpunk Shopkeeper Sim",
+      "url": "https://steamdb.info/app/4348910/",
+      "host": "steamdb.info",
+      "annotation": "AITDKMonthly Visits: 24.79MAvg. Visit Duration: 00:02:21Domain Created: 2013-02-05",
+      "monthly_visits": 24790000,
+      "avg_visit_duration": "00:02:21",
+      "domain_created": "2013-02-05"
+    },
+    {
+      "position": 9,
+      "title": "Cyberpunk shopkeeping simulator Probably Stolen ...",
+      "url": "https://www.gematsu.com/2026/08/cyberpunk-shopkeeping-simulator-probably-stolen-announced-for-pc",
+      "host": "www.gematsu.com",
+      "annotation": "AITDKMonthly Visits: 1.53MAvg. Visit Duration: 00:01:50Domain Created: 2005-03-27",
+      "monthly_visits": 1530000,
+      "avg_visit_duration": "00:01:50",
+      "domain_created": "2005-03-27"
+    },
+    {
+      "position": 10,
+      "title": "I feel like I'm running a corner store in Dredd or Cyberpunk ...",
+      "url": "https://www.pcgamer.com/games/sim/i-feel-like-im-running-a-corner-store-in-dredd-or-cyberpunk-2077/",
+      "host": "www.pcgamer.com",
+      "annotation": "AITDKMonthly Visits: 11.93MAvg. Visit Duration: 00:01:10Domain Created: 1995-02-21",
+      "monthly_visits": 11930000,
+      "avg_visit_duration": "00:01:10",
+      "domain_created": "1995-02-21"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 6,
+    "unannotated": 4
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 24790000,
+    "max_monthly_visits": 275570000,
+    "domains_dated": 6,
+    "registered_before_2015": 6,
+    "oldest_domain": "1995-02-21"
+  }
+}

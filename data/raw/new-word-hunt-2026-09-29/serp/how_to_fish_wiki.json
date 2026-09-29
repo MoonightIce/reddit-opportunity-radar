@@ -1,0 +1,126 @@
+{
+  "query": "how to fish wiki",
+  "serp_url": "https://www.google.com/search?q=how+to+fish+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "How to Fish Game Wiki - Boss Guides, Fish, Lures & Fixes",
+      "url": "https://howtofishgame.wiki/",
+      "host": "howtofishgame.wiki",
+      "annotation": "AITDKMonthly Visits: 47.52KAvg. Visit Duration: 00:00:32Domain Created: 2026-08-21",
+      "monthly_visits": 47520,
+      "avg_visit_duration": "00:00:32",
+      "domain_created": "2026-08-21"
+    },
+    {
+      "position": 2,
+      "title": "How to Fish Walkthrough & Guides Wiki",
+      "url": "https://game8.co/games/How-to-Fish",
+      "host": "game8.co",
+      "annotation": "AITDKMonthly Visits: 31.89MAvg. Visit Duration: 00:03:12Domain Created: 2018-11-13",
+      "monthly_visits": 31890000,
+      "avg_visit_duration": "00:03:12",
+      "domain_created": "2018-11-13"
+    },
+    {
+      "position": 3,
+      "title": "How to Fish Wiki | Fandom",
+      "url": "https://how-to-fish.fandom.com/wiki/How_to_Fish_Wiki",
+      "host": "how-to-fish.fandom.com",
+      "annotation": "AITDKMonthly Visits: 10.23KAvg. Visit Duration: 00:00:58Domain Created: 1996-10-11",
+      "monthly_visits": 10230,
+      "avg_visit_duration": "00:00:58",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 4,
+      "title": "How to Fish Wiki & Game Guide (Steam)",
+      "url": "https://howto.fish/",
+      "host": "howto.fish",
+      "annotation": "AITDKMonthly Visits: 120Avg. Visit Duration: 00:00:00Domain Created: N/A",
+      "monthly_visits": 120,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "How to Fish guides Wiki",
+      "url": "https://www.dexerto.com/wikis/how-to-fish/",
+      "host": "www.dexerto.com",
+      "annotation": "AITDKMonthly Visits: 5.34MAvg. Visit Duration: 00:00:43Domain Created: 2015-03-18",
+      "monthly_visits": 5340000,
+      "avg_visit_duration": "00:00:43",
+      "domain_created": "2015-03-18"
+    },
+    {
+      "position": 6,
+      "title": "How to Fish",
+      "url": "https://www.pcgamingwiki.com/wiki/How_to_Fish",
+      "host": "www.pcgamingwiki.com",
+      "annotation": "AITDKMonthly Visits: 1.85MAvg. Visit Duration: 00:01:48Domain Created: 2012-02-09",
+      "monthly_visits": 1850000,
+      "avg_visit_duration": "00:01:48",
+      "domain_created": "2012-02-09"
+    },
+    {
+      "position": 7,
+      "title": "Guide :: ProFishing - Fish Wiki Quick Access",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=1581433552",
+      "host": "steamcommunity.com",
+      "annotation": "AITDKMonthly Visits: 195.94MAvg. Visit Duration: 00:03:17Domain Created: 2006-05-28",
+      "monthly_visits": 195940000,
+      "avg_visit_duration": "00:03:17",
+      "domain_created": "2006-05-28"
+    },
+    {
+      "position": 8,
+      "title": "r/taintedgrail - Fishing How-To (wiki)",
+      "url": "https://www.reddit.com/r/taintedgrail/comments/1r797k9/fishing_howto_wiki/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "AI Mode replied:",
+      "url": "https://www.wikihow.com/Fish",
+      "host": "www.wikihow.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 10,
+      "title": "World Of Fishing, Beginners Guide How To Fish, Wiki",
+      "url": "https://www.youtube.com/watch?v=aP070L4E2x0",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 7,
+    "unannotated": 3
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 7,
+    "median_monthly_visits": 1850000,
+    "max_monthly_visits": 195940000,
+    "domains_dated": 6,
+    "registered_before_2015": 3,
+    "oldest_domain": "1996-10-11"
+  }
+}

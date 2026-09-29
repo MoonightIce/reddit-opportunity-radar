@@ -1,0 +1,106 @@
+{
+  "query": "genjutsu ai",
+  "serp_url": "https://www.google.com/search?q=genjutsu+ai&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Higgsfield Genjutsu — Reality Manipulation for Video",
+      "url": "https://higgsfield.ai/genjutsu",
+      "host": "higgsfield.ai",
+      "annotation": "AITDKMonthly Visits: 32.14MAvg. Visit Duration: 00:09:48Domain Created: 2023-06-07",
+      "monthly_visits": 32140000,
+      "avg_visit_duration": "00:09:48",
+      "domain_created": "2023-06-07"
+    },
+    {
+      "position": 2,
+      "title": "AI Mode reply for genjutsu ai",
+      "url": "https://higgsfield.ai/genjutsu",
+      "host": "higgsfield.ai",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "Higgsfields Genjutsu : r/generativeAI",
+      "url": "https://www.reddit.com/r/generativeAI/comments/1wo5yxt/higgsfields_genjutsu/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 4,
+      "title": "Higgsfield Genjutsu: video-to-video that respects your shot",
+      "url": "https://www.cachephoto.com/en/cineblog/higgsfield-genjutsu-video-a-video/",
+      "host": "www.cachephoto.com",
+      "annotation": "AITDKMonthly Visits: 1.85KAvg. Visit Duration: 00:00:13Domain Created: 2020-05-21",
+      "monthly_visits": 1850,
+      "avg_visit_duration": "00:00:13",
+      "domain_created": "2020-05-21"
+    },
+    {
+      "position": 5,
+      "title": "I tried the new Higgsfield Genjutsu AI #experiment #ai #shorts",
+      "url": "https://www.youtube.com/shorts/n_wR0TYQQUk",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 6,
+      "title": "Higgsfield AI Genjutsu Tutorial: Motion Transfer & Object ...",
+      "url": "https://www.media.io/video-effects/higgsfield-ai-genjutsu-tutorial.html",
+      "host": "www.media.io",
+      "annotation": "AITDKMonthly Visits: 3.66MAvg. Visit Duration: 00:01:21Domain Created: 2008-08-25",
+      "monthly_visits": 3660000,
+      "avg_visit_duration": "00:01:21",
+      "domain_created": "2008-08-25"
+    },
+    {
+      "position": 7,
+      "title": "Reality is officially optional  Introducing Higgsfield Genjutsu ...",
+      "url": "https://www.instagram.com/reel/DcwTAYSi2ZW/",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Higgsfield Genjutsu AI Video: Free Prompts & Workflow",
+      "url": "https://dreamina.capcut.com/ai-video/higgsfield-ai-genjutsu",
+      "host": "dreamina.capcut.com",
+      "annotation": "AITDKMonthly Visits: 7.04MAvg. Visit Duration: 00:04:36Domain Created: 1997-03-29",
+      "monthly_visits": 7040000,
+      "avg_visit_duration": "00:04:36",
+      "domain_created": "1997-03-29"
+    }
+  ],
+  "counts": {
+    "results": 8,
+    "annotated": 4,
+    "unannotated": 4
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 8,
+    "with_traffic_data": 4,
+    "median_monthly_visits": 3660000,
+    "max_monthly_visits": 32140000,
+    "domains_dated": 4,
+    "registered_before_2015": 2,
+    "oldest_domain": "1997-03-29"
+  }
+}

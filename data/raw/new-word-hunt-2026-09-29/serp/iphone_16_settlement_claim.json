@@ -1,0 +1,116 @@
+{
+  "query": "iphone 16 settlement claim",
+  "serp_url": "https://www.google.com/search?q=iphone+16+settlement+claim&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode replied:",
+      "url": "https://www.smartphoneaisettlement.com/",
+      "host": "www.smartphoneaisettlement.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "If you have an iPhone, Apple might owe you money. Here's ...",
+      "url": "https://www.reddit.com/r/technews/comments/1wp8956/if_you_have_an_iphone_apple_might_owe_you_money/",
+      "host": "www.reddit.com",
+      "annotation": "AITDKMonthly Visits: 33.08KAvg. Visit Duration: 00:01:17Domain Created: 2014-02-14",
+      "monthly_visits": 33080,
+      "avg_visit_duration": "00:01:17",
+      "domain_created": "2014-02-14"
+    },
+    {
+      "position": 3,
+      "title": "Apple Intelligence AI Class Action Lawsuit - Clarkson Law Firm",
+      "url": "https://clarksonlawfirm.com/lp/apple-intelligence-false-advertising/",
+      "host": "clarksonlawfirm.com",
+      "annotation": "AITDKMonthly Visits: 33.08KAvg. Visit Duration: 00:01:17Domain Created: 2014-02-14",
+      "monthly_visits": 33080,
+      "avg_visit_duration": "00:01:17",
+      "domain_created": "2014-02-14"
+    },
+    {
+      "position": 4,
+      "title": "How to Claim Your Cut of Apple's $250 Million Siri Settlement",
+      "url": "https://www.wired.com/story/how-to-claim-your-cut-of-apple-250-million-siri-settlement/",
+      "host": "www.wired.com",
+      "annotation": "AITDKMonthly Visits: 12.66MAvg. Visit Duration: 00:00:59Domain Created: 1992-11-20",
+      "monthly_visits": 12660000,
+      "avg_visit_duration": "00:00:59",
+      "domain_created": "1992-11-20"
+    },
+    {
+      "position": 5,
+      "title": "Smartphone AI Settlement",
+      "url": "https://www.smartphoneaisettlement.com/",
+      "host": "www.smartphoneaisettlement.com",
+      "annotation": "AITDKMonthly Visits: 3.09KAvg. Visit Duration: 00:00:37Domain Created: 2026-04-08",
+      "monthly_visits": 3090,
+      "avg_visit_duration": "00:00:37",
+      "domain_created": "2026-04-08"
+    },
+    {
+      "position": 6,
+      "title": "If you have an iPhone 15 or 16, you may be eligible to get a ...",
+      "url": "https://www.facebook.com/nbcchicago/videos/if-you-have-an-iphone-15-or-16-you-may-be-eligible-to-get-a-chunk-of-a-settlemen/1642018747396310/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Apple settlement offers eligible iPhone owners up to $95. ...",
+      "url": "https://www.cbsnews.com/news/apple-settlement-iphone-siri-claim/",
+      "host": "www.cbsnews.com",
+      "annotation": "AITDKMonthly Visits: 62.61MAvg. Visit Duration: 00:01:11Domain Created: 1994-10-04",
+      "monthly_visits": 62610000,
+      "avg_visit_duration": "00:01:11",
+      "domain_created": "1994-10-04"
+    },
+    {
+      "position": 8,
+      "title": "Which iPhones are eligible and how can you file a claim in ...",
+      "url": "https://www.facebook.com/wtol11/posts/which-iphones-are-eligible-and-how-can-you-file-a-claim-in-apples-250-million-se/1570148158488369/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "If you have an iPhone, Apple might owe you money. Here's ...",
+      "url": "https://mashable.com/tech/apple-ai-iphone-settlement-how-to-claim",
+      "host": "mashable.com",
+      "annotation": "AITDKMonthly Visits: 14.58MAvg. Visit Duration: 00:00:46Domain Created: 2005-07-19",
+      "monthly_visits": 14580000,
+      "avg_visit_duration": "00:00:46",
+      "domain_created": "2005-07-19"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 6,
+    "unannotated": 3
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 33080,
+    "max_monthly_visits": 62610000,
+    "domains_dated": 6,
+    "registered_before_2015": 5,
+    "oldest_domain": "1992-11-20"
+  }
+}

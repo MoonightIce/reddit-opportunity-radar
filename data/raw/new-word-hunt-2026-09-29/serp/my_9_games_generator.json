@@ -1,0 +1,126 @@
+{
+  "query": "my 9 games generator",
+  "serp_url": "https://www.google.com/search?q=my+9+games+generator&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "The 9 Games That Make Me, Me | My 9 Games",
+      "url": "https://my9games.com/en",
+      "host": "my9games.com",
+      "annotation": "AITDKMonthly Visits: 473.32KAvg. Visit Duration: 00:03:50Domain Created: 2026-03-01",
+      "monthly_visits": 473320,
+      "avg_visit_duration": "00:03:50",
+      "domain_created": "2026-03-01"
+    },
+    {
+      "position": 2,
+      "title": "AI Mode replied:",
+      "url": "https://my9games.com/",
+      "host": "my9games.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 3,
+      "title": "The 9 Games That Shaped Who I Am",
+      "url": "https://my9games.net/en",
+      "host": "my9games.net",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-18",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-18"
+    },
+    {
+      "position": 4,
+      "title": "My 9 Games — Free 3×3 Game Grid Maker",
+      "url": "https://my9games.top/",
+      "host": "my9games.top",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-09-27",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-09-27"
+    },
+    {
+      "position": 5,
+      "title": "My 9 Games (or “The 9 Games That Shaped Who I Am”)",
+      "url": "https://famiboards.com/threads/my-9-games-or-%E2%80%9Cthe-9-games-that-shaped-who-i-am%E2%80%9D.18783/",
+      "host": "famiboards.com",
+      "annotation": "AITDKMonthly Visits: 791.22KAvg. Visit Duration: 00:04:21Domain Created: 2021-09-23",
+      "monthly_visits": 791220,
+      "avg_visit_duration": "00:04:21",
+      "domain_created": "2021-09-23"
+    },
+    {
+      "position": 6,
+      "title": "These are my 9 games that shaped me! Create yours here ...",
+      "url": "https://www.facebook.com/MCKNUXGames/posts/these-are-my-9-games-that-shaped-me-create-yours-here-at/1730021189126845/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "I wanted to post my '9 games that define me', but the ... - note",
+      "url": "https://note.com/nasuhuawa4519/n/n052874160667?hl=en",
+      "host": "note.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Introduce yourself with 9 games",
+      "url": "https://my9games.com/en/edit",
+      "host": "my9games.com",
+      "annotation": "AITDKMonthly Visits: 473.32KAvg. Visit Duration: 00:03:50Domain Created: 2026-03-01",
+      "monthly_visits": 473320,
+      "avg_visit_duration": "00:03:50",
+      "domain_created": "2026-03-01"
+    },
+    {
+      "position": 9,
+      "title": "Here it is... my top 9 games... probably",
+      "url": "https://www.instagram.com/p/DdyQupDkX3R/",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 10,
+      "title": "Top Nine",
+      "url": "https://www.pubmeeple.com/top-nine",
+      "host": "www.pubmeeple.com",
+      "annotation": "AITDKMonthly Visits: 95.26KAvg. Visit Duration: 00:04:23Domain Created: 2015-07-18",
+      "monthly_visits": 95260,
+      "avg_visit_duration": "00:04:23",
+      "domain_created": "2015-07-18"
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 6,
+    "unannotated": 4
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 95260,
+    "max_monthly_visits": 791220,
+    "domains_dated": 6,
+    "registered_before_2015": 0,
+    "oldest_domain": "2015-07-18"
+  }
+}

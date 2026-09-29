@@ -1,0 +1,96 @@
+{
+  "query": "elevenlabs v4",
+  "serp_url": "https://www.google.com/search?q=elevenlabs+v4&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "Eleven v4 and Eleven v4 Turbo Text to Speech models",
+      "url": "https://elevenlabs.io/v4",
+      "host": "elevenlabs.io",
+      "annotation": "AITDKMonthly Visits: 36.41MAvg. Visit Duration: 00:04:44Domain Created: 2021-12-15",
+      "monthly_visits": 36410000,
+      "avg_visit_duration": "00:04:44",
+      "domain_created": "2021-12-15"
+    },
+    {
+      "position": 2,
+      "title": "Eleven v4: Our most expressive text-to-speech AI model yet",
+      "url": "https://elevenlabs.io/blog/eleven-v4",
+      "host": "elevenlabs.io",
+      "annotation": "AITDKMonthly Visits: 36.41MAvg. Visit Duration: 00:04:44Domain Created: 2021-12-15",
+      "monthly_visits": 36410000,
+      "avg_visit_duration": "00:04:44",
+      "domain_created": "2021-12-15"
+    },
+    {
+      "position": 3,
+      "title": "Eleven v4 | ElevenLabs Documentation",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4",
+      "host": "elevenlabs.io",
+      "annotation": "AITDKMonthly Visits: 36.41MAvg. Visit Duration: 00:04:44Domain Created: 2021-12-15",
+      "monthly_visits": 36410000,
+      "avg_visit_duration": "00:04:44",
+      "domain_created": "2021-12-15"
+    },
+    {
+      "position": 4,
+      "title": "Meet the fastest and most emotive model we've ever built",
+      "url": "https://elevenlabs.io/emotional-range",
+      "host": "elevenlabs.io",
+      "annotation": "AITDKMonthly Visits: 36.41MAvg. Visit Duration: 00:04:44Domain Created: 2021-12-15",
+      "monthly_visits": 36410000,
+      "avg_visit_duration": "00:04:44",
+      "domain_created": "2021-12-15"
+    },
+    {
+      "position": 5,
+      "title": "Models | ElevenLabs Documentation",
+      "url": "https://elevenlabs.io/docs/overview/models",
+      "host": "elevenlabs.io",
+      "annotation": "AITDKMonthly Visits: 36.41MAvg. Visit Duration: 00:04:44Domain Created: 2021-12-15",
+      "monthly_visits": 36410000,
+      "avg_visit_duration": "00:04:44",
+      "domain_created": "2021-12-15"
+    },
+    {
+      "position": 6,
+      "title": "\"ElevenLabs v4 is now on Runway. The v4 model excels at ...",
+      "url": "https://x.com/runwayml/status/2104698524885794938",
+      "host": "x.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "Eleven v4: The New #1 Voice Model, Turbo and Price",
+      "url": "https://cellcog.ai/blog/eleven-v4/",
+      "host": "cellcog.ai",
+      "annotation": "AITDKMonthly Visits: 14.88KAvg. Visit Duration: 00:00:30Domain Created: 2024-07-24",
+      "monthly_visits": 14880,
+      "avg_visit_duration": "00:00:30",
+      "domain_created": "2024-07-24"
+    }
+  ],
+  "counts": {
+    "results": 7,
+    "annotated": 6,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 7,
+    "with_traffic_data": 6,
+    "median_monthly_visits": 36410000,
+    "max_monthly_visits": 36410000,
+    "domains_dated": 6,
+    "registered_before_2015": 0,
+    "oldest_domain": "2021-12-15"
+  }
+}

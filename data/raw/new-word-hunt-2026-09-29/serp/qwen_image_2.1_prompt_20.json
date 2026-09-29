@@ -1,0 +1,116 @@
+{
+  "query": "qwen image 2.1 prompt",
+  "serp_url": "https://www.google.com/search?q=qwen+image+2.1+prompt&gl=us&hl=en&num=30",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "system_prompt_t2i.txt",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1/blob/main/prompt_rewrite/prompts/system_prompt_t2i.txt",
+      "host": "github.com",
+      "annotation": "AITDKMonthly Visits: 649.32MAvg. Visit Duration: 00:06:24Domain Created: 2007-10-09",
+      "monthly_visits": 649320000,
+      "avg_visit_duration": "00:06:24",
+      "domain_created": "2007-10-09"
+    },
+    {
+      "position": 2,
+      "title": "Qwen Image 2.1 Prompts: 12 AI Image & Editing Ideas",
+      "url": "https://supermaker.ai/blog/qwen-image-2-1-prompts/",
+      "host": "supermaker.ai",
+      "annotation": "AITDKMonthly Visits: 476.81KAvg. Visit Duration: 00:00:26Domain Created: 2025-04-27",
+      "monthly_visits": 476810,
+      "avg_visit_duration": "00:00:26",
+      "domain_created": "2025-04-27"
+    },
+    {
+      "position": 3,
+      "title": "Qwen-Image-2.1: Compact, Efficient, and Unified ...",
+      "url": "https://qwen.ai/blog?id=qwen-image-2.1",
+      "host": "qwen.ai",
+      "annotation": "AITDKMonthly Visits: 38.42MAvg. Visit Duration: 00:05:21Domain Created: 2023-08-27",
+      "monthly_visits": 38420000,
+      "avg_visit_duration": "00:05:21",
+      "domain_created": "2023-08-27"
+    },
+    {
+      "position": 4,
+      "title": "Qwen-Image 2.1 prompt enhancer in ComfyUI: 1.4–1.7× ...",
+      "url": "https://www.reddit.com/r/StableDiffusion/comments/1wp5vix/qwenimage_21_prompt_enhancer_in_comfyui_1417/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 5,
+      "title": "Best Qwen Image 2.1 Prompts & Templates",
+      "url": "https://piceditor.ai/blog/qwen-image-21-prompt-guide-20-copy-paste-templates-examples/",
+      "host": "piceditor.ai",
+      "annotation": "AITDKMonthly Visits: 8.47KAvg. Visit Duration: 00:00:26Domain Created: 2025-12-10",
+      "monthly_visits": 8470,
+      "avg_visit_duration": "00:00:26",
+      "domain_created": "2025-12-10"
+    },
+    {
+      "position": 6,
+      "title": "Qwen Image 2.1 Prompts: Real Examples & Workflow Guide",
+      "url": "https://magiccreator.ai/qwen-image-2-1-prompts",
+      "host": "magiccreator.ai",
+      "annotation": "AITDKMonthly Visits: 0Avg. Visit Duration: 00:00:00Domain Created: 2026-04-20",
+      "monthly_visits": 0,
+      "avg_visit_duration": "00:00:00",
+      "domain_created": "2026-04-20"
+    },
+    {
+      "position": 7,
+      "title": "Qwen/Qwen-Image-2.1",
+      "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "host": "huggingface.co",
+      "annotation": "AITDKMonthly Visits: 31.19MAvg. Visit Duration: 00:05:13Domain Created: 2016-07-18",
+      "monthly_visits": 31190000,
+      "avg_visit_duration": "00:05:13",
+      "domain_created": "2016-07-18"
+    },
+    {
+      "position": 8,
+      "title": "Qwen-Image-2.1 ComfyUI Native Workflow Example",
+      "url": "https://docs.comfy.org/tutorials/image/qwen/qwen-image-2-1",
+      "host": "docs.comfy.org",
+      "annotation": "AITDKMonthly Visits: 1.33MAvg. Visit Duration: 00:02:29Domain Created: 2003-04-09",
+      "monthly_visits": 1330000,
+      "avg_visit_duration": "00:02:29",
+      "domain_created": "2003-04-09"
+    },
+    {
+      "position": 9,
+      "title": "system_prompt_edit.txt",
+      "url": "https://github.com/QwenLM/Qwen-Image-2.1/blob/main/prompt_rewrite/prompts/system_prompt_edit.txt",
+      "host": "github.com",
+      "annotation": "AITDKMonthly Visits: 649.32MAvg. Visit Duration: 00:06:24Domain Created: 2007-10-09",
+      "monthly_visits": 649320000,
+      "avg_visit_duration": "00:06:24",
+      "domain_created": "2007-10-09"
+    }
+  ],
+  "counts": {
+    "results": 9,
+    "annotated": 8,
+    "unannotated": 1
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 9,
+    "with_traffic_data": 8,
+    "median_monthly_visits": 1330000,
+    "max_monthly_visits": 649320000,
+    "domains_dated": 8,
+    "registered_before_2015": 3,
+    "oldest_domain": "2003-04-09"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "query": "mogged game wiki",
+  "serp_url": "https://www.google.com/search?q=mogged+game+wiki&gl=us&hl=en&num=20",
+  "geo": "us",
+  "results": [
+    {
+      "position": 1,
+      "title": "AI Mode reply for mogged game wiki",
+      "url": "https://store.steampowered.com/app/4917440/MOGGED_Looksmaxx_or_Die/",
+      "host": "store.steampowered.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 2,
+      "title": "Omoggle: The Complete Guide to the Ranked 1v1 Face ...",
+      "url": "http://looksmaxxingwiki.com/omoggle/",
+      "host": "looksmaxxingwiki.com",
+      "annotation": "AITDKMonthly Visits: 145.06KAvg. Visit Duration: 00:00:32Domain Created: 2025-11-24",
+      "monthly_visits": 145060,
+      "avg_visit_duration": "00:00:32",
+      "domain_created": "2025-11-24"
+    },
+    {
+      "position": 3,
+      "title": "Mog - Helldivers Wiki - Fandom",
+      "url": "https://helldivers.fandom.com/wiki/Mog",
+      "host": "helldivers.fandom.com",
+      "annotation": "AITDKMonthly Visits: 521.73KAvg. Visit Duration: 00:02:06Domain Created: 1996-10-11",
+      "monthly_visits": 521730,
+      "avg_visit_duration": "00:02:06",
+      "domain_created": "1996-10-11"
+    },
+    {
+      "position": 4,
+      "title": "What Is Mogged Game",
+      "url": "https://www.facebook.com/fb-answers/what-is-mogged-game/",
+      "host": "www.facebook.com",
+      "annotation": "AITDKMonthly Visits: 11.55BAvg. Visit Duration: 00:10:22Domain Created: 1997-03-29",
+      "monthly_visits": 11550000000,
+      "avg_visit_duration": "00:10:22",
+      "domain_created": "1997-03-29"
+    },
+    {
+      "position": 5,
+      "title": "Omegle Alternatives in 2026",
+      "url": "https://omogglegame.com/blog/omegle-alternatives",
+      "host": "omogglegame.com",
+      "annotation": "AITDKMonthly Visits: 282.76KAvg. Visit Duration: 00:02:04Domain Created: 2026-05-06",
+      "monthly_visits": 282760,
+      "avg_visit_duration": "00:02:04",
+      "domain_created": "2026-05-06"
+    },
+    {
+      "position": 6,
+      "title": "What is mog, is that a term? : r/stupidquestions",
+      "url": "https://www.reddit.com/r/stupidquestions/comments/1qy7h7g/what_is_mog_is_that_a_term/",
+      "host": "www.reddit.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 7,
+      "title": "What does #mogged , #mog or #mogging mean and why are ...",
+      "url": "https://www.facebook.com/100094213690499/videos/what-does-mogged-mog-or-mogging-mean-and-why-are-teens-saying-itpersonally-i-don/1208884753478345/",
+      "host": "www.facebook.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 8,
+      "title": "Mogging Meaning - Mogging Definition - Mogging Defined",
+      "url": "https://www.youtube.com/watch?v=kihzYQ20U78",
+      "host": "www.youtube.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    },
+    {
+      "position": 9,
+      "title": "What Is 'Omoggle'? The 'PSL Scale' Mogging Game Going ...",
+      "url": "https://www.yahoo.com/entertainment/articles/omoggle-psl-scale-mogging-game-171455100.html",
+      "host": "www.yahoo.com",
+      "annotation": "AITDKMonthly Visits: 2.67BAvg. Visit Duration: 00:06:10Domain Created: 1995-01-18",
+      "monthly_visits": 2670000000,
+      "avg_visit_duration": "00:06:10",
+      "domain_created": "1995-01-18"
+    },
+    {
+      "position": 10,
+      "title": "What is the viral looksmaxxing game Omoggle?⁠ ⁠ Politicians ...",
+      "url": "https://www.instagram.com/reel/DYpuLMHCgqc/?hl=en",
+      "host": "www.instagram.com",
+      "annotation": null,
+      "monthly_visits": null,
+      "avg_visit_duration": null,
+      "domain_created": null
+    }
+  ],
+  "counts": {
+    "results": 10,
+    "annotated": 5,
+    "unannotated": 5
+  },
+  "provenance": {
+    "read_through": "user Chrome via CDP",
+    "annotator": "AITDK extension hhfkpjffbhledfpkhhcoidplcebgdgbk",
+    "note": "Location is the user's real one, not the sandbox's. The sandbox geo-pinned to Hong Kong despite gl=us, which is why its own SERP reads were unreliable."
+  },
+  "suppression": {
+    "results": 10,
+    "with_traffic_data": 5,
+    "median_monthly_visits": 521730,
+    "max_monthly_visits": 11550000000,
+    "domains_dated": 5,
+    "registered_before_2015": 3,
+    "oldest_domain": "1995-01-18"
+  }
+}

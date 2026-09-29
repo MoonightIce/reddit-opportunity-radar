@@ -1,0 +1,4469 @@
+{
+ "seedance 2.5": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 22
+   },
+   {
+    "date": "Jun 30",
+    "value": 18
+   },
+   {
+    "date": "Jul 1",
+    "value": 15
+   },
+   {
+    "date": "Jul 2",
+    "value": 12
+   },
+   {
+    "date": "Jul 3",
+    "value": 11
+   },
+   {
+    "date": "Jul 4",
+    "value": 12
+   },
+   {
+    "date": "Jul 5",
+    "value": 17
+   },
+   {
+    "date": "Jul 6",
+    "value": 24
+   },
+   {
+    "date": "Jul 7",
+    "value": 17
+   },
+   {
+    "date": "Jul 8",
+    "value": 13
+   },
+   {
+    "date": "Jul 9",
+    "value": 24
+   },
+   {
+    "date": "Jul 10",
+    "value": 15
+   },
+   {
+    "date": "Jul 11",
+    "value": 16
+   },
+   {
+    "date": "Jul 12",
+    "value": 17
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 12
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 13
+   },
+   {
+    "date": "Jul 17",
+    "value": 16
+   },
+   {
+    "date": "Jul 18",
+    "value": 16
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 19
+   },
+   {
+    "date": "Jul 22",
+    "value": 19
+   },
+   {
+    "date": "Jul 23",
+    "value": 14
+   },
+   {
+    "date": "Jul 24",
+    "value": 13
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 11
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 12
+   },
+   {
+    "date": "Jul 30",
+    "value": 23
+   },
+   {
+    "date": "Jul 31",
+    "value": 89
+   },
+   {
+    "date": "Aug 1",
+    "value": 69
+   },
+   {
+    "date": "Aug 2",
+    "value": 51
+   },
+   {
+    "date": "Aug 3",
+    "value": 59
+   },
+   {
+    "date": "Aug 4",
+    "value": 51
+   },
+   {
+    "date": "Aug 5",
+    "value": 39
+   },
+   {
+    "date": "Aug 6",
+    "value": 53
+   },
+   {
+    "date": "Aug 7",
+    "value": 79
+   },
+   {
+    "date": "Aug 8",
+    "value": 85
+   },
+   {
+    "date": "Aug 9",
+    "value": 100
+   },
+   {
+    "date": "Aug 10",
+    "value": 81
+   },
+   {
+    "date": "Aug 11",
+    "value": 74
+   },
+   {
+    "date": "Aug 12",
+    "value": 72
+   },
+   {
+    "date": "Aug 13",
+    "value": 75
+   },
+   {
+    "date": "Aug 14",
+    "value": 62
+   },
+   {
+    "date": "Aug 15",
+    "value": 56
+   },
+   {
+    "date": "Aug 16",
+    "value": 54
+   },
+   {
+    "date": "Aug 17",
+    "value": 56
+   },
+   {
+    "date": "Aug 18",
+    "value": 58
+   },
+   {
+    "date": "Aug 19",
+    "value": 46
+   },
+   {
+    "date": "Aug 20",
+    "value": 38
+   },
+   {
+    "date": "Aug 21",
+    "value": 49
+   },
+   {
+    "date": "Aug 22",
+    "value": 52
+   },
+   {
+    "date": "Aug 23",
+    "value": 32
+   },
+   {
+    "date": "Aug 24",
+    "value": 36
+   },
+   {
+    "date": "Aug 25",
+    "value": 40
+   },
+   {
+    "date": "Aug 26",
+    "value": 48
+   },
+   {
+    "date": "Aug 27",
+    "value": 33
+   },
+   {
+    "date": "Aug 28",
+    "value": 43
+   },
+   {
+    "date": "Aug 29",
+    "value": 26
+   },
+   {
+    "date": "Aug 30",
+    "value": 28
+   },
+   {
+    "date": "Aug 31",
+    "value": 25
+   },
+   {
+    "date": "Sep 1",
+    "value": 31
+   },
+   {
+    "date": "Sep 2",
+    "value": 31
+   },
+   {
+    "date": "Sep 3",
+    "value": 45
+   },
+   {
+    "date": "Sep 4",
+    "value": 29
+   },
+   {
+    "date": "Sep 5",
+    "value": 29
+   },
+   {
+    "date": "Sep 6",
+    "value": 22
+   },
+   {
+    "date": "Sep 7",
+    "value": 40
+   },
+   {
+    "date": "Sep 8",
+    "value": 36
+   },
+   {
+    "date": "Sep 9",
+    "value": 31
+   },
+   {
+    "date": "Sep 10",
+    "value": 26
+   },
+   {
+    "date": "Sep 11",
+    "value": 37
+   },
+   {
+    "date": "Sep 12",
+    "value": 19
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 29
+   },
+   {
+    "date": "Sep 15",
+    "value": 30
+   },
+   {
+    "date": "Sep 16",
+    "value": 29
+   },
+   {
+    "date": "Sep 17",
+    "value": 38
+   },
+   {
+    "date": "Sep 18",
+    "value": 29
+   },
+   {
+    "date": "Sep 19",
+    "value": 28
+   },
+   {
+    "date": "Sep 20",
+    "value": 24
+   },
+   {
+    "date": "Sep 21",
+    "value": 23
+   },
+   {
+    "date": "Sep 22",
+    "value": 30
+   },
+   {
+    "date": "Sep 23",
+    "value": 31
+   },
+   {
+    "date": "Sep 24",
+    "value": 30
+   },
+   {
+    "date": "Sep 25",
+    "value": 28
+   },
+   {
+    "date": "Sep 26",
+    "value": 28
+   },
+   {
+    "date": "Sep 27",
+    "value": 27
+   },
+   {
+    "date": "Sep 28",
+    "value": 27
+   },
+   {
+    "date": "Sep 29",
+    "value": 41
+   }
+  ],
+  "rising30": [
+   {
+    "query": "higgsfield api",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "krea",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "heygen",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "wan 3.0",
+    "growth": "+300%",
+    "breakout": false,
+    "growth_pct": 300
+   },
+   {
+    "query": "google flow",
+    "growth": "+250%",
+    "breakout": false,
+    "growth_pct": 250
+   },
+   {
+    "query": "dola ai",
+    "growth": "+190%",
+    "breakout": false,
+    "growth_pct": 190
+   },
+   {
+    "query": "seedance 3.0",
+    "growth": "+160%",
+    "breakout": false,
+    "growth_pct": 160
+   },
+   {
+    "query": "dropshot ai",
+    "growth": "+150%",
+    "breakout": false,
+    "growth_pct": 150
+   },
+   {
+    "query": "seedance 2.0 free",
+    "growth": "+150%",
+    "breakout": false,
+    "growth_pct": 150
+   },
+   {
+    "query": "openart ai",
+    "growth": "+120%",
+    "breakout": false,
+    "growth_pct": 120
+   },
+   {
+    "query": "elevenlabs",
+    "growth": "+120%",
+    "breakout": false,
+    "growth_pct": 120
+   },
+   {
+    "query": "kling 3.0",
+    "growth": "+120%",
+    "breakout": false,
+    "growth_pct": 120
+   },
+   {
+    "query": "seadance 2.5",
+    "growth": "+110%",
+    "breakout": false,
+    "growth_pct": 110
+   },
+   {
+    "query": "cheapest seedance 2.5",
+    "growth": "+70%",
+    "breakout": false,
+    "growth_pct": 70
+   }
+  ]
+ },
+ "kling 4.0": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 0
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 0
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 0
+   },
+   {
+    "date": "Jul 10",
+    "value": 0
+   },
+   {
+    "date": "Jul 11",
+    "value": 0
+   },
+   {
+    "date": "Jul 12",
+    "value": 0
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 0
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 0
+   },
+   {
+    "date": "Jul 17",
+    "value": 0
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 0
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 0
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 0
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 0
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 0
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 0
+   },
+   {
+    "date": "Aug 9",
+    "value": 0
+   },
+   {
+    "date": "Aug 10",
+    "value": 0
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 0
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 0
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 0
+   },
+   {
+    "date": "Aug 19",
+    "value": 0
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 0
+   },
+   {
+    "date": "Aug 26",
+    "value": 0
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 0
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 0
+   },
+   {
+    "date": "Sep 2",
+    "value": 0
+   },
+   {
+    "date": "Sep 3",
+    "value": 0
+   },
+   {
+    "date": "Sep 4",
+    "value": 0
+   },
+   {
+    "date": "Sep 5",
+    "value": 0
+   },
+   {
+    "date": "Sep 6",
+    "value": 0
+   },
+   {
+    "date": "Sep 7",
+    "value": 0
+   },
+   {
+    "date": "Sep 8",
+    "value": 0
+   },
+   {
+    "date": "Sep 9",
+    "value": 0
+   },
+   {
+    "date": "Sep 10",
+    "value": 0
+   },
+   {
+    "date": "Sep 11",
+    "value": 0
+   },
+   {
+    "date": "Sep 12",
+    "value": 0
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 0
+   },
+   {
+    "date": "Sep 15",
+    "value": 0
+   },
+   {
+    "date": "Sep 16",
+    "value": 0
+   },
+   {
+    "date": "Sep 17",
+    "value": 0
+   },
+   {
+    "date": "Sep 18",
+    "value": 0
+   },
+   {
+    "date": "Sep 19",
+    "value": 0
+   },
+   {
+    "date": "Sep 20",
+    "value": 0
+   },
+   {
+    "date": "Sep 21",
+    "value": 0
+   },
+   {
+    "date": "Sep 22",
+    "value": 0
+   },
+   {
+    "date": "Sep 23",
+    "value": 0
+   },
+   {
+    "date": "Sep 24",
+    "value": 0
+   },
+   {
+    "date": "Sep 25",
+    "value": 0
+   },
+   {
+    "date": "Sep 26",
+    "value": 0
+   },
+   {
+    "date": "Sep 27",
+    "value": 0
+   },
+   {
+    "date": "Sep 28",
+    "value": 39
+   },
+   {
+    "date": "Sep 29",
+    "value": 100
+   }
+  ],
+  "rising30": []
+ },
+ "qwen image 2.1": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 0
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 0
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 0
+   },
+   {
+    "date": "Jul 10",
+    "value": 0
+   },
+   {
+    "date": "Jul 11",
+    "value": 0
+   },
+   {
+    "date": "Jul 12",
+    "value": 0
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 0
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 0
+   },
+   {
+    "date": "Jul 17",
+    "value": 0
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 0
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 0
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 0
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 0
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 0
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 0
+   },
+   {
+    "date": "Aug 9",
+    "value": 0
+   },
+   {
+    "date": "Aug 10",
+    "value": 0
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 0
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 0
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 0
+   },
+   {
+    "date": "Aug 19",
+    "value": 0
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 0
+   },
+   {
+    "date": "Aug 26",
+    "value": 0
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 0
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 0
+   },
+   {
+    "date": "Sep 2",
+    "value": 0
+   },
+   {
+    "date": "Sep 3",
+    "value": 0
+   },
+   {
+    "date": "Sep 4",
+    "value": 0
+   },
+   {
+    "date": "Sep 5",
+    "value": 0
+   },
+   {
+    "date": "Sep 6",
+    "value": 0
+   },
+   {
+    "date": "Sep 7",
+    "value": 0
+   },
+   {
+    "date": "Sep 8",
+    "value": 0
+   },
+   {
+    "date": "Sep 9",
+    "value": 0
+   },
+   {
+    "date": "Sep 10",
+    "value": 0
+   },
+   {
+    "date": "Sep 11",
+    "value": 0
+   },
+   {
+    "date": "Sep 12",
+    "value": 0
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 0
+   },
+   {
+    "date": "Sep 15",
+    "value": 0
+   },
+   {
+    "date": "Sep 16",
+    "value": 0
+   },
+   {
+    "date": "Sep 17",
+    "value": 0
+   },
+   {
+    "date": "Sep 18",
+    "value": 4
+   },
+   {
+    "date": "Sep 19",
+    "value": 0
+   },
+   {
+    "date": "Sep 20",
+    "value": 60
+   },
+   {
+    "date": "Sep 21",
+    "value": 98
+   },
+   {
+    "date": "Sep 22",
+    "value": 98
+   },
+   {
+    "date": "Sep 23",
+    "value": 100
+   },
+   {
+    "date": "Sep 24",
+    "value": 70
+   },
+   {
+    "date": "Sep 25",
+    "value": 51
+   },
+   {
+    "date": "Sep 26",
+    "value": 59
+   },
+   {
+    "date": "Sep 27",
+    "value": 52
+   },
+   {
+    "date": "Sep 28",
+    "value": 42
+   },
+   {
+    "date": "Sep 29",
+    "value": 54
+   }
+  ],
+  "rising30": [
+   {
+    "query": "comfyui qwen image 2.1",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "comfyui",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen image edit",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen image 2.1 prompt",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen image 2.1 huggingface",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen image 2.1 gguf",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "minimax h3",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen image 2.1 turbo",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen-image-2.1",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "llama.cpp",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "alibaba qwen image 2.1 benchmarks",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "civitai",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "unsloth",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   }
+  ]
+ },
+ "elevenlabs v4": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 0
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 0
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 0
+   },
+   {
+    "date": "Jul 10",
+    "value": 0
+   },
+   {
+    "date": "Jul 11",
+    "value": 0
+   },
+   {
+    "date": "Jul 12",
+    "value": 0
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 0
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 0
+   },
+   {
+    "date": "Jul 17",
+    "value": 0
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 0
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 0
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 0
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 0
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 0
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 0
+   },
+   {
+    "date": "Aug 9",
+    "value": 0
+   },
+   {
+    "date": "Aug 10",
+    "value": 0
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 0
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 0
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 0
+   },
+   {
+    "date": "Aug 19",
+    "value": 0
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 0
+   },
+   {
+    "date": "Aug 26",
+    "value": 0
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 0
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 0
+   },
+   {
+    "date": "Sep 2",
+    "value": 0
+   },
+   {
+    "date": "Sep 3",
+    "value": 0
+   },
+   {
+    "date": "Sep 4",
+    "value": 0
+   },
+   {
+    "date": "Sep 5",
+    "value": 0
+   },
+   {
+    "date": "Sep 6",
+    "value": 0
+   },
+   {
+    "date": "Sep 7",
+    "value": 0
+   },
+   {
+    "date": "Sep 8",
+    "value": 0
+   },
+   {
+    "date": "Sep 9",
+    "value": 0
+   },
+   {
+    "date": "Sep 10",
+    "value": 0
+   },
+   {
+    "date": "Sep 11",
+    "value": 0
+   },
+   {
+    "date": "Sep 12",
+    "value": 0
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 0
+   },
+   {
+    "date": "Sep 15",
+    "value": 0
+   },
+   {
+    "date": "Sep 16",
+    "value": 0
+   },
+   {
+    "date": "Sep 17",
+    "value": 0
+   },
+   {
+    "date": "Sep 18",
+    "value": 0
+   },
+   {
+    "date": "Sep 19",
+    "value": 0
+   },
+   {
+    "date": "Sep 20",
+    "value": 0
+   },
+   {
+    "date": "Sep 21",
+    "value": 0
+   },
+   {
+    "date": "Sep 22",
+    "value": 0
+   },
+   {
+    "date": "Sep 23",
+    "value": 0
+   },
+   {
+    "date": "Sep 24",
+    "value": 0
+   },
+   {
+    "date": "Sep 25",
+    "value": 0
+   },
+   {
+    "date": "Sep 26",
+    "value": 0
+   },
+   {
+    "date": "Sep 27",
+    "value": 0
+   },
+   {
+    "date": "Sep 28",
+    "value": 75
+   },
+   {
+    "date": "Sep 29",
+    "value": 100
+   }
+  ],
+  "rising30": []
+ },
+ "muse spark": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 11
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 11
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 10
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 95
+   },
+   {
+    "date": "Jul 10",
+    "value": 100
+   },
+   {
+    "date": "Jul 11",
+    "value": 49
+   },
+   {
+    "date": "Jul 12",
+    "value": 32
+   },
+   {
+    "date": "Jul 13",
+    "value": 24
+   },
+   {
+    "date": "Jul 14",
+    "value": 18
+   },
+   {
+    "date": "Jul 15",
+    "value": 10
+   },
+   {
+    "date": "Jul 16",
+    "value": 13
+   },
+   {
+    "date": "Jul 17",
+    "value": 10
+   },
+   {
+    "date": "Jul 18",
+    "value": 9
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 11
+   },
+   {
+    "date": "Jul 21",
+    "value": 6
+   },
+   {
+    "date": "Jul 22",
+    "value": 13
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 8
+   },
+   {
+    "date": "Jul 25",
+    "value": 8
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 8
+   },
+   {
+    "date": "Jul 29",
+    "value": 7
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 8
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 28
+   },
+   {
+    "date": "Aug 6",
+    "value": 43
+   },
+   {
+    "date": "Aug 7",
+    "value": 20
+   },
+   {
+    "date": "Aug 8",
+    "value": 11
+   },
+   {
+    "date": "Aug 9",
+    "value": 9
+   },
+   {
+    "date": "Aug 10",
+    "value": 35
+   },
+   {
+    "date": "Aug 11",
+    "value": 28
+   },
+   {
+    "date": "Aug 12",
+    "value": 15
+   },
+   {
+    "date": "Aug 13",
+    "value": 9
+   },
+   {
+    "date": "Aug 14",
+    "value": 10
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 9
+   },
+   {
+    "date": "Aug 17",
+    "value": 6
+   },
+   {
+    "date": "Aug 18",
+    "value": 7
+   },
+   {
+    "date": "Aug 19",
+    "value": 17
+   },
+   {
+    "date": "Aug 20",
+    "value": 12
+   },
+   {
+    "date": "Aug 21",
+    "value": 10
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 6
+   },
+   {
+    "date": "Aug 26",
+    "value": 8
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 12
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 8
+   },
+   {
+    "date": "Sep 2",
+    "value": 45
+   },
+   {
+    "date": "Sep 3",
+    "value": 86
+   },
+   {
+    "date": "Sep 4",
+    "value": 43
+   },
+   {
+    "date": "Sep 5",
+    "value": 31
+   },
+   {
+    "date": "Sep 6",
+    "value": 24
+   },
+   {
+    "date": "Sep 7",
+    "value": 30
+   },
+   {
+    "date": "Sep 8",
+    "value": 29
+   },
+   {
+    "date": "Sep 9",
+    "value": 22
+   },
+   {
+    "date": "Sep 10",
+    "value": 23
+   },
+   {
+    "date": "Sep 11",
+    "value": 20
+   },
+   {
+    "date": "Sep 12",
+    "value": 7
+   },
+   {
+    "date": "Sep 13",
+    "value": 10
+   },
+   {
+    "date": "Sep 14",
+    "value": 12
+   },
+   {
+    "date": "Sep 15",
+    "value": 16
+   },
+   {
+    "date": "Sep 16",
+    "value": 17
+   },
+   {
+    "date": "Sep 17",
+    "value": 16
+   },
+   {
+    "date": "Sep 18",
+    "value": 13
+   },
+   {
+    "date": "Sep 19",
+    "value": 12
+   },
+   {
+    "date": "Sep 20",
+    "value": 8
+   },
+   {
+    "date": "Sep 21",
+    "value": 15
+   },
+   {
+    "date": "Sep 22",
+    "value": 18
+   },
+   {
+    "date": "Sep 23",
+    "value": 21
+   },
+   {
+    "date": "Sep 24",
+    "value": 22
+   },
+   {
+    "date": "Sep 25",
+    "value": 18
+   },
+   {
+    "date": "Sep 26",
+    "value": 14
+   },
+   {
+    "date": "Sep 27",
+    "value": 14
+   },
+   {
+    "date": "Sep 28",
+    "value": 14
+   },
+   {
+    "date": "Sep 29",
+    "value": 19
+   }
+  ],
+  "rising30": [
+   {
+    "query": "muse spark 1.3 opencode",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 contributor",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 price",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 pricing",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 reddit",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 benchmarks",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 openrouter",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 benchmark",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 vs glm 5.3",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.4",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "deepseek v4.1 flash",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "glm 5.3 flash",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "llm leaderboard",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3 xhigh effort",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "hermes agent",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "grok bot",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "grok 4.7",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "meta muse spark 1.3",
+    "growth": "+900%",
+    "breakout": false,
+    "growth_pct": 900
+   },
+   {
+    "query": "gemini spark",
+    "growth": "+140%",
+    "breakout": false,
+    "growth_pct": 140
+   },
+   {
+    "query": "google spark",
+    "growth": "+120%",
+    "breakout": false,
+    "growth_pct": 120
+   }
+  ]
+ },
+ "wan 3.0": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 0
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 0
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 0
+   },
+   {
+    "date": "Jul 10",
+    "value": 0
+   },
+   {
+    "date": "Jul 11",
+    "value": 0
+   },
+   {
+    "date": "Jul 12",
+    "value": 0
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 0
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 67
+   },
+   {
+    "date": "Jul 17",
+    "value": 0
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 0
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 0
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 0
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 0
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 0
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 0
+   },
+   {
+    "date": "Aug 9",
+    "value": 0
+   },
+   {
+    "date": "Aug 10",
+    "value": 0
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 0
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 0
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 0
+   },
+   {
+    "date": "Aug 19",
+    "value": 0
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 100
+   },
+   {
+    "date": "Aug 26",
+    "value": 0
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 63
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 0
+   },
+   {
+    "date": "Sep 2",
+    "value": 68
+   },
+   {
+    "date": "Sep 3",
+    "value": 0
+   },
+   {
+    "date": "Sep 4",
+    "value": 0
+   },
+   {
+    "date": "Sep 5",
+    "value": 0
+   },
+   {
+    "date": "Sep 6",
+    "value": 0
+   },
+   {
+    "date": "Sep 7",
+    "value": 0
+   },
+   {
+    "date": "Sep 8",
+    "value": 78
+   },
+   {
+    "date": "Sep 9",
+    "value": 59
+   },
+   {
+    "date": "Sep 10",
+    "value": 0
+   },
+   {
+    "date": "Sep 11",
+    "value": 0
+   },
+   {
+    "date": "Sep 12",
+    "value": 0
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 0
+   },
+   {
+    "date": "Sep 15",
+    "value": 36
+   },
+   {
+    "date": "Sep 16",
+    "value": 34
+   },
+   {
+    "date": "Sep 17",
+    "value": 38
+   },
+   {
+    "date": "Sep 18",
+    "value": 33
+   },
+   {
+    "date": "Sep 19",
+    "value": 27
+   },
+   {
+    "date": "Sep 20",
+    "value": 38
+   },
+   {
+    "date": "Sep 21",
+    "value": 25
+   },
+   {
+    "date": "Sep 22",
+    "value": 33
+   },
+   {
+    "date": "Sep 23",
+    "value": 35
+   },
+   {
+    "date": "Sep 24",
+    "value": 34
+   },
+   {
+    "date": "Sep 25",
+    "value": 39
+   },
+   {
+    "date": "Sep 26",
+    "value": 44
+   },
+   {
+    "date": "Sep 27",
+    "value": 40
+   },
+   {
+    "date": "Sep 28",
+    "value": 36
+   },
+   {
+    "date": "Sep 29",
+    "value": 50
+   }
+  ],
+  "rising30": [
+   {
+    "query": "wan 3.0 prime",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "venice ai",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "comfyui",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "wan3.0",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "kling 3.0",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "atlas cloud",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "is wan 3.0 open source",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "wavespeed",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "seedance 2.0",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "runway",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "wan 2.2",
+    "growth": "+80%",
+    "breakout": false,
+    "growth_pct": 80
+   },
+   {
+    "query": "wan ai",
+    "growth": "+70%",
+    "breakout": false,
+    "growth_pct": 70
+   },
+   {
+    "query": "minimax h3",
+    "growth": "+50%",
+    "breakout": false,
+    "growth_pct": 50
+   }
+  ]
+ },
+ "gpt image 2": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 100
+   },
+   {
+    "date": "Jun 30",
+    "value": 95
+   },
+   {
+    "date": "Jul 1",
+    "value": 70
+   },
+   {
+    "date": "Jul 2",
+    "value": 96
+   },
+   {
+    "date": "Jul 3",
+    "value": 77
+   },
+   {
+    "date": "Jul 4",
+    "value": 58
+   },
+   {
+    "date": "Jul 5",
+    "value": 44
+   },
+   {
+    "date": "Jul 6",
+    "value": 82
+   },
+   {
+    "date": "Jul 7",
+    "value": 86
+   },
+   {
+    "date": "Jul 8",
+    "value": 90
+   },
+   {
+    "date": "Jul 9",
+    "value": 87
+   },
+   {
+    "date": "Jul 10",
+    "value": 89
+   },
+   {
+    "date": "Jul 11",
+    "value": 58
+   },
+   {
+    "date": "Jul 12",
+    "value": 70
+   },
+   {
+    "date": "Jul 13",
+    "value": 65
+   },
+   {
+    "date": "Jul 14",
+    "value": 79
+   },
+   {
+    "date": "Jul 15",
+    "value": 55
+   },
+   {
+    "date": "Jul 16",
+    "value": 0
+   },
+   {
+    "date": "Jul 17",
+    "value": 41
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 56
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 84
+   },
+   {
+    "date": "Jul 23",
+    "value": 58
+   },
+   {
+    "date": "Jul 24",
+    "value": 49
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 47
+   },
+   {
+    "date": "Jul 28",
+    "value": 53
+   },
+   {
+    "date": "Jul 29",
+    "value": 52
+   },
+   {
+    "date": "Jul 30",
+    "value": 54
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 54
+   },
+   {
+    "date": "Aug 2",
+    "value": 62
+   },
+   {
+    "date": "Aug 3",
+    "value": 58
+   },
+   {
+    "date": "Aug 4",
+    "value": 41
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 58
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 44
+   },
+   {
+    "date": "Aug 9",
+    "value": 56
+   },
+   {
+    "date": "Aug 10",
+    "value": 52
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 45
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 59
+   },
+   {
+    "date": "Aug 16",
+    "value": 61
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 43
+   },
+   {
+    "date": "Aug 19",
+    "value": 43
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 55
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 0
+   },
+   {
+    "date": "Aug 26",
+    "value": 70
+   },
+   {
+    "date": "Aug 27",
+    "value": 38
+   },
+   {
+    "date": "Aug 28",
+    "value": 38
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 40
+   },
+   {
+    "date": "Sep 1",
+    "value": 54
+   },
+   {
+    "date": "Sep 2",
+    "value": 43
+   },
+   {
+    "date": "Sep 3",
+    "value": 0
+   },
+   {
+    "date": "Sep 4",
+    "value": 51
+   },
+   {
+    "date": "Sep 5",
+    "value": 0
+   },
+   {
+    "date": "Sep 6",
+    "value": 44
+   },
+   {
+    "date": "Sep 7",
+    "value": 42
+   },
+   {
+    "date": "Sep 8",
+    "value": 44
+   },
+   {
+    "date": "Sep 9",
+    "value": 0
+   },
+   {
+    "date": "Sep 10",
+    "value": 0
+   },
+   {
+    "date": "Sep 11",
+    "value": 0
+   },
+   {
+    "date": "Sep 12",
+    "value": 0
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 0
+   },
+   {
+    "date": "Sep 15",
+    "value": 24
+   },
+   {
+    "date": "Sep 16",
+    "value": 25
+   },
+   {
+    "date": "Sep 17",
+    "value": 23
+   },
+   {
+    "date": "Sep 18",
+    "value": 21
+   },
+   {
+    "date": "Sep 19",
+    "value": 24
+   },
+   {
+    "date": "Sep 20",
+    "value": 41
+   },
+   {
+    "date": "Sep 21",
+    "value": 30
+   },
+   {
+    "date": "Sep 22",
+    "value": 17
+   },
+   {
+    "date": "Sep 23",
+    "value": 20
+   },
+   {
+    "date": "Sep 24",
+    "value": 19
+   },
+   {
+    "date": "Sep 25",
+    "value": 14
+   },
+   {
+    "date": "Sep 26",
+    "value": 16
+   },
+   {
+    "date": "Sep 27",
+    "value": 14
+   },
+   {
+    "date": "Sep 28",
+    "value": 21
+   },
+   {
+    "date": "Sep 29",
+    "value": 25
+   }
+  ],
+  "rising30": [
+   {
+    "query": "gpt image 2 vs nano banana pro",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "qwen image 2.1",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "chat gpt image generator",
+    "growth": "+80%",
+    "breakout": false,
+    "growth_pct": 80
+   },
+   {
+    "query": "free gpt image 2",
+    "growth": "+40%",
+    "breakout": false,
+    "growth_pct": 40
+   },
+   {
+    "query": "chat gpt image 2",
+    "growth": "+40%",
+    "breakout": false,
+    "growth_pct": 40
+   }
+  ]
+ },
+ "midjourney v8": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 0
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 0
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 100
+   },
+   {
+    "date": "Jul 10",
+    "value": 0
+   },
+   {
+    "date": "Jul 11",
+    "value": 0
+   },
+   {
+    "date": "Jul 12",
+    "value": 0
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 0
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 0
+   },
+   {
+    "date": "Jul 17",
+    "value": 0
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 0
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 0
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 0
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 0
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 0
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 0
+   },
+   {
+    "date": "Aug 9",
+    "value": 0
+   },
+   {
+    "date": "Aug 10",
+    "value": 0
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 0
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 0
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 0
+   },
+   {
+    "date": "Aug 19",
+    "value": 0
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 0
+   },
+   {
+    "date": "Aug 26",
+    "value": 0
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 0
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 0
+   },
+   {
+    "date": "Sep 2",
+    "value": 0
+   },
+   {
+    "date": "Sep 3",
+    "value": 0
+   },
+   {
+    "date": "Sep 4",
+    "value": 0
+   },
+   {
+    "date": "Sep 5",
+    "value": 0
+   },
+   {
+    "date": "Sep 6",
+    "value": 0
+   },
+   {
+    "date": "Sep 7",
+    "value": 0
+   },
+   {
+    "date": "Sep 8",
+    "value": 0
+   },
+   {
+    "date": "Sep 9",
+    "value": 0
+   },
+   {
+    "date": "Sep 10",
+    "value": 0
+   },
+   {
+    "date": "Sep 11",
+    "value": 0
+   },
+   {
+    "date": "Sep 12",
+    "value": 0
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 0
+   },
+   {
+    "date": "Sep 15",
+    "value": 0
+   },
+   {
+    "date": "Sep 16",
+    "value": 0
+   },
+   {
+    "date": "Sep 17",
+    "value": 0
+   },
+   {
+    "date": "Sep 18",
+    "value": 0
+   },
+   {
+    "date": "Sep 19",
+    "value": 0
+   },
+   {
+    "date": "Sep 20",
+    "value": 0
+   },
+   {
+    "date": "Sep 21",
+    "value": 0
+   },
+   {
+    "date": "Sep 22",
+    "value": 0
+   },
+   {
+    "date": "Sep 23",
+    "value": 0
+   },
+   {
+    "date": "Sep 24",
+    "value": 0
+   },
+   {
+    "date": "Sep 25",
+    "value": 0
+   },
+   {
+    "date": "Sep 26",
+    "value": 0
+   },
+   {
+    "date": "Sep 27",
+    "value": 0
+   },
+   {
+    "date": "Sep 28",
+    "value": 0
+   },
+   {
+    "date": "Sep 29",
+    "value": 0
+   }
+  ],
+  "rising30": []
+ },
+ "gpt 6": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 5
+   },
+   {
+    "date": "Jun 30",
+    "value": 5
+   },
+   {
+    "date": "Jul 1",
+    "value": 4
+   },
+   {
+    "date": "Jul 2",
+    "value": 5
+   },
+   {
+    "date": "Jul 3",
+    "value": 5
+   },
+   {
+    "date": "Jul 4",
+    "value": 2
+   },
+   {
+    "date": "Jul 5",
+    "value": 4
+   },
+   {
+    "date": "Jul 6",
+    "value": 9
+   },
+   {
+    "date": "Jul 7",
+    "value": 5
+   },
+   {
+    "date": "Jul 8",
+    "value": 5
+   },
+   {
+    "date": "Jul 9",
+    "value": 6
+   },
+   {
+    "date": "Jul 10",
+    "value": 7
+   },
+   {
+    "date": "Jul 11",
+    "value": 4
+   },
+   {
+    "date": "Jul 12",
+    "value": 5
+   },
+   {
+    "date": "Jul 13",
+    "value": 4
+   },
+   {
+    "date": "Jul 14",
+    "value": 3
+   },
+   {
+    "date": "Jul 15",
+    "value": 3
+   },
+   {
+    "date": "Jul 16",
+    "value": 3
+   },
+   {
+    "date": "Jul 17",
+    "value": 3
+   },
+   {
+    "date": "Jul 18",
+    "value": 3
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 3
+   },
+   {
+    "date": "Jul 21",
+    "value": 4
+   },
+   {
+    "date": "Jul 22",
+    "value": 5
+   },
+   {
+    "date": "Jul 23",
+    "value": 5
+   },
+   {
+    "date": "Jul 24",
+    "value": 4
+   },
+   {
+    "date": "Jul 25",
+    "value": 3
+   },
+   {
+    "date": "Jul 26",
+    "value": 3
+   },
+   {
+    "date": "Jul 27",
+    "value": 5
+   },
+   {
+    "date": "Jul 28",
+    "value": 4
+   },
+   {
+    "date": "Jul 29",
+    "value": 3
+   },
+   {
+    "date": "Jul 30",
+    "value": 3
+   },
+   {
+    "date": "Jul 31",
+    "value": 3
+   },
+   {
+    "date": "Aug 1",
+    "value": 3
+   },
+   {
+    "date": "Aug 2",
+    "value": 3
+   },
+   {
+    "date": "Aug 3",
+    "value": 3
+   },
+   {
+    "date": "Aug 4",
+    "value": 3
+   },
+   {
+    "date": "Aug 5",
+    "value": 4
+   },
+   {
+    "date": "Aug 6",
+    "value": 5
+   },
+   {
+    "date": "Aug 7",
+    "value": 6
+   },
+   {
+    "date": "Aug 8",
+    "value": 3
+   },
+   {
+    "date": "Aug 9",
+    "value": 4
+   },
+   {
+    "date": "Aug 10",
+    "value": 3
+   },
+   {
+    "date": "Aug 11",
+    "value": 4
+   },
+   {
+    "date": "Aug 12",
+    "value": 3
+   },
+   {
+    "date": "Aug 13",
+    "value": 4
+   },
+   {
+    "date": "Aug 14",
+    "value": 3
+   },
+   {
+    "date": "Aug 15",
+    "value": 2
+   },
+   {
+    "date": "Aug 16",
+    "value": 3
+   },
+   {
+    "date": "Aug 17",
+    "value": 3
+   },
+   {
+    "date": "Aug 18",
+    "value": 4
+   },
+   {
+    "date": "Aug 19",
+    "value": 5
+   },
+   {
+    "date": "Aug 20",
+    "value": 4
+   },
+   {
+    "date": "Aug 21",
+    "value": 2
+   },
+   {
+    "date": "Aug 22",
+    "value": 2
+   },
+   {
+    "date": "Aug 23",
+    "value": 2
+   },
+   {
+    "date": "Aug 24",
+    "value": 3
+   },
+   {
+    "date": "Aug 25",
+    "value": 4
+   },
+   {
+    "date": "Aug 26",
+    "value": 3
+   },
+   {
+    "date": "Aug 27",
+    "value": 4
+   },
+   {
+    "date": "Aug 28",
+    "value": 4
+   },
+   {
+    "date": "Aug 29",
+    "value": 3
+   },
+   {
+    "date": "Aug 30",
+    "value": 3
+   },
+   {
+    "date": "Aug 31",
+    "value": 3
+   },
+   {
+    "date": "Sep 1",
+    "value": 5
+   },
+   {
+    "date": "Sep 2",
+    "value": 5
+   },
+   {
+    "date": "Sep 3",
+    "value": 56
+   },
+   {
+    "date": "Sep 4",
+    "value": 100
+   },
+   {
+    "date": "Sep 5",
+    "value": 69
+   },
+   {
+    "date": "Sep 6",
+    "value": 50
+   },
+   {
+    "date": "Sep 7",
+    "value": 55
+   },
+   {
+    "date": "Sep 8",
+    "value": 55
+   },
+   {
+    "date": "Sep 9",
+    "value": 44
+   },
+   {
+    "date": "Sep 10",
+    "value": 35
+   },
+   {
+    "date": "Sep 11",
+    "value": 25
+   },
+   {
+    "date": "Sep 12",
+    "value": 19
+   },
+   {
+    "date": "Sep 13",
+    "value": 18
+   },
+   {
+    "date": "Sep 14",
+    "value": 23
+   },
+   {
+    "date": "Sep 15",
+    "value": 20
+   },
+   {
+    "date": "Sep 16",
+    "value": 19
+   },
+   {
+    "date": "Sep 17",
+    "value": 18
+   },
+   {
+    "date": "Sep 18",
+    "value": 15
+   },
+   {
+    "date": "Sep 19",
+    "value": 10
+   },
+   {
+    "date": "Sep 20",
+    "value": 7
+   },
+   {
+    "date": "Sep 21",
+    "value": 9
+   },
+   {
+    "date": "Sep 22",
+    "value": 59
+   },
+   {
+    "date": "Sep 23",
+    "value": 44
+   },
+   {
+    "date": "Sep 24",
+    "value": 27
+   },
+   {
+    "date": "Sep 25",
+    "value": 21
+   },
+   {
+    "date": "Sep 26",
+    "value": 16
+   },
+   {
+    "date": "Sep 27",
+    "value": 15
+   },
+   {
+    "date": "Sep 28",
+    "value": 19
+   },
+   {
+    "date": "Sep 29",
+    "value": 20
+   }
+  ],
+  "rising30": [
+   {
+    "query": "chat gpt 6 astra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "chatgpt astra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "chatgpt 6 astra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 vs 5.6",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "what is gpt 6 astra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra vs sol",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra vs gpt 6 sol",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 agi",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 sol vs gpt 5.6 sol",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "opus 5.5",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 sol vs 5.6 sol",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra cost",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt6",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "fable 5.1 vs gpt 6 astra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "opus 5.5 vs gpt 6",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "is gpt 6 agi",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra price",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra usage",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "is gpt 6 astra out",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 terra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra vs gpt 5.6 sol",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra api",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6 astra benchmarks",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt-6 astra",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "is gpt 6 astra agi",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   }
+  ]
+ },
+ "gemini 3.8": {
+  "series90": [
+   {
+    "date": "Jun 29",
+    "value": 0
+   },
+   {
+    "date": "Jun 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 1",
+    "value": 0
+   },
+   {
+    "date": "Jul 2",
+    "value": 0
+   },
+   {
+    "date": "Jul 3",
+    "value": 0
+   },
+   {
+    "date": "Jul 4",
+    "value": 0
+   },
+   {
+    "date": "Jul 5",
+    "value": 0
+   },
+   {
+    "date": "Jul 6",
+    "value": 0
+   },
+   {
+    "date": "Jul 7",
+    "value": 0
+   },
+   {
+    "date": "Jul 8",
+    "value": 0
+   },
+   {
+    "date": "Jul 9",
+    "value": 0
+   },
+   {
+    "date": "Jul 10",
+    "value": 0
+   },
+   {
+    "date": "Jul 11",
+    "value": 0
+   },
+   {
+    "date": "Jul 12",
+    "value": 0
+   },
+   {
+    "date": "Jul 13",
+    "value": 0
+   },
+   {
+    "date": "Jul 14",
+    "value": 0
+   },
+   {
+    "date": "Jul 15",
+    "value": 0
+   },
+   {
+    "date": "Jul 16",
+    "value": 0
+   },
+   {
+    "date": "Jul 17",
+    "value": 0
+   },
+   {
+    "date": "Jul 18",
+    "value": 0
+   },
+   {
+    "date": "Jul 19",
+    "value": 0
+   },
+   {
+    "date": "Jul 20",
+    "value": 0
+   },
+   {
+    "date": "Jul 21",
+    "value": 0
+   },
+   {
+    "date": "Jul 22",
+    "value": 0
+   },
+   {
+    "date": "Jul 23",
+    "value": 0
+   },
+   {
+    "date": "Jul 24",
+    "value": 0
+   },
+   {
+    "date": "Jul 25",
+    "value": 0
+   },
+   {
+    "date": "Jul 26",
+    "value": 0
+   },
+   {
+    "date": "Jul 27",
+    "value": 0
+   },
+   {
+    "date": "Jul 28",
+    "value": 0
+   },
+   {
+    "date": "Jul 29",
+    "value": 0
+   },
+   {
+    "date": "Jul 30",
+    "value": 0
+   },
+   {
+    "date": "Jul 31",
+    "value": 0
+   },
+   {
+    "date": "Aug 1",
+    "value": 0
+   },
+   {
+    "date": "Aug 2",
+    "value": 0
+   },
+   {
+    "date": "Aug 3",
+    "value": 0
+   },
+   {
+    "date": "Aug 4",
+    "value": 0
+   },
+   {
+    "date": "Aug 5",
+    "value": 0
+   },
+   {
+    "date": "Aug 6",
+    "value": 0
+   },
+   {
+    "date": "Aug 7",
+    "value": 0
+   },
+   {
+    "date": "Aug 8",
+    "value": 0
+   },
+   {
+    "date": "Aug 9",
+    "value": 0
+   },
+   {
+    "date": "Aug 10",
+    "value": 0
+   },
+   {
+    "date": "Aug 11",
+    "value": 0
+   },
+   {
+    "date": "Aug 12",
+    "value": 0
+   },
+   {
+    "date": "Aug 13",
+    "value": 0
+   },
+   {
+    "date": "Aug 14",
+    "value": 0
+   },
+   {
+    "date": "Aug 15",
+    "value": 0
+   },
+   {
+    "date": "Aug 16",
+    "value": 0
+   },
+   {
+    "date": "Aug 17",
+    "value": 0
+   },
+   {
+    "date": "Aug 18",
+    "value": 0
+   },
+   {
+    "date": "Aug 19",
+    "value": 0
+   },
+   {
+    "date": "Aug 20",
+    "value": 0
+   },
+   {
+    "date": "Aug 21",
+    "value": 0
+   },
+   {
+    "date": "Aug 22",
+    "value": 0
+   },
+   {
+    "date": "Aug 23",
+    "value": 0
+   },
+   {
+    "date": "Aug 24",
+    "value": 0
+   },
+   {
+    "date": "Aug 25",
+    "value": 0
+   },
+   {
+    "date": "Aug 26",
+    "value": 0
+   },
+   {
+    "date": "Aug 27",
+    "value": 0
+   },
+   {
+    "date": "Aug 28",
+    "value": 0
+   },
+   {
+    "date": "Aug 29",
+    "value": 0
+   },
+   {
+    "date": "Aug 30",
+    "value": 0
+   },
+   {
+    "date": "Aug 31",
+    "value": 0
+   },
+   {
+    "date": "Sep 1",
+    "value": 11
+   },
+   {
+    "date": "Sep 2",
+    "value": 100
+   },
+   {
+    "date": "Sep 3",
+    "value": 91
+   },
+   {
+    "date": "Sep 4",
+    "value": 45
+   },
+   {
+    "date": "Sep 5",
+    "value": 19
+   },
+   {
+    "date": "Sep 6",
+    "value": 20
+   },
+   {
+    "date": "Sep 7",
+    "value": 18
+   },
+   {
+    "date": "Sep 8",
+    "value": 23
+   },
+   {
+    "date": "Sep 9",
+    "value": 28
+   },
+   {
+    "date": "Sep 10",
+    "value": 22
+   },
+   {
+    "date": "Sep 11",
+    "value": 17
+   },
+   {
+    "date": "Sep 12",
+    "value": 7
+   },
+   {
+    "date": "Sep 13",
+    "value": 0
+   },
+   {
+    "date": "Sep 14",
+    "value": 14
+   },
+   {
+    "date": "Sep 15",
+    "value": 30
+   },
+   {
+    "date": "Sep 16",
+    "value": 32
+   },
+   {
+    "date": "Sep 17",
+    "value": 20
+   },
+   {
+    "date": "Sep 18",
+    "value": 17
+   },
+   {
+    "date": "Sep 19",
+    "value": 13
+   },
+   {
+    "date": "Sep 20",
+    "value": 13
+   },
+   {
+    "date": "Sep 21",
+    "value": 13
+   },
+   {
+    "date": "Sep 22",
+    "value": 15
+   },
+   {
+    "date": "Sep 23",
+    "value": 28
+   },
+   {
+    "date": "Sep 24",
+    "value": 26
+   },
+   {
+    "date": "Sep 25",
+    "value": 18
+   },
+   {
+    "date": "Sep 26",
+    "value": 13
+   },
+   {
+    "date": "Sep 27",
+    "value": 13
+   },
+   {
+    "date": "Sep 28",
+    "value": 15
+   },
+   {
+    "date": "Sep 29",
+    "value": 15
+   }
+  ],
+  "rising30": [
+   {
+    "query": "google gemini 3.8",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "google gemini 3.8 flash",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 live",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini live",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 cyber",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash cyber",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini tts 3.8",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini tts",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "google ai",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.1 pro vs 3.8 flash",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "3.1 pro vs 3.8 flash",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini api",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini spark",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "antigravity",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 live extended thinking",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash api",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash tts",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 benchmark",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash benchmark",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "fable 5.1",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gpt 6",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash price",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "muse spark 1.3",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash vs 3.7 flash",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   },
+   {
+    "query": "gemini 3.8 flash lite",
+    "growth": "Breakout",
+    "breakout": true,
+    "growth_pct": null
+   }
+  ]
+ }
+}
