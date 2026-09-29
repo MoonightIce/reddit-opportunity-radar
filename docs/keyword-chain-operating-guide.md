@@ -41,6 +41,44 @@ Keyword Planner 没有自然排名难度。它的 `Competition (indexed value)` 
 
 ## 阶段与命令
 
+### S-1 `keyword new-word-watch` — 每小时找新词（新词这条路的入口）
+
+新词没有搜索量和 KD，下面 S1b/S2 会把它们全部筛掉，所以新词不走 S0–S3，走这一条。
+默认种子词不含 `game` 和 `trend`：第一次试跑时这两个词带回来的全是 NFL、时尚和道琼斯，游戏改由 Steam 提供。
+方法见 `skills/keyword-validation/references/new-words.md`。
+
+```bash
+# 跑一轮
+python3 -m src.reddit_radar.cli keyword new-word-watch
+
+# 每 60 分钟一轮，一直跑；有空着的词时发 macOS 通知
+python3 -m src.reddit_radar.cli keyword new-word-watch --every 60 --notify
+```
+
+每轮：
+
+1. **收集**四个来源：Trends 上升查询（`--seeds`）、Steam 前后 14 天内发售的游戏、
+   AI 实验室 X 账号里带版本号的新名字（`--labs`）、X 高赞带链接帖里近 30 天注册的新域名
+2. **检查**新出现的词：用户 Chrome 读第一页，每个站用 RDAP 查注册日期，给出判定——
+
+| 判定 | 意思 |
+| --- | --- |
+| `claimed` 已被抢 | 第一页有近 60 天注册的域名，或免费托管上的专门站 |
+| `held` 已被占 | 第一页超过 3 个正经网站（老牌站、名字带这个词的老站）；或者官方站一家占了第一页一半以上（`elevenlabs v4`：7 条里 5 条是官方）；或者只来自 Trends、但以前就一直有人搜（一次涨幅不等于新词）。体育、新闻词也落在这里 |
+| `open` 空着 | 都没有。**只有这一种会提醒** |
+| `unchecked` 没读到 | 第一页读不出来。下一轮重查，绝不当成空着 |
+
+游戏（Steam 来的）不看老牌站数量（游戏的第一页本来就是商店、媒体和百科），只看两样：有没有专门为它做的站，以及 IGN、Game8 这类攻略大站是否已有两个以上。
+
+**前提**：Chrome 开着 `--remote-debugging-port=9223` 且 X 已登录。没开时只跑 Trends 和 Steam，
+X 来源和第一页检查整轮跳过，词留到下一轮。
+
+**产出**：`data/watch/state.json`（所有词和判定，跨轮累积）、`data/watch/runs/<时间>.json`、
+`data/watch/latest.md`（空着的、刚被抢的、没读到的）。`data/watch/` 不进 git。
+
+**已知限制**：Trends 接口会限流（429），被限流时本轮剩下的种子词记为没读到；
+`.io` 等没有 RDAP 的后缀查不到注册日期，这类站只能靠名字判断。
+
 ### S0 `keyword source` — 词从哪来
 
 ```bash

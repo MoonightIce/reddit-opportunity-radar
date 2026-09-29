@@ -45,6 +45,22 @@ from .competitor_scan import (
 )
 from .metric_export import build_kd_worklist, write_canonical_csv
 from .serp_scan import SerpScanError, scan as serp_scan_query, suppression
+from .new_word_watch import (
+    DEFAULT_LAB_HANDLES,
+    DEFAULT_SEEDS,
+    _cached_registered,
+    collect_steam,
+    collect_trends,
+    collect_x_labs,
+    collect_x_links,
+    load_state,
+    notify,
+    rdap_registered,
+    run_once,
+    summary_markdown,
+    trends_newness,
+    x_reader,
+)
 from .metrics_api import (
     MAX_KEYWORDS_PER_REQUEST,
     MetricsApiConfigError,
@@ -491,6 +507,94 @@ def _read_keyword_list(path: Path) -> list[str]:
                 out.append(term.strip())
         return out
     return [line.strip() for line in text.splitlines() if line.strip()]
+
+
+def keyword_new_word_watch(args: argparse.Namespace) -> int:
+    """Collect new words, check page one for each, alert on the ones still open."""
+    import datetime as dt
+    import time as time_module
+
+    from .cdp import CdpError, _version
+
+    out_dir = Path(args.out_dir)
+    state_path = out_dir / "state.json"
+    seeds = [s.strip() for s in args.seeds.split(",") if s.strip()] if args.seeds else []
+    handles = [h.strip().lstrip("@") for h in args.labs.split(",") if h.strip()] if args.labs else []
+
+    while True:
+        state = load_state(state_path)
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        registered = _cached_registered(state, rdap_registered)
+        try:
+            _version(args.port)
+            browser = True
+        except CdpError:
+            browser = False
+        reader = x_reader(args.port)
+
+        collectors = []
+        if seeds:
+            collectors.append(lambda: collect_trends(
+                seeds, geo=args.geo.upper(), time_range=args.trends_range,
+                min_growth=args.min_growth))
+        if not args.no_steam:
+            collectors.append(lambda: collect_steam(
+                today=now.date(), window_days=args.steam_window))
+        if browser and handles:
+            collectors.append(lambda: collect_x_labs(
+                handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours)))
+        if browser and not args.no_x_links:
+            collectors.append(lambda: collect_x_links(
+                reader=reader, registered=registered, today=now.date()))
+
+        serp = None
+        if browser and not args.collect_only:
+            serp = lambda q: serp_scan_query(  # noqa: E731
+                q, port=args.port, geo=args.geo.lower(), results=20,
+                settle_seconds=args.settle)
+
+        report = run_once(state=state, now=now, collectors=collectors, serp=serp,
+                          registered=registered, max_checks=args.max_checks,
+                          recheck_hours=args.recheck_hours,
+                          fresh_days=args.fresh_days,
+                          max_established=args.max_established,
+                          newness=lambda term: trends_newness(term, geo=args.geo.upper()))
+        if not browser:
+            report["notes"].insert(0, f"Chrome not reachable on port {args.port}: "
+                                      "X sources and page-one checks skipped; "
+                                      "terms stay queued for the next run")
+
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "runs").mkdir(exist_ok=True)
+        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+        run_name = report["at"].replace(":", "").replace("+0000", "Z")
+        (out_dir / "runs" / f"{run_name}.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        (out_dir / "latest.md").write_text(summary_markdown(state, report), encoding="utf-8")
+
+        verdicts: dict[str, int] = {}
+        for c in report["checks"]:
+            verdicts[c["verdict"]] = verdicts.get(c["verdict"], 0) + 1
+        print(f"[{report['at']}] 收集 {report['collected']}，新词 {len(report['new_terms'])}，"
+              f"检查 {len(report['checks'])}：" + (", ".join(
+                  f"{k} {v}" for k, v in sorted(verdicts.items())) or "—"))
+        for term in report["alerts"]:
+            rec = state["terms"][term]
+            print(f"  ★ 空着: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
+        for term in report["claimed_since_open"]:
+            print(f"  ✗ 刚被抢: {term}")
+        for note in report["notes"]:
+            print(f"  · {note}")
+        print(f"  汇总: {out_dir / 'latest.md'}")
+        if args.notify and report["alerts"]:
+            notify("新词：第一页还空着", "、".join(report["alerts"][:5]))
+
+        if not args.every:
+            return 0
+        try:
+            time_module.sleep(args.every * 60)
+        except KeyboardInterrupt:
+            return 0
 
 
 def keyword_serp_scan(args: argparse.Namespace) -> int:
@@ -1179,6 +1283,44 @@ def main() -> int:
     keyword_serp_parser.add_argument("--settle", type=float, default=11.0,
         help="等扩展回填数据的秒数")
     keyword_serp_parser.add_argument("--output", default=None)
+    keyword_watch_parser = keyword_subparsers.add_parser(
+        "new-word-watch",
+        help="找新词：收集 Trends 上升词、Steam 新游戏、AI 实验室新模型名、X 热帖里的新站，"
+             "逐个看第一页有没有专门站")
+    keyword_watch_parser.add_argument("--every", type=float, default=0,
+        help="每隔多少分钟跑一轮（0 = 只跑一轮）；每小时用 60")
+    keyword_watch_parser.add_argument("--out-dir", default="data/watch",
+        help="状态、每轮记录和 latest.md 的位置")
+    keyword_watch_parser.add_argument("--seeds", default=",".join(DEFAULT_SEEDS),
+        help="Trends 种子词，逗号分隔；空字符串 = 不查 Trends")
+    keyword_watch_parser.add_argument("--geo", default="US")
+    keyword_watch_parser.add_argument("--trends-range", default="now 1-d")
+    keyword_watch_parser.add_argument("--min-growth", type=int, default=300,
+        help="上升查询的最低涨幅（%%），Breakout 总是保留")
+    keyword_watch_parser.add_argument("--no-steam", action="store_true")
+    keyword_watch_parser.add_argument("--steam-window", type=int, default=14,
+        help="只看发售日在今天前后多少天内的游戏")
+    keyword_watch_parser.add_argument("--labs", default=",".join(DEFAULT_LAB_HANDLES),
+        help="要看的 AI 实验室 X 账号，逗号分隔；空字符串 = 不看")
+    keyword_watch_parser.add_argument("--labs-hours", type=float, default=48,
+        help="只取这么多小时内的帖子")
+    keyword_watch_parser.add_argument("--no-x-links", action="store_true",
+        help="不扫 X 高赞带链接帖里的新域名")
+    keyword_watch_parser.add_argument("--max-checks", type=int, default=12,
+        help="每轮最多检查多少个词的第一页（每个约 15 秒）")
+    keyword_watch_parser.add_argument("--recheck-hours", type=float, default=6,
+        help="空着的词隔多久再查一次，看有没有被抢")
+    keyword_watch_parser.add_argument("--fresh-days", type=int, default=60,
+        help="第一页上注册不超过这么多天的域名算作「已被抢」")
+    keyword_watch_parser.add_argument("--max-established", type=int, default=3,
+        help="第一页正经网站超过这个数算作「已被占」")
+    keyword_watch_parser.add_argument("--collect-only", action="store_true",
+        help="只收集，不查第一页")
+    keyword_watch_parser.add_argument("--notify", action="store_true",
+        help="有空着的词时发 macOS 通知")
+    keyword_watch_parser.add_argument("--port", type=int, default=9223,
+        help="Chrome 的 --remote-debugging-port")
+    keyword_watch_parser.add_argument("--settle", type=float, default=11.0)
     keyword_verify_parser = keyword_subparsers.add_parser("verify")
     keyword_verify_parser.add_argument("--run-dir", required=True)
     keyword_verify_parser.add_argument("--template", default=None)
@@ -1295,6 +1437,8 @@ def main() -> int:
             return keyword_import(args)
         if args.keyword_command == "serp-scan":
             return keyword_serp_scan(args)
+        if args.keyword_command == "new-word-watch":
+            return keyword_new_word_watch(args)
         if args.keyword_command == "competitor-scan":
             return keyword_competitor_scan(args)
         if args.keyword_command == "fetch-metrics":

@@ -1,0 +1,416 @@
+"""The hourly new-word watch: collect, check page one, alert only on openings.
+
+The page-one verdicts are tested against the real pages saved by the first
+manual sweep, so the rules have to reproduce the judgments made by hand then.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.reddit_radar.new_word_watch import (  # noqa: E402
+    _cached_registered,
+    check,
+    collect_steam,
+    collect_trends,
+    collect_x_labs,
+    collect_x_links,
+    core_tokens,
+    game_name,
+    is_named_after,
+    link_sites,
+    parse_rdap,
+    parse_steam,
+    rdap_registered,
+    run_once,
+    site_of,
+    summary_markdown,
+    trends_newness,
+    versioned_names,
+)
+from src.reddit_radar.trend_api import TrendRateLimited  # noqa: E402
+
+SERP = ROOT / "data" / "raw" / "new-word-hunt-2026-09-29" / "serp"
+TODAY = dt.date(2026, 9, 29)
+NOW = dt.datetime(2026, 9, 29, 12, 0, tzinfo=dt.timezone.utc)
+
+# Registration dates as RDAP reported them on 2026-09-29; anything else is old.
+REGISTERED = {
+    "dressmakerwiki.com": "2026-09-22", "dressmakerwiki.site": "2026-09-24",
+    "my9games.net": "2026-09-18", "my9games.com": "2026-03-01",
+    "songsofglimmerwick.wiki": "2026-09-28", "glimmerwick.wiki": "2026-09-26",
+    "klingmotion.com": "2025-12-23", "kling3.io": None,
+}
+
+
+def registered(site):
+    if site in REGISTERED:
+        return dt.date.fromisoformat(REGISTERED[site]) if REGISTERED[site] else None
+    return dt.date(2010, 1, 1)
+
+
+def saved(name):
+    return json.loads((SERP / name).read_text(encoding="utf-8"))
+
+
+def verdict_for(term, receipt, kind="term"):
+    return check({"term": term, "check_query": term, "kind": kind},
+                 serp=lambda q: saved(receipt), registered=registered, today=TODAY)
+
+
+class TermsTest(unittest.TestCase):
+    def test_core_tokens_keep_what_names_a_site(self):
+        self.assertEqual(core_tokens("kling 4.0"), ["kling"])
+        self.assertEqual(core_tokens("hotel lobby ai video"), ["hotel", "lobby"])
+        self.assertEqual(core_tokens("songs of glimmerwick"), ["songs", "glimmerwick"])
+
+    def test_short_tokens_count_only_when_nothing_longer_is_left(self):
+        self.assertEqual(core_tokens("my 9 games"), ["my", "9"])
+        self.assertTrue(is_named_after("my9games.top", "my 9 games"))
+        self.assertFalse(is_named_after("9to5mac.com", "my 9 games"))
+
+    def test_one_site_is_the_registrable_domain_or_a_subdomain_on_a_free_host(self):
+        self.assertEqual(site_of("www.reddit.com"), "reddit.com")
+        self.assertEqual(site_of("dreamina.capcut.com"), "capcut.com")
+        self.assertEqual(site_of("news.bbc.co.uk"), "bbc.co.uk")
+        self.assertEqual(site_of("nivalisnightswiki.vercel.app"), "nivalisnightswiki.vercel.app")
+        self.assertEqual(site_of("pg3d.wiki.gg"), "pg3d.wiki.gg")
+
+
+class VersionedNamesTest(unittest.TestCase):
+    def test_reads_model_names_out_of_translated_posts(self):
+        """X shows these posts translated; the names stay in Latin script."""
+        self.assertEqual(versioned_names("⚡ 认识 Qwen-Audio-3.1！ASR"), ["Qwen-Audio-3.1"])
+        self.assertEqual(versioned_names("Kling 4.0 Flash 现已为 Ultra"), ["Kling 4.0 Flash"])
+        self.assertEqual(versioned_names("ElevenLabs v4 现已在 Runway"), ["ElevenLabs v4"])
+        self.assertEqual(versioned_names("Opus 4.8都搞不定"), ["Opus 4.8"])
+
+    def test_drops_the_sentence_words_in_front_of_a_name(self):
+        self.assertEqual(versioned_names("Meet All-New Kling 4.0!"), ["Kling 4.0"])
+
+    def test_years_counters_and_quarters_are_not_products(self):
+        for text in ["Q3 2026 release", "Day 0 support", "Hackathon 2026",
+                     "Part 2 of the thread", "COVID-19 update"]:
+            self.assertEqual(versioned_names(text), [], text)
+
+
+class TrendsCollectorTest(unittest.TestCase):
+    def fake(self, table, calls=None):
+        def fetch(seed, geo, time_range):
+            if calls is not None:
+                calls.append(seed)
+            result = table[seed]
+            if isinstance(result, Exception):
+                raise result
+            return result
+        return fetch
+
+    @staticmethod
+    def row(query, pct=None, breakout=False):
+        return {"query": query, "growth": "Breakout" if breakout else f"+{pct}%",
+                "breakout": breakout, "growth_pct": None if breakout else pct}
+
+    def test_sport_news_and_weak_growth_are_dropped_and_breakouts_lead(self):
+        table = {"ai": [self.row("hotel lobby ai", 3750), self.row("eagles vs bears", 1000),
+                        self.row("muse ai", 250), self.row("ai rap video generator", breakout=True)]}
+        got, notes = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got], ["ai rap video generator", "hotel lobby ai"])
+        self.assertEqual(notes, [])
+
+    def test_the_first_live_runs_sport_and_fashion_are_noise(self):
+        table = {"ai": [self.row(q, 900) for q in [
+            "where to watch bears game", "tulip jeans fashion trend fall",
+            "dow jones trend", "hotel lobby ai"]]}
+        got, _ = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
+
+    def test_padding_repeated_under_unrelated_seeds_is_dropped(self):
+        pad = self.row("how to make sushi", 900)
+        table = {"ai": [pad, self.row("higgsfield ai", 900)],
+                 "prompt": [pad, self.row("higgsfield ai", 900)],
+                 "template": [pad, self.row("higgsfield ai", 900)]}
+        got, _ = collect_trends(["ai", "prompt", "template"], fetch=self.fake(table),
+                                sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got], ["higgsfield ai"])
+
+    def test_a_rate_limit_stops_trends_and_says_how_much_was_not_read(self):
+        calls = []
+        table = {"ai": [self.row("hotel lobby ai", 3750)], "game": TrendRateLimited("429"),
+                 "prompt": [self.row("chatgpt mascot prompt", 4300)]}
+        got, notes = collect_trends(["ai", "game", "prompt"], fetch=self.fake(table, calls),
+                                    sleeper=lambda s: None)
+        self.assertEqual(calls, ["ai", "game"])
+        self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
+        self.assertIn("2 seeds not read", notes[0])
+
+
+STEAM_HTML = """
+<a class="search_result_row"><span class="title">Dressmaker</span>
+<div class="search_released responsive_secondrow"> Sep 21, 2026 </div></a>
+<a class="search_result_row"><span class="title">PAPERHEAD</span>
+<div class="search_released responsive_secondrow"> Oct 10, 2026 </div></a>
+<a class="search_result_row"><span class="title">Counter-Strike 2</span>
+<div class="search_released responsive_secondrow"> Aug 22, 2012 </div></a>
+<a class="search_result_row"><span class="title">Purble Place 3D</span>
+<div class="search_released responsive_secondrow"> Q3 2026 </div></a>
+"""
+
+
+class SteamTest(unittest.TestCase):
+    def test_parses_titles_and_release_text(self):
+        self.assertEqual(parse_steam(STEAM_HTML)[0], ("Dressmaker", "Sep 21, 2026"))
+
+    def test_game_names_are_what_people_type(self):
+        self.assertEqual(game_name("ACE COMBAT 8: WINGS OF THEVE"), "ace combat 8")
+        self.assertEqual(game_name("DUAL PROTOCOL: The Case of Eva & Miles"),
+                         "dual protocol: the case of eva & miles")
+        self.assertEqual(game_name("DYNASTY WARRIORS 3: Complete Edition Remastered"),
+                         "dynasty warriors 3")
+        self.assertEqual(game_name("Total War: SHOGUN 2 - Complete Edition"), "total war: shogun 2")
+        self.assertIsNone(game_name("American Truck Simulator - Road Trip: Ford"))
+        self.assertIsNone(game_name("Songs of Glimmerwick - Supporter Pack"))
+
+    def test_keeps_games_near_today_and_checks_them_as_wikis(self):
+        got, notes = collect_steam(today=TODAY, filters=("popularnew",),
+                                   fetcher=lambda url: STEAM_HTML)
+        by_term = {c["term"]: c for c in got}
+        self.assertEqual(set(by_term), {"dressmaker", "paperhead"})
+        self.assertEqual(by_term["paperhead"]["check_query"], "paperhead wiki")
+        self.assertEqual(by_term["paperhead"]["kind"], "title")
+        self.assertIn("releases 2026-10-10", by_term["paperhead"]["signal"])
+        self.assertIn("1 titles without a day-precise date", notes[0])
+
+
+class XLabsTest(unittest.TestCase):
+    def test_only_recent_posts_count_and_one_failed_account_does_not_stop_the_rest(self):
+        posts = {"https://x.com/Kling_ai": [
+            {"when": "2026-09-28T10:00:00.000Z", "text": "Kling 4.0 将于今年十月发布"},
+            {"when": "2026-08-01T10:00:00.000Z", "text": "Kling 3.0 is here"}]}
+
+        def reader(url):
+            if url not in posts:
+                raise RuntimeError("timeout")
+            return posts[url]
+        got, notes = collect_x_labs(["Kling_ai", "OpenAI"], reader=reader,
+                                    since=NOW - dt.timedelta(hours=48))
+        self.assertEqual([c["term"] for c in got], ["kling 4.0"])
+        self.assertIn("@OpenAI not read", notes[0])
+
+
+class XLinksTest(unittest.TestCase):
+    def test_pulls_sites_from_text_and_cards_but_not_x_or_video_hosts(self):
+        post = {"text": "my 9 games https://my9games.net/en/share/d6e4c",
+                "links": ["pic.x.com/abc", "youtube.com/watch?v=1", "来自 my9animes.com"]}
+        self.assertEqual(link_sites(post), ["my9games.net", "my9animes.com"])
+
+    def test_only_brand_new_sites_become_candidates(self):
+        posts = [{"text": "try my9games.net", "links": []},
+                 {"text": "try my9games.net and kapwing.com", "links": []}]
+        dates = {"my9games.net": dt.date(2026, 9, 18), "kapwing.com": dt.date(2014, 9, 26)}
+        got, notes = collect_x_links(reader=lambda url: posts, registered=dates.get, today=TODAY)
+        self.assertEqual([c["term"] for c in got], ["my9games"])
+        self.assertIn("in 2 popular post(s)", got[0]["signal"])
+
+    def test_an_unreadable_search_is_a_note_not_an_empty_result(self):
+        def reader(url):
+            raise RuntimeError("no browser")
+        got, notes = collect_x_links(reader=reader, registered=lambda s: None, today=TODAY)
+        self.assertEqual(got, [])
+        self.assertIn("not read", notes[0])
+
+
+class RdapTest(unittest.TestCase):
+    def test_reads_the_registration_event(self):
+        body = {"events": [{"eventAction": "last changed", "eventDate": "2026-09-23T00:00:00Z"},
+                           {"eventAction": "registration", "eventDate": "2026-09-22T22:29:21Z"}]}
+        self.assertEqual(parse_rdap(body), dt.date(2026, 9, 22))
+        self.assertIsNone(parse_rdap({"events": []}))
+
+    def test_a_free_host_subdomain_has_no_registration_to_look_up(self):
+        self.assertIsNone(rdap_registered("nivalisnightswiki.vercel.app"))
+
+    def test_lookups_are_cached_in_state(self):
+        calls, state = [], {}
+        lookup = _cached_registered(state, lambda s: (calls.append(s), dt.date(2026, 9, 1))[1])
+        lookup("a.com")
+        lookup("a.com")
+        self.assertEqual(calls, ["a.com"])
+        self.assertEqual(state["rdap"]["a.com"], "2026-09-01")
+
+    def test_a_failed_lookup_is_retried_rather_than_remembered_as_undated(self):
+        answers = iter([None, dt.date(2026, 9, 27)])
+        state = {}
+        lookup = _cached_registered(state, lambda s: next(answers))
+        self.assertIsNone(lookup("my9games.top"))
+        self.assertEqual(lookup("my9games.top"), dt.date(2026, 9, 27))
+
+
+class CheckAgainstTheManualSweepTest(unittest.TestCase):
+    """Each verdict below is the one reached by hand on 2026-09-29."""
+
+    def test_dressmaker_wiki_is_claimed_by_a_week_old_domain(self):
+        got = verdict_for("dressmaker wiki", "dressmaker_wiki.json")
+        self.assertEqual(got["verdict"], "claimed")
+        self.assertIn("dressmakerwiki.com", [f["site"] for f in got["fresh"]])
+
+    def test_my_9_games_is_claimed(self):
+        self.assertEqual(verdict_for("my 9 games", "my_9_games.json")["verdict"], "claimed")
+
+    def test_kling_4_0_is_held_by_the_official_site_older_wrappers_and_aggregators(self):
+        got = verdict_for("kling 4.0", "kling_4.0.json")
+        self.assertEqual(got["verdict"], "held")
+        self.assertIn("klingmotion.com", [s["site"] for s in got["named_old"]])
+
+    def test_hotel_lobby_is_held_by_big_tool_sites(self):
+        self.assertEqual(verdict_for("hotel lobby ai video", "hotel_lobby_ai_video.json")["verdict"],
+                         "held")
+
+    def test_qwen_image_2_1_is_open(self):
+        got = verdict_for("qwen image 2.1", "qwen_image_2.1.json")
+        self.assertEqual(got["verdict"], "open")
+        self.assertEqual(got["fresh"], [])
+
+    def test_an_unreleased_game_with_no_fan_site_is_open(self):
+        got = verdict_for("paperhead", "paperhead_wiki.json", kind="title")
+        self.assertEqual(got["verdict"], "open")
+
+    def test_a_game_with_wiki_domains_registered_this_week_is_claimed(self):
+        got = verdict_for("songs of glimmerwick", "songs_of_glimmerwick_wiki.json", kind="title")
+        self.assertEqual(got["verdict"], "claimed")
+        self.assertEqual({f["site"] for f in got["fresh"]},
+                         {"songsofglimmerwick.wiki", "glimmerwick.wiki"})
+
+    def test_a_page_one_that_is_mostly_the_makers_own_pages_is_held(self):
+        got = verdict_for("elevenlabs v4", "elevenlabs_v4.json")
+        self.assertEqual(got["verdict"], "held")
+        self.assertIn("elevenlabs.io holds 5 of 7", got["reason"])
+
+    def test_a_big_release_owned_by_guide_sites_is_held(self):
+        got = verdict_for("control resonant", "control_resonant_guide.json", kind="title")
+        self.assertEqual(got["verdict"], "held")
+
+    def test_a_page_that_cannot_be_read_is_unchecked_never_open(self):
+        def broken(query):
+            raise RuntimeError("captcha")
+        got = check({"term": "x", "check_query": "x", "kind": "term"},
+                    serp=broken, registered=registered, today=TODAY)
+        self.assertEqual(got["verdict"], "unchecked")
+
+
+class NewnessTest(unittest.TestCase):
+    @staticmethod
+    def series(before, recent):
+        return [{"value": v} for v in [before] * 69 + recent]
+
+    def test_a_spike_on_a_long_searched_query_is_not_new(self):
+        """`snake game google`: +1,300% in a day, searched for a decade."""
+        got = trends_newness("snake game google",
+                             fetch=lambda *a, **k: self.series(30, [30] * 20 + [100]))
+        self.assertIs(got, False)
+
+    def test_a_query_that_did_not_exist_before_is_new(self):
+        got = trends_newness("hotel lobby ai video",
+                             fetch=lambda *a, **k: self.series(0, [0] * 9 + [40, 80, 100] + [60] * 9))
+        self.assertIs(got, True)
+
+    def test_trends_not_read_is_unknown(self):
+        def limited(*a, **k):
+            raise TrendRateLimited("429")
+        self.assertIsNone(trends_newness("x", fetch=limited))
+
+
+class RunOnceTest(unittest.TestCase):
+    def setUp(self):
+        self.pages = {"qwen image 2.1": "qwen_image_2.1.json", "dressmaker wiki": "dressmaker_wiki.json"}
+        self.collect = lambda: ([
+            {"term": "qwen image 2.1", "check_query": "qwen image 2.1", "source": "x-labs",
+             "signal": "@Alibaba_Qwen 2026-09-21", "kind": "term", "detail": ""},
+            {"term": "dressmaker", "check_query": "dressmaker wiki", "source": "steam",
+             "signal": "released 2026-09-21", "kind": "title", "detail": ""}], [])
+
+    def serp(self, query):
+        return saved(self.pages[query])
+
+    def run_at(self, state, now, serp="default", **kw):
+        return run_once(state=state, now=now, collectors=[self.collect],
+                        serp=self.serp if serp == "default" else serp,
+                        registered=registered, **kw)
+
+    def test_an_open_term_alerts_once(self):
+        state = {}
+        first = self.run_at(state, NOW)
+        self.assertEqual(first["alerts"], ["qwen image 2.1"])
+        self.assertEqual(state["terms"]["dressmaker"]["verdict"], "claimed")
+        second = self.run_at(state, NOW + dt.timedelta(hours=1))
+        self.assertEqual(second["new_terms"], [])
+        self.assertEqual(second["checks"], [])
+        self.assertEqual(second["alerts"], [])
+
+    def test_an_open_term_is_rechecked_and_reported_when_someone_claims_it(self):
+        state = {}
+        self.run_at(state, NOW)
+        self.pages["qwen image 2.1"] = "dressmaker_wiki.json"  # page one now has a fresh site
+        later = self.run_at(state, NOW + dt.timedelta(hours=7))
+        self.assertEqual(later["claimed_since_open"], ["qwen image 2.1"])
+
+    def test_collect_only_leaves_terms_queued_for_the_next_run(self):
+        state = {}
+        self.run_at(state, NOW, serp=None)
+        self.assertIsNone(state["terms"]["qwen image 2.1"]["verdict"])
+        nxt = self.run_at(state, NOW + dt.timedelta(hours=1))
+        self.assertEqual(len(nxt["checks"]), 2)
+
+    def test_the_check_budget_is_respected_and_the_rest_noted(self):
+        state = {}
+        report = self.run_at(state, NOW, max_checks=1)
+        self.assertEqual(len(report["checks"]), 1)
+        self.assertIn("1 term(s) left", report["notes"][-1])
+
+    def trends_only(self, state, newness):
+        collect = lambda: ([{"term": "snake game google", "check_query": "snake game google",  # noqa: E731
+                             "source": "trends", "signal": "+1,300%", "kind": "term",
+                             "detail": ""}], [])
+        return run_once(state=state, now=NOW, collectors=[collect],
+                        serp=lambda q: saved("qwen_image_2.1.json"),
+                        registered=registered, newness=newness)
+
+    def test_an_old_query_that_spiked_does_not_alert(self):
+        state = {}
+        report = self.trends_only(state, newness=lambda t: False)
+        self.assertEqual(report["alerts"], [])
+        self.assertEqual(state["terms"]["snake game google"]["verdict"], "held")
+
+    def test_newness_not_read_leaves_the_term_for_the_next_run(self):
+        state = {}
+        report = self.trends_only(state, newness=lambda t: None)
+        self.assertEqual(report["alerts"], [])
+        self.assertEqual(state["terms"]["snake game google"]["verdict"], "unchecked")
+
+    def test_sources_take_turns_so_one_cannot_spend_the_budget(self):
+        noisy = lambda: ([{"term": f"trend {i}", "check_query": f"trend {i}",  # noqa: E731
+                           "source": "trends", "signal": "", "kind": "term", "detail": ""}
+                          for i in range(5)], [])
+        state = {}
+        report = run_once(state=state, now=NOW, collectors=[noisy, self.collect],
+                          serp=lambda q: saved("qwen_image_2.1.json"),
+                          registered=registered, max_checks=3)
+        self.assertEqual([c["term"] for c in report["checks"]],
+                         ["qwen image 2.1", "dressmaker", "trend 0"])
+
+    def test_summary_lists_open_terms(self):
+        state = {}
+        report = self.run_at(state, NOW)
+        text = summary_markdown(state, report)
+        self.assertIn("| qwen image 2.1 |", text)
+        self.assertIn("dressmakerwiki.com（2026-09-22）", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

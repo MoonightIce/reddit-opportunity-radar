@@ -1,0 +1,781 @@
+"""Hourly new-word watch: find new words before the other new sites do.
+
+Written after the first manual sweep (`data/raw/new-word-hunt-2026-09-29/`)
+found twenty-odd genuine new words and could build none: every one already had
+dedicated sites registered zero to three days earlier, several before the thing
+they cover had launched. The method in
+`skills/keyword-validation/references/new-words.md` was right; a once-a-day
+manual pass was simply too slow. The 2026-03 contest winner caught his word
+while it was still on page two of Trends' related queries.
+
+Each run does two things:
+
+1. **Collect** candidate terms from four sources, the ones 哥飞 names:
+   Google Trends rising queries, Steam's popular new and upcoming games, the X
+   accounts of AI labs (versioned model names), and high-engagement X posts
+   whose linked site was registered within the last month.
+2. **Check** the new ones on Google page one, through the user's own Chrome,
+   and decide whether a dedicated site already exists. Registration dates come
+   from RDAP, the registries' own record, not from the SERP annotator.
+
+Verdicts:
+
+- ``claimed`` — page one carries a domain registered within ``fresh_days``, or
+  a dedicated site on a free host (``*.vercel.app`` and the like). Someone is
+  already racing for this word.
+- ``held`` — page one is occupied by more than ``max_established`` real sites
+  (media, big tools, older sites named after the term); for a game, by an
+  older fan site or two of the guide sites that own every big release; or the
+  term is a spike on a query that was searched long before (Trends only).
+  This is also what keeps sports scores and news from being reported as
+  openings.
+- ``open`` — neither. This is the only verdict that raises an alert.
+- ``unchecked`` — page one could not be read. Never treated as open.
+
+State persists between runs, so a term is alerted once, and an open term is
+re-checked every few hours to report when someone claims it.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import subprocess
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from html import unescape
+from pathlib import Path
+from typing import Any, Callable
+
+from .trend_api import TrendApiError, TrendRateLimited, fetch_rising_queries
+
+# `game` and `trend` were dropped after the first live run: under them Trends
+# returns NFL fixtures, fashion and the Dow. Games come from Steam instead.
+DEFAULT_SEEDS = ("ai", "ai video", "ai image", "prompt", "template", "generator")
+DEFAULT_LAB_HANDLES = (
+    "OpenAI", "GoogleDeepMind", "GeminiApp", "AnthropicAI", "xai",
+    "Alibaba_Qwen", "Kling_ai", "runwayml", "bfl_ml", "MiniMax__AI",
+    "deepseek_ai", "AIatMeta", "midjourney", "LumaLabsAI", "higgsfield_ai",
+    "krea_ai", "pika_labs", "ideogram_ai", "elevenlabsio", "Hailuo_AI",
+)
+DEFAULT_X_LINK_QUERY = "min_faves:1000 filter:links -filter:replies lang:en"
+STEAM_FILTERS = ("popularcomingsoon", "popularnew")
+STEAM_URL = ("https://store.steampowered.com/search/results/?filter={filter}"
+             "&infinite=1&count=50&cc=us&l=english")
+RDAP_URL = "https://rdap.org/domain/{domain}"
+
+# Trends rising queries are mostly sport, weather and news. None of it is a site.
+_NOISE = re.compile(
+    r"\b(vs\.?|versus|score|scores|tonight|game today|schedule|standings|"
+    r"weather|forecast|storm|hurricane|tornado|earthquake|outage|death|died|"
+    r"dies|obituary|arrest(?:ed)?|shooting|stocks?|stock price|election|polls?|"
+    r"nfl|nba|mlb|nhl|ncaa|wnba|mls|ufc|wwe|aew|playoffs?|near me|"
+    r"where to watch|how to watch|football|soccer|basketball|baseball|hockey|"
+    r"outfits?|fashion|dow jones|nasdaq)\b",
+    re.I,
+)
+# Words that say nothing about which site a result belongs to.
+_GENERIC = {
+    "ai", "the", "a", "an", "of", "and", "for", "to", "how", "make", "free",
+    "online", "game", "games", "wiki", "guide", "generator", "maker",
+    "template", "video", "image", "app", "tool", "what", "is", "best", "new",
+    "trend", "prompt", "prompts", "filter", "with", "in", "on",
+}
+# Where people talk. Their presence on page one is the opening, not the wall.
+_DISCUSSION = {
+    "reddit.com", "x.com", "twitter.com", "youtube.com", "tiktok.com",
+    "instagram.com", "facebook.com", "threads.com", "threads.net", "quora.com",
+    "discord.com", "discord.gg", "steamcommunity.com", "linkedin.com",
+    "medium.com", "pinterest.com", "ycombinator.com", "substack.com",
+}
+# The thing itself and its storefronts: official pages a new site sits beside.
+_PLATFORM = {
+    "steampowered.com", "wikipedia.org", "github.com", "huggingface.co",
+    "apple.com", "google.com", "itch.io", "fandom.com", "imdb.com",
+    "amazon.com", "steamdb.info", "xbox.com", "playstation.com",
+    "nintendo.com", "wiktionary.org", "wikidata.org", "epicgames.com",
+    "wiki.gg",  # a wiki farm like Fandom: franchise wikis, not new-word racers
+}
+# Free hosts where the subdomain is the site.
+_SHARED_HOSTS = {
+    "vercel.app", "netlify.app", "pages.dev", "github.io", "web.app",
+    "firebaseapp.com", "onrender.com", "blogspot.com", "wordpress.com",
+    "wiki.gg", "gitbook.io", "notion.site", "carrd.co",
+}
+# Sites that own guide queries for big games. Two of them on page one and a new
+# fan site is not going to outrank them.
+_GUIDE_SITES = {
+    "ign.com", "game8.co", "fextralife.com", "powerpyx.com", "gamerant.com",
+    "thegamer.com", "polygon.com", "sportskeeda.com", "dexerto.com",
+    "pcgamer.com", "gamespot.com", "eurogamer.net", "rockpapershotgun.com",
+    "screenrant.com", "gosunoob.com", "gamewith.net", "progameguides.com",
+    "mobalytics.gg", "icy-veins.com", "maxroll.gg", "wowhead.com", "gamesradar.com",
+}
+_SECOND_LEVEL = {"co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go"}
+_LINK_SKIP = {"x.com", "twitter.com", "t.co", "pic.x.com", "pic.twitter.com"}
+
+# ASCII boundaries on purpose: X translates posts into the reader's language,
+# and a product name sitting against a Chinese character is still a name.
+_VERSIONED = re.compile(
+    r"(?<![A-Za-z0-9-])("
+    r"[A-Z][A-Za-z]+(?:[ -][A-Z][A-Za-z]+)*"
+    r"[ -]v?\d+(?:\.\d+){0,2}"
+    r"(?:[ -](?:Flash-Lite|Flash|Pro|Turbo|Lite|Mini|Max|Ultra|Plus|Nano|Fast))?"
+    r")(?![A-Za-z0-9]|\.\d)"
+)
+# Sentence words that precede a name in English posts: "Meet All-New Kling 4.0".
+_LEADING = {"introducing", "meet", "new", "all-new", "announcing", "try", "today",
+            "now", "the", "our", "with", "using", "on", "in", "for", "launching",
+            "welcome", "say", "hello", "hi", "here", "is", "and", "just"}
+_NOT_A_PRODUCT = {
+    "day", "top", "part", "step", "chapter", "episode", "season", "level",
+    "round", "phase", "version", "page", "vol", "no", "covid", "rule", "tier",
+    "week", "month", "year", "q", "h", "series", "gen z",
+}
+_DOMAIN = re.compile(r"(?<![\w.@-])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})(?![\w-])", re.I)
+
+_STEAM_ROW = re.compile(
+    r'<span class="title">(.*?)</span>.*?search_released[^>]*>\s*(.*?)\s*</div>', re.S)
+
+_X_POSTS = r"""(() => [...document.querySelectorAll('article')].map(a => {
+  const tm = a.querySelector('time');
+  const t = a.querySelector('[data-testid="tweetText"]');
+  const bits = [...a.querySelectorAll('a[href], [data-testid="card.wrapper"] span')]
+    .map(x => (x.innerText || '').trim()).filter(Boolean);
+  return {when: tm ? tm.getAttribute('datetime') : null,
+          text: t ? t.innerText : '', links: bits};
+}))()"""
+
+
+class WatchError(RuntimeError):
+    """A run could not complete. Individual source failures are notes, not this."""
+
+
+# ---------------------------------------------------------------- terms
+
+
+def normalise(term: str) -> str:
+    term = re.sub(r"[™®©]", "", unescape(term)).lower()
+    return re.sub(r"\s+", " ", term).strip(" .:-")
+
+
+def core_tokens(term: str) -> list[str]:
+    """The tokens a site's domain must contain to count as named after `term`.
+
+    Short or numeric tokens only count when nothing longer is left, so
+    `my 9 games` needs both `my` and `9` while `kling 4.0` needs only `kling`.
+    """
+    tokens = [t for t in re.findall(r"[a-z0-9]+", normalise(term)) if t not in _GENERIC]
+    strong = [t for t in tokens if len(t) >= 3 and not t.isdigit()]
+    return strong or tokens
+
+
+def site_of(host: str) -> str:
+    """The unit that is one site: the registrable domain, or the subdomain on a free host."""
+    host = host.lower().split(":")[0].strip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    parts = host.split(".")
+    if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in _SECOND_LEVEL:
+        base = ".".join(parts[-3:])
+    else:
+        base = ".".join(parts[-2:]) if len(parts) >= 2 else host
+    if base in _SHARED_HOSTS and len(parts) > len(base.split(".")):
+        return ".".join(parts[-(len(base.split(".")) + 1):])
+    return base
+
+
+def _on_shared_host(site: str) -> bool:
+    return any(site.endswith("." + h) for h in _SHARED_HOSTS)
+
+
+def _label(site: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", site.split(".")[0])
+
+
+def is_named_after(site: str, term: str) -> bool:
+    tokens = core_tokens(term)
+    label = _label(site)
+    return bool(tokens) and all(t in label for t in tokens)
+
+
+def _candidate(term: str, source: str, signal: str, *, check_query: str | None = None,
+               kind: str = "term", detail: str = "", name: str | None = None) -> dict[str, Any]:
+    return {"term": normalise(term), "check_query": check_query or normalise(term),
+            "source": source, "signal": signal, "kind": kind, "detail": detail,
+            "name": normalise(name) if name else normalise(term)}
+
+
+_EDITION = re.compile(r"\s+-\s+.*\b(edition|remaster(?:ed)?|remake|deluxe|definitive)\b.*$", re.I)
+_ADD_ON = re.compile(r"\b(soundtrack|dlc|season pass|expansion|bundle|supporter pack)\b|\s-\s", re.I)
+
+
+def game_name(title: str) -> str | None:
+    """What people type for a game: `ace combat 8`, not `ace combat 8: wings of theve`.
+
+    A subtitle is dropped when the part before the colon is a numbered sequel.
+    Add-ons (soundtracks, DLC, `Base Game - Road Trip: Ford`) are not games and
+    return None.
+    """
+    name = _EDITION.sub("", normalise(title))
+    if _ADD_ON.search(name):
+        return None
+    head = name.split(":")[0].strip()
+    return head if ":" in name and re.search(r"\d", head) else name
+
+
+# ---------------------------------------------------------------- collectors
+
+
+def collect_trends(
+    seeds: tuple[str, ...] | list[str] = DEFAULT_SEEDS,
+    *,
+    geo: str = "US",
+    time_range: str = "now 1-d",
+    min_growth: int = 300,
+    fetch: Callable[..., list[dict[str, Any]]] = fetch_rising_queries,
+    sleeper: Callable[[float], None] = time.sleep,
+    pause: float = 3.0,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Rising related queries per seed, with sport, news and filler removed.
+
+    Filler: Trends pads thin lists with the same generic queries (`how to make
+    sushi`, `best time to visit maldives`) under unrelated seeds. A query that
+    turns up under three or more seeds while containing none of their words is
+    that padding.
+
+    A rate limit stops Trends for the rest of the run and is recorded — the
+    seeds not read are not seeds with nothing rising.
+    """
+    notes: list[str] = []
+    seen: dict[str, dict[str, Any]] = {}
+    under: dict[str, set[str]] = {}
+    for index, seed in enumerate(seeds):
+        if index:
+            sleeper(pause)
+        try:
+            rows = fetch(seed, geo=geo, time_range=time_range)
+        except TrendRateLimited as exc:
+            notes.append(f"trends: rate-limited at seed {seed!r}; "
+                         f"{len(seeds) - index} seeds not read ({exc})")
+            break
+        except (TrendApiError, urllib.error.URLError, OSError, ValueError) as exc:
+            notes.append(f"trends: seed {seed!r} not read ({exc})")
+            continue
+        for row in rows:
+            query = normalise(row.get("query", ""))
+            if not query or _NOISE.search(query):
+                continue
+            growth = row.get("growth_pct")
+            if not row.get("breakout") and (growth is None or growth < min_growth):
+                continue
+            under.setdefault(query, set()).add(seed)
+            best = seen.get(query)
+            rank = float("inf") if row.get("breakout") else growth
+            if best is None or rank > best["_rank"]:
+                seen[query] = {"_rank": rank, "signal": row.get("growth", ""), "seed": seed}
+
+    out = []
+    for query, info in seen.items():
+        seeds_here = under[query]
+        words = {w for s in seeds_here for w in s.split()}
+        if len(seeds_here) >= 3 and not any(w in query.split() for w in words):
+            continue
+        out.append({**_candidate(query, "trends", f"{info['signal']} under {info['seed']!r}"),
+                    "_rank": info["_rank"]})
+    out.sort(key=lambda c: c["_rank"], reverse=True)
+    for c in out:
+        c.pop("_rank")
+    return out, notes
+
+
+def parse_steam(html: str) -> list[tuple[str, str]]:
+    return [(unescape(re.sub(r"<[^>]+>", "", n)).strip(), re.sub(r"\s+", " ", d).strip())
+            for n, d in _STEAM_ROW.findall(html)]
+
+
+def _steam_date(text: str) -> dt.date | None:
+    for fmt in ("%b %d, %Y", "%d %b, %Y", "%B %d, %Y"):
+        try:
+            return dt.datetime.strptime(text, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def collect_steam(
+    *,
+    today: dt.date,
+    window_days: int = 14,
+    filters: tuple[str, ...] = STEAM_FILTERS,
+    fetcher: Callable[[str], str] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Games released or releasing within `window_days` of today, checked as `<name> wiki`.
+
+    Undated entries (`Q3 2026`, `Coming soon`) are skipped and counted: a
+    release month is not a date the race starts on.
+    """
+    fetcher = fetcher or _get_json_html
+    notes: list[str] = []
+    out: dict[str, dict[str, Any]] = {}
+    for name in filters:
+        try:
+            rows = parse_steam(fetcher(STEAM_URL.format(filter=name)))
+        except (urllib.error.URLError, OSError, ValueError, KeyError) as exc:
+            notes.append(f"steam: {name} not read ({exc})")
+            continue
+        undated = 0
+        for title, released in rows:
+            date = _steam_date(released)
+            if date is None:
+                undated += 1
+                continue
+            if abs((date - today).days) > window_days:
+                continue
+            short = game_name(title)
+            if short is None:
+                continue
+            when = "releases" if date >= today else "released"
+            out.setdefault(short, _candidate(
+                title, "steam", f"{when} {date.isoformat()}",
+                check_query=f"{short} wiki", kind="title", detail=name, name=short))
+        if undated:
+            notes.append(f"steam: {name}: {undated} titles without a day-precise date skipped")
+    return list(out.values()), notes
+
+
+def versioned_names(text: str) -> list[str]:
+    """Product names with a version number: `Kling 4.0 Flash`, `Qwen-Image-2.1`."""
+    names = []
+    for match in _VERSIONED.finditer(text):
+        words = match.group(1).strip(" -").split(" ")
+        while len(words) > 1 and words[0].lower() in _LEADING:
+            words = words[1:]
+        name = " ".join(words)
+        if re.fullmatch(r"v?\d+(?:\.\d+)*", name):
+            continue
+        head = re.split(r"[ -]", name)[0].lower()
+        number = re.findall(r"\d+(?:\.\d+)*", name)[-1]
+        if head in _NOT_A_PRODUCT or re.fullmatch(r"(19|20)\d\d", number):
+            continue
+        if name not in names:
+            names.append(name)
+    return names
+
+
+def collect_x_labs(
+    handles: tuple[str, ...] | list[str],
+    *,
+    reader: Callable[[str], list[dict[str, Any]]],
+    since: dt.datetime,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Versioned names in the labs' own posts since `since`."""
+    notes: list[str] = []
+    out: dict[str, dict[str, Any]] = {}
+    for handle in handles:
+        try:
+            posts = reader(f"https://x.com/{handle}")
+        except Exception as exc:  # noqa: BLE001 — one account failing must not stop the rest
+            notes.append(f"x-labs: @{handle} not read ({exc})")
+            continue
+        for post in posts:
+            when = _parse_when(post.get("when"))
+            if when is None or when < since:
+                continue
+            for name in versioned_names(post.get("text", "")):
+                out.setdefault(normalise(name), _candidate(
+                    name, "x-labs", f"@{handle} {when.date().isoformat()}",
+                    detail=post.get("text", "")[:160]))
+    return list(out.values()), notes
+
+
+def link_sites(post: dict[str, Any]) -> list[str]:
+    found = []
+    for bit in [post.get("text", ""), *post.get("links", [])]:
+        for domain in _DOMAIN.findall(bit or ""):
+            site = site_of(domain)
+            if site in _LINK_SKIP or site in _DISCUSSION or site in _PLATFORM:
+                continue
+            if site not in found:
+                found.append(site)
+    return found
+
+
+def collect_x_links(
+    *,
+    reader: Callable[[str], list[dict[str, Any]]],
+    registered: Callable[[str], dt.date | None],
+    today: dt.date,
+    query: str = DEFAULT_X_LINK_QUERY,
+    fresh_days: int = 30,
+    since_days: int = 2,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """哥飞's automation: popular posts with links, keep the links to brand-new sites.
+
+    The site's name becomes the candidate — a new site many people are sharing
+    is a new word that already has one site, and usually room for the next.
+    """
+    since = (today - dt.timedelta(days=since_days)).isoformat()
+    url = "https://x.com/search?" + urllib.parse.urlencode(
+        {"q": f"{query} since:{since}", "src": "typed_query", "f": "top"})
+    try:
+        posts = reader(url)
+    except Exception as exc:  # noqa: BLE001
+        return [], [f"x-links: search not read ({exc})"]
+    shares: dict[str, int] = {}
+    for post in posts:
+        for site in link_sites(post):
+            shares[site] = shares.get(site, 0) + 1
+    out = []
+    for site, count in sorted(shares.items(), key=lambda kv: -kv[1]):
+        created = registered(site)
+        if created is None or (today - created).days > fresh_days:
+            continue
+        out.append(_candidate(
+            _label(site), "x-links",
+            f"{site} registered {created.isoformat()}, in {count} popular post(s)",
+            check_query=_label(site), detail=site))
+    return out, []
+
+
+# ---------------------------------------------------------------- checking
+
+
+def rdap_registered(site: str, *, timeout: int = 15) -> dt.date | None:
+    """Registration date from the registry via RDAP. None when the registry has no RDAP."""
+    if _on_shared_host(site):
+        return None
+    request = urllib.request.Request(RDAP_URL.format(domain=site),
+                                     headers={"Accept": "application/rdap+json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return parse_rdap(json.loads(response.read().decode("utf-8")))
+    except (urllib.error.URLError, OSError, ValueError):
+        return None
+
+
+def parse_rdap(body: dict[str, Any]) -> dt.date | None:
+    for event in body.get("events", []):
+        if event.get("eventAction") == "registration" and event.get("eventDate"):
+            try:
+                return dt.date.fromisoformat(event["eventDate"][:10])
+            except ValueError:
+                return None
+    return None
+
+
+def check(
+    candidate: dict[str, Any],
+    *,
+    serp: Callable[[str], dict[str, Any]],
+    registered: Callable[[str], dt.date | None],
+    today: dt.date,
+    fresh_days: int = 60,
+    max_established: int = 3,
+) -> dict[str, Any]:
+    """Classify page one for the candidate's check query and give a verdict."""
+    try:
+        page = serp(candidate["check_query"])
+    except Exception as exc:  # noqa: BLE001 — any failure to read is "unchecked", never "open"
+        return {"verdict": "unchecked", "error": str(exc)[:300]}
+
+    term = candidate.get("name") or candidate["term"]
+    fresh, named_old, established = [], [], []
+    rows_per_site: dict[str, int] = {}
+    discussion = platform = 0
+    seen: set[str] = set()
+    for row in page.get("results", []):
+        site = site_of(row.get("host", ""))
+        rows_per_site[site] = rows_per_site.get(site, 0) + 1
+        if not site or site in seen:
+            continue
+        seen.add(site)
+        base = site_of(site.split(".", 1)[1]) if _on_shared_host(site) else site
+        if base in _DISCUSSION:
+            discussion += 1
+            continue
+        if base in _PLATFORM:
+            platform += 1
+            continue
+        named = is_named_after(site, term)
+        created = registered(site)
+        entry = {"site": site, "position": row.get("position"),
+                 "registered": created.isoformat() if created else None,
+                 "named": named, "title": (row.get("title") or "")[:90]}
+        if (created and (today - created).days <= fresh_days) or (named and _on_shared_host(site)):
+            fresh.append(entry)
+        elif named:
+            named_old.append(entry)
+        else:
+            established.append(entry)
+
+    total = len(page.get("results", []))
+    owner = next((e["site"] for e in named_old
+                  if total and rows_per_site[e["site"]] * 2 >= total), None)
+    reason = ""
+    if fresh:
+        verdict = "claimed"
+    elif owner:
+        # `elevenlabs v4`: five of seven results are the maker's own pages.
+        verdict, reason = "held", f"{owner} holds {rows_per_site[owner]} of {total} results"
+    elif candidate.get("kind") == "title":
+        # A game's page one is full of stores, press and general wikis; what
+        # stands in the way is a site made for this game, or the guide sites
+        # that own every big release.
+        guides = [e for e in established if e["site"] in _GUIDE_SITES]
+        verdict = "held" if named_old or len(guides) >= 2 else "open"
+    elif len(named_old) + len(established) > max_established:
+        verdict = "held"
+    else:
+        verdict = "open"
+    result = {"verdict": verdict, "fresh": fresh, "named_old": named_old,
+              "established": established, "discussion": discussion,
+              "platform": platform, "results": total}
+    if reason:
+        result["reason"] = reason
+    return result
+
+
+# ---------------------------------------------------------------- a run
+
+
+def trends_newness(term: str, *, fetch=None, geo: str = "US",
+                   recent_days: int = 21, max_baseline: float = 0.1) -> bool | None:
+    """Was `term` searched before its current rise? A spike on an old query is not a new word.
+
+    `snake game google` rose 1,300% in a day and every site on its page one is
+    years old: it is Google's own game, searched for a decade. The test: the
+    average interest before the last `recent_days` days must be at most
+    `max_baseline` of the recent peak. None when Trends could not be read.
+    """
+    if fetch is None:
+        from .trend_api import fetch_series as fetch
+    try:
+        points = fetch(term, geo=geo, time_range="today 3-m")
+    except (TrendApiError, urllib.error.URLError, OSError, ValueError):
+        return None
+    values = [p.get("value", 0) or 0 for p in points]
+    if len(values) <= recent_days:
+        return None
+    before, recent = values[:-recent_days], values[-recent_days:]
+    peak = max(recent)
+    if peak <= 0:
+        return None
+    return (sum(before) / len(before)) <= max_baseline * peak
+
+
+def _parse_when(value: str | None) -> dt.datetime | None:
+    if not value:
+        return None
+    try:
+        return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+_SOURCE_ORDER = ("x-labs", "x-links", "steam", "trends")
+
+
+def _interleave(new: list[str], terms: dict[str, Any]) -> list[str]:
+    """Round-robin the new terms across sources, in source order, keeping each source's order."""
+    lanes: dict[str, list[str]] = {}
+    for term in new:
+        lanes.setdefault(terms[term]["source"], []).append(term)
+    order = [s for s in _SOURCE_ORDER if s in lanes] + [s for s in lanes if s not in _SOURCE_ORDER]
+    out: list[str] = []
+    while any(lanes[s] for s in order):
+        for source in order:
+            if lanes[source]:
+                out.append(lanes[source].pop(0))
+    return out
+
+
+def load_state(path: Path) -> dict[str, Any]:
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    return {"terms": {}, "rdap": {}, "runs": 0}
+
+
+def _cached_registered(state: dict[str, Any],
+                       lookup: Callable[[str], dt.date | None]) -> Callable[[str], dt.date | None]:
+    """Remember registration dates across runs. Only found dates are kept:
+    a lookup that failed once — a timeout, a registry hiccup — must not leave a
+    week-old domain looking undated forever, which would read as not fresh."""
+    cache = state.setdefault("rdap", {})
+
+    def registered(site: str) -> dt.date | None:
+        if not cache.get(site):
+            found = lookup(site)
+            if found is None:
+                return None
+            cache[site] = found.isoformat()
+        return dt.date.fromisoformat(cache[site])
+    return registered
+
+
+def run_once(
+    *,
+    state: dict[str, Any],
+    now: dt.datetime,
+    collectors: list[Callable[[], tuple[list[dict[str, Any]], list[str]]]],
+    serp: Callable[[str], dict[str, Any]] | None,
+    registered: Callable[[str], dt.date | None],
+    max_checks: int = 12,
+    recheck_hours: float = 6.0,
+    fresh_days: int = 60,
+    max_established: int = 3,
+    newness: Callable[[str], bool | None] | None = None,
+) -> dict[str, Any]:
+    """Collect, merge into state, check what is new or still open, report.
+
+    With `serp=None` the run only collects. New terms are checked in turn
+    across sources, so one noisy source cannot spend the whole budget. A term
+    that came only from Trends and looks open is also tested with `newness`
+    before it may alert.
+    """
+    today = now.date()
+    stamp = now.isoformat(timespec="seconds")
+    notes: list[str] = []
+    collected: list[dict[str, Any]] = []
+    for collect in collectors:
+        found, more = collect()
+        collected.extend(found)
+        notes.extend(more)
+
+    terms = state.setdefault("terms", {})
+    new_terms = []
+    for cand in collected:
+        rec = terms.get(cand["term"])
+        if rec is None:
+            rec = terms[cand["term"]] = {**cand, "sources": [cand["source"]],
+                                         "first_seen": stamp, "verdict": None,
+                                         "last_checked": None, "alerted": False,
+                                         "history": []}
+            new_terms.append(cand["term"])
+        elif cand["source"] not in rec["sources"]:
+            rec["sources"].append(cand["source"])
+        rec["last_seen"] = stamp
+        rec["signal"] = cand["signal"]
+        # How a term is checked follows the current collector, not the one that first saw it.
+        rec.update(check_query=cand["check_query"], kind=cand["kind"],
+                   name=cand.get("name") or cand["term"])
+
+    def due(rec: dict[str, Any]) -> bool:
+        if rec["verdict"] in (None, "unchecked"):
+            return True
+        if rec["verdict"] != "open" or not rec["last_checked"]:
+            return False
+        age = now - dt.datetime.fromisoformat(rec["last_checked"])
+        return age.total_seconds() >= recheck_hours * 3600
+
+    queue = _interleave([t for t in new_terms if due(terms[t])], terms)
+    queue += [t for t, r in terms.items() if t not in queue and r["verdict"] is not None and due(r)]
+    queue += [t for t, r in terms.items() if t not in queue and r["verdict"] is None]
+
+    checks, alerts, lost = [], [], []
+    if serp is not None:
+        for term in queue[:max_checks]:
+            rec = terms[term]
+            before = rec["verdict"]
+            result = check(rec, serp=serp, registered=registered, today=today,
+                           fresh_days=fresh_days, max_established=max_established)
+            if (result["verdict"] == "open" and newness is not None
+                    and rec["sources"] == ["trends"]):
+                is_new = newness(term)
+                if is_new is False:
+                    result = {**result, "verdict": "held",
+                              "reason": "not new: searched before this rise"}
+                elif is_new is None:
+                    result = {**result, "verdict": "unchecked",
+                              "reason": "newness not read from Trends"}
+            rec.update(verdict=result["verdict"], last_checked=stamp, page_one=result)
+            rec["history"].append({"at": stamp, "verdict": result["verdict"]})
+            checks.append({"term": term, **result})
+            if result["verdict"] == "open" and not rec["alerted"]:
+                rec["alerted"] = True
+                alerts.append(term)
+            if before == "open" and result["verdict"] == "claimed":
+                lost.append(term)
+        skipped = max(0, len(queue) - max_checks)
+        if skipped:
+            notes.append(f"check budget: {skipped} term(s) left for the next run")
+
+    state["runs"] = state.get("runs", 0) + 1
+    state["last_run"] = stamp
+    return {"at": stamp, "collected": len(collected), "new_terms": new_terms,
+            "checks": checks, "alerts": alerts, "claimed_since_open": lost,
+            "notes": notes}
+
+
+# ---------------------------------------------------------------- outputs
+
+
+def summary_markdown(state: dict[str, Any], report: dict[str, Any]) -> str:
+    terms = state.get("terms", {})
+    lines = [f"# 新词监控 {report['at']}", "",
+             f"本轮收集 {report['collected']} 个，新出现 {len(report['new_terms'])} 个，"
+             f"检查 {len(report['checks'])} 个。", ""]
+    open_now = [(t, r) for t, r in terms.items() if r.get("verdict") == "open"]
+    lines += ["## 空着的（第一页没有专门站）", ""]
+    if open_now:
+        lines += ["| 词 | 来源 | 信号 | 首次看到 | 第一页 |", "| --- | --- | --- | --- | --- |"]
+        for term, rec in sorted(open_now, key=lambda kv: kv[1]["first_seen"], reverse=True):
+            p = rec.get("page_one", {})
+            desc = (f"{len(p.get('established', []))} 个老站、"
+                    f"{p.get('discussion', 0)} 个讨论、{p.get('platform', 0)} 个平台")
+            lines.append(f"| {term} | {'/'.join(rec['sources'])} | {rec['signal']} | "
+                         f"{rec['first_seen'][:16]} | {desc} |")
+    else:
+        lines.append("（无）")
+    if report["claimed_since_open"]:
+        lines += ["", "## 刚被抢走的", ""]
+        for term in report["claimed_since_open"]:
+            fresh = terms[term].get("page_one", {}).get("fresh", [])
+            lines.append(f"- {term}: " + ", ".join(
+                f"{f['site']}（{f['registered'] or '日期未知'}）" for f in fresh))
+    claimed = [(t, r) for t, r in terms.items() if r.get("verdict") == "claimed"]
+    if claimed:
+        lines += ["", "## 已被抢（最近 15 个）", ""]
+        for term, rec in sorted(claimed, key=lambda kv: kv[1]["last_checked"] or "", reverse=True)[:15]:
+            fresh = rec.get("page_one", {}).get("fresh", [])
+            lines.append(f"- {term}: " + ", ".join(
+                f"{f['site']}（{f['registered'] or '日期未知'}）" for f in fresh[:3]))
+    if report["notes"]:
+        lines += ["", "## 没读到的", ""] + [f"- {n}" for n in report["notes"]]
+    return "\n".join(lines) + "\n"
+
+
+def notify(title: str, message: str) -> None:
+    """A local macOS notification. Best effort: a missing osascript is not an error."""
+    safe = lambda s: s.replace("\\", "\\\\").replace('"', '\\"')  # noqa: E731
+    try:
+        subprocess.run(["osascript", "-e",
+                        f'display notification "{safe(message)}" with title "{safe(title)}"'],
+                       check=False, timeout=10, capture_output=True)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def _get_json_html(url: str) -> str:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))["results_html"]
+
+
+def x_reader(port: int, scrolls: int = 4) -> Callable[[str], list[dict[str, Any]]]:
+    """Read X posts through the user's Chrome (logged in there), deduped."""
+    from .cdp import read
+
+    def reader(url: str) -> list[dict[str, Any]]:
+        rows = read(url, _X_POSTS, port=port, scrolls=scrolls, collect=True)
+        seen, out = set(), []
+        for row in rows:
+            key = (row.get("when"), (row.get("text") or "")[:60])
+            if key not in seen:
+                seen.add(key)
+                out.append(row)
+        return out
+    return reader

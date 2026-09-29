@@ -6,6 +6,8 @@ __pycache__/
 .local/
 data/raw/*.json
 data/processed/*.json
+# new-word-watch state and hourly run logs: local, rewritten every run
+data/watch/
 reports/*.md
 !reports/.gitkeep
 !data/raw/.gitkeep
