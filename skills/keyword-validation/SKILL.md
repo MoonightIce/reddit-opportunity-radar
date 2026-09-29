@@ -17,6 +17,8 @@ description: "Screen and validate a candidate keyword against the 哥飞 and 刘
   （专访、知乎、博客园整理），未取得其本人原文，措辞可能失真。
   哥飞的方法论上游即为他。
 
+`references/sources.md`：两人的 X / 公众号 / GitHub、BuilderPulse 新词源、一手实战样本。
+
 外加 `references/measured-corrections.md`：本项目 2026-09 实测推翻的若干条，
 包括仓库自己冻结的阈值取错了出处。
 
