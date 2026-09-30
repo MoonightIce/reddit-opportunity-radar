@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.reddit_radar.serp_scan import (  # noqa: E402
     SerpScanError,
+    pair_annotations,
     parse_annotation,
     scan,
     suppression,
@@ -86,6 +87,59 @@ class ScanTest(unittest.TestCase):
         got = scan("x", evaluator=lambda url: [row("a.com", "A")])
         self.assertIn("user Chrome", got["provenance"]["read_through"])
         self.assertIn("Hong Kong", got["provenance"]["note"])
+
+
+# LightX's own label, as read on 2026-09-29 for `hotel lobby ai video`.
+LIGHTX = ("AITDKMonthly Visits: 435.99KAvg. Visit Duration: 00:01:13"
+          "Domain Created: 2021-10-04")
+
+
+def result(host, title):
+    return {"title": title, "url": f"https://{host}/x", "host": host}
+
+
+class PairingTest(unittest.TestCase):
+    """A label belongs to the one result whose block holds it, or to nobody."""
+
+    def test_a_label_is_not_lent_to_the_result_before_it(self):
+        """The 2026-09-29 defect: one block wrapped reddit and LightX, and the
+        reddit row took LightX's visits and creation date."""
+        rows = pair_annotations({
+            "results": [result("www.reddit.com", "Here is how i created the viral Hotel Lobby Video"),
+                        result("www.lightxeditor.com", "Hotel Lobby AI Video Generator")],
+            "annotations": [{"owner": 1, "text": LIGHTX}]})
+        self.assertIsNone(rows[0]["annotation"])
+        self.assertEqual(rows[1]["annotation"], LIGHTX)
+
+    def test_through_scan_the_reddit_row_stays_unmeasured_not_zero(self):
+        got = scan("hotel lobby ai video", evaluator=lambda url: {
+            "results": [result("www.reddit.com", "reddit"), result("www.lightxeditor.com", "LightX")],
+            "annotations": [{"owner": 1, "text": LIGHTX}]})
+        reddit, lightx = got["results"]
+        self.assertIsNone(reddit["monthly_visits"])
+        self.assertIsNone(reddit["domain_created"])
+        self.assertEqual(lightx["monthly_visits"], 435_990)
+        self.assertEqual(lightx["domain_created"], "2021-10-04")
+        self.assertEqual(got["counts"], {"results": 2, "annotated": 1, "unannotated": 1})
+
+    def test_a_label_whose_block_holds_several_results_is_dropped_not_guessed(self):
+        rows = pair_annotations({
+            "results": [result("a.com", "A"), result("b.com", "B")],
+            "annotations": [{"owner": None, "text": LABEL}]})
+        self.assertEqual([r["annotation"] for r in rows], [None, None])
+
+    def test_a_result_keeps_its_first_label_and_duplicates_share_one_row(self):
+        rows = pair_annotations({
+            "results": [result("a.com", "A"), result("a.com", "A"), result("b.com", "B")],
+            "annotations": [{"owner": 1, "text": LABEL}, {"owner": 0, "text": LIGHTX},
+                            {"owner": 2, "text": ""}]})
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["annotation"], LABEL)
+        self.assertIsNone(rows[1]["annotation"])
+
+    def test_an_empty_read_still_raises(self):
+        with self.assertRaises(SerpScanError):
+            scan("anything", evaluator=lambda url: {"results": [], "annotations": []})
 
 
 class SuppressionTest(unittest.TestCase):
