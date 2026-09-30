@@ -114,6 +114,31 @@ _GUIDE_SITES = {
     "screenrant.com", "gosunoob.com", "gamewith.net", "progameguides.com",
     "mobalytics.gg", "icy-veins.com", "maxroll.gg", "wowhead.com", "gamesradar.com",
 }
+_GAME_STORES = {"steampowered.com", "steamdb.info", "itch.io", "xbox.com",
+                "playstation.com", "nintendo.com", "epicgames.com", "gog.com"}
+_GAME_SITES = {"fandom.com", "wiki.gg", "pcgamingwiki.com", "mobygames.com",
+               "igdb.com", "metacritic.com", "howlongtobeat.com", "gamespot.com"}
+_GAME_WORDS = re.compile(r"\b(steam|game|demo|switch|ps5|xbox|walkthrough|gameplay|"
+                         r"release date|official site)\b", re.I)
+
+
+def _about_the_game(name: str, results: list[dict[str, Any]]) -> bool:
+    """Is page one about this game at all? A store page, or a title naming it as a game.
+
+    `ace combat 8 wiki`: the maker's `Official Site` and PCGamingWiki name it.
+    `fsh wiki`: hormone pages name FSH but nothing says game.
+    """
+    for row in results:
+        site = site_of(row.get("host", ""))
+        if site in _GAME_STORES:
+            return True
+        title = (row.get("title") or "").lower()
+        if name in title and (_GAME_WORDS.search(title)
+                              or site.split(".", 1)[-1] in _GAME_SITES or site in _GAME_SITES):
+            return True
+    return False
+
+
 _SECOND_LEVEL = {"co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go"}
 _LINK_SKIP = {"x.com", "twitter.com", "t.co", "pic.x.com", "pic.twitter.com"}
 
@@ -134,6 +159,7 @@ _NOT_A_PRODUCT = {
     "day", "top", "part", "step", "chapter", "episode", "season", "level",
     "round", "phase", "version", "page", "vol", "no", "covid", "rule", "tier",
     "week", "month", "year", "q", "h", "series", "gen z",
+    "pro", "plus", "max", "ultra", "team", "plan", "free", "basic", "premium",
 }
 _DOMAIN = re.compile(r"(?<![\w.@-])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})(?![\w-])", re.I)
 
@@ -242,10 +268,12 @@ def collect_trends(
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """Rising related queries per seed, with sport, news and filler removed.
 
-    Filler: Trends pads thin lists with the same generic queries (`how to make
-    sushi`, `best time to visit maldives`) under unrelated seeds. A query that
-    turns up under three or more seeds while containing none of their words is
-    that padding.
+    Filler: Trends pads thin lists with generic queries (`how to make sushi`,
+    `healthy cooking tools`, `wellness gadgets`) marked Breakout. Every real
+    rising query seen so far under these seeds shared a word with its seed, and
+    no filler did, so a query that shares no word with the seed it came under is
+    dropped. Brand-new names without the seed's words (`genjutsu`) are lost
+    here; the X labs source is what catches those.
 
     A rate limit stops Trends for the rest of the run and is recorded — the
     seeds not read are not seeds with nothing rising.
@@ -272,6 +300,8 @@ def collect_trends(
             growth = row.get("growth_pct")
             if not row.get("breakout") and (growth is None or growth < min_growth):
                 continue
+            if not set(seed.split()) & set(query.split()):
+                continue
             under.setdefault(query, set()).add(seed)
             best = seen.get(query)
             rank = float("inf") if row.get("breakout") else growth
@@ -280,10 +310,6 @@ def collect_trends(
 
     out = []
     for query, info in seen.items():
-        seeds_here = under[query]
-        words = {w for s in seeds_here for w in s.split()}
-        if len(seeds_here) >= 3 and not any(w in query.split() for w in words):
-            continue
         out.append({**_candidate(query, "trends", f"{info['signal']} under {info['seed']!r}"),
                     "_rank": info["_rank"]})
     out.sort(key=lambda c: c["_rank"], reverse=True)
@@ -361,6 +387,8 @@ def versioned_names(text: str) -> list[str]:
         number = re.findall(r"\d+(?:\.\d+)*", name)[-1]
         if head in _NOT_A_PRODUCT or re.fullmatch(r"(19|20)\d\d", number):
             continue
+        if "." not in number and int(number) >= 100:
+            continue  # `ChatGPT Pro 500` is a price; versions are small numbers
         if name not in names:
             names.append(name)
     return names
@@ -526,7 +554,13 @@ def check(
         # stands in the way is a site made for this game, or the guide sites
         # that own every big release.
         guides = [e for e in established if e["site"] in _GUIDE_SITES]
-        verdict = "held" if named_old or len(guides) >= 2 else "open"
+        if named_old or len(guides) >= 2:
+            verdict = "held"
+        elif not _about_the_game(term, page.get("results", [])):
+            # `fsh wiki` returns hormone pages: nobody searching this finds the game.
+            verdict, reason = "held", "page one is not about this title"
+        else:
+            verdict = "open"
     elif len(named_old) + len(established) > max_established:
         verdict = "held"
     else:
@@ -633,8 +667,9 @@ def run_once(
 
     With `serp=None` the run only collects. New terms are checked in turn
     across sources, so one noisy source cannot spend the whole budget. A term
-    that came only from Trends and looks open is also tested with `newness`
-    before it may alert.
+    from Trends or the labs' posts that looks open is also tested with
+    `newness` before it may alert: a lab re-announcing `GPT-6` months after its
+    launch is not a new word.
     """
     today = now.date()
     stamp = now.isoformat(timespec="seconds")
@@ -683,7 +718,7 @@ def run_once(
             result = check(rec, serp=serp, registered=registered, today=today,
                            fresh_days=fresh_days, max_established=max_established)
             if (result["verdict"] == "open" and newness is not None
-                    and rec["sources"] == ["trends"]):
+                    and set(rec["sources"]) <= {"trends", "x-labs"}):
                 is_new = newness(term)
                 if is_new is False:
                     result = {**result, "verdict": "held",

@@ -95,9 +95,10 @@ class VersionedNamesTest(unittest.TestCase):
     def test_drops_the_sentence_words_in_front_of_a_name(self):
         self.assertEqual(versioned_names("Meet All-New Kling 4.0!"), ["Kling 4.0"])
 
-    def test_years_counters_and_quarters_are_not_products(self):
+    def test_years_counters_quarters_and_prices_are_not_products(self):
         for text in ["Q3 2026 release", "Day 0 support", "Hackathon 2026",
-                     "Part 2 of the thread", "COVID-19 update"]:
+                     "Part 2 of the thread", "COVID-19 update",
+                     "ChatGPT Pro 500 plan", "Pro 100 credits"]:
             self.assertEqual(versioned_names(text), [], text)
 
 
@@ -131,14 +132,13 @@ class TrendsCollectorTest(unittest.TestCase):
         got, _ = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
         self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
 
-    def test_padding_repeated_under_unrelated_seeds_is_dropped(self):
-        pad = self.row("how to make sushi", 900)
-        table = {"ai": [pad, self.row("higgsfield ai", 900)],
-                 "prompt": [pad, self.row("higgsfield ai", 900)],
-                 "template": [pad, self.row("higgsfield ai", 900)]}
-        got, _ = collect_trends(["ai", "prompt", "template"], fetch=self.fake(table),
-                                sleeper=lambda s: None)
-        self.assertEqual([c["term"] for c in got], ["higgsfield ai"])
+    def test_padding_that_shares_no_word_with_its_seed_is_dropped(self):
+        """Seen on the third live run: Breakout filler under `ai video`."""
+        table = {"ai video": [self.row("healthy cooking tools", breakout=True),
+                              self.row("wellness gadgets", breakout=True),
+                              self.row("hotel lobby ai video", 3850)]}
+        got, _ = collect_trends(["ai video"], fetch=self.fake(table), sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got], ["hotel lobby ai video"])
 
     def test_a_rate_limit_stops_trends_and_says_how_much_was_not_read(self):
         calls = []
@@ -292,6 +292,26 @@ class CheckAgainstTheManualSweepTest(unittest.TestCase):
         self.assertEqual(got["verdict"], "held")
         self.assertIn("elevenlabs.io holds 5 of 7", got["reason"])
 
+    def test_a_game_whose_page_one_is_about_something_else_is_held(self):
+        page = {"results": [
+            {"position": 1, "host": "www.wikipathways.org", "title": "FSH signaling pathway"},
+            {"position": 2, "host": "my.clevelandclinic.org", "title": "Follicle-Stimulating Hormone"}]}
+        got = check({"term": "fsh", "check_query": "fsh wiki", "kind": "title", "name": "fsh"},
+                    serp=lambda q: page, registered=registered, today=TODAY)
+        self.assertEqual(got["verdict"], "held")
+        self.assertIn("not about this title", got["reason"])
+
+    def test_a_game_named_by_its_official_site_and_a_game_wiki_is_about_the_game(self):
+        """`ace combat 8 wiki` on 2026-09-30: no store page, but plainly the game."""
+        page = {"results": [
+            {"position": 5, "host": "www.bandainamcoent.com",
+             "title": "ACE COMBAT 8: WINGS OF THEVE | Official Site"},
+            {"position": 10, "host": "www.pcgamingwiki.com", "title": "Ace Combat 8: Wings of Theve"}]}
+        got = check({"term": "ace combat 8: wings of theve", "check_query": "ace combat 8 wiki",
+                     "kind": "title", "name": "ace combat 8"},
+                    serp=lambda q: page, registered=registered, today=TODAY)
+        self.assertEqual(got["verdict"], "open")
+
     def test_a_big_release_owned_by_guide_sites_is_held(self):
         got = verdict_for("control resonant", "control_resonant_guide.json", kind="title")
         self.assertEqual(got["verdict"], "held")
@@ -386,6 +406,17 @@ class RunOnceTest(unittest.TestCase):
         report = self.trends_only(state, newness=lambda t: False)
         self.assertEqual(report["alerts"], [])
         self.assertEqual(state["terms"]["snake game google"]["verdict"], "held")
+
+    def test_a_lab_reannouncing_an_old_model_does_not_alert(self):
+        """`gpt-6`: in @OpenAI's posts this week, launched in June."""
+        collect = lambda: ([{"term": "gpt-6", "check_query": "gpt-6", "source": "x-labs",  # noqa: E731
+                             "signal": "@OpenAI", "kind": "term", "detail": ""}], [])
+        state = {}
+        report = run_once(state=state, now=NOW, collectors=[collect],
+                          serp=lambda q: saved("qwen_image_2.1.json"),
+                          registered=registered, newness=lambda t: False)
+        self.assertEqual(report["alerts"], [])
+        self.assertEqual(state["terms"]["gpt-6"]["verdict"], "held")
 
     def test_newness_not_read_leaves_the_term_for_the_next_run(self):
         state = {}

@@ -45,6 +45,7 @@ Keyword Planner 没有自然排名难度。它的 `Competition (indexed value)` 
 
 新词没有搜索量和 KD，下面 S1b/S2 会把它们全部筛掉，所以新词不走 S0–S3，走这一条。
 默认种子词不含 `game` 和 `trend`：第一次试跑时这两个词带回来的全是 NFL、时尚和道琼斯，游戏改由 Steam 提供。
+Trends 的上升词必须和它的种子词有共同的词，否则当作 Trends 塞的凑数词丢掉（`ai video` 下的 `healthy cooking tools`）。
 方法见 `skills/keyword-validation/references/new-words.md`。
 
 ```bash
@@ -64,7 +65,7 @@ python3 -m src.reddit_radar.cli keyword new-word-watch --every 60 --notify
 | 判定 | 意思 |
 | --- | --- |
 | `claimed` 已被抢 | 第一页有近 60 天注册的域名，或免费托管上的专门站 |
-| `held` 已被占 | 第一页超过 3 个正经网站（老牌站、名字带这个词的老站）；或者官方站一家占了第一页一半以上（`elevenlabs v4`：7 条里 5 条是官方）；或者只来自 Trends、但以前就一直有人搜（一次涨幅不等于新词）。体育、新闻词也落在这里 |
+| `held` 已被占 | 第一页超过 3 个正经网站（老牌站、名字带这个词的老站）；或者官方站一家占了第一页一半以上（`elevenlabs v4`：7 条里 5 条是官方）；或者只来自 Trends / 实验室帖子、但以前就一直有人搜（一次涨幅不等于新词；`gpt-6` 6 月就发布了）；游戏则还有「第一页根本不是在说这个游戏」（`fsh wiki` 出来的是激素）。体育、新闻词也落在这里 |
 | `open` 空着 | 都没有。**只有这一种会提醒** |
 | `unchecked` 没读到 | 第一页读不出来。下一轮重查，绝不当成空着 |
 
