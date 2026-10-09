@@ -433,6 +433,15 @@ class ToolShapeTest(unittest.TestCase):
                           registered=registered)
         self.assertEqual(report["checks"], [])
 
+    def test_stored_terms_the_current_rules_reject_are_not_listed(self):
+        quiz = "victorinox, a company founded in 1884, is the maker of what well known product?"
+        state = {"terms": {quiz: {"term": quiz, "kind": "term", "verdict": "open", "source": "trends",
+                                  "sources": ["trends"], "signal": "", "first_seen": "2026-10-09T07:32:00+00:00",
+                                  "page_one": {}}}}
+        text = summary_markdown(state, {"at": "x", "collected": 0, "new_terms": [], "checks": [],
+                                        "alerts": [], "claimed_since_open": [], "notes": []})
+        self.assertNotIn("victorinox", text)
+
     def test_the_tool_category_borrows_a_cpc_a_new_term_lacks(self):
         self.assertEqual(tool_head("seedance 2.5 free video generator", "seedance 2.5"),
                          "ai video generator")

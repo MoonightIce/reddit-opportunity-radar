@@ -1049,9 +1049,7 @@ def run_once(
     def eligible(rec: dict[str, Any]) -> bool:
         # The current rules decide, so terms queued under older rules (game
         # titles, bare model names) do not keep spending the check budget.
-        if rec.get("kind") == "title":
-            return allow_titles
-        return not require_tool or is_tool_query(rec["term"])
+        return listable(rec, allow_titles=allow_titles, require_tool=require_tool)
 
     if require_tool or not allow_titles:
         kept = [c for c in collected if eligible(c)]
@@ -1200,6 +1198,18 @@ def enrich(
 # ---------------------------------------------------------------- outputs
 
 
+def listable(rec: dict[str, Any], *, allow_titles: bool = False, require_tool: bool = True) -> bool:
+    """Whether the current rules accept a stored term, whatever rules collected it.
+
+    Terms collected before a rule existed (a Victorinox quiz question under the
+    old `maker` seed) stay in state; they are neither checked nor listed.
+    """
+    if rec.get("kind") == "title":
+        return allow_titles
+    term = rec["term"]
+    return not is_noise(term) and (not require_tool or is_tool_query(term))
+
+
 def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
                      allow_titles: bool = False) -> str:
     terms = state.get("terms", {})
@@ -1215,7 +1225,7 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
             lines.append("| " + " | ".join(_row(check_row["term"], rec)) + " |")
         lines.append("")
     open_now = [(t, r) for t, r in terms.items() if r.get("verdict") == "open"
-                and (allow_titles or r.get("kind") != "title")]
+                and listable(r, allow_titles=allow_titles)]
     lines += ["## 空着的（第一页没有专门站）", ""]
     if open_now:
         lines += ["| 词 | 来源 | 信号 | 首次看到 | 第一页 |", "| --- | --- | --- | --- | --- |"]
@@ -1234,7 +1244,7 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
             lines.append(f"- {term}: " + ", ".join(
                 f"{f['site']}（{f['registered'] or '日期未知'}）" for f in fresh))
     claimed = [(t, r) for t, r in terms.items() if r.get("verdict") == "claimed"
-               and (allow_titles or r.get("kind") != "title")]
+               and listable(r, allow_titles=allow_titles)]
     if claimed:
         lines += ["", "## 已有新站在做（还能上，最近 15 个）", ""]
         for term, rec in sorted(claimed, key=lambda kv: kv[1]["last_checked"] or "", reverse=True)[:15]:
