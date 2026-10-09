@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import datetime as _dt
 import json
 import sys
@@ -74,7 +75,8 @@ from .metrics_api import (
     year_over_year,
 )
 from .trend_screen import TrendScreenError, screen_candidates, write_screen
-from .trend_api import compare_terms
+from .trend_api import browser_getter, compare_terms, fetch_rising_queries, fetch_series
+from .cdp import CdpError, PageSession, _version
 from .keyword_levers import KeywordLeverError, propose_levers, write_levers
 from .keyword_family import (
     KeywordFamilyError,
@@ -526,10 +528,7 @@ def _dataforseo_volumes():
 
 def keyword_new_word_watch(args: argparse.Namespace) -> int:
     """Collect new words, check page one for each, alert on the ones still open."""
-    import datetime as dt
     import time as time_module
-
-    from .cdp import CdpError, _version
 
     out_dir = Path(args.out_dir)
     state_path = out_dir / "state.json"
@@ -537,90 +536,115 @@ def keyword_new_word_watch(args: argparse.Namespace) -> int:
     handles = [h.strip().lstrip("@") for h in args.labs.split(",") if h.strip()] if args.labs else []
 
     while True:
-        state = load_state(state_path)
-        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
-        registered = _cached_registered(state, rdap_registered)
+        trends_tab = None
         try:
             _version(args.port)
-            browser = True
+            trends_tab = PageSession("https://trends.google.com/trends/explore?geo=US&hl=en-US",
+                                     port=args.port, settle_seconds=8)
+            # Through the user's browser: this machine's IP is rate-limited by Trends.
+            trends_get = browser_getter(trends_tab.evaluate)
         except CdpError:
-            browser = False
-        reader = x_reader(args.port)
-
-        collectors = []
-        if seeds:
-            collectors.append(lambda: collect_trends(
-                seeds, geo=args.geo.upper(), time_range=args.trends_range,
-                min_growth=args.min_growth))
-        if args.steam:
-            collectors.append(lambda: collect_steam(
-                today=now.date(), window_days=args.steam_window))
-        # Names from X are leads: someone else's proper nouns, expanded into
-        # the tool-shaped searches people make around them.
-        if browser and handles:
-            collectors.append(as_leads("x-labs", lambda: collect_x_labs(
-                handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours))))
-        if browser and not args.no_x_links:
-            collectors.append(as_leads("x-links", lambda: collect_x_links(
-                reader=reader, registered=registered, today=now.date())))
-
-        serp = None
-        if browser and not args.collect_only:
-            serp = lambda q: serp_scan_query(  # noqa: E731
-                q, port=args.port, geo=args.geo.lower(), results=20,
-                settle_seconds=args.settle)
-
-        report = run_once(state=state, now=now, collectors=collectors, serp=serp,
-                          registered=registered, max_checks=args.max_checks,
-                          recheck_hours=args.recheck_hours,
-                          fresh_days=args.fresh_days,
-                          max_established=args.max_established,
-                          newness=lambda term: trends_newness(term, geo=args.geo.upper()),
-                          allow_titles=args.steam)
-        if not args.no_enrich:
-            opened = [c["term"] for c in report["checks"] if c["verdict"] == "open"]
-            volumes = _dataforseo_volumes()
-            if volumes is None and opened:
-                report["notes"].append("volume/CPC skipped: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD not set")
-            report["notes"] += enrich(state, opened, compare=lambda ts: compare_terms(ts, geo=args.geo.upper()),
-                                      volumes=volumes)
-        if not browser:
-            report["notes"].insert(0, f"Chrome not reachable on port {args.port}: "
-                                      "X sources and page-one checks skipped; "
-                                      "terms stay queued for the next run")
-
-        out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / "runs").mkdir(exist_ok=True)
-        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
-        run_name = report["at"].replace(":", "").replace("+0000", "Z")
-        (out_dir / "runs" / f"{run_name}.json").write_text(
-            json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-        (out_dir / "latest.md").write_text(summary_markdown(state, report, allow_titles=args.steam),
-                                           encoding="utf-8")
-
-        verdicts: dict[str, int] = {}
-        for c in report["checks"]:
-            verdicts[c["verdict"]] = verdicts.get(c["verdict"], 0) + 1
-        print(f"[{report['at']}] 收集 {report['collected']}，新词 {len(report['new_terms'])}，"
-              f"检查 {len(report['checks'])}：" + (", ".join(
-                  f"{k} {v}" for k, v in sorted(verdicts.items())) or "—"))
-        for term in report["alerts"]:
-            rec = state["terms"][term]
-            print(f"  ★ 空着: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
-        for term in report["claimed_since_open"]:
-            print(f"  ✗ 刚被抢: {term}")
-        for note in report["notes"]:
-            print(f"  · {note}")
-        print(f"  汇总: {out_dir / 'latest.md'}")
-        if args.notify and report["alerts"]:
-            notify("新词：第一页还空着", "、".join(report["alerts"][:5]))
-
-        if not args.every:
-            return 0
+            trends_get = None
+        try:
+            code = _watch_once(args, out_dir, state_path, seeds, handles, trends_get)
+        finally:
+            if trends_tab is not None:
+                trends_tab.close()
+        if code or not args.every:
+            return code
         try:
             time_module.sleep(args.every * 60)
         except KeyboardInterrupt:
             return 0
+
+
+def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
+    """One collect-and-check pass; `trends_get` routes Trends through the browser when set."""
+    import datetime as dt
+
+    state = load_state(state_path)
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    registered = _cached_registered(state, rdap_registered)
+    try:
+        _version(args.port)
+        browser = True
+    except CdpError:
+        browser = False
+    reader = x_reader(args.port)
+
+    collectors = []
+    if seeds:
+        collectors.append(lambda: collect_trends(
+            seeds, geo=args.geo.upper(), time_range=args.trends_range,
+            min_growth=args.min_growth,
+            fetch=functools.partial(fetch_rising_queries, getter=trends_get)))
+    if args.steam:
+        collectors.append(lambda: collect_steam(
+            today=now.date(), window_days=args.steam_window))
+    # Names from X are leads: someone else's proper nouns, expanded into
+    # the tool-shaped searches people make around them.
+    if browser and handles:
+        collectors.append(as_leads("x-labs", lambda: collect_x_labs(
+            handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours))))
+    if browser and not args.no_x_links:
+        collectors.append(as_leads("x-links", lambda: collect_x_links(
+            reader=reader, registered=registered, today=now.date())))
+
+    serp = None
+    if browser and not args.collect_only:
+        serp = lambda q: serp_scan_query(  # noqa: E731
+            q, port=args.port, geo=args.geo.lower(), results=20,
+            settle_seconds=args.settle)
+
+    report = run_once(state=state, now=now, collectors=collectors, serp=serp,
+                      registered=registered, max_checks=args.max_checks,
+                      recheck_hours=args.recheck_hours,
+                      fresh_days=args.fresh_days,
+                      max_established=args.max_established,
+                      newness=lambda term: trends_newness(
+                          term, geo=args.geo.upper(),
+                          fetch=functools.partial(fetch_series, getter=trends_get)),
+                      allow_titles=args.steam)
+    if not args.no_enrich:
+        opened = [c["term"] for c in report["checks"] if c["verdict"] == "open"]
+        volumes = _dataforseo_volumes()
+        if volumes is None and opened:
+            report["notes"].append("volume/CPC skipped: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD not set")
+        report["notes"] += enrich(state, opened,
+                                  compare=lambda ts: compare_terms(ts, geo=args.geo.upper(),
+                                                                   getter=trends_get),
+                                  volumes=volumes)
+    if not browser:
+        report["notes"].insert(0, f"Chrome not reachable on port {args.port}: "
+                                  "X sources and page-one checks skipped; "
+                                  "terms stay queued for the next run")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "runs").mkdir(exist_ok=True)
+    state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    run_name = report["at"].replace(":", "").replace("+0000", "Z")
+    (out_dir / "runs" / f"{run_name}.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out_dir / "latest.md").write_text(summary_markdown(state, report, allow_titles=args.steam),
+                                       encoding="utf-8")
+
+    verdicts: dict[str, int] = {}
+    for c in report["checks"]:
+        verdicts[c["verdict"]] = verdicts.get(c["verdict"], 0) + 1
+    print(f"[{report['at']}] 收集 {report['collected']}，新词 {len(report['new_terms'])}，"
+          f"检查 {len(report['checks'])}：" + (", ".join(
+              f"{k} {v}" for k, v in sorted(verdicts.items())) or "—"))
+    for term in report["alerts"]:
+        rec = state["terms"][term]
+        print(f"  ★ 空着: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
+    for term in report["claimed_since_open"]:
+        print(f"  ✗ 刚被抢: {term}")
+    for note in report["notes"]:
+        print(f"  · {note}")
+    print(f"  汇总: {out_dir / 'latest.md'}")
+    if args.notify and report["alerts"]:
+        notify("新词：第一页还空着", "、".join(report["alerts"][:5]))
+    return 0
 
 
 def keyword_serp_scan(args: argparse.Namespace) -> int:

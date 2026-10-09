@@ -77,6 +77,8 @@ X 来源和第一页检查整轮跳过，词留到下一轮。
 **产出**：`data/watch/state.json`（所有词和判定，跨轮累积）、`data/watch/runs/<时间>.json`、
 `data/watch/latest.md`（空着的、刚被抢的、没读到的）。`data/watch/` 不进 git。
 
+**Trends 走浏览器**：Chrome 开着时，Trends 请求在你 Chrome 的一个 trends.google.com 后台标签页里发出（带浏览器自己的 cookie 和 IP）。2026-10-09 本机直连已被限流，走浏览器 8 个种子词全部读到。
+
 **已知限制**：Trends 接口会限流（429），被限流时本轮剩下的种子词记为没读到；
 `.io` 等没有 RDAP 的后缀查不到注册日期，这类站只能靠名字判断。
 

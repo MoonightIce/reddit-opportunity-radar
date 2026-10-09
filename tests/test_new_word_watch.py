@@ -137,6 +137,28 @@ class TrendsCollectorTest(unittest.TestCase):
         got, _ = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
         self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
 
+    def test_a_browser_failure_on_one_seed_is_noted_and_the_rest_still_read(self):
+        """2026-10-09: a tab refusing a CDP command aborted the whole run."""
+        class CdpLike(RuntimeError):
+            pass
+        table = {"generator": CdpLike("Not attached to an active page"),
+                 "converter": [self.row("mp4 to mp3 converter", 900)]}
+        got, notes = collect_trends(["generator", "converter"], fetch=self.fake(table),
+                                    sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got], ["mp4 to mp3 converter"])
+        self.assertIn("'generator' not read", notes[0])
+
+    def test_quiz_questions_sales_and_long_strings_are_noise(self):
+        """All three were Breakouts under `maker` on 2026-10-09."""
+        table = {"generator": [
+            self.row("victorinox, a company founded in 1884, is the maker of what well known product?",
+                     breakout=True),
+            self.row("sims 4 generator pack sale", 2050),
+            self.row("what is a qr code generator", 900),
+            self.row("qr code generator with logo", 900)]}
+        got, _ = collect_trends(["generator"], fetch=self.fake(table), sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got], ["qr code generator with logo"])
+
     def test_padding_that_shares_no_word_with_its_seed_is_dropped(self):
         """Seen on the third live run: Breakout filler under `ai video`."""
         table = {"ai video": [self.row("healthy cooking tools", breakout=True),
@@ -429,11 +451,43 @@ class EnrichTest(unittest.TestCase):
                        volumes=lambda kws: {"ai video generator": {"search_volume": 450000, "cpc": 2.4}},
                        anchor=("higgsfield", 246_000))
         rec = state["terms"]["seedance 2.5 free video generator"]
-        self.assertEqual(rec["size_estimate"], 24_600)
-        self.assertEqual(rec["size_recent"], 49_200)
+        # The category has Ads volume, so it is the anchor: 5/50 × 450,000.
+        self.assertEqual(rec["size_anchor"], "ai video generator")
+        self.assertEqual(rec["size_estimate"], 45_000)
+        self.assertEqual(rec["size_recent"], 90_000)
         self.assertIsNone(rec["volume"])
         self.assertEqual((rec["head"], rec["head_cpc"]), ("ai video generator", 2.4))
         self.assertEqual(notes, [])
+
+    def test_without_category_volume_the_fixed_anchor_is_used(self):
+        state = self.state()
+        seen = []
+        enrich(state, ["seedance 2.5 free video generator"],
+               compare=lambda ts: (seen.append(ts), {ts[0]: {"mean": 50.0, "recent": 50.0},
+                                                     ts[1]: {"mean": 5.0, "recent": 5.0}})[1],
+               volumes=None, anchor=("higgsfield", 246_000))
+        self.assertEqual(seen[0][0], "higgsfield")
+        self.assertEqual(state["terms"]["seedance 2.5 free video generator"]["size_estimate"], 24_600)
+
+    def test_a_term_too_small_for_the_scale_is_below_one_point_not_a_number(self):
+        """`gpt-6 free` against higgsfield read ~80 on 2026-10-09: a rounding artefact."""
+        state = self.state()
+        enrich(state, ["seedance 2.5 free video generator"],
+               compare=lambda ts: {ts[0]: {"mean": 50.0, "recent": 50.0}, ts[1]: {"mean": 0.02, "recent": 0}},
+               volumes=None, anchor=("higgsfield", 246_000))
+        rec = state["terms"]["seedance 2.5 free video generator"]
+        self.assertIsNone(rec["size_estimate"])
+        self.assertEqual(rec["size_below"], 4_920)
+
+    def test_a_keyword_too_long_for_google_ads_is_not_sent(self):
+        state = self.state()
+        long_term = "victorinox company founded in 1884 is the maker of what well known product"
+        state["terms"][long_term] = {"term": long_term, "lead": None}
+        sent = []
+        enrich(state, ["seedance 2.5 free video generator", long_term], compare=None,
+               volumes=lambda kws: (sent.extend(kws), {})[1])
+        self.assertNotIn(long_term, sent)
+        self.assertIn("seedance 2.5 free video generator", sent)
 
     def test_a_size_not_read_is_unknown_and_noted(self):
         state = self.state()
@@ -453,7 +507,8 @@ class EnrichTest(unittest.TestCase):
                                         "new_terms": [], "notes": [], "claimed_since_open": [],
                                         "checks": [{"term": "seedance 2.5 free video generator",
                                                     "verdict": "open"}]})
-        self.assertIn("~24,600", text)
+        self.assertIn("~45,000", text)
+        self.assertIn("对比 ai video generator", text)
         self.assertIn("ai video generator: $2.40", text)
 
 

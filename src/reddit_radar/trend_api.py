@@ -31,7 +31,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from typing import Any
+from typing import Any, Callable
 
 BASE = "https://trends.google.com/trends"
 _UA = (
@@ -62,26 +62,12 @@ def _opener() -> urllib.request.OpenerDirector:
     return opener
 
 
-def _payload(text: str) -> Any:
-    """Strip Google's `)]}',` anti-JSON-hijack prefix."""
-    start = text.find("{")
-    if start < 0:
-        raise TrendApiError("response contained no JSON object")
-    return json.loads(text[start:])
+def http_getter(*, timeout: int = 30, attempts: int = DEFAULT_ATTEMPTS) -> Callable[[str], str]:
+    """Plain HTTP from this machine, with backoff on 429.
 
-
-def fetch_series(
-    term: str,
-    *,
-    geo: str = "US",
-    time_range: str = DEFAULT_RANGE,
-    timeout: int = 30,
-    attempts: int = DEFAULT_ATTEMPTS,
-) -> list[dict[str, Any]]:
-    """Return `[{"date", "value"}, ...]` weekly points for one term.
-
-    Raises `TrendRateLimited` once the backoff is exhausted. Callers must treat
-    that as "not read" and never as an absence of interest.
+    Trends rate-limits by IP; after a day of use this machine's IP gets 429 on
+    the first request. `getter=` on each fetch function lets the caller route
+    the same requests through another client, such as the user's own browser.
     """
     opener = _opener()
 
@@ -98,6 +84,32 @@ def fetch_series(
                 if attempt < attempts - 1:
                     time.sleep(8 * (attempt + 1))
         raise TrendRateLimited(f"429 after {attempts} attempts: {last}")
+    return get
+
+
+def _payload(text: str) -> Any:
+    """Strip Google's `)]}',` anti-JSON-hijack prefix."""
+    start = text.find("{")
+    if start < 0:
+        raise TrendApiError("response contained no JSON object")
+    return json.loads(text[start:])
+
+
+def fetch_series(
+    term: str,
+    *,
+    geo: str = "US",
+    time_range: str = DEFAULT_RANGE,
+    timeout: int = 30,
+    attempts: int = DEFAULT_ATTEMPTS,
+    getter: Callable[[str], str] | None = None,
+) -> list[dict[str, Any]]:
+    """Return `[{"date", "value"}, ...]` weekly points for one term.
+
+    Raises `TrendRateLimited` once the backoff is exhausted. Callers must treat
+    that as "not read" and never as an absence of interest.
+    """
+    get = getter or http_getter(timeout=timeout, attempts=attempts)
 
     get(f"{BASE}/?geo={urllib.parse.quote(geo)}")  # seed the consent cookies
 
@@ -169,6 +181,7 @@ def fetch_rising_queries(
     time_range: str = DEFAULT_RANGE,
     timeout: int = 30,
     attempts: int = DEFAULT_ATTEMPTS,
+    getter: Callable[[str], str] | None = None,
 ) -> list[dict[str, Any]]:
     """Return Google's own RISING related queries for a term.
 
@@ -188,21 +201,7 @@ def fetch_rising_queries(
     and inventing a figure for it would be the same error as writing 0 for a
     metric the provider did not report.
     """
-    opener = _opener()
-
-    def get(url: str) -> str:
-        last: Exception | None = None
-        for attempt in range(attempts):
-            try:
-                with opener.open(url, timeout=timeout) as response:
-                    return response.read().decode("utf-8")
-            except urllib.error.HTTPError as exc:
-                last = exc
-                if exc.code != 429:
-                    raise
-                if attempt < attempts - 1:
-                    time.sleep(8 * (attempt + 1))
-        raise TrendRateLimited(f"429 after {attempts} attempts: {last}")
+    get = getter or http_getter(timeout=timeout, attempts=attempts)
 
     get(f"{BASE}/?geo={urllib.parse.quote(geo)}")
 
@@ -249,6 +248,7 @@ def compare_terms(
     time_range: str = "now 7-d",
     timeout: int = 30,
     attempts: int = DEFAULT_ATTEMPTS,
+    getter: Callable[[str], str] | None = None,
 ) -> dict[str, dict[str, float]]:
     """Up to five terms on one Trends scale: mean over the range and over the last 24 points.
 
@@ -257,21 +257,7 @@ def compare_terms(
     """
     if not 1 <= len(terms) <= 5:
         raise TrendApiError("Trends compares one to five terms at a time")
-    opener = _opener()
-
-    def get(url: str) -> str:
-        last: Exception | None = None
-        for attempt in range(attempts):
-            try:
-                with opener.open(url, timeout=timeout) as response:
-                    return response.read().decode("utf-8")
-            except urllib.error.HTTPError as exc:
-                last = exc
-                if exc.code != 429:
-                    raise
-                if attempt < attempts - 1:
-                    time.sleep(8 * (attempt + 1))
-        raise TrendRateLimited(f"429 after {attempts} attempts: {last}")
+    get = getter or http_getter(timeout=timeout, attempts=attempts)
 
     get(f"{BASE}/?geo={urllib.parse.quote(geo)}")
     request = {"comparisonItem": [{"keyword": t, "geo": geo, "time": time_range} for t in terms],
@@ -291,3 +277,37 @@ def compare_terms(
     return {term: {"mean": sum(p["value"][i] for p in points) / len(points),
                    "recent": sum(p["value"][i] for p in recent) / len(recent)}
             for i, term in enumerate(terms)}
+
+
+_FETCH_JS = """(async () => {
+  const r = await fetch(%s, {credentials: 'include'});
+  return {status: r.status, text: await r.text()};
+})()"""
+
+
+def browser_getter(
+    evaluate: Callable[..., Any],
+    *,
+    attempts: int = DEFAULT_ATTEMPTS,
+    sleeper: Callable[[float], None] = time.sleep,
+) -> Callable[[str], str]:
+    """Make Trends requests from a page on trends.google.com in the user's browser.
+
+    `evaluate(js, await_promise=True)` runs in that page (see
+    `cdp.PageSession`). The request carries the browser's cookies and leaves
+    from its IP, so it is not caught by the rate limit this machine runs into.
+    A 429 there is still a 429: backed off, then raised as TrendRateLimited.
+    """
+    def get(url: str) -> str:
+        for attempt in range(attempts):
+            result = evaluate(_FETCH_JS % json.dumps(url), await_promise=True) or {}
+            status = result.get("status", 0)
+            if status == 429:
+                if attempt < attempts - 1:
+                    sleeper(8 * (attempt + 1))
+                continue
+            if status >= 400 or status == 0:
+                raise TrendApiError(f"HTTP {status} from {url[:80]}")
+            return result.get("text", "")
+        raise TrendRateLimited(f"429 after {attempts} attempts through the browser")
+    return get

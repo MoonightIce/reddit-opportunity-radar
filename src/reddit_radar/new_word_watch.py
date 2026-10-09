@@ -55,7 +55,9 @@ from .trend_api import TrendApiError, TrendRateLimited, fetch_rising_queries
 # Tool words, not topics. `game` and `trend` returned NFL fixtures and the Dow;
 # `ai` and `prompt` returned news. The target is a tool for a problem, so the
 # seeds are the words people put after a problem when they want a tool.
-DEFAULT_SEEDS = ("generator", "maker", "converter", "checker", "calculator",
+# `maker` dropped on 2026-10-09: its rising queries were coffee makers, key
+# makers and a quiz question about Victorinox — appliances and trivia, not tools.
+DEFAULT_SEEDS = ("generator", "converter", "checker", "calculator",
                  "editor", "template", "online tool")
 SUGGEST_URL = "https://suggestqueries.google.com/complete/search?{query}"
 # What a lead name is expanded with. Bare names suggest `release date`, `reddit`.
@@ -79,9 +81,17 @@ _NOISE = re.compile(
     r"dies|obituary|arrest(?:ed)?|shooting|stocks?|stock price|election|polls?|"
     r"nfl|nba|mlb|nhl|ncaa|wnba|mls|ufc|wwe|aew|playoffs?|near me|"
     r"where to watch|how to watch|football|soccer|basketball|baseball|hockey|"
-    r"outfits?|fashion|dow jones|nasdaq)\b",
+    r"outfits?|fashion|dow jones|nasdaq|sale|deals?|coupon|discount|promo code)\b",
     re.I,
 )
+# Trivia and questions from quiz sites ride Trends as Breakouts too.
+_QUESTION = re.compile(r"\?|^(who|what|which|when|where|why|is|are|does|did|was)\b", re.I)
+MAX_QUERY_WORDS = 8
+
+
+def is_noise(query: str) -> bool:
+    return bool(_NOISE.search(query) or _QUESTION.search(query)
+                or len(query.split()) > MAX_QUERY_WORDS)
 # Words that say nothing about which site a result belongs to.
 _GENERIC = {
     "ai", "the", "a", "an", "of", "and", "for", "to", "how", "make", "free",
@@ -312,12 +322,14 @@ def collect_trends(
             notes.append(f"trends: rate-limited at seed {seed!r}; "
                          f"{len(seeds) - index} seeds not read ({exc})")
             break
-        except (TrendApiError, urllib.error.URLError, OSError, ValueError) as exc:
-            notes.append(f"trends: seed {seed!r} not read ({exc})")
+        except (RuntimeError, urllib.error.URLError, OSError, ValueError) as exc:
+            # RuntimeError covers TrendApiError and the browser's CdpError: a seed
+            # that could not be read is noted, never allowed to end the run.
+            notes.append(f"trends: seed {seed!r} not read ({str(exc)[:160]})")
             continue
         for row in rows:
             query = normalise(row.get("query", ""))
-            if not query or _NOISE.search(query):
+            if not query or is_noise(query):
                 continue
             growth = row.get("growth_pct")
             if not row.get("breakout") and (growth is None or growth < min_growth):
@@ -687,7 +699,7 @@ def trends_newness(term: str, *, fetch=None, geo: str = "US",
         from .trend_api import fetch_series as fetch
     try:
         points = fetch(term, geo=geo, time_range="today 3-m")
-    except (TrendApiError, urllib.error.URLError, OSError, ValueError):
+    except (RuntimeError, urllib.error.URLError, OSError, ValueError):
         return None
     values = [p.get("value", 0) or 0 for p in points]
     if len(values) <= recent_days:
@@ -867,43 +879,62 @@ def enrich(
     compare: Callable[[list[str]], dict[str, dict[str, float]]] | None,
     volumes: Callable[[list[str]], dict[str, dict[str, Any]]] | None,
     anchor: tuple[str, int] = ("higgsfield", 246_000),
+    min_anchor_volume: int = 1_000,
 ) -> list[str]:
     """Size and commercial value for the terms worth a look.
 
-    Size: the term against an anchor of known Google Ads volume in one Trends
-    request, ratio times the anchor's monthly searches — an order of magnitude
-    (±50% measured on 2026-09-29), at this week's pace. Commercial value: the
-    CPC of the term if Google Ads has it, and of the tool category it belongs
-    to, which a new term never has yet.
+    Commercial value: the term's own Ads volume and CPC if Google has them,
+    and those of the tool category it belongs to, which a new term never has.
+
+    Size: the term against an anchor of known Ads volume in one Trends request,
+    ratio times the anchor's monthly searches, at this week's pace. The anchor
+    is the term's own category when Ads gives it at least `min_anchor_volume`
+    searches, else the fixed `anchor`. A small term against a big anchor rounds
+    to zero on Trends' 0–100 scale; then the size is recorded as below what one
+    index point stands for, not as a number.
     """
     notes: list[str] = []
     recs = state.get("terms", {})
-    anchor_term, anchor_monthly = anchor
-    if compare is not None:
-        for term in terms:
-            try:
-                scale = compare([anchor_term, term])
-            except Exception as exc:  # noqa: BLE001 — a size not read is a size unknown
-                notes.append(f"size: {term!r} not read ({str(exc)[:80]})")
-                continue
-            base = scale[anchor_term]["mean"]
-            if base > 0:
-                recs[term]["size_estimate"] = round(scale[term]["mean"] / base * anchor_monthly, -1)
-                recs[term]["size_recent"] = round(scale[term]["recent"] / base * anchor_monthly, -1)
+    heads = {t: tool_head(t, recs[t].get("lead")) for t in terms}
+    found: dict[str, dict[str, Any]] = {}
     if volumes is not None and terms:
-        heads = {t: tool_head(t, recs[t].get("lead")) for t in terms}
-        asked = sorted({*terms, *(h for h in heads.values() if h)})
+        # Google Ads takes at most 10 words and 80 characters per keyword, and
+        # one over the limit fails the whole request (seen 2026-10-09).
+        asked = sorted(k for k in {*terms, *(h for h in heads.values() if h)}
+                       if len(k.split()) <= 10 and len(k) <= 80)
         try:
             found = volumes(asked)
         except Exception as exc:  # noqa: BLE001
             notes.append(f"volume/CPC: not read ({str(exc)[:80]})")
-            found = {}
         for term in terms:
             mine = found.get(term) or {}
             head = heads[term]
-            theirs = found.get(head) or {} if head else {}
+            theirs = (found.get(head) or {}) if head else {}
             recs[term].update(volume=mine.get("search_volume"), cpc=mine.get("cpc"), head=head,
                               head_volume=theirs.get("search_volume"), head_cpc=theirs.get("cpc"))
+    if compare is None:
+        return notes
+    for term in terms:
+        head_volume = recs[term].get("head_volume")
+        anchor_term, anchor_monthly = (
+            (heads[term], head_volume) if heads[term] and head_volume and head_volume >= min_anchor_volume
+            else anchor)
+        try:
+            scale = compare([anchor_term, term])
+        except Exception as exc:  # noqa: BLE001 — a size not read is a size unknown
+            notes.append(f"size: {term!r} not read ({str(exc)[:80]})")
+            continue
+        base = scale[anchor_term]["mean"]
+        if base <= 0:
+            notes.append(f"size: anchor {anchor_term!r} had no interest this week")
+            continue
+        recs[term]["size_anchor"] = anchor_term
+        if scale[term]["mean"] < 1:
+            recs[term]["size_estimate"] = None
+            recs[term]["size_below"] = round(anchor_monthly / base, -1)
+        else:
+            recs[term]["size_estimate"] = round(scale[term]["mean"] / base * anchor_monthly, -1)
+            recs[term]["size_recent"] = round(scale[term]["recent"] / base * anchor_monthly, -1)
     return notes
 
 
@@ -963,8 +994,15 @@ def _row(term: str, rec: dict[str, Any]) -> list[str]:
     newness = {True: "新", False: "旧", None: "没读到"}.get(rec.get("newness"), "—") \
         if "newness" in rec else "—"
     size = rec.get("size_estimate")
-    size_txt = "—" if size is None else f"~{int(size):,}" + (
-        f"（近 24h ~{int(rec['size_recent']):,}）" if rec.get("size_recent") is not None else "")
+    if size is not None:
+        size_txt = f"~{int(size):,}" + (
+            f"（近 24h ~{int(rec['size_recent']):,}）" if rec.get("size_recent") is not None else "")
+    elif rec.get("size_below") is not None:
+        size_txt = f"< ~{int(rec['size_below']):,}"
+    else:
+        size_txt = "—"
+    if rec.get("size_anchor") and size_txt != "—":
+        size_txt += f"，对比 {rec['size_anchor']}"
     if rec.get("volume") is not None:
         size_txt += f"；Ads {rec['volume']:,}"
     head, cpc = rec.get("head"), rec.get("head_cpc")
