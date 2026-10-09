@@ -240,3 +240,54 @@ def fetch_rising_queries(
             "growth_pct": entry.get("value") if not raw.strip().lower() == "breakout" else None,
         })
     return out
+
+
+def compare_terms(
+    terms: list[str],
+    *,
+    geo: str = "US",
+    time_range: str = "now 7-d",
+    timeout: int = 30,
+    attempts: int = DEFAULT_ATTEMPTS,
+) -> dict[str, dict[str, float]]:
+    """Up to five terms on one Trends scale: mean over the range and over the last 24 points.
+
+    Only terms in the same request share a scale, which is what makes a ratio
+    against an anchor term of known volume meaningful.
+    """
+    if not 1 <= len(terms) <= 5:
+        raise TrendApiError("Trends compares one to five terms at a time")
+    opener = _opener()
+
+    def get(url: str) -> str:
+        last: Exception | None = None
+        for attempt in range(attempts):
+            try:
+                with opener.open(url, timeout=timeout) as response:
+                    return response.read().decode("utf-8")
+            except urllib.error.HTTPError as exc:
+                last = exc
+                if exc.code != 429:
+                    raise
+                if attempt < attempts - 1:
+                    time.sleep(8 * (attempt + 1))
+        raise TrendRateLimited(f"429 after {attempts} attempts: {last}")
+
+    get(f"{BASE}/?geo={urllib.parse.quote(geo)}")
+    request = {"comparisonItem": [{"keyword": t, "geo": geo, "time": time_range} for t in terms],
+               "category": 0, "property": ""}
+    quoted = urllib.parse.quote(json.dumps(request, separators=(",", ":")))
+    explore = _payload(get(f"{BASE}/api/explore?hl=en-US&tz=0&req={quoted}"))
+    widgets = [w for w in explore.get("widgets", []) if w.get("id") == "TIMESERIES"]
+    if not widgets:
+        raise TrendApiError(f"no timeseries widget for {terms!r}")
+    req = urllib.parse.quote(json.dumps(widgets[0]["request"], separators=(",", ":")))
+    token = urllib.parse.quote(widgets[0]["token"])
+    data = _payload(get(f"{BASE}/api/widgetdata/multiline?hl=en-US&tz=0&req={req}&token={token}"))
+    points = [p for p in data.get("default", {}).get("timelineData", []) if p.get("value")]
+    if not points:
+        raise TrendApiError(f"empty series for {terms!r}")
+    recent = points[-24:]
+    return {term: {"mean": sum(p["value"][i] for p in points) / len(points),
+                   "recent": sum(p["value"][i] for p in recent) / len(recent)}
+            for i, term in enumerate(terms)}

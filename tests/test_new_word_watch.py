@@ -17,6 +17,11 @@ sys.path.insert(0, str(ROOT))
 
 from src.reddit_radar.new_word_watch import (  # noqa: E402
     _cached_registered,
+    as_leads,
+    enrich,
+    expand_leads,
+    is_tool_query,
+    tool_head,
     check,
     collect_steam,
     collect_trends,
@@ -346,11 +351,117 @@ class NewnessTest(unittest.TestCase):
         self.assertIsNone(trends_newness("x", fetch=limited))
 
 
+class ToolShapeTest(unittest.TestCase):
+    """The target is a tool for a problem, not someone else's proper noun."""
+
+    def test_tool_words_make_a_search_tool_shaped(self):
+        for q in ["seedance 2.5 free video generator", "qwen image 2.1 online free",
+                  "pdf to word converter", "can i run checker", "how to make hotel lobby ai video"]:
+            self.assertTrue(is_tool_query(q), q)
+        for q in ["kling 4.0", "ace combat 8", "kling 4.0 release date", "gpt-6 reddit"]:
+            self.assertFalse(is_tool_query(q), q)
+
+    def test_a_lead_becomes_the_tool_searches_around_it(self):
+        completions = {
+            "seedance 2.5 ": ["seedance 2.5 release date", "seedance 2.5 reddit"],
+            "seedance 2.5 free": ["seedance 2.5 free", "seedance 2.5 free video generator",
+                                  "seedance 2.5 free trial"],
+            "seedance 2.5 online": ["seedance 2.5 online", "seedance 2.5 free video generator"],
+        }
+        lead = {"term": "seedance 2.5", "source": "x-labs", "signal": "@krea_ai 2026-09-29"}
+        got, notes = expand_leads([lead], suggest=lambda q: completions.get(q, []))
+        terms = [c["term"] for c in got]
+        self.assertIn("seedance 2.5 free video generator", terms)
+        self.assertNotIn("seedance 2.5 release date", terms)
+        self.assertEqual(len(terms), len(set(terms)))
+        self.assertTrue(all(c["lead"] == "seedance 2.5" for c in got))
+        self.assertIn("→ seedance 2.5", got[0]["signal"])
+
+    def test_as_leads_reports_how_many_names_became_searches(self):
+        names = lambda: ([{"term": "kling 4.0", "source": "x-labs", "signal": "@Kling_ai"}], [])  # noqa: E731
+        got, notes = as_leads("x-labs", names, suggest=lambda q: ["kling 4.0 free generator"])()
+        self.assertEqual([c["term"] for c in got], ["kling 4.0 free generator"])
+        self.assertIn("x-labs: 1 name(s) → 1 tool search(es)", notes)
+
+    def test_run_once_drops_collected_terms_without_a_tool_word(self):
+        collect = lambda: ([  # noqa: E731
+            {"term": "kling 4.0", "check_query": "kling 4.0", "source": "x-labs", "signal": "",
+             "kind": "term", "detail": ""},
+            {"term": "kling 4.0 free", "check_query": "kling 4.0 free", "source": "x-labs",
+             "signal": "", "kind": "term", "detail": ""}], [])
+        state = {}
+        report = run_once(state=state, now=NOW, collectors=[collect], serp=None,
+                          registered=registered)
+        self.assertEqual(list(state["terms"]), ["kling 4.0 free"])
+        self.assertIn("1 collected term(s) without a tool word dropped", report["notes"])
+
+    def test_backlog_queued_under_older_rules_is_not_checked(self):
+        state = {"terms": {
+            "ace combat 8: wings of theve": {"term": "ace combat 8: wings of theve", "kind": "title",
+                                             "verdict": None, "source": "steam", "sources": ["steam"]},
+            "muse spark 1.4": {"term": "muse spark 1.4", "kind": "term", "verdict": None,
+                               "source": "x-labs", "sources": ["x-labs"]}}}
+        report = run_once(state=state, now=NOW, collectors=[], serp=lambda q: saved("qwen_image_2.1.json"),
+                          registered=registered)
+        self.assertEqual(report["checks"], [])
+
+    def test_the_tool_category_borrows_a_cpc_a_new_term_lacks(self):
+        self.assertEqual(tool_head("seedance 2.5 free video generator", "seedance 2.5"),
+                         "ai video generator")
+        self.assertIsNone(tool_head("qwen image 2.1 online free", "qwen-image-2.1"))
+        self.assertEqual(tool_head("pdf to word converter free", None), "pdf word converter")
+
+
+class EnrichTest(unittest.TestCase):
+    def state(self):
+        return {"terms": {"seedance 2.5 free video generator": {
+            "term": "seedance 2.5 free video generator", "lead": "seedance 2.5",
+            "source": "x-labs", "sources": ["x-labs"], "signal": "@krea_ai", "verdict": "open",
+            "first_seen": "2026-10-09T00:00:00+00:00",
+            "page_one": {"verdict": "open", "fresh": [], "named_old": [], "established": [],
+                         "discussion": 3}}}}
+
+    def test_size_is_the_ratio_to_the_anchor_times_its_volume(self):
+        state = self.state()
+        notes = enrich(state, ["seedance 2.5 free video generator"],
+                       compare=lambda ts: {ts[0]: {"mean": 50.0, "recent": 50.0},
+                                           ts[1]: {"mean": 5.0, "recent": 10.0}},
+                       volumes=lambda kws: {"ai video generator": {"search_volume": 450000, "cpc": 2.4}},
+                       anchor=("higgsfield", 246_000))
+        rec = state["terms"]["seedance 2.5 free video generator"]
+        self.assertEqual(rec["size_estimate"], 24_600)
+        self.assertEqual(rec["size_recent"], 49_200)
+        self.assertIsNone(rec["volume"])
+        self.assertEqual((rec["head"], rec["head_cpc"]), ("ai video generator", 2.4))
+        self.assertEqual(notes, [])
+
+    def test_a_size_not_read_is_unknown_and_noted(self):
+        state = self.state()
+
+        def limited(terms):
+            raise TrendRateLimited("429")
+        notes = enrich(state, ["seedance 2.5 free video generator"], compare=limited, volumes=None)
+        self.assertNotIn("size_estimate", state["terms"]["seedance 2.5 free video generator"])
+        self.assertIn("not read", notes[0])
+
+    def test_the_table_row_shows_size_and_the_borrowed_cpc(self):
+        state = self.state()
+        enrich(state, ["seedance 2.5 free video generator"],
+               compare=lambda ts: {ts[0]: {"mean": 50.0, "recent": 50.0}, ts[1]: {"mean": 5.0, "recent": 5.0}},
+               volumes=lambda kws: {"ai video generator": {"search_volume": 450000, "cpc": 2.4}})
+        text = summary_markdown(state, {"at": "2026-10-09T00:00:00+00:00", "collected": 1,
+                                        "new_terms": [], "notes": [], "claimed_since_open": [],
+                                        "checks": [{"term": "seedance 2.5 free video generator",
+                                                    "verdict": "open"}]})
+        self.assertIn("~24,600", text)
+        self.assertIn("ai video generator: $2.40", text)
+
+
 class RunOnceTest(unittest.TestCase):
     def setUp(self):
-        self.pages = {"qwen image 2.1": "qwen_image_2.1.json", "dressmaker wiki": "dressmaker_wiki.json"}
+        self.pages = {"qwen image 2.1 online free": "qwen_image_2.1.json", "dressmaker wiki": "dressmaker_wiki.json"}
         self.collect = lambda: ([
-            {"term": "qwen image 2.1", "check_query": "qwen image 2.1", "source": "x-labs",
+            {"term": "qwen image 2.1 online free", "check_query": "qwen image 2.1 online free", "source": "x-labs",
              "signal": "@Alibaba_Qwen 2026-09-21", "kind": "term", "detail": ""},
             {"term": "dressmaker", "check_query": "dressmaker wiki", "source": "steam",
              "signal": "released 2026-09-21", "kind": "title", "detail": ""}], [])
@@ -361,12 +472,12 @@ class RunOnceTest(unittest.TestCase):
     def run_at(self, state, now, serp="default", **kw):
         return run_once(state=state, now=now, collectors=[self.collect],
                         serp=self.serp if serp == "default" else serp,
-                        registered=registered, **kw)
+                        registered=registered, allow_titles=True, **kw)
 
     def test_an_open_term_alerts_once(self):
         state = {}
         first = self.run_at(state, NOW)
-        self.assertEqual(first["alerts"], ["qwen image 2.1"])
+        self.assertEqual(first["alerts"], ["qwen image 2.1 online free"])
         self.assertEqual(state["terms"]["dressmaker"]["verdict"], "claimed")
         second = self.run_at(state, NOW + dt.timedelta(hours=1))
         self.assertEqual(second["new_terms"], [])
@@ -376,14 +487,14 @@ class RunOnceTest(unittest.TestCase):
     def test_an_open_term_is_rechecked_and_reported_when_someone_claims_it(self):
         state = {}
         self.run_at(state, NOW)
-        self.pages["qwen image 2.1"] = "dressmaker_wiki.json"  # page one now has a fresh site
+        self.pages["qwen image 2.1 online free"] = "dressmaker_wiki.json"  # page one now has a fresh site
         later = self.run_at(state, NOW + dt.timedelta(hours=7))
-        self.assertEqual(later["claimed_since_open"], ["qwen image 2.1"])
+        self.assertEqual(later["claimed_since_open"], ["qwen image 2.1 online free"])
 
     def test_collect_only_leaves_terms_queued_for_the_next_run(self):
         state = {}
         self.run_at(state, NOW, serp=None)
-        self.assertIsNone(state["terms"]["qwen image 2.1"]["verdict"])
+        self.assertIsNone(state["terms"]["qwen image 2.1 online free"]["verdict"])
         nxt = self.run_at(state, NOW + dt.timedelta(hours=1))
         self.assertEqual(len(nxt["checks"]), 2)
 
@@ -394,7 +505,7 @@ class RunOnceTest(unittest.TestCase):
         self.assertIn("1 term(s) left", report["notes"][-1])
 
     def trends_only(self, state, newness):
-        collect = lambda: ([{"term": "snake game google", "check_query": "snake game google",  # noqa: E731
+        collect = lambda: ([{"term": "snake game google online", "check_query": "snake game google online",  # noqa: E731
                              "source": "trends", "signal": "+1,300%", "kind": "term",
                              "detail": ""}], [])
         return run_once(state=state, now=NOW, collectors=[collect],
@@ -405,41 +516,41 @@ class RunOnceTest(unittest.TestCase):
         state = {}
         report = self.trends_only(state, newness=lambda t: False)
         self.assertEqual(report["alerts"], [])
-        self.assertEqual(state["terms"]["snake game google"]["verdict"], "held")
+        self.assertEqual(state["terms"]["snake game google online"]["verdict"], "held")
 
     def test_a_lab_reannouncing_an_old_model_does_not_alert(self):
         """`gpt-6`: in @OpenAI's posts this week, launched in June."""
-        collect = lambda: ([{"term": "gpt-6", "check_query": "gpt-6", "source": "x-labs",  # noqa: E731
+        collect = lambda: ([{"term": "gpt-6 free", "check_query": "gpt-6 free", "source": "x-labs",  # noqa: E731
                              "signal": "@OpenAI", "kind": "term", "detail": ""}], [])
         state = {}
         report = run_once(state=state, now=NOW, collectors=[collect],
                           serp=lambda q: saved("qwen_image_2.1.json"),
                           registered=registered, newness=lambda t: False)
         self.assertEqual(report["alerts"], [])
-        self.assertEqual(state["terms"]["gpt-6"]["verdict"], "held")
+        self.assertEqual(state["terms"]["gpt-6 free"]["verdict"], "held")
 
     def test_newness_not_read_leaves_the_term_for_the_next_run(self):
         state = {}
         report = self.trends_only(state, newness=lambda t: None)
         self.assertEqual(report["alerts"], [])
-        self.assertEqual(state["terms"]["snake game google"]["verdict"], "unchecked")
+        self.assertEqual(state["terms"]["snake game google online"]["verdict"], "unchecked")
 
     def test_sources_take_turns_so_one_cannot_spend_the_budget(self):
-        noisy = lambda: ([{"term": f"trend {i}", "check_query": f"trend {i}",  # noqa: E731
+        noisy = lambda: ([{"term": f"trend {i} generator", "check_query": f"trend {i} generator",  # noqa: E731
                            "source": "trends", "signal": "", "kind": "term", "detail": ""}
                           for i in range(5)], [])
         state = {}
         report = run_once(state=state, now=NOW, collectors=[noisy, self.collect],
                           serp=lambda q: saved("qwen_image_2.1.json"),
-                          registered=registered, max_checks=3)
+                          registered=registered, max_checks=3, allow_titles=True)
         self.assertEqual([c["term"] for c in report["checks"]],
-                         ["qwen image 2.1", "dressmaker", "trend 0"])
+                         ["qwen image 2.1 online free", "dressmaker", "trend 0 generator"])
 
     def test_summary_lists_open_terms(self):
         state = {}
         report = self.run_at(state, NOW)
         text = summary_markdown(state, report)
-        self.assertIn("| qwen image 2.1 |", text)
+        self.assertIn("| qwen image 2.1 online free |", text)
         self.assertIn("dressmakerwiki.com（2026-09-22）", text)
 
 

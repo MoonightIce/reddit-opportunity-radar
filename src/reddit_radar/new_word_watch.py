@@ -52,9 +52,14 @@ from typing import Any, Callable
 
 from .trend_api import TrendApiError, TrendRateLimited, fetch_rising_queries
 
-# `game` and `trend` were dropped after the first live run: under them Trends
-# returns NFL fixtures, fashion and the Dow. Games come from Steam instead.
-DEFAULT_SEEDS = ("ai", "ai video", "ai image", "prompt", "template", "generator")
+# Tool words, not topics. `game` and `trend` returned NFL fixtures and the Dow;
+# `ai` and `prompt` returned news. The target is a tool for a problem, so the
+# seeds are the words people put after a problem when they want a tool.
+DEFAULT_SEEDS = ("generator", "maker", "converter", "checker", "calculator",
+                 "editor", "template", "online tool")
+SUGGEST_URL = "https://suggestqueries.google.com/complete/search?{query}"
+# What a lead name is expanded with. Bare names suggest `release date`, `reddit`.
+LEAD_SUFFIXES = ("", "free", "online", "generator", "how to")
 DEFAULT_LAB_HANDLES = (
     "OpenAI", "GoogleDeepMind", "GeminiApp", "AnthropicAI", "xai",
     "Alibaba_Qwen", "Kling_ai", "runwayml", "bfl_ml", "MiniMax__AI",
@@ -163,6 +168,22 @@ _NOT_A_PRODUCT = {
 }
 _DOMAIN = re.compile(r"(?<![\w.@-])((?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,})(?![\w-])", re.I)
 
+# A search is tool-shaped when it names what the searcher wants done.
+_TOOL = re.compile(
+    r"\b(generator|maker|creator|builder|converter|convert|checker|check|calculator|"
+    r"calc|editor|edit|template|templates|online|free|tool|tools|app|upscaler|upscale|"
+    r"remover|remove|enhancer|downloader|download|extractor|translator|detector|"
+    r"compressor|resizer|planner|tracker|finder|counter|simulator|test|quiz|filter|"
+    r"effect|swap|api|prompts?|how to make|how to use)\b", re.I)
+# Words that carry no category: dropped when naming the tool a term belongs to.
+_FILLER = {"free", "online", "best", "how", "to", "use", "make", "the", "a", "an", "for",
+           "with", "without", "no", "watermark", "unlimited", "2025", "2026", "reddit"}
+
+
+def is_tool_query(query: str) -> bool:
+    return bool(_TOOL.search(query))
+
+
 _STEAM_ROW = re.compile(
     r'<span class="title">(.*?)</span>.*?search_released[^>]*>\s*(.*?)\s*</div>', re.S)
 
@@ -229,10 +250,11 @@ def is_named_after(site: str, term: str) -> bool:
 
 
 def _candidate(term: str, source: str, signal: str, *, check_query: str | None = None,
-               kind: str = "term", detail: str = "", name: str | None = None) -> dict[str, Any]:
+               kind: str = "term", detail: str = "", name: str | None = None,
+               lead: str | None = None) -> dict[str, Any]:
     return {"term": normalise(term), "check_query": check_query or normalise(term),
             "source": source, "signal": signal, "kind": kind, "detail": detail,
-            "name": normalise(name) if name else normalise(term)}
+            "name": normalise(name) if name else normalise(term), "lead": lead}
 
 
 _EDITION = re.compile(r"\s+-\s+.*\b(edition|remaster(?:ed)?|remake|deluxe|definitive)\b.*$", re.I)
@@ -469,6 +491,82 @@ def collect_x_links(
     return out, []
 
 
+def google_suggest(query: str, *, timeout: int = 15) -> list[str]:
+    """Google's autocomplete for `query`, US English."""
+    url = SUGGEST_URL.format(query=urllib.parse.urlencode(
+        {"client": "firefox", "hl": "en", "gl": "us", "q": query}))
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        raw = response.read()
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        text = raw.decode("latin-1")
+    return [s for s in json.loads(text)[1] if isinstance(s, str)]
+
+
+def expand_leads(
+    leads: list[dict[str, Any]],
+    *,
+    suggest: Callable[[str], list[str]] = google_suggest,
+    per_lead: int = 6,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Turn new names into the tool-shaped searches people make around them.
+
+    A model or site name is someone else's proper noun, not a site to build;
+    `seedance 2.5 free video generator` is a need. Each lead is completed with
+    a few suffixes and only completions with a tool word are kept.
+    """
+    notes: list[str] = []
+    out: dict[str, dict[str, Any]] = {}
+    for lead in leads:
+        name = lead["term"]
+        found: list[str] = []
+        for suffix in LEAD_SUFFIXES:
+            try:
+                completions = suggest(f"{name} {suffix}".strip() + (" " if not suffix else ""))
+            except (urllib.error.URLError, OSError, ValueError) as exc:
+                notes.append(f"suggest: {name!r} not read ({exc})")
+                break
+            for text in completions:
+                term = normalise(text)
+                if term != name and is_tool_query(term) and term not in found:
+                    found.append(term)
+        for term in found[:per_lead]:
+            out.setdefault(term, _candidate(
+                term, lead["source"], f"{lead['signal']} → {name}",
+                detail=lead.get("detail", ""), lead=name))
+    return list(out.values()), notes
+
+
+def as_leads(label: str, collect: Callable[[], tuple[list[dict[str, Any]], list[str]]],
+             suggest: Callable[[str], list[str]] = google_suggest):
+    """Wrap a collector of names so it yields the tool searches around them instead."""
+    def collector() -> tuple[list[dict[str, Any]], list[str]]:
+        leads, notes = collect()
+        found, more = expand_leads(leads, suggest=suggest)
+        return found, notes + more + [f"{label}: {len(leads)} name(s) → "
+                                      f"{len(found)} tool search(es)"]
+    return collector
+
+
+def tool_head(term: str, lead: str | None) -> str | None:
+    """The tool category a term belongs to, for borrowing its CPC.
+
+    `seedance 2.5 free video generator` → `ai video generator`. A new name has
+    no CPC of its own yet; the category it would compete in does.
+    """
+    drop = set(re.findall(r"[a-z0-9]+", normalise(lead or "")))
+    words = [w for w in re.findall(r"[a-z0-9]+", normalise(term))
+             if w not in drop and w not in _FILLER]
+    if not words or not is_tool_query(" ".join(words)):
+        return None
+    head = " ".join(words)
+    if lead and not head.startswith("ai "):
+        head = "ai " + head
+    return head
+
+
 # ---------------------------------------------------------------- checking
 
 
@@ -662,6 +760,8 @@ def run_once(
     fresh_days: int = 60,
     max_established: int = 3,
     newness: Callable[[str], bool | None] | None = None,
+    require_tool: bool = True,
+    allow_titles: bool = False,
 ) -> dict[str, Any]:
     """Collect, merge into state, check what is new or still open, report.
 
@@ -679,6 +779,19 @@ def run_once(
         found, more = collect()
         collected.extend(found)
         notes.extend(more)
+    def eligible(rec: dict[str, Any]) -> bool:
+        # The current rules decide, so terms queued under older rules (game
+        # titles, bare model names) do not keep spending the check budget.
+        if rec.get("kind") == "title":
+            return allow_titles
+        return not require_tool or is_tool_query(rec["term"])
+
+    if require_tool or not allow_titles:
+        kept = [c for c in collected if eligible(c)]
+        if len(kept) < len(collected):
+            notes.append(f"{len(collected) - len(kept)} collected term(s) without a tool word dropped")
+
+        collected = kept
 
     terms = state.setdefault("terms", {})
     new_terms = []
@@ -696,7 +809,7 @@ def run_once(
         rec["signal"] = cand["signal"]
         # How a term is checked follows the current collector, not the one that first saw it.
         rec.update(check_query=cand["check_query"], kind=cand["kind"],
-                   name=cand.get("name") or cand["term"])
+                   name=cand.get("name") or cand["term"], lead=cand.get("lead"))
 
     def due(rec: dict[str, Any]) -> bool:
         if rec["verdict"] in (None, "unchecked"):
@@ -707,8 +820,9 @@ def run_once(
         return age.total_seconds() >= recheck_hours * 3600
 
     queue = _interleave([t for t in new_terms if due(terms[t])], terms)
-    queue += [t for t, r in terms.items() if t not in queue and r["verdict"] is not None and due(r)]
-    queue += [t for t, r in terms.items() if t not in queue and r["verdict"] is None]
+    queue += [t for t, r in terms.items()
+              if t not in queue and r["verdict"] is not None and due(r) and eligible(r)]
+    queue += [t for t, r in terms.items() if t not in queue and r["verdict"] is None and eligible(r)]
 
     checks, alerts, lost = [], [], []
     if serp is not None:
@@ -720,6 +834,7 @@ def run_once(
             if (result["verdict"] == "open" and newness is not None
                     and set(rec["sources"]) <= {"trends", "x-labs"}):
                 is_new = newness(term)
+                rec["newness"] = is_new
                 if is_new is False:
                     result = {**result, "verdict": "held",
                               "reason": "not new: searched before this rise"}
@@ -745,15 +860,72 @@ def run_once(
             "notes": notes}
 
 
+def enrich(
+    state: dict[str, Any],
+    terms: list[str],
+    *,
+    compare: Callable[[list[str]], dict[str, dict[str, float]]] | None,
+    volumes: Callable[[list[str]], dict[str, dict[str, Any]]] | None,
+    anchor: tuple[str, int] = ("higgsfield", 246_000),
+) -> list[str]:
+    """Size and commercial value for the terms worth a look.
+
+    Size: the term against an anchor of known Google Ads volume in one Trends
+    request, ratio times the anchor's monthly searches — an order of magnitude
+    (±50% measured on 2026-09-29), at this week's pace. Commercial value: the
+    CPC of the term if Google Ads has it, and of the tool category it belongs
+    to, which a new term never has yet.
+    """
+    notes: list[str] = []
+    recs = state.get("terms", {})
+    anchor_term, anchor_monthly = anchor
+    if compare is not None:
+        for term in terms:
+            try:
+                scale = compare([anchor_term, term])
+            except Exception as exc:  # noqa: BLE001 — a size not read is a size unknown
+                notes.append(f"size: {term!r} not read ({str(exc)[:80]})")
+                continue
+            base = scale[anchor_term]["mean"]
+            if base > 0:
+                recs[term]["size_estimate"] = round(scale[term]["mean"] / base * anchor_monthly, -1)
+                recs[term]["size_recent"] = round(scale[term]["recent"] / base * anchor_monthly, -1)
+    if volumes is not None and terms:
+        heads = {t: tool_head(t, recs[t].get("lead")) for t in terms}
+        asked = sorted({*terms, *(h for h in heads.values() if h)})
+        try:
+            found = volumes(asked)
+        except Exception as exc:  # noqa: BLE001
+            notes.append(f"volume/CPC: not read ({str(exc)[:80]})")
+            found = {}
+        for term in terms:
+            mine = found.get(term) or {}
+            head = heads[term]
+            theirs = found.get(head) or {} if head else {}
+            recs[term].update(volume=mine.get("search_volume"), cpc=mine.get("cpc"), head=head,
+                              head_volume=theirs.get("search_volume"), head_cpc=theirs.get("cpc"))
+    return notes
+
+
 # ---------------------------------------------------------------- outputs
 
 
-def summary_markdown(state: dict[str, Any], report: dict[str, Any]) -> str:
+def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
+                     allow_titles: bool = False) -> str:
     terms = state.get("terms", {})
     lines = [f"# 新词监控 {report['at']}", "",
              f"本轮收集 {report['collected']} 个，新出现 {len(report['new_terms'])} 个，"
              f"检查 {len(report['checks'])} 个。", ""]
-    open_now = [(t, r) for t, r in terms.items() if r.get("verdict") == "open"]
+    if report["checks"]:
+        lines += ["## 本轮检查", "",
+                  "| 词 | 来源 | 新不新 | 涨幅 | 量级（本周速度折合/月） | 第一页 | 同类 CPC | 判断 |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for check_row in report["checks"]:
+            rec = terms[check_row["term"]]
+            lines.append("| " + " | ".join(_row(check_row["term"], rec)) + " |")
+        lines.append("")
+    open_now = [(t, r) for t, r in terms.items() if r.get("verdict") == "open"
+                and (allow_titles or r.get("kind") != "title")]
     lines += ["## 空着的（第一页没有专门站）", ""]
     if open_now:
         lines += ["| 词 | 来源 | 信号 | 首次看到 | 第一页 |", "| --- | --- | --- | --- | --- |"]
@@ -781,6 +953,37 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any]) -> str:
     if report["notes"]:
         lines += ["", "## 没读到的", ""] + [f"- {n}" for n in report["notes"]]
     return "\n".join(lines) + "\n"
+
+
+_VERDICT_ZH = {"open": "空着", "claimed": "已被抢", "held": "已被占", "unchecked": "没读到"}
+
+
+def _row(term: str, rec: dict[str, Any]) -> list[str]:
+    page = rec.get("page_one") or {}
+    newness = {True: "新", False: "旧", None: "没读到"}.get(rec.get("newness"), "—") \
+        if "newness" in rec else "—"
+    size = rec.get("size_estimate")
+    size_txt = "—" if size is None else f"~{int(size):,}" + (
+        f"（近 24h ~{int(rec['size_recent']):,}）" if rec.get("size_recent") is not None else "")
+    if rec.get("volume") is not None:
+        size_txt += f"；Ads {rec['volume']:,}"
+    head, cpc = rec.get("head"), rec.get("head_cpc")
+    cpc_txt = "—"
+    if rec.get("cpc") is not None:
+        cpc_txt = f"${rec['cpc']:.2f}"
+    elif head:
+        cpc_txt = f"{head}: " + ("—" if cpc is None else f"${cpc:.2f}")
+    one = (f"{len(page.get('fresh', []))} 新站 / "
+           f"{len(page.get('named_old', [])) + len(page.get('established', []))} 老站 / "
+           f"{page.get('discussion', 0)} 讨论") if page.get("verdict") != "unchecked" else "没读到"
+    fresh = ", ".join(f["site"] for f in page.get("fresh", [])[:2])
+    if fresh:
+        one += f"（{fresh}）"
+    verdict = _VERDICT_ZH.get(rec.get("verdict"), "—")
+    if page.get("reason"):
+        verdict += f"：{page['reason']}"
+    return [term, rec.get("source", ""), newness, rec.get("signal", "")[:60].replace("|", "/"),
+            size_txt, one, cpc_txt, verdict]
 
 
 def notify(title: str, message: str) -> None:

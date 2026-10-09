@@ -49,10 +49,12 @@ from .new_word_watch import (
     DEFAULT_LAB_HANDLES,
     DEFAULT_SEEDS,
     _cached_registered,
+    as_leads,
     collect_steam,
     collect_trends,
     collect_x_labs,
     collect_x_links,
+    enrich,
     load_state,
     notify,
     rdap_registered,
@@ -72,6 +74,7 @@ from .metrics_api import (
     year_over_year,
 )
 from .trend_screen import TrendScreenError, screen_candidates, write_screen
+from .trend_api import compare_terms
 from .keyword_levers import KeywordLeverError, propose_levers, write_levers
 from .keyword_family import (
     KeywordFamilyError,
@@ -509,6 +512,18 @@ def _read_keyword_list(path: Path) -> list[str]:
     return [line.strip() for line in text.splitlines() if line.strip()]
 
 
+def _dataforseo_volumes():
+    """Google Ads volume and CPC through DataForSEO, or None when no credentials are set."""
+    try:
+        login, password = require_credentials()
+    except MetricsApiConfigError:
+        return None
+
+    def volumes(keywords: list[str]) -> dict:
+        return fetch_search_volume(keywords, login=login, password=password)["results"]
+    return volumes
+
+
 def keyword_new_word_watch(args: argparse.Namespace) -> int:
     """Collect new words, check page one for each, alert on the ones still open."""
     import datetime as dt
@@ -537,15 +552,17 @@ def keyword_new_word_watch(args: argparse.Namespace) -> int:
             collectors.append(lambda: collect_trends(
                 seeds, geo=args.geo.upper(), time_range=args.trends_range,
                 min_growth=args.min_growth))
-        if not args.no_steam:
+        if args.steam:
             collectors.append(lambda: collect_steam(
                 today=now.date(), window_days=args.steam_window))
+        # Names from X are leads: someone else's proper nouns, expanded into
+        # the tool-shaped searches people make around them.
         if browser and handles:
-            collectors.append(lambda: collect_x_labs(
-                handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours)))
+            collectors.append(as_leads("x-labs", lambda: collect_x_labs(
+                handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours))))
         if browser and not args.no_x_links:
-            collectors.append(lambda: collect_x_links(
-                reader=reader, registered=registered, today=now.date()))
+            collectors.append(as_leads("x-links", lambda: collect_x_links(
+                reader=reader, registered=registered, today=now.date())))
 
         serp = None
         if browser and not args.collect_only:
@@ -558,7 +575,15 @@ def keyword_new_word_watch(args: argparse.Namespace) -> int:
                           recheck_hours=args.recheck_hours,
                           fresh_days=args.fresh_days,
                           max_established=args.max_established,
-                          newness=lambda term: trends_newness(term, geo=args.geo.upper()))
+                          newness=lambda term: trends_newness(term, geo=args.geo.upper()),
+                          allow_titles=args.steam)
+        if not args.no_enrich:
+            opened = [c["term"] for c in report["checks"] if c["verdict"] == "open"]
+            volumes = _dataforseo_volumes()
+            if volumes is None and opened:
+                report["notes"].append("volume/CPC skipped: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD not set")
+            report["notes"] += enrich(state, opened, compare=lambda ts: compare_terms(ts, geo=args.geo.upper()),
+                                      volumes=volumes)
         if not browser:
             report["notes"].insert(0, f"Chrome not reachable on port {args.port}: "
                                       "X sources and page-one checks skipped; "
@@ -570,7 +595,8 @@ def keyword_new_word_watch(args: argparse.Namespace) -> int:
         run_name = report["at"].replace(":", "").replace("+0000", "Z")
         (out_dir / "runs" / f"{run_name}.json").write_text(
             json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
-        (out_dir / "latest.md").write_text(summary_markdown(state, report), encoding="utf-8")
+        (out_dir / "latest.md").write_text(summary_markdown(state, report, allow_titles=args.steam),
+                                           encoding="utf-8")
 
         verdicts: dict[str, int] = {}
         for c in report["checks"]:
@@ -1285,7 +1311,7 @@ def main() -> int:
     keyword_serp_parser.add_argument("--output", default=None)
     keyword_watch_parser = keyword_subparsers.add_parser(
         "new-word-watch",
-        help="找新词：收集 Trends 上升词、Steam 新游戏、AI 实验室新模型名、X 热帖里的新站，"
+        help="找新词：收集 Trends 上升词、AI 实验室新模型名、X 热帖里的新站（Steam 新游戏需 --steam），"
              "逐个看第一页有没有专门站")
     keyword_watch_parser.add_argument("--every", type=float, default=0,
         help="每隔多少分钟跑一轮（0 = 只跑一轮）；每小时用 60")
@@ -1297,7 +1323,8 @@ def main() -> int:
     keyword_watch_parser.add_argument("--trends-range", default="now 1-d")
     keyword_watch_parser.add_argument("--min-growth", type=int, default=300,
         help="上升查询的最低涨幅（%%），Breakout 总是保留")
-    keyword_watch_parser.add_argument("--no-steam", action="store_true")
+    keyword_watch_parser.add_argument("--steam", action="store_true",
+        help="也收集 Steam 前后 14 天发售的游戏（默认关：游戏名是专有名词，不是工具需求）")
     keyword_watch_parser.add_argument("--steam-window", type=int, default=14,
         help="只看发售日在今天前后多少天内的游戏")
     keyword_watch_parser.add_argument("--labs", default=",".join(DEFAULT_LAB_HANDLES),
@@ -1314,6 +1341,8 @@ def main() -> int:
         help="第一页上注册不超过这么多天的域名算作「已被抢」")
     keyword_watch_parser.add_argument("--max-established", type=int, default=3,
         help="第一页正经网站超过这个数算作「已被占」")
+    keyword_watch_parser.add_argument("--no-enrich", action="store_true",
+        help="不给空着的词补量级（Trends 对比锚点）和 CPC（DataForSEO）")
     keyword_watch_parser.add_argument("--collect-only", action="store_true",
         help="只收集，不查第一页")
     keyword_watch_parser.add_argument("--notify", action="store_true",

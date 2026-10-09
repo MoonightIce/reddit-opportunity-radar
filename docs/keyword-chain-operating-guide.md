@@ -58,7 +58,7 @@ python3 -m src.reddit_radar.cli keyword new-word-watch --every 60 --notify
 
 每轮：
 
-1. **收集**四个来源：Trends 上升查询（`--seeds`）、Steam 前后 14 天内发售的游戏、
+1. **收集**来源：Trends 上升查询（`--seeds`）、Steam 前后 14 天内发售的游戏（默认关，`--steam` 打开：游戏名是专有名词，不是工具需求）、
    AI 实验室 X 账号里带版本号的新名字（`--labs`）、X 高赞带链接帖里近 30 天注册的新域名
 2. **检查**新出现的词：用户 Chrome 读第一页，每个站用 RDAP 查注册日期，给出判定——
 
