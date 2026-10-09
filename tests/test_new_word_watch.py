@@ -18,7 +18,12 @@ sys.path.insert(0, str(ROOT))
 from src.reddit_radar.new_word_watch import (  # noqa: E402
     _cached_registered,
     as_leads,
+    collect_hf_trending,
+    collect_x_trends,
     enrich,
+    hf_lead_name,
+    seed_batch,
+    trend_names,
     expand_leads,
     is_tool_query,
     tool_head,
@@ -51,6 +56,7 @@ REGISTERED = {
     "dressmakerwiki.com": "2026-09-22", "dressmakerwiki.site": "2026-09-24",
     "my9games.net": "2026-09-18", "my9games.com": "2026-03-01",
     "songsofglimmerwick.wiki": "2026-09-28", "glimmerwick.wiki": "2026-09-26",
+    "songsofglimmerwick.shop": "2026-09-13",
     "klingmotion.com": "2025-12-23", "kling3.io": None,
 }
 
@@ -312,7 +318,7 @@ class CheckAgainstTheManualSweepTest(unittest.TestCase):
         got = verdict_for("songs of glimmerwick", "songs_of_glimmerwick_wiki.json", kind="title")
         self.assertEqual(got["verdict"], "claimed")
         self.assertEqual({f["site"] for f in got["fresh"]},
-                         {"songsofglimmerwick.wiki", "glimmerwick.wiki"})
+                         {"songsofglimmerwick.wiki", "glimmerwick.wiki", "songsofglimmerwick.shop"})
 
     def test_a_page_one_that_is_mostly_the_makers_own_pages_is_held(self):
         got = verdict_for("elevenlabs v4", "elevenlabs_v4.json")
@@ -434,6 +440,111 @@ class ToolShapeTest(unittest.TestCase):
         self.assertEqual(tool_head("pdf to word converter free", None), "pdf word converter")
 
 
+class VerdictOrderTest(unittest.TestCase):
+    """Established sites are the wall; new sites on a new word are expected."""
+
+    @staticmethod
+    def page(hosts):
+        return {"results": [{"position": i + 1, "host": h, "title": h} for i, h in enumerate(hosts)]}
+
+    def test_established_sites_hold_a_page_even_with_new_sites_on_it(self):
+        page = self.page(["newtool.app", "capcut.com", "kapwing.com", "media.io", "lightxeditor.com"])
+        got = check({"term": "hotel lobby ai template", "check_query": "x", "kind": "term"},
+                    serp=lambda q: page,
+                    registered=lambda s: TODAY - dt.timedelta(days=3) if s == "newtool.app" else dt.date(2015, 1, 1),
+                    today=TODAY)
+        self.assertEqual(got["verdict"], "held")
+
+    def test_a_few_new_sites_is_claimed_and_more_than_five_is_crowded(self):
+        few = self.page(["a1.app", "a2.app", "reddit.com"])
+        many = self.page([f"a{i}.app" for i in range(6)])
+        fresh = lambda s: TODAY - dt.timedelta(days=2)  # noqa: E731
+        cand = {"term": "x generator", "check_query": "x", "kind": "term"}
+        self.assertEqual(check(cand, serp=lambda q: few, registered=fresh, today=TODAY)["verdict"], "claimed")
+        crowded = check(cand, serp=lambda q: many, registered=fresh, today=TODAY)
+        self.assertEqual(crowded["verdict"], "held")
+        self.assertIn("crowded: 6 new sites", crowded["reason"])
+
+
+class NewSourcesTest(unittest.TestCase):
+    def test_seeds_rotate_so_every_seed_is_read_across_runs(self):
+        state, seeds = {}, [f"s{i}" for i in range(10)]
+        runs = [seed_batch(state, seeds, 4) for _ in range(3)]
+        self.assertEqual(runs[0], ["s0", "s1", "s2", "s3"])
+        self.assertEqual(runs[2], ["s8", "s9", "s0", "s1"])
+
+    def test_hf_repo_names_lose_their_packaging(self):
+        self.assertEqual(hf_lead_name("Lightricks/LTX-2.5"), "ltx 2.5")
+        self.assertEqual(hf_lead_name("autotrust/JEV-27B-VL"), "jev vl")
+        self.assertEqual(hf_lead_name("Viggle/Qwen-Image-2.1-viggle-turbo"), "qwen image 2.1 viggle")
+
+    def test_hf_keeps_new_consumer_models_and_spaces_only(self):
+        rows = {
+            "models": [
+                {"id": "Lightricks/LTX-2.5", "createdAt": "2026-09-20T00:00:00Z", "pipeline_tag": "image-to-video"},
+                {"id": "Aleph-Alpha/Kolibri-1", "createdAt": "2026-10-02T00:00:00Z", "pipeline_tag": "text-generation"},
+                {"id": "x/Qwen-Image-2.1-Uncensored-GGUF", "createdAt": "2026-09-20T00:00:00Z", "pipeline_tag": "text-to-image"},
+                {"id": "old/Flux-1", "createdAt": "2025-01-01T00:00:00Z", "pipeline_tag": "text-to-image"}],
+            "spaces": [{"id": "hugging-apps/bfs-best-face-swap", "createdAt": "2026-09-27T00:00:00Z", "sdk": "gradio"}],
+        }
+        got, notes = collect_hf_trending(today=TODAY, fetcher=lambda url: rows["models" if "/models" in url else "spaces"])
+        self.assertEqual(sorted(c["term"] for c in got), ["bfs best face swap", "ltx 2.5"])
+        self.assertEqual(notes, [])
+
+    def test_trend_names_come_from_several_posts_in_any_language(self):
+        posts = [
+            {"text": "Quavo 和 Takeoff 的《Hotel Lobby》再次席卷社交媒体，这要归功于一个病毒式 AI 趋势"},
+            {"text": "How to make the Hotel Lobby AI video in CapCut #HotelLobbyTrend"},
+            {"text": "Tried the #HotelLobby trend today"},
+            {"text": "Only one post mentions Banana Split"},
+        ]
+        names = dict(trend_names(posts))
+        self.assertEqual(names.get("hotel lobby"), 3)
+        self.assertNotIn("banana split", names)
+        self.assertNotIn("capcut", names)
+
+    def test_an_ordinary_word_model_name_keeps_only_media_completions(self):
+        """`prism` is an image-to-video model; Google completes it to GraphPad."""
+        lead = {"term": "prism", "source": "hf", "signal": "HF model FrancisRing/Prism",
+                "pipeline": "image-to-video"}
+        completions = ["prism free trial graphpad", "prism free download", "prism ai video generator",
+                       "prism image to video free", "prismatic free online", "prisma ai generator",
+                       "prism template printable"]
+        got, _ = expand_leads([lead], suggest=lambda q: completions)
+        self.assertEqual(sorted(c["term"] for c in got),
+                         ["prism ai video generator", "prism image to video free"])
+
+    def test_developer_searches_and_one_word_space_names_are_dropped(self):
+        leads = [{"term": "bfs best face swap", "source": "hf", "signal": "HF space", "pipeline": None},
+                 {"term": "browser", "source": "hf", "signal": "HF space", "pipeline": None}]
+        completions = {"bfs best face swap": ["bfs best face swap github", "bfs best face swap comfyui",
+                                              "bfs best face swap video online"],
+                       "browser": ["browser free video editor", "browser template"]}
+        got, _ = expand_leads(leads, suggest=lambda q: next(
+            v for k, v in completions.items() if q.startswith(k)))
+        self.assertEqual([c["term"] for c in got], ["bfs best face swap video online"])
+
+    def test_a_sentence_start_is_not_a_trend_name(self):
+        posts = [{"text": "Meanwhile, Punjab is busy."}, {"text": "Meanwhile the Punjab news."},
+                 {"text": "the same post twice"}, {"text": "the same post twice"}]
+        self.assertEqual(trend_names(posts), [])
+
+    def test_trend_posts_are_kept_for_a_person_to_read(self):
+        sink = []
+        posts = [{"when": "2026-10-08T10:00:00Z", "text": "日本的新AI趋势将一张照片变成病毒式短片"},
+                 {"when": "2026-10-08T10:00:00Z", "text": "日本的新AI趋势将一张照片变成病毒式短片"}]
+        collect_x_trends(reader=lambda url: posts, today=TODAY, queries=("q",), sink=sink)
+        self.assertEqual(len(sink), 1)
+        self.assertIn("日本的新AI趋势", sink[0]["text"])
+
+    def test_x_trend_searches_that_fail_are_noted(self):
+        def reader(url):
+            raise RuntimeError("no browser")
+        got, notes = collect_x_trends(reader=reader, today=TODAY)
+        self.assertEqual(got, [])
+        self.assertTrue(any("not read" in n for n in notes))
+
+
 class EnrichTest(unittest.TestCase):
     def state(self):
         return {"terms": {"seedance 2.5 free video generator": {
@@ -529,10 +640,11 @@ class RunOnceTest(unittest.TestCase):
                         serp=self.serp if serp == "default" else serp,
                         registered=registered, allow_titles=True, **kw)
 
-    def test_an_open_term_alerts_once(self):
+    def test_open_and_claimed_terms_alert_once(self):
+        """New sites on a new word are expected (the user, 2026-10-09): it still alerts."""
         state = {}
         first = self.run_at(state, NOW)
-        self.assertEqual(first["alerts"], ["qwen image 2.1 online free"])
+        self.assertEqual(first["alerts"], ["qwen image 2.1 online free", "dressmaker"])
         self.assertEqual(state["terms"]["dressmaker"]["verdict"], "claimed")
         second = self.run_at(state, NOW + dt.timedelta(hours=1))
         self.assertEqual(second["new_terms"], [])
@@ -552,6 +664,14 @@ class RunOnceTest(unittest.TestCase):
         self.assertIsNone(state["terms"]["qwen image 2.1 online free"]["verdict"])
         nxt = self.run_at(state, NOW + dt.timedelta(hours=1))
         self.assertEqual(len(nxt["checks"]), 2)
+
+    def test_page_one_reads_are_spaced_out(self):
+        waits = []
+        state = {}
+        run_once(state=state, now=NOW, collectors=[self.collect], serp=self.serp,
+                 registered=registered, allow_titles=True, pause_between_checks=20,
+                 sleeper=waits.append)
+        self.assertEqual(waits, [20])
 
     def test_the_check_budget_is_respected_and_the_rest_noted(self):
         state = {}
@@ -604,8 +724,9 @@ class RunOnceTest(unittest.TestCase):
     def test_summary_lists_open_terms(self):
         state = {}
         report = self.run_at(state, NOW)
-        text = summary_markdown(state, report)
+        text = summary_markdown(state, report, allow_titles=True)
         self.assertIn("| qwen image 2.1 online free |", text)
+        self.assertIn("已有新站在做", text)
         self.assertIn("dressmakerwiki.com（2026-09-22）", text)
 
 

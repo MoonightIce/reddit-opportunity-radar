@@ -55,13 +55,53 @@ from .trend_api import TrendApiError, TrendRateLimited, fetch_rising_queries
 # Tool words, not topics. `game` and `trend` returned NFL fixtures and the Dow;
 # `ai` and `prompt` returned news. The target is a tool for a problem, so the
 # seeds are the words people put after a problem when they want a tool.
-# `maker` dropped on 2026-10-09: its rising queries were coffee makers, key
-# makers and a quiz question about Victorinox — appliances and trivia, not tools.
-DEFAULT_SEEDS = ("generator", "converter", "checker", "calculator",
-                 "editor", "template", "online tool")
+# 哥飞's 51 tool roots (Obsidian vault note 00d, 2023), minus the ones that are
+# mostly jobs, hardware or generic nouns (manager, assistant, designer, sender,
+# receiver, connector, navigator, cataloger, responder, scheme, pattern,
+# example, sample, format, online, dashboard, explorer, constructor, monitor).
+# `maker` is out too: on 2026-10-09 its rising queries were coffee makers, key
+# makers and a Victorinox quiz question.
+TOOL_ROOT_SEEDS = (
+    "generator", "converter", "translator", "downloader", "creator", "editor",
+    "processor", "compiler", "analyzer", "evaluator", "interpreter", "uploader",
+    "calculator", "template", "builder", "checker", "detector", "scraper",
+    "planner", "tracker", "recorder", "optimizer", "scheduler", "viewer",
+    "extractor", "notifier", "verifier", "simulator", "comparator", "syncer",
+)
+# Where new 玩法 surface: the hotel lobby AI-video trend first showed up as
+# rising queries under `ai video`, twelve days before this project saw it.
+PLAY_SEEDS = ("ai video", "ai image", "ai filter", "ai trend", "ai photo")
+DEFAULT_SEEDS = TOOL_ROOT_SEEDS + PLAY_SEEDS
+SEEDS_PER_RUN = 8
 SUGGEST_URL = "https://suggestqueries.google.com/complete/search?{query}"
 # What a lead name is expanded with. Bare names suggest `release date`, `reddit`.
-LEAD_SUFFIXES = ("", "free", "online", "generator", "how to")
+LEAD_SUFFIXES = ("", "free", "online", "generator", "how to", "template", "ai")
+HF_API = "https://huggingface.co/api/{kind}?sort=trendingScore&direction=-1&limit={limit}"
+# Consumer-facing model types: the ones people want a web page for.
+HF_TOOL_PIPELINES = {
+    "text-to-image", "image-to-image", "image-to-video", "text-to-video",
+    "text-to-speech", "text-to-audio", "audio-to-audio", "automatic-speech-recognition",
+    "image-segmentation", "depth-estimation", "image-to-3d", "text-to-3d",
+    "video-to-video", "audio-to-audio",
+}
+_NSFW = re.compile(r"uncensored|nsfw|nude|abliterated|porn|hentai|lewd", re.I)
+# Repo-name parts that are packaging, not a name: sizes, quantisation, variants.
+_REPO_JUNK = re.compile(
+    r"^(\d+(\.\d+)?[bmk]|a\d+b|e\d+|gguf|awq|gptq|fp8|fp16|bf16|int4|int8|q\d.*|exl2|mlx|"
+    r"instruct|chat|base|it|hf|aio|loras?|experimental|demo|rapid|diffusers|safetensors|"
+    r"v\d+|dgx|spark)$", re.I)
+# Posts by ordinary users about a new trend, not labs announcing models.
+DEFAULT_X_TREND_QUERIES = (
+    '("ai trend" OR "viral trend" OR "new trend") (video OR photo OR filter OR edit) min_faves:300 -filter:replies',
+    '("how to make" OR "how to do" OR tutorial) (trend OR filter OR template) ai min_faves:200 -filter:replies',
+)
+# Capitalised names in trend posts that are platforms or tools, not the trend.
+_NOT_A_TREND = {
+    "ai", "tiktok", "instagram", "capcut", "chatgpt", "gemini", "claude", "grok", "x",
+    "youtube", "reels", "higgsfield", "kling", "runway", "midjourney", "openai", "google",
+    "meta", "veo", "sora", "the", "this", "how", "new", "viral", "trend", "free", "video",
+    "photo", "filter", "template", "here", "step", "prompt", "tutorial", "i", "you", "we",
+}
 DEFAULT_LAB_HANDLES = (
     "OpenAI", "GoogleDeepMind", "GeminiApp", "AnthropicAI", "xai",
     "Alibaba_Qwen", "Kling_ai", "runwayml", "bfl_ml", "MiniMax__AI",
@@ -184,7 +224,9 @@ _TOOL = re.compile(
     r"calc|editor|edit|template|templates|online|free|tool|tools|app|upscaler|upscale|"
     r"remover|remove|enhancer|downloader|download|extractor|translator|detector|"
     r"compressor|resizer|planner|tracker|finder|counter|simulator|test|quiz|filter|"
-    r"effect|swap|api|prompts?|how to make|how to use)\b", re.I)
+    r"effect|swap|api|prompts?|how to make|how to use|translator|translate|uploader|"
+    r"analyzer|analyser|evaluator|scraper|recorder|optimizer|scheduler|viewer|notifier|"
+    r"verifier|comparator|compiler|interpreter|syncer)\b", re.I)
 # Words that carry no category: dropped when naming the tool a term belongs to.
 _FILLER = {"free", "online", "best", "how", "to", "use", "make", "the", "a", "an", "for",
            "with", "without", "no", "watermark", "unlimited", "2025", "2026", "reddit"}
@@ -407,6 +449,145 @@ def collect_steam(
     return list(out.values()), notes
 
 
+def seed_batch(state: dict[str, Any], seeds: tuple[str, ...] | list[str],
+               per_run: int = SEEDS_PER_RUN) -> list[str]:
+    """The next `per_run` seeds, cycling through the whole list across runs.
+
+    Thirty-five seeds every hour would be the request pattern Trends punishes;
+    eight per run covers every seed in about five hours.
+    """
+    seeds = list(seeds)
+    if len(seeds) <= per_run:
+        return seeds
+    start = state.get("seed_cursor", 0) % len(seeds)
+    state["seed_cursor"] = (start + per_run) % len(seeds)
+    return (seeds + seeds)[start:start + per_run]
+
+
+def hf_lead_name(repo_id: str) -> str | None:
+    """`Lightricks/LTX-2.5` → `ltx 2.5`; packaging such as -27B or -GGUF is dropped."""
+    name = repo_id.split("/")[-1]
+    parts = [p for p in re.split(r"[-_ ]+", name) if p and not _REPO_JUNK.match(p)]
+    if not parts:
+        return None
+    return normalise(" ".join(parts[:4]))
+
+
+def collect_hf_trending(
+    *,
+    today: dt.date,
+    fetcher: Callable[[str], list[dict[str, Any]]] | None = None,
+    max_age_days: int = 45,
+    limit: int = 50,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """New consumer-facing models and Spaces trending on Hugging Face.
+
+    Small teams' and open models: the place a new tool word starts before the
+    aggregators wrap it, unlike the big labs, whose launches are wrapped the
+    same day. Only models of a consumer type and Spaces younger than
+    `max_age_days` are kept; adult-content repos are skipped.
+    """
+    fetcher = fetcher or _get_json
+    notes: list[str] = []
+    out: dict[str, dict[str, Any]] = {}
+    for kind in ("models", "spaces"):
+        try:
+            rows = fetcher(HF_API.format(kind=kind, limit=limit))
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            notes.append(f"hf: {kind} not read ({exc})")
+            continue
+        for row in rows:
+            repo = row.get("id") or ""
+            created = (row.get("createdAt") or "")[:10]
+            try:
+                age = (today - dt.date.fromisoformat(created)).days
+            except ValueError:
+                continue
+            if age > max_age_days or _NSFW.search(repo):
+                continue
+            if kind == "models" and row.get("pipeline_tag") not in HF_TOOL_PIPELINES:
+                continue
+            name = hf_lead_name(repo)
+            if not name or len(name) < 3:
+                continue
+            what = row.get("pipeline_tag") or row.get("sdk") or kind
+            lead = out.setdefault(name, _candidate(
+                name, "hf", f"HF {kind[:-1]} {repo} ({what}, created {created})", detail=repo))
+            lead["pipeline"] = row.get("pipeline_tag")
+    return list(out.values()), notes
+
+
+_CAP_PHRASE = re.compile(r"(?<![A-Za-z0-9])((?:[A-Z][a-zA-Z0-9']+)(?:[ -][A-Z][a-zA-Z0-9']+){0,3})")
+_HASHTAG = re.compile(r"#([A-Za-z][A-Za-z0-9]{3,40})")
+
+
+def trend_names(posts: list[dict[str, Any]], *, min_posts: int = 2) -> list[tuple[str, int]]:
+    """Names of trends that several posts mention: `Hotel Lobby`, `#HotelLobbyTrend`.
+
+    Posts arrive translated into the reader's language; the names stay in Latin
+    script. A name counts once per post; platforms and tool brands are not
+    trends.
+    """
+    counts: dict[str, int] = {}
+    unique = {(p.get("text") or "").strip(): p for p in posts if (p.get("text") or "").strip()}
+    for text in unique:
+        seen: set[str] = set()
+        for tag in _HASHTAG.findall(text):
+            words = re.findall(r"[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])", tag)
+            words = [w for w in words if w.lower() not in ("trend", "challenge", "ai", "viral")]
+            if words:
+                seen.add(normalise(" ".join(words)))
+        for phrase in _CAP_PHRASE.findall(text):
+            words = [w for w in re.split(r"[ -]", phrase) if w.lower() not in _NOT_A_TREND]
+            # One capitalised word is usually a sentence start (`Meanwhile`) or a
+            # place; a trend name from prose needs two. Hashtags may be one word.
+            if len(words) >= 2 and not all(w.isupper() and len(w) <= 3 for w in words):
+                seen.add(normalise(" ".join(words)))
+        for name in seen:
+            if len(name) >= 4:
+                counts[name] = counts.get(name, 0) + 1
+    return sorted(((n, c) for n, c in counts.items() if c >= min_posts), key=lambda kv: -kv[1])
+
+
+def collect_x_trends(
+    *,
+    reader: Callable[[str], list[dict[str, Any]]],
+    today: dt.date,
+    queries: tuple[str, ...] = DEFAULT_X_TREND_QUERIES,
+    since_days: int = 2,
+    sink: list[dict[str, Any]] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """New 玩法 from ordinary users' posts: the trend names several posts share.
+
+    X shows posts translated into the reader's language, and a translated
+    trend name cannot be extracted (2026-10-09: a 169K-like post about a new
+    Japanese AI video trend arrived entirely in Chinese). So the posts
+    themselves go to `sink`, to be read by a person; the extracted names are a
+    secondary signal.
+    """
+    since = (today - dt.timedelta(days=since_days)).isoformat()
+    posts: list[dict[str, Any]] = []
+    notes: list[str] = []
+    for query in queries:
+        url = "https://x.com/search?" + urllib.parse.urlencode(
+            {"q": f"{query} since:{since}", "src": "typed_query", "f": "top"})
+        try:
+            posts.extend(reader(url))
+        except Exception as exc:  # noqa: BLE001 — one search failing must not stop the rest
+            notes.append(f"x-trends: search not read ({str(exc)[:100]})")
+    if sink is not None:
+        seen_text: set[str] = set()
+        for post in posts:
+            text = (post.get("text") or "").strip()
+            if text and text not in seen_text:
+                seen_text.add(text)
+                sink.append({"when": post.get("when"), "text": text[:400]})
+    out = [_candidate(name, "x-trends", f"named in {count} trend post(s)")
+           for name, count in trend_names(posts)]
+    notes.append(f"x-trends: {len(posts)} post(s) read")
+    return out, notes
+
+
 def versioned_names(text: str) -> list[str]:
     """Product names with a version number: `Kling 4.0 Flash`, `Qwen-Image-2.1`."""
     names = []
@@ -544,11 +725,75 @@ def expand_leads(
                 term = normalise(text)
                 if term != name and is_tool_query(term) and term not in found:
                     found.append(term)
+        found = [t for t in found if _relates(t, name, lead.get("source", ""), lead.get("pipeline"))]
         for term in found[:per_lead]:
             out.setdefault(term, _candidate(
                 term, lead["source"], f"{lead['signal']} → {name}",
                 detail=lead.get("detail", ""), lead=name))
     return list(out.values()), notes
+
+
+# For names that are also ordinary words (a model called `prism`, `whistle`),
+# a completion only counts when it says it is about media or AI.
+_MEDIA_CONTEXT = re.compile(
+    r"\b(ai|lora|comfyui|huggingface|hugging face|gguf|video|image|photo|picture|voice|"
+    r"speech|tts|music|song|audio|avatar|3d|upscale|upscaler|swap|filter|effect|"
+    r"template|trend|animation|anime|art)\b", re.I)
+
+
+# Developer searches: someone wants the weights or the code, which GitHub and
+# Hugging Face serve. Their page one is all platforms, which the verdict would
+# misread as open, and a web tool is not what they want.
+_DEV_INTENT = re.compile(
+    r"\b(lora|comfyui|huggingface|hugging face|gguf|checkpoint|workflow|github|api|demo|"
+    r"safetensors|weights|fine ?tune|repo)\b", re.I)
+# What a Space with no model type must be about, to count.
+_SPACE_MEDIA = re.compile(
+    r"\b(video|image|photo|voice|speech|audio|music|avatar|3d|upscale|upscaler|swap|"
+    r"animation|anime)\b", re.I)
+# Words that say a search is about what this kind of model does.
+_PIPELINE_CONTEXT = {
+    "text-to-image": r"image|photo|picture|art|edit|editor",
+    "image-to-image": r"image|photo|picture|art|edit|editor",
+    "image-to-video": r"video|animate|animation",
+    "text-to-video": r"video|animate|animation",
+    "video-to-video": r"video|swap|edit|editor",
+    "text-to-speech": r"voice|speech|tts|audio|text to speech",
+    "text-to-audio": r"audio|music|song|sound|sfx",
+    "audio-to-audio": r"voice|audio|changer|cover",
+    "automatic-speech-recognition": r"transcribe|transcription|speech to text|stt|subtitles?|captions?",
+    "image-segmentation": r"background|remove|remover|cutout|segment|mask",
+    "depth-estimation": r"depth",
+    "image-to-3d": r"3d|mesh",
+    "text-to-3d": r"3d|mesh",
+}
+
+
+def _relates(term: str, name: str, source: str, pipeline: str | None = None) -> bool:
+    """A completion relates to its lead when it contains the whole name, as
+    words, and says it is about what the lead is.
+
+    2026-10-09: `prism` (an image-to-video model) completed to `prism free trial
+    graphpad` and `prisma ai generator`; `whistle` (speech recognition) to
+    `paper whistle template`; `lightning` to Salesforce email templates.
+    """
+    flat = lambda x: " " + re.sub(r"[-_]+", " ", normalise(x)) + " "  # noqa: E731
+    whole = flat(name)
+    if whole not in flat(term):
+        return False
+    rest = flat(term).replace(whole, " ")
+    if source == "hf":
+        if _DEV_INTENT.search(rest):
+            return False
+        pattern = _PIPELINE_CONTEXT.get(pipeline or "")
+        if pattern:
+            return bool(re.search(rf"\b({pattern})\b", rest, re.I))
+        # A Space has no model type; a one-word Space name (`Browser`) cannot
+        # be told apart from the ordinary word.
+        return len(whole.split()) >= 2 and bool(_SPACE_MEDIA.search(rest))
+    if source == "x-trends":
+        return bool(_MEDIA_CONTEXT.search(rest))
+    return True
 
 
 def as_leads(label: str, collect: Callable[[], tuple[list[dict[str, Any]], list[str]]],
@@ -613,8 +858,16 @@ def check(
     today: dt.date,
     fresh_days: int = 60,
     max_established: int = 3,
+    max_fresh: int = 5,
 ) -> dict[str, Any]:
-    """Classify page one for the candidate's check query and give a verdict."""
+    """Classify page one for the candidate's check query and give a verdict.
+
+    `held` is checked first: established sites, the maker's own pages or big
+    guide sites on page one are the wall. New sites alone are not: several
+    newcomers building on one new word is how new words go (the user, on
+    2026-10-09), so `claimed` means "new sites are in, you can still join" and
+    alerts like `open`. Only more than `max_fresh` of them count as crowded.
+    """
     try:
         page = serp(candidate["check_query"])
     except Exception as exc:  # noqa: BLE001 — any failure to read is "unchecked", never "open"
@@ -654,11 +907,11 @@ def check(
     owner = next((e["site"] for e in named_old
                   if total and rows_per_site[e["site"]] * 2 >= total), None)
     reason = ""
-    if fresh:
-        verdict = "claimed"
-    elif owner:
+    if owner:
         # `elevenlabs v4`: five of seven results are the maker's own pages.
         verdict, reason = "held", f"{owner} holds {rows_per_site[owner]} of {total} results"
+    elif len(fresh) > max_fresh:
+        verdict, reason = "held", f"crowded: {len(fresh)} new sites"
     elif candidate.get("kind") == "title":
         # A game's page one is full of stores, press and general wikis; what
         # stands in the way is a site made for this game, or the guide sites
@@ -670,11 +923,11 @@ def check(
             # `fsh wiki` returns hormone pages: nobody searching this finds the game.
             verdict, reason = "held", "page one is not about this title"
         else:
-            verdict = "open"
+            verdict = "claimed" if fresh else "open"
     elif len(named_old) + len(established) > max_established:
         verdict = "held"
     else:
-        verdict = "open"
+        verdict = "claimed" if fresh else "open"
     result = {"verdict": verdict, "fresh": fresh, "named_old": named_old,
               "established": established, "discussion": discussion,
               "platform": platform, "results": total}
@@ -720,7 +973,7 @@ def _parse_when(value: str | None) -> dt.datetime | None:
         return None
 
 
-_SOURCE_ORDER = ("x-labs", "x-links", "steam", "trends")
+_SOURCE_ORDER = ("hf", "x-trends", "x-labs", "x-links", "steam", "trends")
 
 
 def _interleave(new: list[str], terms: dict[str, Any]) -> list[str]:
@@ -774,6 +1027,8 @@ def run_once(
     newness: Callable[[str], bool | None] | None = None,
     require_tool: bool = True,
     allow_titles: bool = False,
+    pause_between_checks: float = 0.0,
+    sleeper: Callable[[float], None] = time.sleep,
 ) -> dict[str, Any]:
     """Collect, merge into state, check what is new or still open, report.
 
@@ -826,7 +1081,7 @@ def run_once(
     def due(rec: dict[str, Any]) -> bool:
         if rec["verdict"] in (None, "unchecked"):
             return True
-        if rec["verdict"] != "open" or not rec["last_checked"]:
+        if rec["verdict"] not in ("open", "claimed") or not rec["last_checked"]:
             return False
         age = now - dt.datetime.fromisoformat(rec["last_checked"])
         return age.total_seconds() >= recheck_hours * 3600
@@ -838,12 +1093,16 @@ def run_once(
 
     checks, alerts, lost = [], [], []
     if serp is not None:
-        for term in queue[:max_checks]:
+        for index, term in enumerate(queue[:max_checks]):
+            if index and pause_between_checks:
+                # Dozens of back-to-back searches got the user's IP a Google
+                # "unusual traffic" page on 2026-10-09.
+                sleeper(pause_between_checks)
             rec = terms[term]
             before = rec["verdict"]
             result = check(rec, serp=serp, registered=registered, today=today,
                            fresh_days=fresh_days, max_established=max_established)
-            if (result["verdict"] == "open" and newness is not None
+            if (result["verdict"] in ("open", "claimed") and newness is not None
                     and set(rec["sources"]) <= {"trends", "x-labs"}):
                 is_new = newness(term)
                 rec["newness"] = is_new
@@ -856,7 +1115,7 @@ def run_once(
             rec.update(verdict=result["verdict"], last_checked=stamp, page_one=result)
             rec["history"].append({"at": stamp, "verdict": result["verdict"]})
             checks.append({"term": term, **result})
-            if result["verdict"] == "open" and not rec["alerted"]:
+            if result["verdict"] in ("open", "claimed") and not rec["alerted"]:
                 rec["alerted"] = True
                 alerts.append(term)
             if before == "open" and result["verdict"] == "claimed":
@@ -969,24 +1228,30 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
     else:
         lines.append("（无）")
     if report["claimed_since_open"]:
-        lines += ["", "## 刚被抢走的", ""]
+        lines += ["", "## 刚有新站进来的（之前空着）", ""]
         for term in report["claimed_since_open"]:
             fresh = terms[term].get("page_one", {}).get("fresh", [])
             lines.append(f"- {term}: " + ", ".join(
                 f"{f['site']}（{f['registered'] or '日期未知'}）" for f in fresh))
-    claimed = [(t, r) for t, r in terms.items() if r.get("verdict") == "claimed"]
+    claimed = [(t, r) for t, r in terms.items() if r.get("verdict") == "claimed"
+               and (allow_titles or r.get("kind") != "title")]
     if claimed:
-        lines += ["", "## 已被抢（最近 15 个）", ""]
+        lines += ["", "## 已有新站在做（还能上，最近 15 个）", ""]
         for term, rec in sorted(claimed, key=lambda kv: kv[1]["last_checked"] or "", reverse=True)[:15]:
             fresh = rec.get("page_one", {}).get("fresh", [])
             lines.append(f"- {term}: " + ", ".join(
                 f"{f['site']}（{f['registered'] or '日期未知'}）" for f in fresh[:3]))
+    if report.get("x_trend_posts"):
+        lines += ["", "## X 上的新玩法帖（值得人看）", ""]
+        for post in report["x_trend_posts"][:20]:
+            text = post["text"].replace("\n", " ")[:220]
+            lines.append(f"- [{(post.get('when') or '')[:10]}] {text}")
     if report["notes"]:
-        lines += ["", "## 没读到的", ""] + [f"- {n}" for n in report["notes"]]
+        lines += ["", "## 没读到的 / 说明", ""] + [f"- {n}" for n in report["notes"]]
     return "\n".join(lines) + "\n"
 
 
-_VERDICT_ZH = {"open": "空着", "claimed": "已被抢", "held": "已被占", "unchecked": "没读到"}
+_VERDICT_ZH = {"open": "空着", "claimed": "已有新站在做", "held": "已被占", "unchecked": "没读到"}
 
 
 def _row(term: str, rec: dict[str, Any]) -> list[str]:
@@ -1033,6 +1298,12 @@ def notify(title: str, message: str) -> None:
                        check=False, timeout=10, capture_output=True)
     except (OSError, subprocess.SubprocessError):
         pass
+
+
+def _get_json(url: str) -> Any:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def _get_json_html(url: str) -> str:

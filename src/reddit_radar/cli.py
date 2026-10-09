@@ -50,16 +50,20 @@ from .new_word_watch import (
     DEFAULT_LAB_HANDLES,
     DEFAULT_SEEDS,
     _cached_registered,
+    SEEDS_PER_RUN,
     as_leads,
+    collect_hf_trending,
     collect_steam,
     collect_trends,
     collect_x_labs,
     collect_x_links,
+    collect_x_trends,
     enrich,
     load_state,
     notify,
     rdap_registered,
     run_once,
+    seed_batch,
     summary_markdown,
     trends_newness,
     x_reader,
@@ -573,16 +577,23 @@ def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
     reader = x_reader(args.port)
 
     collectors = []
-    if seeds:
+    batch = seed_batch(state, seeds, args.seeds_per_run) if seeds else []
+    if batch:
         collectors.append(lambda: collect_trends(
-            seeds, geo=args.geo.upper(), time_range=args.trends_range,
+            batch, geo=args.geo.upper(), time_range=args.trends_range,
             min_growth=args.min_growth,
             fetch=functools.partial(fetch_rising_queries, getter=trends_get)))
     if args.steam:
         collectors.append(lambda: collect_steam(
             today=now.date(), window_days=args.steam_window))
-    # Names from X are leads: someone else's proper nouns, expanded into
-    # the tool-shaped searches people make around them.
+    # Names are leads: someone else's proper nouns, expanded into the
+    # tool-shaped searches people make around them.
+    if not args.no_hf:
+        collectors.append(as_leads("hf", lambda: collect_hf_trending(today=now.date())))
+    trend_posts: list = []
+    if browser and not args.no_x_trends:
+        collectors.append(as_leads("x-trends", lambda: collect_x_trends(
+            reader=reader, today=now.date(), sink=trend_posts)))
     if browser and handles:
         collectors.append(as_leads("x-labs", lambda: collect_x_labs(
             handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours))))
@@ -604,9 +615,11 @@ def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
                       newness=lambda term: trends_newness(
                           term, geo=args.geo.upper(),
                           fetch=functools.partial(fetch_series, getter=trends_get)),
-                      allow_titles=args.steam)
+                      allow_titles=args.steam,
+                      pause_between_checks=args.serp_pause)
+    report["x_trend_posts"] = trend_posts
     if not args.no_enrich:
-        opened = [c["term"] for c in report["checks"] if c["verdict"] == "open"]
+        opened = [c["term"] for c in report["checks"] if c["verdict"] in ("open", "claimed")]
         volumes = _dataforseo_volumes()
         if volumes is None and opened:
             report["notes"].append("volume/CPC skipped: DATAFORSEO_LOGIN / DATAFORSEO_PASSWORD not set")
@@ -636,14 +649,16 @@ def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
               f"{k} {v}" for k, v in sorted(verdicts.items())) or "—"))
     for term in report["alerts"]:
         rec = state["terms"][term]
-        print(f"  ★ 空着: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
+        fresh = rec.get("page_one", {}).get("fresh", [])
+        label = "空着" if rec["verdict"] == "open" else f"已有 {len(fresh)} 个新站在做"
+        print(f"  ★ {label}: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
     for term in report["claimed_since_open"]:
-        print(f"  ✗ 刚被抢: {term}")
+        print(f"  · 刚有新站进来: {term}")
     for note in report["notes"]:
         print(f"  · {note}")
     print(f"  汇总: {out_dir / 'latest.md'}")
     if args.notify and report["alerts"]:
-        notify("新词：第一页还空着", "、".join(report["alerts"][:5]))
+        notify("新词：第一页还能上", "、".join(report["alerts"][:5]))
     return 0
 
 
@@ -1342,7 +1357,9 @@ def main() -> int:
     keyword_watch_parser.add_argument("--out-dir", default="data/watch",
         help="状态、每轮记录和 latest.md 的位置")
     keyword_watch_parser.add_argument("--seeds", default=",".join(DEFAULT_SEEDS),
-        help="Trends 种子词，逗号分隔；空字符串 = 不查 Trends")
+        help="Trends 种子词，逗号分隔；默认是哥飞的工具词根加新玩法词；空字符串 = 不查 Trends")
+    keyword_watch_parser.add_argument("--seeds-per-run", type=int, default=SEEDS_PER_RUN,
+        help="每轮只查这么多个种子词，轮换着把全部查完（避免 Trends 限流）")
     keyword_watch_parser.add_argument("--geo", default="US")
     keyword_watch_parser.add_argument("--trends-range", default="now 1-d")
     keyword_watch_parser.add_argument("--min-growth", type=int, default=300,
@@ -1351,14 +1368,21 @@ def main() -> int:
         help="也收集 Steam 前后 14 天发售的游戏（默认关：游戏名是专有名词，不是工具需求）")
     keyword_watch_parser.add_argument("--steam-window", type=int, default=14,
         help="只看发售日在今天前后多少天内的游戏")
-    keyword_watch_parser.add_argument("--labs", default=",".join(DEFAULT_LAB_HANDLES),
-        help="要看的 AI 实验室 X 账号，逗号分隔；空字符串 = 不看")
+    keyword_watch_parser.add_argument("--labs", default="",
+        help="要看的 AI 实验室 X 账号，逗号分隔；默认不看：大厂新模型当天就被聚合站包装。"
+             "预设名单：" + ",".join(DEFAULT_LAB_HANDLES))
+    keyword_watch_parser.add_argument("--no-hf", action="store_true",
+        help="不看 Hugging Face 热门的新模型和 Space")
+    keyword_watch_parser.add_argument("--no-x-trends", action="store_true",
+        help="不搜 X 上普通用户的新玩法帖")
     keyword_watch_parser.add_argument("--labs-hours", type=float, default=48,
         help="只取这么多小时内的帖子")
     keyword_watch_parser.add_argument("--no-x-links", action="store_true",
         help="不扫 X 高赞带链接帖里的新域名")
     keyword_watch_parser.add_argument("--max-checks", type=int, default=12,
         help="每轮最多检查多少个词的第一页（每个约 15 秒）")
+    keyword_watch_parser.add_argument("--serp-pause", type=float, default=20.0,
+        help="两次查 Google 第一页之间停多少秒（太密会触发 Google 的人机验证）")
     keyword_watch_parser.add_argument("--recheck-hours", type=float, default=6,
         help="空着的词隔多久再查一次，看有没有被抢")
     keyword_watch_parser.add_argument("--fresh-days", type=int, default=60,
