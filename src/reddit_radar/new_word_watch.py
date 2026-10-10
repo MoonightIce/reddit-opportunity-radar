@@ -129,7 +129,10 @@ _NOISE = re.compile(
     r"dies|obituary|arrest(?:ed)?|shooting|stocks?|stock price|election|polls?|"
     r"nfl|nba|mlb|nhl|ncaa|wnba|mls|ufc|wwe|aew|playoffs?|near me|"
     r"where to watch|how to watch|football|soccer|basketball|baseball|hockey|"
-    r"outfits?|fashion|dow jones|nasdaq|sale|deals?|coupon|discount|promo code)\b",
+    r"outfits?|fashion|dow jones|nasdaq|sale|deals?|coupon|discount|promo code|"
+    # 2026-10-10: adult sites, county offices and outage checks rode the tool roots.
+    r"chaturbate|onlyfans|porn|xxx|nsfw|nude|hentai|county|recorder of deeds|"
+    r"court|clerk|dmv|down detector|is down|server status)\b",
     re.I,
 )
 # Trivia and questions from quiz sites ride Trends as Breakouts too.
@@ -244,6 +247,18 @@ def is_tool_query(query: str) -> bool:
     return bool(_TOOL.search(query))
 
 
+# A word that by itself says "I want to use a tool on a website".
+_STRONG_TOOL = re.compile(
+    r"\b(online|free|generator|converter|convert|calculator|maker|creator|editor|template|"
+    r"templates|checker|compiler|formatter|validator|randomizer|picker|translator|"
+    r"downloader|extractor|simulator|tool|tools|no sign up|prompts?)\b", re.I)
+# What a tool page's title says. Used to see whether page one is tool pages.
+_TOOL_PAGE = re.compile(
+    r"\b(generator|converter|convert|calculator|maker|creator|editor|checker|optimizer|"
+    r"planner|tracker|viewer|compiler|downloader|translator|template|templates|simulator|"
+    r"counter|extractor|formatter|validator|finder|picker|randomizer|tool|tools|online)\b", re.I)
+
+
 # Can one person ship it as a static page, with no server and no model bill?
 # AI generation, voice, downloading from a platform (CORS), scraping and
 # translation need a backend; AI-video trends like hotel lobby and Burning
@@ -252,7 +267,8 @@ _NEEDS_BACKEND = re.compile(
     r"\b(ai|gpt|llm|chatbot|text to speech|tts|voice|speech to text|transcribe|"
     r"transcription|song|music video|avatar|face ?swap|deepfake|upscale|upscaler|enhancer|"
     r"remove background|background remover|downloader|download|scraper|api|lora|"
-    r"translate|translator|unlimited)\b", re.I)
+    r"translate|translator|unlimited|live tracker|live tracking|live score|"
+    r"down detector|server status)\b", re.I)
 _FRONTEND_TOOL = re.compile(
     r"\b(converter|convert|calculator|calc|checker|check|editor|template|grid|counter|"
     r"timer|planner|tracker|viewer|comparator|simulator|quiz|test|generator|maker|"
@@ -976,10 +992,27 @@ def check(
     total = len(page.get("results", []))
     owner = next((e["site"] for e in named_old
                   if total and rows_per_site[e["site"]] * 2 >= total), None)
+    is_term = candidate.get("kind") != "title"
+    # `rotowire cfb optimizer`, `nord password generator`: the search names the
+    # site whose own tool it wants, and that site is on page one with it.
+    tokens = [t for t in re.findall(r"[a-z]+", normalise(candidate["term"])) if len(t) >= 4]
+    provider = next((e["site"] for e in named_old + established
+                     if is_term and _TOOL_PAGE.search(e["title"])
+                     and any(_label(e["site"]) == t or _label(e["site"]).startswith(t) for t in tokens)),
+                    None)
+    # `moab 240 tracker`: only an ambiguous tool word, and page one is the race's
+    # own pages and news, not tools — people want information, not a tool.
+    tool_pages = [e for e in named_old + established if _TOOL_PAGE.search(e["title"])]
+    not_a_tool_search = (is_term and not _STRONG_TOOL.search(candidate["term"])
+                         and (named_old or established) and not tool_pages and not fresh)
     reason = ""
-    if owner:
+    if provider:
+        verdict, reason = "held", f"the search names {provider}, which already offers it"
+    elif owner:
         # `elevenlabs v4`: five of seven results are the maker's own pages.
         verdict, reason = "held", f"{owner} holds {rows_per_site[owner]} of {total} results"
+    elif not_a_tool_search:
+        verdict, reason = "held", "page one has no tool pages: not a tool search"
     elif len(fresh) > max_fresh:
         verdict, reason = "held", f"crowded: {len(fresh)} new sites"
     elif candidate.get("kind") == "title":
@@ -1171,16 +1204,19 @@ def run_once(
                 sleeper(pause_between_checks)
             rec = terms[term]
             before = rec["verdict"]
-            result = check(rec, serp=serp, registered=registered, today=today,
-                           fresh_days=fresh_days, max_established=max_established)
-            if (result["verdict"] in ("open", "claimed") and newness is not None
-                    and set(rec["sources"]) <= {"trends", "x-labs"}):
+            # Newness first for terms whose source does not guarantee it: a
+            # Trends call is cheap, a page-one read risks Google's captcha.
+            is_new = None
+            gated = newness is not None and set(rec["sources"]) <= {"trends", "x-labs"}
+            if gated:
                 is_new = newness(term)
                 rec["newness"] = is_new
-                if is_new is False:
-                    result = {**result, "verdict": "held",
-                              "reason": "not new: searched before this rise"}
-                elif is_new is None:
+            if is_new is False:
+                result = {"verdict": "held", "reason": "not new: searched before this rise"}
+            else:
+                result = check(rec, serp=serp, registered=registered, today=today,
+                               fresh_days=fresh_days, max_established=max_established)
+                if gated and is_new is None and result["verdict"] in ("open", "claimed"):
                     result = {**result, "verdict": "unchecked",
                               "reason": "newness not read from Trends"}
             rec.update(verdict=result["verdict"], last_checked=stamp, page_one=result)

@@ -140,7 +140,8 @@ class TrendsCollectorTest(unittest.TestCase):
     def test_the_first_live_runs_sport_and_fashion_are_noise(self):
         table = {"ai": [self.row(q, 900) for q in [
             "where to watch bears game", "tulip jeans fashion trend fall",
-            "dow jones trend", "hotel lobby ai"]]}
+            "dow jones trend", "kane county recorder of deeds ai", "chaturbate recorder ai",
+            "siege down detector ai", "hotel lobby ai"]]}
         got, _ = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
         self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
 
@@ -306,10 +307,12 @@ class CheckAgainstTheManualSweepTest(unittest.TestCase):
         self.assertEqual(verdict_for("hotel lobby ai video", "hotel_lobby_ai_video.json")["verdict"],
                          "held")
 
-    def test_qwen_image_2_1_is_open(self):
+    def test_a_bare_model_name_is_not_a_tool_search(self):
+        """On 2026-09-29 `qwen image 2.1` read as open; page one was the maker, the
+        model card and press — people looking it up, not for a tool (2026-10-10)."""
         got = verdict_for("qwen image 2.1", "qwen_image_2.1.json")
-        self.assertEqual(got["verdict"], "open")
-        self.assertEqual(got["fresh"], [])
+        self.assertEqual(got["verdict"], "held")
+        self.assertIn("not a tool search", got["reason"])
 
     def test_an_unreleased_game_with_no_fan_site_is_open(self):
         got = verdict_for("paperhead", "paperhead_wiki.json", kind="title")
@@ -499,6 +502,55 @@ class VerdictOrderTest(unittest.TestCase):
         crowded = check(cand, serp=lambda q: many, registered=fresh, today=TODAY)
         self.assertEqual(crowded["verdict"], "held")
         self.assertIn("crowded: 6 new sites", crowded["reason"])
+
+
+class ToolSearchTest(unittest.TestCase):
+    """What is wanted is a search for a tool on a website (the user, 2026-10-10)."""
+
+    @staticmethod
+    def page(rows):
+        return {"results": [{"position": i + 1, "host": h, "title": title} for i, (h, title) in enumerate(rows)]}
+
+    def verdict(self, term, rows):
+        return check({"term": term, "check_query": term, "kind": "term"}, serp=lambda q: self.page(rows),
+                     registered=lambda s: dt.date(2012, 1, 1), today=TODAY)
+
+    def test_an_event_tracker_is_information_not_a_tool(self):
+        got = self.verdict("moab 240 tracker", [
+            ("www.moab240.com", "Moab 240 Endurance Run"), ("www.reddit.com", "Moab 240 live"),
+            ("www.runnersworld.com", "Moab 240 results and leaders")])
+        self.assertEqual(got["verdict"], "held")
+        self.assertIn("not a tool search", got["reason"])
+
+    def test_a_search_naming_the_provider_of_the_tool_is_theirs(self):
+        got = self.verdict("rotowire cfb optimizer", [
+            ("www.rotowire.com", "College Football DFS Lineup Optimizer"), ("www.reddit.com", "rotowire")])
+        self.assertEqual(got["verdict"], "held")
+        self.assertIn("names rotowire.com", got["reason"])
+
+    def test_a_strong_tool_word_needs_no_tool_page_to_count(self):
+        got = self.verdict("cs2 crosshair code converter", [
+            ("www.reddit.com", "I built a tool to convert your old crosshair code"),
+            ("www.youtube.com", "new crosshair codes"), ("csgo-news.example", "CS2 update notes")])
+        self.assertEqual(got["verdict"], "open")
+
+    def test_a_platform_named_in_the_search_but_not_offering_the_tool_does_not_hold_it(self):
+        got = self.verdict("wattpad downloader", [
+            ("www.wattpad.com", "Wattpad - Where stories live"), ("www.reddit.com", "wattpad download"),
+            ("old-tool.example", "Wattpad Downloader Online")])
+        self.assertNotIn("names", got.get("reason", ""))
+
+    def test_live_trackers_need_a_backend(self):
+        self.assertEqual(build_kind("isaias live tracker"), "backend")
+
+    def test_old_terms_from_trends_skip_the_page_one_read(self):
+        reads = []
+        collect = lambda: ([{"term": "snake game google online", "check_query": "q", "source": "trends",  # noqa: E731
+                             "signal": "", "kind": "term", "detail": ""}], [])
+        run_once(state={}, now=NOW, collectors=[collect],
+                 serp=lambda q: (reads.append(q), saved("qwen_image_2.1.json"))[1],
+                 registered=registered, newness=lambda t: False)
+        self.assertEqual(reads, [])
 
 
 class NewSourcesTest(unittest.TestCase):
