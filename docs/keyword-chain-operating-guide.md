@@ -74,6 +74,8 @@ python3 -m src.reddit_radar.cli keyword new-word-watch --every 60 --notify
 | `open` 空着 | 都没有。**会提醒** |
 | `unchecked` 没读到 | 第一页读不出来（比如 Google 人机验证）。下一轮重查，绝不当成空着 |
 
+**纯前端能不能做**：每个词按字面判断一次——带 AI 生成、语音、换脸、下载器、爬虫、翻译、API，或「视频/图片/音乐 + 生成器」的，要后端或模型；转换器、计算器、编辑器、模板、九宫格、检查器、非 AI 的生成器、提示词页，纯前端能做。检查队列、提醒和 `latest.md` 都把「能」排在前面。原因：hotel lobby、Burning Bridges 这类 AI 视频玩法，几天内就被自带生成能力的聚合站做了页面；新手单人能抢的是不需要服务器和模型账单的那类。
+
 游戏（Steam 来的）不看老牌站数量（游戏的第一页本来就是商店、媒体和百科），只看两样：有没有专门为它做的站，以及 IGN、Game8 这类攻略大站是否已有两个以上。
 
 **前提**：Chrome 开着 `--remote-debugging-port=9223` 且 X 已登录。没开时只跑 Trends 和 Steam，

@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT))
 from src.reddit_radar.new_word_watch import (  # noqa: E402
     _cached_registered,
     as_leads,
+    build_kind,
     collect_hf_trending,
     collect_x_trends,
     enrich,
@@ -447,6 +448,31 @@ class ToolShapeTest(unittest.TestCase):
                          "ai video generator")
         self.assertIsNone(tool_head("qwen image 2.1 online free", "qwen-image-2.1"))
         self.assertEqual(tool_head("pdf to word converter free", None), "pdf word converter")
+
+
+class BuildKindTest(unittest.TestCase):
+    """Whether a newcomer can ship it as a static page, from words seen in 2026-09/10."""
+
+    def test_static_page_tools(self):
+        for term in ["cs2 crosshair code converter", "risk of rain 2 save editor", "my9albums template",
+                     "qr code generator with logo", "roth conversion calculator", "react online compiler",
+                     "chatgpt mascot prompt"]:
+            self.assertEqual(build_kind(term), "frontend", term)
+
+    def test_tools_that_need_a_server_or_a_model(self):
+        for term in ["burning bridges ai video generator", "wattpad downloader", "bfs best face swap video",
+                     "seedance 2.5 free video generator", "gpt image 2.5 api", "anime portrait maker"]:
+            self.assertEqual(build_kind(term), "backend", term)
+
+    def test_front_end_terms_are_checked_first_within_a_source(self):
+        collect = lambda: ([  # noqa: E731
+            {"term": "burning bridges ai video generator", "check_query": "a", "source": "trends",
+             "signal": "", "kind": "term", "detail": ""},
+            {"term": "cs2 crosshair code converter", "check_query": "b", "source": "trends",
+             "signal": "", "kind": "term", "detail": ""}], [])
+        report = run_once(state={}, now=NOW, collectors=[collect], serp=lambda q: saved("qwen_image_2.1.json"),
+                          registered=registered, max_checks=1)
+        self.assertEqual(report["checks"][0]["term"], "cs2 crosshair code converter")
 
 
 class VerdictOrderTest(unittest.TestCase):

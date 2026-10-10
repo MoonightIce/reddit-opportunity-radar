@@ -52,6 +52,7 @@ from .new_word_watch import (
     _cached_registered,
     SEEDS_PER_RUN,
     as_leads,
+    build_kind,
     collect_hf_trending,
     collect_steam,
     collect_trends,
@@ -651,7 +652,8 @@ def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
         rec = state["terms"][term]
         fresh = rec.get("page_one", {}).get("fresh", [])
         label = "空着" if rec["verdict"] == "open" else f"已有 {len(fresh)} 个新站在做"
-        print(f"  ★ {label}: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
+        build = {"frontend": "纯前端能做", "backend": "要后端/模型", "unknown": "能否纯前端不确定"}[build_kind(term)]
+        print(f"  ★ {label}（{build}）: {term}  [{'/'.join(rec['sources'])}] {rec['signal']}")
     for term in report["claimed_since_open"]:
         print(f"  · 刚有新站进来: {term}")
     for note in report["notes"]:

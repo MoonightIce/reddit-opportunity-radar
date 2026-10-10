@@ -236,6 +236,42 @@ def is_tool_query(query: str) -> bool:
     return bool(_TOOL.search(query))
 
 
+# Can one person ship it as a static page, with no server and no model bill?
+# AI generation, voice, downloading from a platform (CORS), scraping and
+# translation need a backend; AI-video trends like hotel lobby and Burning
+# Bridges were taken within days by aggregators that already run generators.
+_NEEDS_BACKEND = re.compile(
+    r"\b(ai|gpt|llm|chatbot|text to speech|tts|voice|speech to text|transcribe|"
+    r"transcription|song|music video|avatar|face ?swap|deepfake|upscale|upscaler|enhancer|"
+    r"remove background|background remover|downloader|download|scraper|api|lora|"
+    r"translate|translator|unlimited)\b", re.I)
+_FRONTEND_TOOL = re.compile(
+    r"\b(converter|convert|calculator|calc|checker|check|editor|template|grid|counter|"
+    r"timer|planner|tracker|viewer|comparator|simulator|quiz|test|generator|maker|"
+    r"compiler|formatter|validator|picker|wheel|randomizer|code|codes|prompts?)\b", re.I)
+
+
+# "video generator" is a model even without the word AI.
+_MEDIA_GENERATION = re.compile(
+    r"\b(video|image|photo|picture|art|music|song|voice|anime|portrait|headshot|cartoon)s?\b"
+    r".*\b(generator|creator|maker)\b", re.I)
+
+
+def build_kind(term: str) -> str:
+    """`frontend`, `backend` or `unknown`: how a newcomer could build the tool.
+
+    A heuristic on the search alone. `frontend` means a static page can do it
+    (a converter, a calculator, a save editor, a grid maker, a non-AI
+    generator); `backend` means it needs a server or a model (anything AI,
+    voice, downloads from a platform, scraping).
+    """
+    if _NEEDS_BACKEND.search(term) or _MEDIA_GENERATION.search(term):
+        return "backend"
+    if _FRONTEND_TOOL.search(term):
+        return "frontend"
+    return "unknown"
+
+
 _STEAM_ROW = re.compile(
     r'<span class="title">(.*?)</span>.*?search_released[^>]*>\s*(.*?)\s*</div>', re.S)
 
@@ -981,6 +1017,9 @@ def _interleave(new: list[str], terms: dict[str, Any]) -> list[str]:
     lanes: dict[str, list[str]] = {}
     for term in new:
         lanes.setdefault(terms[term]["source"], []).append(term)
+    rank = {"frontend": 0, "unknown": 1, "backend": 2}
+    for lane in lanes.values():
+        lane.sort(key=lambda t: rank[build_kind(t)])  # stable: keeps each source's order otherwise
     order = [s for s in _SOURCE_ORDER if s in lanes] + [s for s in lanes if s not in _SOURCE_ORDER]
     out: list[str] = []
     while any(lanes[s] for s in order):
@@ -1122,6 +1161,7 @@ def run_once(
         if skipped:
             notes.append(f"check budget: {skipped} term(s) left for the next run")
 
+    alerts.sort(key=lambda t: {"frontend": 0, "unknown": 1, "backend": 2}[build_kind(t)])
     state["runs"] = state.get("runs", 0) + 1
     state["last_run"] = stamp
     return {"at": stamp, "collected": len(collected), "new_terms": new_terms,
@@ -1218,8 +1258,8 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
              f"检查 {len(report['checks'])} 个。", ""]
     if report["checks"]:
         lines += ["## 本轮检查", "",
-                  "| 词 | 来源 | 新不新 | 涨幅 | 量级（本周速度折合/月） | 第一页 | 同类 CPC | 判断 |",
-                  "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+                  "| 词 | 纯前端能做 | 来源 | 新不新 | 涨幅 | 量级（本周速度折合/月） | 第一页 | 同类 CPC | 判断 |",
+                  "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
         for check_row in report["checks"]:
             rec = terms[check_row["term"]]
             lines.append("| " + " | ".join(_row(check_row["term"], rec)) + " |")
@@ -1228,12 +1268,16 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
                 and listable(r, allow_titles=allow_titles)]
     lines += ["## 空着的（第一页没有专门站）", ""]
     if open_now:
-        lines += ["| 词 | 来源 | 信号 | 首次看到 | 第一页 |", "| --- | --- | --- | --- | --- |"]
-        for term, rec in sorted(open_now, key=lambda kv: kv[1]["first_seen"], reverse=True):
+        lines += ["| 词 | 纯前端能做 | 来源 | 信号 | 首次看到 | 第一页 |",
+                  "| --- | --- | --- | --- | --- | --- |"]
+        rank = {"frontend": 0, "unknown": 1, "backend": 2}
+        open_now.sort(key=lambda kv: kv[1]["first_seen"], reverse=True)
+        open_now.sort(key=lambda kv: rank[build_kind(kv[0])])
+        for term, rec in open_now:
             p = rec.get("page_one", {})
             desc = (f"{len(p.get('established', []))} 个老站、"
                     f"{p.get('discussion', 0)} 个讨论、{p.get('platform', 0)} 个平台")
-            lines.append(f"| {term} | {'/'.join(rec['sources'])} | {rec['signal']} | "
+            lines.append(f"| {term} | {_BUILD_ZH[build_kind(term)]} | {'/'.join(rec['sources'])} | {rec['signal']} | "
                          f"{rec['first_seen'][:16]} | {desc} |")
     else:
         lines.append("（无）")
@@ -1261,6 +1305,7 @@ def summary_markdown(state: dict[str, Any], report: dict[str, Any], *,
     return "\n".join(lines) + "\n"
 
 
+_BUILD_ZH = {"frontend": "能", "backend": "要后端/模型", "unknown": "不确定"}
 _VERDICT_ZH = {"open": "空着", "claimed": "已有新站在做", "held": "已被占", "unchecked": "没读到"}
 
 
@@ -1295,7 +1340,8 @@ def _row(term: str, rec: dict[str, Any]) -> list[str]:
     verdict = _VERDICT_ZH.get(rec.get("verdict"), "—")
     if page.get("reason"):
         verdict += f"：{page['reason']}"
-    return [term, rec.get("source", ""), newness, rec.get("signal", "")[:60].replace("|", "/"),
+    return [term, _BUILD_ZH[build_kind(term)], rec.get("source", ""), newness,
+            rec.get("signal", "")[:60].replace("|", "/"),
             size_txt, one, cpc_txt, verdict]
 
 
