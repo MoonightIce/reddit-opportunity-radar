@@ -78,8 +78,10 @@ def read(
         return call
 
     def evaluate(call) -> Any:
+        # awaitPromise lets an expression act on the page first (X: switch a
+        # translated post back to its original) and resolve with the result.
         result = call("Runtime.evaluate", {"expression": expression,
-                                           "returnByValue": True})
+                                           "returnByValue": True, "awaitPromise": True})
         return result.get("result", {}).get("value")
 
     with connect(browser_ws, open_timeout=15, max_size=None) as browser:

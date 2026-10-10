@@ -572,6 +572,27 @@ class NewSourcesTest(unittest.TestCase):
         self.assertEqual(len(sink), 1)
         self.assertIn("日本的新AI趋势", sink[0]["text"])
 
+    def test_quoted_names_in_original_posts_are_trend_names(self):
+        posts = [{"text": "Everyone is doing the 'Burning Bridges' AI edit right now"},
+                 {"text": "How I made the \u201cBurning Bridges\u201d video with Higgsfield"}]
+        self.assertEqual(dict(trend_names(posts)).get("burning bridges"), 2)
+
+    def test_trend_leads_drop_developer_searches_too(self):
+        lead = {"term": "minimax h3", "source": "x-trends", "signal": "named in 2 trend post(s)"}
+        completions = ["minimax h3 free huggingface", "minimax h3 how to use lora",
+                       "minimax h3 ai video generator"]
+        got, _ = expand_leads([lead], suggest=lambda q: completions)
+        self.assertEqual([c["term"] for c in got], ["minimax h3 ai video generator"])
+
+    def test_curator_timelines_count_only_recent_posts(self):
+        timeline = [{"when": "2026-09-28T10:00:00Z", "text": "old post"},
+                    {"when": "2026-09-27T10:00:00Z", "text": "older post"},
+                    {"when": "2026-09-01T10:00:00Z", "text": "pinned post from last month"}]
+        sink = []
+        collect_x_trends(reader=lambda url: timeline if "/search" not in url else [],
+                         today=TODAY, curators=("minchoi",), queries=(), sink=sink)
+        self.assertEqual(sorted(p["text"] for p in sink), ["old post", "older post"])
+
     def test_x_trend_searches_that_fail_are_noted(self):
         def reader(url):
             raise RuntimeError("no browser")

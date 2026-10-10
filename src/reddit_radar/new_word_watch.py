@@ -90,10 +90,18 @@ _REPO_JUNK = re.compile(
     r"^(\d+(\.\d+)?[bmk]|a\d+b|e\d+|gguf|awq|gptq|fp8|fp16|bf16|int4|int8|q\d.*|exl2|mlx|"
     r"instruct|chat|base|it|hf|aio|loras?|experimental|demo|rapid|diffusers|safetensors|"
     r"v\d+|dgx|spark)$", re.I)
-# Posts by ordinary users about a new trend, not labs announcing models.
+# Accounts that post new AI tools, effects and prompt trends daily, usually
+# before anyone else — 哥飞's "find who always posts first and follow them all".
+# Chosen on 2026-10-10 from their last three days of posts.
+DEFAULT_X_CURATORS = ("minchoi", "EHuanglu", "techhalla", "godofprompt", "Artedeingenio")
+# Search is a secondary net. X returns almost nothing for operator-heavy
+# queries; short phrases did better (2026-10-10), and topic words like
+# "trend" alone drowned in politics and crypto.
+_X_EXCLUDE = "-crypto -xrp -bitcoin -btc -token -giveaway -airdrop -election"
 DEFAULT_X_TREND_QUERIES = (
-    '("ai trend" OR "viral trend" OR "new trend") (video OR photo OR filter OR edit) min_faves:300 -filter:replies',
-    '("how to make" OR "how to do" OR tutorial) (trend OR filter OR template) ai min_faves:200 -filter:replies',
+    f'"new ai trend" min_faves:50 {_X_EXCLUDE}',
+    f'"viral ai trend" min_faves:50 {_X_EXCLUDE}',
+    f'"ai trend" (tiktok OR capcut OR instagram) min_faves:50 {_X_EXCLUDE}',
 )
 # Capitalised names in trend posts that are platforms or tools, not the trend.
 _NOT_A_TREND = {
@@ -275,14 +283,25 @@ def build_kind(term: str) -> str:
 _STEAM_ROW = re.compile(
     r'<span class="title">(.*?)</span>.*?search_released[^>]*>\s*(.*?)\s*</div>', re.S)
 
-_X_POSTS = r"""(() => [...document.querySelectorAll('article')].map(a => {
-  const tm = a.querySelector('time');
-  const t = a.querySelector('[data-testid="tweetText"]');
-  const bits = [...a.querySelectorAll('a[href], [data-testid="card.wrapper"] span')]
-    .map(x => (x.innerText || '').trim()).filter(Boolean);
-  return {when: tm ? tm.getAttribute('datetime') : null,
-          text: t ? t.innerText : '', links: bits};
-}))()"""
+# X translates posts into the reader's language, which hides trend names
+# (2026-10-09: a 169K-like post about a Japanese AI trend arrived in Chinese).
+# Each translated post carries a "Show original" control that only switches
+# that post's display; it changes no setting and posts nothing. It is pressed
+# before reading.
+_X_POSTS = r"""(async () => {
+  const originals = [...document.querySelectorAll('article [role="button"], article button, article span')]
+    .filter(b => /^(显示原文|Show original)$/.test((b.innerText || '').trim()));
+  originals.forEach(b => { try { b.click(); } catch (e) {} });
+  if (originals.length) await new Promise(r => setTimeout(r, 1200));
+  return [...document.querySelectorAll('article')].map(a => {
+    const tm = a.querySelector('time');
+    const t = a.querySelector('[data-testid="tweetText"]');
+    const bits = [...a.querySelectorAll('a[href], [data-testid="card.wrapper"] span')]
+      .map(x => (x.innerText || '').trim()).filter(Boolean);
+    return {when: tm ? tm.getAttribute('datetime') : null,
+            text: t ? t.innerText : '', lang: t ? t.getAttribute('lang') : null, links: bits};
+  });
+})()"""
 
 
 class WatchError(RuntimeError):
@@ -553,6 +572,7 @@ def collect_hf_trending(
     return list(out.values()), notes
 
 
+_QUOTED = re.compile(r"[\"“”‘’'《「]([A-Za-z][A-Za-z0-9' &-]{2,40})[\"“”‘’'》」]")
 _CAP_PHRASE = re.compile(r"(?<![A-Za-z0-9])((?:[A-Z][a-zA-Z0-9']+)(?:[ -][A-Z][a-zA-Z0-9']+){0,3})")
 _HASHTAG = re.compile(r"#([A-Za-z][A-Za-z0-9]{3,40})")
 
@@ -568,6 +588,10 @@ def trend_names(posts: list[dict[str, Any]], *, min_posts: int = 2) -> list[tupl
     unique = {(p.get("text") or "").strip(): p for p in posts if (p.get("text") or "").strip()}
     for text in unique:
         seen: set[str] = set()
+        for quoted in _QUOTED.findall(text):
+            words = [w for w in quoted.split() if w.lower() not in _NOT_A_TREND]
+            if 1 <= len(words) <= 5:
+                seen.add(normalise(" ".join(words)))
         for tag in _HASHTAG.findall(text):
             words = re.findall(r"[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])", tag)
             words = [w for w in words if w.lower() not in ("trend", "challenge", "ai", "viral")]
@@ -590,7 +614,8 @@ def collect_x_trends(
     reader: Callable[[str], list[dict[str, Any]]],
     today: dt.date,
     queries: tuple[str, ...] = DEFAULT_X_TREND_QUERIES,
-    since_days: int = 2,
+    curators: tuple[str, ...] | list[str] = DEFAULT_X_CURATORS,
+    since_days: int = 3,
     sink: list[dict[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str]]:
     """New 玩法 from ordinary users' posts: the trend names several posts share.
@@ -604,6 +629,13 @@ def collect_x_trends(
     since = (today - dt.timedelta(days=since_days)).isoformat()
     posts: list[dict[str, Any]] = []
     notes: list[str] = []
+    for handle in curators:
+        try:
+            timeline = reader(f"https://x.com/{handle}")
+        except Exception as exc:  # noqa: BLE001 — one account failing must not stop the rest
+            notes.append(f"x-trends: @{handle} not read ({str(exc)[:100]})")
+            continue
+        posts.extend(p for p in timeline if (p.get("when") or "") >= since)
     for query in queries:
         url = "https://x.com/search?" + urllib.parse.urlencode(
             {"q": f"{query} since:{since}", "src": "typed_query", "f": "top"})
@@ -828,7 +860,9 @@ def _relates(term: str, name: str, source: str, pipeline: str | None = None) -> 
         # be told apart from the ordinary word.
         return len(whole.split()) >= 2 and bool(_SPACE_MEDIA.search(rest))
     if source == "x-trends":
-        return bool(_MEDIA_CONTEXT.search(rest))
+        # Same developer exclusion as Hugging Face leads: `minimax h3 how to use
+        # lora` wants weights, not a web tool (2026-10-10).
+        return bool(_MEDIA_CONTEXT.search(rest)) and not _DEV_INTENT.search(rest)
     return True
 
 

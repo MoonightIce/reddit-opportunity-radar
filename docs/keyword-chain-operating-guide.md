@@ -61,7 +61,7 @@ python3 -m src.reddit_radar.cli keyword new-word-watch --every 60 --notify
 1. **收集线索**（新名字只当线索，不直接当词）：
    - **Trends 上升查询**：种子词是哥飞 51 个工具词根里的 30 个，加 5 个新玩法词（`ai video`、`ai image`、`ai filter`、`ai trend`、`ai photo`）；每轮轮换 8 个（`--seeds-per-run`），约 5 小时轮完一遍
    - **Hugging Face 热门**：近 45 天新建的图像、视频、语音类模型和 Space（`--no-hf` 关）
-   - **X 新玩法帖**：普通用户讲新趋势、新滤镜的帖子。X 开着自动翻译时玩法名多半被翻掉，所以原帖附在 `latest.md` 里给人读（`--no-x-trends` 关）
+   - **X 新玩法帖**：主要读 5 个天天发 AI 新工具、新效果和提示词玩法的博主近 3 天的帖子（`--x-curators`，默认 minchoi、EHuanglu、techhalla、godofprompt、Artedeingenio），再用几个简单短语搜一遍（`"new ai trend"` 等，排除币圈词）。读之前先按每条帖子的「显示原文」切回原文（只切换显示，不改设置），从引号、话题标签和多词专名里取名字；原帖附在 `latest.md` 里给人读（`--no-x-trends` 关）
    - X 高赞带链接帖里 30 天内注册的新站（`--no-x-links` 关）
    - 默认关：AI 大厂官方账号（`--labs`，大厂新模型当天就被聚合站包装）、Steam 新游戏（`--steam`，游戏名是专有名词）
 2. **变成工具搜索词**：每个线索拿去 Google 联想补全，只留带工具字眼的完整说法；Hugging Face 的还要对得上模型类型（图生视频只认 video 类说法），开发者在搜的（lora、github、comfyui）不要

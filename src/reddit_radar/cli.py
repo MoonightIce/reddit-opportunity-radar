@@ -48,6 +48,7 @@ from .metric_export import build_kd_worklist, write_canonical_csv
 from .serp_scan import SerpScanError, scan as serp_scan_query, suppression
 from .new_word_watch import (
     DEFAULT_LAB_HANDLES,
+    DEFAULT_X_CURATORS,
     DEFAULT_SEEDS,
     _cached_registered,
     SEEDS_PER_RUN,
@@ -593,8 +594,9 @@ def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
         collectors.append(as_leads("hf", lambda: collect_hf_trending(today=now.date())))
     trend_posts: list = []
     if browser and not args.no_x_trends:
+        curators = [h.strip().lstrip("@") for h in args.x_curators.split(",") if h.strip()]
         collectors.append(as_leads("x-trends", lambda: collect_x_trends(
-            reader=reader, today=now.date(), sink=trend_posts)))
+            reader=reader, today=now.date(), curators=curators, sink=trend_posts)))
     if browser and handles:
         collectors.append(as_leads("x-labs", lambda: collect_x_labs(
             handles, reader=reader, since=now - dt.timedelta(hours=args.labs_hours))))
@@ -1376,7 +1378,9 @@ def main() -> int:
     keyword_watch_parser.add_argument("--no-hf", action="store_true",
         help="不看 Hugging Face 热门的新模型和 Space")
     keyword_watch_parser.add_argument("--no-x-trends", action="store_true",
-        help="不搜 X 上普通用户的新玩法帖")
+        help="不看 X 上的新玩法帖（博主时间线 + 搜索）")
+    keyword_watch_parser.add_argument("--x-curators", default=",".join(DEFAULT_X_CURATORS),
+        help="追新玩法的 X 博主，逗号分隔；读他们近 3 天的帖子")
     keyword_watch_parser.add_argument("--labs-hours", type=float, default=48,
         help="只取这么多小时内的帖子")
     keyword_watch_parser.add_argument("--no-x-links", action="store_true",
