@@ -55,23 +55,41 @@ from .trend_api import TrendApiError, TrendRateLimited, fetch_rising_queries
 # Tool words, not topics. `game` and `trend` returned NFL fixtures and the Dow;
 # `ai` and `prompt` returned news. The target is a tool for a problem, so the
 # seeds are the words people put after a problem when they want a tool.
-# 哥飞's 51 tool roots (Obsidian vault note 00d, 2023), minus the ones that are
-# mostly jobs, hardware or generic nouns (manager, assistant, designer, sender,
-# receiver, connector, navigator, cataloger, responder, scheme, pattern,
-# example, sample, format, online, dashboard, explorer, constructor, monitor).
-# `maker` is out too: on 2026-10-09 its rising queries were coffee makers, key
-# makers and a Victorinox quiz question.
-TOOL_ROOT_SEEDS = (
-    "generator", "converter", "translator", "downloader", "creator", "editor",
-    "processor", "compiler", "analyzer", "evaluator", "interpreter", "uploader",
-    "calculator", "template", "builder", "checker", "detector", "scraper",
-    "planner", "tracker", "recorder", "optimizer", "scheduler", "viewer",
-    "extractor", "notifier", "verifier", "simulator", "comparator", "syncer",
+# Concrete tool phrases, not roots. A bare root (`extractor`, `simulator`)
+# surfaced extractor fans and Steam games on 2026-10-10; a phrase people
+# already use a tool site for surfaces the new variants of that tool — a new
+# format, platform or model attached to it. Chosen with the user from 哥飞's
+# 常见搭配 (Obsidian note 00d) and the tool inventories of tinywow and veed.io.
+TOOL_PHRASE_SEEDS = (
+    # format conversion
+    "pdf to word", "pdf converter", "image converter", "video converter", "mp4 to mp3",
+    "mp4 to gif", "webp to png", "heic to jpg", "png to svg", "csv to json", "epub to pdf",
+    "youtube to mp3", "unit converter", "currency converter", "time zone converter",
+    # generators
+    "qr code generator", "password generator", "name generator", "font generator",
+    "username generator", "barcode generator", "invoice generator", "meme generator",
+    "logo maker", "ai image generator", "ai art generator", "ai video generator",
+    "text to speech", "ai voice generator", "ai music generator",
+    # editing and processing
+    "photo editor", "video editor", "pdf editor", "background remover", "image upscaler",
+    "image resizer", "video compressor", "pdf compressor", "watermark remover",
+    "collage maker", "gif maker", "subtitle generator", "speech to text", "image to text",
+    "image to video",
+    # checking and calculating
+    "grammar checker", "plagiarism checker", "ai detector", "word counter",
+    "character counter", "percentage calculator", "age calculator", "gpa calculator",
+    "aspect ratio calculator",
+    # platform downloaders (Threads launched, a Threads video downloader followed)
+    "tiktok downloader", "instagram downloader", "twitter video downloader",
+    # templates and small tools
+    "tier list maker", "wheel spinner", "random name picker", "bracket generator",
+    "resume template", "calendar template", "prompt generator",
 )
 # Where new 玩法 surface: the hotel lobby AI-video trend first showed up as
-# rising queries under `ai video`, twelve days before this project saw it.
+# rising queries under `ai video`. What comes up under these is a lead — a new
+# trend's name — and is expanded into the tool searches around it.
 PLAY_SEEDS = ("ai video", "ai image", "ai filter", "ai trend", "ai photo")
-DEFAULT_SEEDS = TOOL_ROOT_SEEDS + PLAY_SEEDS
+DEFAULT_SEEDS = TOOL_PHRASE_SEEDS + PLAY_SEEDS
 SEEDS_PER_RUN = 8
 SUGGEST_URL = "https://suggestqueries.google.com/complete/search?{query}"
 # What a lead name is expanded with. Bare names suggest `release date`, `reddit`.
@@ -132,7 +150,10 @@ _NOISE = re.compile(
     r"outfits?|fashion|dow jones|nasdaq|sale|deals?|coupon|discount|promo code|"
     # 2026-10-10: adult sites, county offices and outage checks rode the tool roots.
     r"chaturbate|onlyfans|porn|xxx|nsfw|nude|hentai|county|recorder of deeds|"
-    r"court|clerk|dmv|down detector|is down|server status)\b",
+    r"court|clerk|dmv|down detector|is down|server status|"
+    # Kitchen appliances share the word `maker` with tools.
+    r"coffee maker|ice maker|bread maker|pasta maker|waffle maker|popcorn maker|"
+    r"smoothie maker|espresso maker|key maker)\b",
     re.I,
 )
 # Trivia and questions from quiz sites ride Trends as Breakouts too.
@@ -251,7 +272,9 @@ def is_tool_query(query: str) -> bool:
 _STRONG_TOOL = re.compile(
     r"\b(online|free|generator|converter|convert|calculator|maker|creator|editor|template|"
     r"templates|checker|compiler|formatter|validator|randomizer|picker|translator|"
-    r"downloader|extractor|simulator|tool|tools|no sign up|prompts?)\b", re.I)
+    r"downloader|counter|compressor|resizer|upscaler|remover|spinner|"
+    r"to (?:mp3|mp4|gif|png|jpg|jpeg|svg|pdf|word|text|video|json|csv|epub)|"
+    r"tool|tools|no sign up|prompts?)\b", re.I)
 # What a tool page's title says. Used to see whether page one is tool pages.
 _TOOL_PAGE = re.compile(
     r"\b(generator|converter|convert|calculator|maker|creator|editor|checker|optimizer|"
@@ -407,6 +430,7 @@ def collect_trends(
     geo: str = "US",
     time_range: str = "now 1-d",
     min_growth: int = 300,
+    require_strong: bool = True,
     fetch: Callable[..., list[dict[str, Any]]] = fetch_rising_queries,
     sleeper: Callable[[float], None] = time.sleep,
     pause: float = 3.0,
@@ -448,6 +472,10 @@ def collect_trends(
             if not row.get("breakout") and (growth is None or growth < min_growth):
                 continue
             if not set(seed.split()) & set(query.split()):
+                continue
+            # Under a tool phrase, only what still asks for a tool counts; under
+            # a play seed the query is a lead and is expanded later.
+            if require_strong and not _STRONG_TOOL.search(query):
                 continue
             under.setdefault(query, set()).add(seed)
             best = seen.get(query)
@@ -882,6 +910,46 @@ def _relates(term: str, name: str, source: str, pipeline: str | None = None) -> 
     return True
 
 
+def collect_suggest_new(
+    state: dict[str, Any],
+    phrases: tuple[str, ...] | list[str] = TOOL_PHRASE_SEEDS,
+    *,
+    suggest: Callable[[str], list[str]] = google_suggest,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Completions of each tool phrase that Google did not offer before.
+
+    Autocomplete follows what people type now, ahead of Trends' daily rising
+    lists. Every completion ever seen is kept in state; one that appears for
+    the first time is a candidate. The first read of a phrase is only its
+    baseline, so this source starts reporting from its second run.
+    """
+    seen = state.setdefault("suggest_seen", {})
+    out: dict[str, dict[str, Any]] = {}
+    notes: list[str] = []
+    baselined = 0
+    for phrase in phrases:
+        completions: list[str] = []
+        try:
+            for query in (phrase, phrase + " "):
+                completions += [normalise(c) for c in suggest(query)]
+        except (urllib.error.URLError, OSError, ValueError) as exc:
+            notes.append(f"suggest-new: {phrase!r} not read ({exc})")
+            continue
+        completions = [c for c in dict.fromkeys(completions) if c and c != phrase]
+        known = seen.get(phrase)
+        if known is None:
+            seen[phrase] = completions
+            baselined += 1
+            continue
+        for term in completions:
+            if term not in known and is_tool_query(term) and not is_noise(term):
+                out.setdefault(term, _candidate(term, "suggest", f"new completion of {phrase!r}"))
+        seen[phrase] = list(dict.fromkeys(known + completions))
+    if baselined:
+        notes.append(f"suggest-new: {baselined} phrase(s) read for the first time (baseline only)")
+    return list(out.values()), notes
+
+
 def as_leads(label: str, collect: Callable[[], tuple[list[dict[str, Any]], list[str]]],
              suggest: Callable[[str], list[str]] = google_suggest):
     """Wrap a collector of names so it yields the tool searches around them instead."""
@@ -995,10 +1063,14 @@ def check(
     is_term = candidate.get("kind") != "title"
     # `rotowire cfb optimizer`, `nord password generator`: the search names the
     # site whose own tool it wants, and that site is on page one with it.
-    tokens = [t for t in re.findall(r"[a-z]+", normalise(candidate["term"])) if len(t) >= 4]
+    # A brand leads the search (`rotowire …`, `nord …`, `programiz …`); a site on
+    # a free host is a fellow builder, not the brand — `rain` in `risk of rain 2
+    # save editor` once matched a competitor at rain-shift.vercel.app.
+    first = (re.findall(r"[a-z]+", normalise(candidate["term"])) or [""])[0]
     provider = next((e["site"] for e in named_old + established
-                     if is_term and _TOOL_PAGE.search(e["title"])
-                     and any(_label(e["site"]) == t or _label(e["site"]).startswith(t) for t in tokens)),
+                     if is_term and len(first) >= 4 and not _on_shared_host(e["site"])
+                     and _TOOL_PAGE.search(e["title"])
+                     and (_label(e["site"]) == first or _label(e["site"]).startswith(first))),
                     None)
     # `moab 240 tracker`: only an ambiguous tool word, and page one is the race's
     # own pages and news, not tools — people want information, not a tool.
@@ -1076,7 +1148,7 @@ def _parse_when(value: str | None) -> dt.datetime | None:
         return None
 
 
-_SOURCE_ORDER = ("hf", "x-trends", "x-labs", "x-links", "steam", "trends")
+_SOURCE_ORDER = ("suggest", "hf", "x-trends", "x-labs", "x-links", "steam", "trends")
 
 
 def _interleave(new: list[str], terms: dict[str, Any]) -> list[str]:
@@ -1207,7 +1279,9 @@ def run_once(
             # Newness first for terms whose source does not guarantee it: a
             # Trends call is cheap, a page-one read risks Google's captcha.
             is_new = None
-            gated = newness is not None and set(rec["sources"]) <= {"trends", "x-labs"}
+            # A first-seen completion can be an old search that moved into the
+            # top ten; it gets the same newness test.
+            gated = newness is not None and set(rec["sources"]) <= {"trends", "x-labs", "suggest"}
             if gated:
                 is_new = newness(term)
                 rec["newness"] = is_new

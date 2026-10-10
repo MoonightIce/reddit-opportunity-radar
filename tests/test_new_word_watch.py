@@ -20,9 +20,11 @@ from src.reddit_radar.new_word_watch import (  # noqa: E402
     as_leads,
     build_kind,
     collect_hf_trending,
+    collect_suggest_new,
     collect_x_trends,
     enrich,
     hf_lead_name,
+    is_noise,
     seed_batch,
     trend_names,
     expand_leads,
@@ -133,7 +135,7 @@ class TrendsCollectorTest(unittest.TestCase):
     def test_sport_news_and_weak_growth_are_dropped_and_breakouts_lead(self):
         table = {"ai": [self.row("hotel lobby ai", 3750), self.row("eagles vs bears", 1000),
                         self.row("muse ai", 250), self.row("ai rap video generator", breakout=True)]}
-        got, notes = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
+        got, notes = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None, require_strong=False)
         self.assertEqual([c["term"] for c in got], ["ai rap video generator", "hotel lobby ai"])
         self.assertEqual(notes, [])
 
@@ -142,7 +144,7 @@ class TrendsCollectorTest(unittest.TestCase):
             "where to watch bears game", "tulip jeans fashion trend fall",
             "dow jones trend", "kane county recorder of deeds ai", "chaturbate recorder ai",
             "siege down detector ai", "hotel lobby ai"]]}
-        got, _ = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None)
+        got, _ = collect_trends(["ai"], fetch=self.fake(table), sleeper=lambda s: None, require_strong=False)
         self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
 
     def test_a_browser_failure_on_one_seed_is_noted_and_the_rest_still_read(self):
@@ -152,9 +154,23 @@ class TrendsCollectorTest(unittest.TestCase):
         table = {"generator": CdpLike("Not attached to an active page"),
                  "converter": [self.row("mp4 to mp3 converter", 900)]}
         got, notes = collect_trends(["generator", "converter"], fetch=self.fake(table),
-                                    sleeper=lambda s: None)
+                                    sleeper=lambda s: None, require_strong=False)
         self.assertEqual([c["term"] for c in got], ["mp4 to mp3 converter"])
         self.assertIn("'generator' not read", notes[0])
+
+    def test_under_a_tool_phrase_only_queries_still_asking_for_a_tool_count(self):
+        """2026-10-10: `extractor fan`, `japanese ramen simulator` came up under bare roots."""
+        table = {"qr code generator": [self.row("qr code generator for threads", breakout=True),
+                                       self.row("qr code generator stock", 900),
+                                       self.row("free qr code generator with logo", 600)]}
+        got, _ = collect_trends(["qr code generator"], fetch=self.fake(table), sleeper=lambda s: None)
+        self.assertEqual([c["term"] for c in got],
+                         ["qr code generator for threads", "free qr code generator with logo"])
+        # The same rule with a play seed would drop every trend name, so it is off there.
+        play = {"ai video": [self.row("hotel lobby ai video", 3850)]}
+        got, _ = collect_trends(["ai video"], fetch=self.fake(play), sleeper=lambda s: None,
+                                require_strong=False)
+        self.assertEqual([c["term"] for c in got], ["hotel lobby ai video"])
 
     def test_quiz_questions_sales_and_long_strings_are_noise(self):
         """All three were Breakouts under `maker` on 2026-10-09."""
@@ -164,7 +180,7 @@ class TrendsCollectorTest(unittest.TestCase):
             self.row("sims 4 generator pack sale", 2050),
             self.row("what is a qr code generator", 900),
             self.row("qr code generator with logo", 900)]}
-        got, _ = collect_trends(["generator"], fetch=self.fake(table), sleeper=lambda s: None)
+        got, _ = collect_trends(["generator"], fetch=self.fake(table), sleeper=lambda s: None, require_strong=False)
         self.assertEqual([c["term"] for c in got], ["qr code generator with logo"])
 
     def test_padding_that_shares_no_word_with_its_seed_is_dropped(self):
@@ -172,7 +188,7 @@ class TrendsCollectorTest(unittest.TestCase):
         table = {"ai video": [self.row("healthy cooking tools", breakout=True),
                               self.row("wellness gadgets", breakout=True),
                               self.row("hotel lobby ai video", 3850)]}
-        got, _ = collect_trends(["ai video"], fetch=self.fake(table), sleeper=lambda s: None)
+        got, _ = collect_trends(["ai video"], fetch=self.fake(table), sleeper=lambda s: None, require_strong=False)
         self.assertEqual([c["term"] for c in got], ["hotel lobby ai video"])
 
     def test_a_rate_limit_stops_trends_and_says_how_much_was_not_read(self):
@@ -180,7 +196,7 @@ class TrendsCollectorTest(unittest.TestCase):
         table = {"ai": [self.row("hotel lobby ai", 3750)], "game": TrendRateLimited("429"),
                  "prompt": [self.row("chatgpt mascot prompt", 4300)]}
         got, notes = collect_trends(["ai", "game", "prompt"], fetch=self.fake(table, calls),
-                                    sleeper=lambda s: None)
+                                    sleeper=lambda s: None, require_strong=False)
         self.assertEqual(calls, ["ai", "game"])
         self.assertEqual([c["term"] for c in got], ["hotel lobby ai"])
         self.assertIn("2 seeds not read", notes[0])
@@ -528,6 +544,16 @@ class ToolSearchTest(unittest.TestCase):
         self.assertEqual(got["verdict"], "held")
         self.assertIn("names rotowire.com", got["reason"])
 
+    def test_a_competitor_on_a_free_host_is_not_the_brand_named_in_the_search(self):
+        """2026-10-10: `rain` matched rain-shift.vercel.app, a fellow save-editor site."""
+        got = self.verdict("risk of rain 2 save editor", [
+            ("rain-shift.vercel.app", "Risk of Rain 2 Save Editor"), ("www.reddit.com", "save editor?"),
+            ("riskofrain2.wiki.gg", "Risk of Rain 2 Wiki")])
+        self.assertNotIn("names", got.get("reason", ""))
+
+    def test_appliances_are_not_tools(self):
+        self.assertTrue(is_noise("keurig smart coffee maker data traffic"))
+
     def test_a_strong_tool_word_needs_no_tool_page_to_count(self):
         got = self.verdict("cs2 crosshair code converter", [
             ("www.reddit.com", "I built a tool to convert your old crosshair code"),
@@ -551,6 +577,22 @@ class ToolSearchTest(unittest.TestCase):
                  serp=lambda q: (reads.append(q), saved("qwen_image_2.1.json"))[1],
                  registered=registered, newness=lambda t: False)
         self.assertEqual(reads, [])
+
+
+class SuggestNewTest(unittest.TestCase):
+    def test_the_first_read_is_a_baseline_and_later_new_completions_are_candidates(self):
+        state = {}
+        day1 = {"qr code generator": ["qr code generator free", "qr code generator with logo"]}
+        got, notes = collect_suggest_new(state, ["qr code generator"],
+                                         suggest=lambda q: day1["qr code generator"])
+        self.assertEqual(got, [])
+        self.assertIn("baseline only", notes[-1])
+        day2 = ["qr code generator free", "qr code generator for threads", "qr code generator stock"]
+        got, _ = collect_suggest_new(state, ["qr code generator"], suggest=lambda q: day2)
+        self.assertEqual([c["term"] for c in got], ["qr code generator for threads"])
+        self.assertEqual(got[0]["source"], "suggest")
+        got, _ = collect_suggest_new(state, ["qr code generator"], suggest=lambda q: day2)
+        self.assertEqual(got, [])
 
 
 class NewSourcesTest(unittest.TestCase):

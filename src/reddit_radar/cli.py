@@ -52,10 +52,13 @@ from .new_word_watch import (
     DEFAULT_SEEDS,
     _cached_registered,
     SEEDS_PER_RUN,
+    PLAY_SEEDS,
+    TOOL_PHRASE_SEEDS,
     as_leads,
     build_kind,
     collect_hf_trending,
     collect_steam,
+    collect_suggest_new,
     collect_trends,
     collect_x_labs,
     collect_x_links,
@@ -580,11 +583,20 @@ def _watch_once(args, out_dir, state_path, seeds, handles, trends_get) -> int:
 
     collectors = []
     batch = seed_batch(state, seeds, args.seeds_per_run) if seeds else []
-    if batch:
+    tool_batch = [s for s in batch if s not in PLAY_SEEDS]
+    play_batch = [s for s in batch if s in PLAY_SEEDS]
+    trends_fetch = functools.partial(fetch_rising_queries, getter=trends_get)
+    if tool_batch:
         collectors.append(lambda: collect_trends(
-            batch, geo=args.geo.upper(), time_range=args.trends_range,
-            min_growth=args.min_growth,
-            fetch=functools.partial(fetch_rising_queries, getter=trends_get)))
+            tool_batch, geo=args.geo.upper(), time_range=args.trends_range,
+            min_growth=args.min_growth, fetch=trends_fetch))
+    if play_batch:
+        # A trend's name rarely carries a tool word; it is a lead to expand.
+        collectors.append(as_leads("trends-play", lambda: collect_trends(
+            play_batch, geo=args.geo.upper(), time_range=args.trends_range,
+            min_growth=args.min_growth, fetch=trends_fetch, require_strong=False)))
+    if not args.no_suggest_new:
+        collectors.append(lambda: collect_suggest_new(state, TOOL_PHRASE_SEEDS))
     if args.steam:
         collectors.append(lambda: collect_steam(
             today=now.date(), window_days=args.steam_window))
@@ -1361,7 +1373,7 @@ def main() -> int:
     keyword_watch_parser.add_argument("--out-dir", default="data/watch",
         help="状态、每轮记录和 latest.md 的位置")
     keyword_watch_parser.add_argument("--seeds", default=",".join(DEFAULT_SEEDS),
-        help="Trends 种子词，逗号分隔；默认是哥飞的工具词根加新玩法词；空字符串 = 不查 Trends")
+        help="Trends 种子词，逗号分隔；默认是 64 个具体工具短语加 5 个新玩法词；空字符串 = 不查 Trends")
     keyword_watch_parser.add_argument("--seeds-per-run", type=int, default=SEEDS_PER_RUN,
         help="每轮只查这么多个种子词，轮换着把全部查完（避免 Trends 限流）")
     keyword_watch_parser.add_argument("--geo", default="US")
@@ -1375,6 +1387,8 @@ def main() -> int:
     keyword_watch_parser.add_argument("--labs", default="",
         help="要看的 AI 实验室 X 账号，逗号分隔；默认不看：大厂新模型当天就被聚合站包装。"
              "预设名单：" + ",".join(DEFAULT_LAB_HANDLES))
+    keyword_watch_parser.add_argument("--no-suggest-new", action="store_true",
+        help="不扫 64 个工具短语的 Google 联想变化")
     keyword_watch_parser.add_argument("--no-hf", action="store_true",
         help="不看 Hugging Face 热门的新模型和 Space")
     keyword_watch_parser.add_argument("--no-x-trends", action="store_true",

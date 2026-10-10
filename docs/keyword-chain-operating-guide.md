@@ -59,7 +59,8 @@ python3 -m src.reddit_radar.cli keyword new-word-watch --every 60 --notify
 每轮：
 
 1. **收集线索**（新名字只当线索，不直接当词）：
-   - **Trends 上升查询**：种子词是哥飞 51 个工具词根里的 30 个，加 5 个新玩法词（`ai video`、`ai image`、`ai filter`、`ai trend`、`ai photo`）；每轮轮换 8 个（`--seeds-per-run`），约 5 小时轮完一遍
+   - **Trends 上升查询**：种子词是 64 个具体工具短语（`qr code generator`、`pdf to word`、`background remover`、`tiktok downloader`……，从哥飞的常见搭配和 tinywow、veed.io 的工具清单里和用户一起选的）加 5 个新玩法词（`ai video` 等）；每轮轮换 8 个，约 9 小时轮完一遍。工具短语下的上升查询必须还带明确工具字眼；新玩法词下的当线索去补全。2026-10-10 前用的是光秃秃的词根（extractor、simulator），带出的是排风扇和游戏
+   - **Google 联想新词**：每轮把 64 个工具短语的联想全扫一遍，以前没出现过的联想算候选（`--no-suggest-new` 关）。第一次读到的短语只建基线
    - **Hugging Face 热门**：近 45 天新建的图像、视频、语音类模型和 Space（`--no-hf` 关）
    - **X 新玩法帖**：主要读 5 个天天发 AI 新工具、新效果和提示词玩法的博主近 3 天的帖子（`--x-curators`，默认 minchoi、EHuanglu、techhalla、godofprompt、Artedeingenio），再用几个简单短语搜一遍（`"new ai trend"` 等，排除币圈词）。读之前先按每条帖子的「显示原文」切回原文（只切换显示，不改设置），从引号、话题标签和多词专名里取名字；原帖附在 `latest.md` 里给人读（`--no-x-trends` 关）
    - X 高赞带链接帖里 30 天内注册的新站（`--no-x-links` 关）
