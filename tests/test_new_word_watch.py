@@ -26,6 +26,7 @@ from src.reddit_radar.new_word_watch import (  # noqa: E402
     hf_lead_name,
     is_noise,
     seed_batch,
+    suggest_score,
     trend_names,
     expand_leads,
     is_tool_query,
@@ -551,6 +552,15 @@ class ToolSearchTest(unittest.TestCase):
             ("riskofrain2.wiki.gg", "Risk of Rain 2 Wiki")])
         self.assertNotIn("names", got.get("reason", ""))
 
+    def test_an_ordinary_tool_word_is_not_a_brand(self):
+        """2026-10-10: `font generator numbers` was read as naming fontgen.cool."""
+        got = self.verdict("font generator numbers", [
+            ("fontgen.cool", "Font Generator - Fancy Text"), ("www.reddit.com", "font generator"),
+            ("lingojam.com", "Number Font Generator")])
+        self.assertNotIn("names", got.get("reason", ""))
+        got = self.verdict("quetext plagiarism checker", [("www.quetext.com", "Plagiarism Checker | Quetext")])
+        self.assertIn("names quetext.com", got["reason"])
+
     def test_appliances_are_not_tools(self):
         self.assertTrue(is_noise("keurig smart coffee maker data traffic"))
 
@@ -590,9 +600,39 @@ class SuggestNewTest(unittest.TestCase):
         day2 = ["qr code generator free", "qr code generator for threads", "qr code generator stock"]
         got, _ = collect_suggest_new(state, ["qr code generator"], suggest=lambda q: day2)
         self.assertEqual([c["term"] for c in got], ["qr code generator for threads"])
-        self.assertEqual(got[0]["source"], "suggest")
+        self.assertEqual((got[0]["source"], got[0]["score"]), ("suggest", 2))
         got, _ = collect_suggest_new(state, ["qr code generator"], suggest=lambda q: day2)
         self.assertEqual(got, [])
+
+    def test_scores_new_word_over_new_combination_over_modifiers(self):
+        """From the 2026-10-10 run: 25 first-seen completions, nearly all rotation."""
+        known = {"image", "to", "video", "ai", "generator", "free", "yen", "usd"}
+        self.assertEqual(suggest_score("qr code generator for threads", "qr code generator", known)[0], 2)
+        self.assertEqual(suggest_score("image to video ai generator free", "image to video", known)[0], 1)
+        self.assertEqual(suggest_score("currency converter yen to usd", "currency converter", known)[0], 0)
+        self.assertEqual(suggest_score("pdf to word converter free online", "pdf to word", known)[0], 0)
+        self.assertEqual(suggest_score("calendar template july 2026", "calendar template", known)[0], 0)
+
+    def test_modifier_only_completions_wait_for_a_second_sighting(self):
+        state = {"suggest_seen": {"age calculator": ["age calculator free"]}}
+        seen_twice = ["age calculator free", "age calculator by year"]
+        got, notes = collect_suggest_new(state, ["age calculator"], suggest=lambda q: seen_twice)
+        self.assertEqual(got, [])
+        self.assertIn("held back", notes[-1])
+        got, _ = collect_suggest_new(state, ["age calculator"], suggest=lambda q: seen_twice)
+        self.assertEqual([c["term"] for c in got], ["age calculator by year"])
+        self.assertIn("seen 2×", got[0]["signal"])
+
+    def test_a_new_word_is_checked_before_a_new_combination(self):
+        state = {"suggest_seen": {"image to video": ["image to video free"],
+                                  "qr code generator": ["qr code generator free"]}}
+        comps = {"image to video": ["image to video ai generator free"],
+                 "qr code generator": ["qr code generator for threads"]}
+        collect = lambda: collect_suggest_new(state, ["image to video", "qr code generator"],  # noqa: E731
+                                              suggest=lambda q: comps[q.strip()])
+        report = run_once(state=state, now=NOW, collectors=[collect],
+                          serp=lambda q: saved("qwen_image_2.1.json"), registered=registered, max_checks=1)
+        self.assertEqual(report["checks"][0]["term"], "qr code generator for threads")
 
 
 class NewSourcesTest(unittest.TestCase):

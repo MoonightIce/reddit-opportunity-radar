@@ -91,6 +91,7 @@ TOOL_PHRASE_SEEDS = (
 PLAY_SEEDS = ("ai video", "ai image", "ai filter", "ai trend", "ai photo")
 DEFAULT_SEEDS = TOOL_PHRASE_SEEDS + PLAY_SEEDS
 SEEDS_PER_RUN = 8
+_PHRASE_WORDS = {w for p in TOOL_PHRASE_SEEDS for w in p.split()} | {"image", "video", "photo", "text", "file"}
 SUGGEST_URL = "https://suggestqueries.google.com/complete/search?{query}"
 # What a lead name is expanded with. Bare names suggest `release date`, `reddit`.
 LEAD_SUFFIXES = ("", "free", "online", "generator", "how to", "template", "ai")
@@ -910,23 +911,63 @@ def _relates(term: str, name: str, source: str, pipeline: str | None = None) -> 
     return True
 
 
+# Words that only qualify a tool search; a completion differing by these alone
+# is the same search dressed differently, not a new need.
+_MODIFIER = re.compile(
+    r"^(free|online|app|software|website|site|best|top|easy|fast|quick|simple|safe|"
+    r"no|sign|up|signup|login|without|watermark|hd|reddit|google|chrome|firefox|"
+    r"extension|android|ios|iphone|mac|windows|pc|mobile|pro|plus|premium|unlimited|"
+    r"download|downloadable|printable|pdf|excel|template|templates|\d{4}|\d+|"
+    r"usd|eur|gbp|jpy|yen|dollar|dollars|euro|euros|pound|pounds|to|from|by|for|"
+    r"with|in|of|and|or|the|a|an|my|your|near|me|"
+    r"year|years|month|day|date|week|january|february|march|april|may|june|july|"
+    r"august|september|october|november|december|"
+    r"generator|converter|convert|calculator|maker|creator|editor|checker|tool|tools|"
+    r"doc|docx|word|jpg|jpeg|png|gif|mp3|mp4|svg|txt|csv|json)$", re.I)
+
+
+def suggest_score(term: str, phrase: str, known_words: set[str]) -> tuple[int, str]:
+    """How much a first-seen completion says: 2 new word, 1 new combination, 0 modifiers only.
+
+    `qr code generator for threads` carries a word no completion of any phrase
+    has shown: that is what a new word looks like. `image to video ai
+    generator free` is old words newly combined, worth a look but after the
+    first kind. `currency converter yen to usd` only swaps a modifier.
+    """
+    base = set(re.findall(r"[a-z0-9]+", normalise(phrase)))
+    extra = [w for w in re.findall(r"[a-z0-9]+", normalise(term)) if w not in base]
+    content = [w for w in extra if not _MODIFIER.match(w)]
+    # Words of the tool phrases themselves (pdf, age, currency…) are old by definition.
+    if any(w not in known_words and w not in _PHRASE_WORDS for w in content):
+        return 2, "new word"
+    if content:
+        return 1, "new combination"
+    return 0, "modifiers only"
+
+
 def collect_suggest_new(
     state: dict[str, Any],
     phrases: tuple[str, ...] | list[str] = TOOL_PHRASE_SEEDS,
     *,
     suggest: Callable[[str], list[str]] = google_suggest,
+    promote_after: int = 2,
 ) -> tuple[list[dict[str, Any]], list[str]]:
-    """Completions of each tool phrase that Google did not offer before.
+    """Completions of each tool phrase that Google did not offer before, scored.
 
     Autocomplete follows what people type now, ahead of Trends' daily rising
     lists. Every completion ever seen is kept in state; one that appears for
-    the first time is a candidate. The first read of a phrase is only its
-    baseline, so this source starts reporting from its second run.
+    the first time is scored by `suggest_score` and becomes a candidate.
+    Google's top ten rotate, so a completion that only swaps a modifier is not
+    a candidate until it has been seen in `promote_after` runs — recorded, not
+    dropped. The first read of a phrase is only its baseline. The baseline
+    grows with every run, so the first days are noisier than later ones.
     """
     seen = state.setdefault("suggest_seen", {})
+    sightings = state.setdefault("suggest_sightings", {})
+    known_words = {w for comps in seen.values() for c in comps for w in re.findall(r"[a-z0-9]+", c)}
     out: dict[str, dict[str, Any]] = {}
     notes: list[str] = []
-    baselined = 0
+    baselined = deferred = 0
     for phrase in phrases:
         completions: list[str] = []
         try:
@@ -942,11 +983,21 @@ def collect_suggest_new(
             baselined += 1
             continue
         for term in completions:
-            if term not in known and is_tool_query(term) and not is_noise(term):
-                out.setdefault(term, _candidate(term, "suggest", f"new completion of {phrase!r}"))
-        seen[phrase] = list(dict.fromkeys(known + completions))
+            if term in known or not is_tool_query(term) or is_noise(term):
+                continue
+            score, why = suggest_score(term, phrase, known_words)
+            times = sightings[term] = sightings.get(term, 0) + 1
+            if score == 0 and times < promote_after:
+                deferred += 1
+                continue  # not in `known` yet: seen again next run, promoted then
+            signal = f"{why}, new completion of {phrase!r}" + (f", seen {times}×" if times > 1 else "")
+            out.setdefault(term, {**_candidate(term, "suggest", signal), "score": score})
+            known.append(term)
+        seen[phrase] = list(dict.fromkeys(known))
     if baselined:
         notes.append(f"suggest-new: {baselined} phrase(s) read for the first time (baseline only)")
+    if deferred:
+        notes.append(f"suggest-new: {deferred} modifier-only completion(s) held back until seen again")
     return list(out.values()), notes
 
 
@@ -1066,9 +1117,12 @@ def check(
     # A brand leads the search (`rotowire …`, `nord …`, `programiz …`); a site on
     # a free host is a fellow builder, not the brand — `rain` in `risk of rain 2
     # save editor` once matched a competitor at rain-shift.vercel.app.
+    # `font` in `font generator numbers` is not the brand behind fontgen.cool:
+    # a word from the tool phrases themselves never names a provider.
     first = (re.findall(r"[a-z]+", normalise(candidate["term"])) or [""])[0]
     provider = next((e["site"] for e in named_old + established
-                     if is_term and len(first) >= 4 and not _on_shared_host(e["site"])
+                     if is_term and len(first) >= 4 and first not in _PHRASE_WORDS
+                     and not _on_shared_host(e["site"])
                      and _TOOL_PAGE.search(e["title"])
                      and (_label(e["site"]) == first or _label(e["site"]).startswith(first))),
                     None)
@@ -1158,7 +1212,10 @@ def _interleave(new: list[str], terms: dict[str, Any]) -> list[str]:
         lanes.setdefault(terms[term]["source"], []).append(term)
     rank = {"frontend": 0, "unknown": 1, "backend": 2}
     for lane in lanes.values():
-        lane.sort(key=lambda t: rank[build_kind(t)])  # stable: keeps each source's order otherwise
+        # Stable sorts: a new word before a new combination, a static page
+        # before a model-backed one, each source's own order otherwise.
+        lane.sort(key=lambda t: rank[build_kind(t)])
+        lane.sort(key=lambda t: -(terms[t].get("score") or 0))
     order = [s for s in _SOURCE_ORDER if s in lanes] + [s for s in lanes if s not in _SOURCE_ORDER]
     out: list[str] = []
     while any(lanes[s] for s in order):
